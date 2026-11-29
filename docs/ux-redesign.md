@@ -216,7 +216,37 @@ A step of its own, fed by the same data as `hwTable` for the whole build.
 - Step texts can use the build: "Cut the M16 rod to 338 mm, the length for an M base" instead of listing the four lengths.
 - Cases keep the "Inferred order" badge and its note.
 
-## The look: Giscard Punk "encre" (Dols, 2026-11-22, preprod first)
+## The look: the workshop sheet again (Dols, 2026-11-29, issue #117)
+
+The Giscard Punk "encre" look (next section) was taken off the page a week after it went live: issue #117, opened by
+a visitor and approved by Dols, found the old look easier on the eyes and black parts unreadable on the black 3D
+background. The page is drawn as before 2026-11-22 again; "One look for each kind of thing" (orange = action, dark fill
+= selected, blue = the whole stack, rounded corners, soft shadows) holds as written, and what was added since (the
+simplification window, the 3D looks' buttons, menu ticks, print settings by part, Design filling the window…) is drawn
+in that look. Where this section and the next disagree, this one wins.
+- **Tokens**: the pre-redesign ones at the top of the `<style>` (`--ground`, `--sheet`, `--ink`, `--accent` orange…),
+  light by default, dark under `prefers-color-scheme` and `[data-theme="dark"]`; `:root` says `color-scheme: light`.
+  Three for the 3D view: `--vp-bg`, the stage behind the clear canvas (`--sheet-2` in light, a mid-grey `#4a4f51` in
+  dark, so black and dark filaments keep their shape: issue #117), `--vp-shadow` (the Ink and Halftone looks' hard
+  shadow) and `--vp-select` (the selection ring and the paint highlight: the accent orange).
+- **Type**: Archivo (one variable file, weight and width) and IBM Plex Mono 400/500, the old look's fonts, now embedded
+  as the redesign's were (`src/fonts/`, Fontsource 5.3.0, latin, OFL 1.1; `build.py` `/*FONTS*/`): the old page asked
+  Google Fonts for them, this one asks nobody. About says so.
+- **Gone with the redesign**: the key figure (`kfig`): a level's parts and grams are back on the line under its title,
+  the hardware's line count in List options' title. Paper and ink, yellow, pink, the taped cards, the three fonts.
+- **Kept, since they aren't the look**: Design filling the window from 1200 px, the plain viewport (no grid), the 3D
+  view's clear canvas, its stencil selection ring (now 4 px orange, no ink ring round it) and the hover's thicker
+  outline, and the three looks of the 3D view with **Plain first and the default** (a browser that picked a look keeps
+  it). Ink and Halftone keep the redesign's flavour where it costs nothing.
+- **No switch between the two page looks** (Dols asked whether one could be kept cheaply, 2026-11-29): the redesign
+  rewrote nearly the whole stylesheet (about 1,180 changed lines for a 1,000-line sheet), so a switch would mean two
+  full stylesheets, every new button, panel or window drawn twice and checked in four combinations (two looks, two
+  themes). Dols agreed to stay on the old one in that case.
+
+## The Giscard Punk "encre" look (Dols, 2026-11-22; taken off the page 2026-11-29)
+
+History: the page's part of this section was undone on 2026-11-29 (section above). What it says about the 3D view
+still describes the view's Ink look, and its tokens are now `--vp-*`.
 
 The page took the look of Claude Design's handoff `vault-giscard-punk-handoff.zip` (brief, design guide, shader notes
 and mockups; not committed). It changes how things are drawn, not what they do: every control, setting and gesture
@@ -275,7 +305,7 @@ stays. Where this section and the rules below disagree, this section wins.
   dans la vibe fanzine"): segmented buttons "Look" in the strip under the view (`#v3dLook`, a small sample of each
   beside its name), the same as ticked items in the toolbar's right-click menu and in the buttons' own, and the key L
   (the next one). This browser's own setting (localStorage `look3d`, like the parts' level of detail), not the
-  project's; Ink at first. `open3d` reads `v3look`; `v.relook` swaps lights, shadow and outlines and makes every
+  project's; Ink at first, Plain at first since 2026-11-29. `open3d` reads `v3look`; `v.relook` swaps lights, shadow and outlines and makes every
   material again, without rebuilding the model (the camera, the drawers and the selection stay).
   - **Ink**: the look above.
   - **Plain**: the view before the redesign: smooth lit shading (`MeshStandardMaterial`; bolts a little shiny), a sky
