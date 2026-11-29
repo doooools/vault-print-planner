@@ -10,6 +10,10 @@ This page, 3D Vault Configurator, is a fork of [Romy's Vault Print Planner](http
 - **A new layout** in four steps, Design, Print, Hardware and Assemble, with Undo, design files, a dark theme and store links for where you live.
 Every difference is listed on [GitHub](https://github.com/doooools/vault-print-planner/blob/main/docs/differences-from-upstream.md). Amazon.com links in Hardware are still Romy's affiliate links, so US purchases keep supporting the original project. Romy's own changes are the ones marked "Romy's planner", from 2026-11-10 back.
 
+## 2026-11-29
+- **The configurator looks as it did before 22 November again:** light grey sheets, orange for actions, rounded corners, and the fonts it had then, now carried inside the page so it asks no other site for them. Everything added since works and is drawn in that look. Thanks to the visitor who asked for it.
+- **Dark parts stand out in dark mode:** the 3D view's background is a mid grey in the dark theme instead of black, so black and dark filaments keep their shape, recesses and seams. The view starts in its Plain look; Ink and Halftone are still under the view (press L), and a browser that picked one keeps it.
+
 ## 2026-11-25
 - **The simplification window opens by itself only once:** the window that says why the 3D view simplifies your parts now shows itself once per browser session, not again on a reload or for the next parts. "Why simplified?" under the view still opens it, and its count shows there while parts are being simplified.
 
