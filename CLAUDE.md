@@ -383,6 +383,22 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   Dols 2026-11-15). Colour role
   `labelText` ("Label text", default charcoal) in `R.ROLES`, painted like any other, no part of its own; the 3D view's
   canvas text takes it and the letter height. Not in the STL folders.
+  Two lines and an icon (Dols, 2026-12-01, idea 3 of the rival configurators' audit, VAULTaway's labels):
+  `cfg.labels[id]` holds "line 1\nline 2" (`LABEL_MAX` 24 per line, `labelLines`, `labelTidy` on load, `labelTrim`
+  on leaving a field), `cfg.labelIcons[id]` an icon id (`plainUnit` keeps only ids of `LABEL_ICONS`; both left out
+  of the view's key). `labelSpec(u, id)` → `{lines, icon}` or null, `labelSay` the one-line text (tips, tabs,
+  summaries), `labelFronts`. Icons: Lucide's (ISC; `src/label-icons-LICENSE.txt`, About's "Fonts and icons"), made by
+  `tools/label_icons.py` (shapely + svgelements: strokes thickened to 2.4 units, merged, filled) into
+  `src/label-icons.json`, embedded by `build.py` as `window.LABEL_ICONS` ([id, name, "M x yL…Z" on a 24 grid,
+  `ICON_BOX`]); ids are kept in design files, never rename one. `labelLayout(sp, len, wid, letter, width)` places
+  icon and lines on the face (`LABEL_FACE`, the measured faces) for the canvas (`labelText`) and the solid
+  (`textSolid`, glyphs and icon rings in one ShapePath, closed meshes checked) alike; `labelWarn` the "Too long"
+  line (`.lwarn`, counted `label/too-long`). The editor: `labelEditor` / `bindLabelEditors` (icon button
+  `data-licon`, grid `iconGrid` `data-lpick`, `iconOpen`); several levels: `data-mlabel="0|1"`, `data-micon`,
+  `data-mpick`. Number / Paste a list: `labelTools` / `bindLabelTools` (`frontsOf`: reading order, top first;
+  `labelNum`; `pasteRows`: `|` or tab = second line), in Stack settings' "Labels" fold (`s-labels`), a level with
+  several drawers and `multiInspector` (folded `l-ltools` / `m-ltools`). Right-click rules 'label', 'label-tools'.
+  `labelAssign` carries `{s, icon}`; the Bambu part is named "Label text: a / b" or "<Icon> icon".
 
 - Stack size (branch `claude/project-thread-mam5az`, Dols 2026-11-13): the stack header and the template cards give
   the outside size as it stands, drawers closed (`stackSize`): units' `bbox` placed by `stackLayout`, base, wheels,
