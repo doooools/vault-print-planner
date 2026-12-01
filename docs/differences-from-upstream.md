@@ -154,7 +154,7 @@ The fork counts exactly what the build needs, where the original added 10% and s
 None of this shows on the page, but it is what keeps the fork maintainable.
 
 - **The build works:** in the original, `src/build.py` read three files missing from the repository and broke on Windows. `src/printer-beds.tsv` and `src/bambu-reach.tsv` were recovered from the published page, everything is read and written in UTF-8, and `src/` rebuilds `index.html` exactly.
-- **New embedded data:** `src/stl-placements.json` (where each part goes, how it moves, its bolts, the measured slots and holes) and `src/bambu-colors.tsv` (Bambu Lab's colours). They are numbers only: no USSA geometry is in the repository.
+- **New embedded data:** `src/stl-placements.json` (where each part goes, how it moves, its bolts, the measured slots and holes) and `src/filaments.tsv` (twelve brands' filament colours, `docs/filaments.md`). They are numbers only: no USSA geometry is in the repository.
 - **Automatic check:** every pull request and every push to `main` runs `tools/check.py` (`.github/workflows/check.yml`): `index.html` is the build of `src/`, `validate.js` finds no problem, the page's scripts parse, no mesh file is committed.
 - **`validate.js` checks much more:** quantities against the placements, roof handles, colour roles, case bolts against the measured holes, backbone rules.
 - **Measuring tools** ([`tools/placements/`](../tools/placements/), 42 Python, Blender and Node scripts): placements, opening kinematics, bolts, backbone column, wall mounts, baseplates, dividers, grids, connectors. Explained in [`tools/placements/README.md`](../tools/placements/README.md); what is missing is in `COVERAGE.md`.

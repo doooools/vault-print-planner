@@ -1,7 +1,7 @@
 """Filament colours for the configurator's filament picker -> src/filaments.tsv
 
-Twelve brands, the PLA, PETG, ABS and ASA lines each sells (the brands VAULTaway's configurator offers; README of
-this tool's section in docs/filaments.md says which lines are left out and why).
+Twelve brands, the PLA, PETG, ABS and ASA lines each sells (the brands VAULTaway's configurator offers; docs/filaments.md
+says which lines are left out and why, and how the weekly refresh runs).
 
 Where each part comes from:
 - Bambu Lab: the colours on sale, read from its EU store's product pages ("Jade White (10100)"), with their hex from
@@ -67,12 +67,13 @@ UNSAFE = re.compile(r"[^\w .,:#+\-/()]")
 SHOP_MIN = 0.34  # a line whose colours the store lists fewer of than this is kept whole and reported
 
 
-def get(url, tries=3):
+def get(url, tries=3, where=False):
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/html"})
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode("utf-8")
+                text = r.read().decode("utf-8")
+                return (text, r.geturl()) if where else text
         except urllib.error.HTTPError as e:
             if e.code == 404 or k == tries - 1:
                 raise
@@ -111,7 +112,11 @@ def bambu(store_file, problems, notes):
         pages = {}
         for handle, _, line in BAMBU_LINES:
             try:
-                pages[handle] = list(dict.fromkeys(BAMBU_VALUE.findall(get(BAMBU_STORE + handle))))
+                text, at = get(BAMBU_STORE + handle, where=True)
+                if at.rstrip("/").split("/")[-1].split("?")[0] != handle:  # sent to another page: not on sale under this name
+                    notes.append(f"Bambu Lab {line}: {BAMBU_STORE + handle} leads to {at}, left out")
+                    continue
+                pages[handle] = list(dict.fromkeys(BAMBU_VALUE.findall(text)))
             except urllib.error.HTTPError as e:
                 notes.append(f"Bambu Lab {line}: {e.code} on {BAMBU_STORE + handle} (not on the EU store now)")
             except OSError as e:
@@ -219,7 +224,7 @@ def main(out, bambu_file=None, stores=True):
         for (mat, line), cols in lines.items():
             if shop is not None:
                 have = shop.get(mat, set())
-                ok = [r for r in cols.values() if norm(r[4]) in have or norm(re.sub(rf"^{re.escape(line)}\s*", "", r[4])) in have]
+                ok = [r for r in cols.values() if norm(r[4]) in have or norm(re.sub(rf"^{re.escape(line)}\s*", "", r[4], flags=re.I)) in have]
                 if len(ok) >= SHOP_MIN * len(cols):
                     gone = [r[4] for r in cols.values() if r not in ok]
                     if gone:
@@ -238,6 +243,11 @@ def main(out, bambu_file=None, stores=True):
         if k not in seen:
             seen.add(k)
             uniq.append(r)
+    if old and len(uniq) < 0.75 * len(old):
+        print(f"! {len(uniq)} colours against {len(old)} in {out}: more than a quarter gone at once, {out} left as it was")
+        for p in problems + notes:
+            print("  ", p)
+        sys.exit(2)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Filament colours for the filament picker, made by tools/filaments.py (docs/filaments.md): Bambu Lab's on\n"
                 "# sale in its EU store with the hex from Bambu's own table; the other brands' from SpoolmanDB (MIT licence),\n"

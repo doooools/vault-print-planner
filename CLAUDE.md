@@ -190,13 +190,25 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   whose `filament_extruder_variant` / `filament_self_index` don't give every filament its rows ("Invalid configuration
   file"): new filaments get copies of filament 1's rows. A project with several colours opened in Bambu Studio
   (after a Bambu Studio update made at the same time).
-- Bambu Lab colours: `src/bambu-colors.tsv` (PLA Basic/Matte, PETG Basic/Matte on sale in the EU store, with the
-  hex from Bambu's own `filaments_color_codes.json`, matched by colour code), made by `tools/bambu_colors.py`,
-  embedded as `window.BAMBU_COLORS`, offered as a swatch grid in the filament picker. PETG colours still get PLA
-  settings in the Bambu project.
+- Filament catalogue (Dols, 2026-12-01, issue #121; `docs/filaments.md`): `src/filaments.tsv` (brand, material, line,
+  code, name, hex) made by `tools/filaments.py` (it replaced `bambu_colors.py` / `bambu-colors.tsv`), embedded as
+  `window.FILAMENTS` (`brands`, `lines` [brand, material, line], `colors` [line, code, name, hex or "hex,hex"]). Bambu Lab:
+  every PLA / PETG / ABS / ASA line on its EU store (`BAMBU_LINES`), hex from Bambu's own `filaments_color_codes.json`
+  by code. Eleven other brands (VAULTaway's list): SpoolmanDB (MIT), checked against their Shopify store's
+  `/products.json` where there is one (a line mostly found keeps the colours found, else whole and reported). The
+  tool refuses to write a list that lost more than a quarter at once. Refreshed every Monday by the project's scheduled
+  task "Filaments du configurateur" (new thread each run) in the cloud environment `vault-print-planner`
+  (env_01JgCJ3nc9CTifSNfARJU4Qv, allows the stores' hosts; the default environment reads GitHub only).
+  Page: `FIL`, `filAt(i)` (brand, mat, line, code, name, hex, hexes, key), `palKey` (a tray entry's `code` or `ref`),
+  `filEntry` (what the tray keeps: Bambu as before; others `ref` brand:line:name, `line` with the brand, `mat`),
+  `palMat`, `filBg` (multicolour swatches), `fpBrand` (localStorage `filBrand`). The picker: brand `<select>`, search,
+  material and line pills (`data-fp-mat`, `data-fp-line`), swatches `data-fp-cat`; right-click rule
+  'catalogue-color' (event `fp-line` on `.fp`). Counted `paint/picker-brand=…`, `paint/picker-color=<brand>`,
+  `paint/picker-material=…`. The Bambu project still gives every filament PLA settings: Paint's note names the
+  other materials in the tray.
 - Choosing colours: one filament picker everywhere (`filamentPicker`, step 1 of `docs/colors-3d-redesign.md`): header
   (role, where it was opened), "Whole stack" (or "Whole project" with no stack) / "Only this <unit>" when a unit is
-  known (writes the stack's `roles`, `colorPrefs.roles` or the unit's `cfg.colors`), your tray, Bambu Lab's colours (search, line
+  known (writes the stack's `roles`, `colorPrefs.roles` or the unit's `cfg.colors`), your tray, the filament catalogue (brand, search, material, line
   filters, grid by shade), and a footer button "Use it" / "Add as slot N" (a new colour joins the palette only then).
   `fpButton` + `bindPickers` show a role's colour as a button that opens it: in place inside dialogs, as a popover
   elsewhere. Used by the part preview and the 3D view's "Selected" card; with `role: null` it only adds to the tray
