@@ -118,11 +118,17 @@ if rf.exists():
     rv = json.loads(rf.read_text(encoding="utf-8"))
     keep = lambda r: {k: r[k] for k in ("file", "size", "fix") if k in r}
     catalog += "window.VAULT_REVISIONS=" + json.dumps({p: [keep(r) for r in rs] for p, rs in rv["files"].items()}, ensure_ascii=False, separators=(",", ":")) + ";"
-# Bambu Lab's PLA and PETG colours (src/bambu-colors.tsv, from tools/bambu_colors.py): line, code, name, hex
-bc = here / "bambu-colors.tsv"
-if bc.exists():
-    cols = [l.split("	") for l in bc.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
-    catalog += "window.BAMBU_COLORS=" + json.dumps([[c[0], c[1], c[2], c[3].split(",")[0]] for c in cols], ensure_ascii=False, separators=(",", ":")) + ";"
+# Filament colours for the filament picker (src/filaments.tsv, from tools/filaments.py; docs/filaments.md): brands,
+# lines [brand, material, line], colours [line, code, name, hex or "hex,hex…" for a multicolour filament]
+ft = here / "filaments.tsv"
+if ft.exists():
+    brands, lines, cols = [], {}, []
+    for c in (l.split("\t") for l in ft.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")):
+        if c[0] not in brands: brands.append(c[0])
+        k = (brands.index(c[0]), c[1], c[2])
+        if k not in lines: lines[k] = len(lines)
+        cols.append([lines[k], c[3], c[4], c[5]])
+    catalog += "window.FILAMENTS=" + json.dumps({"brands": brands, "lines": [list(k) for k in lines], "colors": cols}, ensure_ascii=False, separators=(",", ":")) + ";"
 html = (here / "template.html").read_text(encoding="utf-8")
 if public:
     catalog += "window.VAULT_PUBLIC=true;"

@@ -74,7 +74,7 @@ python3 src/build.py --public src/stl-measurements.tsv index.html previews/index
 | `src/stl-measurements.tsv` | Footprint, height, volume and export angle of every STL, measured from the files |
 | `src/stl-placements.json` | Where each part goes in an assembled unit, for the 3D view (numbers only, made with `tools/placements/`) |
 | `src/bambu-settings/<printer>.json` | The full project settings Bambu Studio saves for each printer |
-| `src/bambu-colors.tsv`, `src/printer-beds.tsv` | Bambu Lab's filament colours; bed sizes from OrcaSlicer's printer profiles |
+| `src/filaments.tsv`, `src/printer-beds.tsv` | Twelve brands' filament colours (`tools/filaments.py`, refreshed every week: `docs/filaments.md`); bed sizes from OrcaSlicer's printer profiles |
 | `previews/` | Small pictures of every part, listed in `previews/index.tsv` |
 
 `node src/validate.js <file with one STL path per line>` checks every unit's files against a list of the download's files. `python3 tools/check.py` (Python 3 and Node.js) runs the checks every pull request gets on GitHub: `index.html` is the build of `src/`, `validate.js` finds no problem, the page's scripts parse, and no mesh file is in the repository. `tools/placements/README.md` explains how the 3D placements are measured and regenerated (Blender).
