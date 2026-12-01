@@ -585,6 +585,18 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   template cards (`stackInside`, `stackLitres`). Counted `design/inside-read` when the pointer goes over one
   (`[data-inside]`). Measurements: tools/placements/README.md "Inside a module".
 
+- Assemble in 3D (Dols, 2026-12-01, idea 2 of the rival configurators' audit, branch `claude/project-thread-ciybdy`):
+  section "Assemble in 3D" after `renderAssemble` in `src/template.html`. `renderAssemble` puts a `.v3-slot` under the
+  section's head (`.asm-3d`, sticky from 820 px tall) and sets `asmCtx` (`all`: every step of the whole guide in its
+  order, `k` the step shown, `asmAt[group]` in localStorage, not in the design file). `GUIDE` steps carry `go`:
+  `from` (offset in the unit frame, 'side', 'none', or a function of the part's label), `move` ('drawer', 'lid',
+  'levels'), `lv` ('bottom' / 'top'). `asmFirst` gives each mesh the first step it matches (`asmHits`: the step's `p`
+  on `userData.label`, or its `hw` on a bolt's `item` (`hwItemOf`) with its `holder` part); `asmApply` hides later
+  parts (`userData.asmHid`), lights the step's (`v.asmHot`, read by `recolor`'s `lit`) and runs `asmRun` (fly-in,
+  drawers / lids shut, levels dropped, `ASM_FLY`… ; reduced motion: none). Drawers and lids are shut on entering and
+  put back by `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`, called by `v3sync` and `open3d`).
+  `asmTools` replaces the toolbar and brush bar (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← →
+  (`keyAssemble`). A case under a unit (`u.lift`) gets no lid motion. Not drawn: springs and what the 3D lacks.
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
