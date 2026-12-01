@@ -57,10 +57,14 @@ jobs:
           if [ "$EVENT" = issues ]; then what="issue $ACTION"; else what="new comment ($COMMENT_URL)"; fi
           text="GitHub event on doooools/vault-print-planner: $what. Issue #$NUMBER ($URL), opened by $AUTHOR. Done by: $ACTOR."
           jq -n --arg text "$text" '{text: $text}' > body.json
-          curl -sS --fail-with-body -X POST "$FIRE_URL" \
+          code=$(curl -sS -X POST "$FIRE_URL" \
             -H "Authorization: Bearer $TOKEN" \
             -H 'anthropic-beta: experimental-cc-routine-2026-04-01' \
             -H 'anthropic-version: 2023-06-01' \
             -H 'Content-Type: application/json' \
-            --data @body.json -o answer.json
-          jq '{type, claude_code_session_url}' answer.json || true
+            --data @body.json -o answer.json -w '%{http_code}')
+          echo "HTTP $code"
+          if [ "${code:0:1}" != 2 ]; then
+            echo "::error::Claude refused the event (HTTP $code):"; cat answer.json; echo; exit 1
+          fi
+          jq '{type, claude_code_session_url}' answer.json || cat answer.json
