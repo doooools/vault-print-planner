@@ -143,6 +143,11 @@ if ft.exists():
 li = here / "label-icons.json"
 if li.exists():
     catalog += "window.LABEL_ICONS=" + json.dumps(json.loads(li.read_text(encoding="utf-8"))["icons"], ensure_ascii=False, separators=(",", ":")) + ";"
+# The objects for scale of the 3D view (src/scale-objects.json, from tools/scale_objects.mjs): free models, packed; the
+# page decodes one only when it is first put in the view
+so = here / "scale-objects.json"
+if so.exists():
+    catalog += "window.SCALE_OBJECTS=" + json.dumps(json.loads(so.read_text(encoding="utf-8"))["objects"], ensure_ascii=False, separators=(",", ":")) + ";"
 html = (here / "template.html").read_text(encoding="utf-8")
 if public:
     catalog += "window.VAULT_PUBLIC=true;"
