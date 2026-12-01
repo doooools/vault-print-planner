@@ -85,11 +85,11 @@ def recipe(size, h):
              {"x": ["min", mxmin + 3.58], "y": ["max", yf], "z": ["center", z]})
         part(f"Guide_R{k+1}", runner + "Guide.stl", "body", "module", [0, -90, 0],
              {"x": ["max", mxmax - 3.58], "y": ["max", yf], "z": ["center", z]})
-        # stopper: module side hole at 128.56 mm behind the module front (L), offset calibrated on S3
-        part(f"Stopper_R{k+1}", U + "Runners/Runner Stopper.stl", "accent", "module", None,
-             {"x": ["max", mxmax - 0.16], "y": ["center", yf + 0.06 - 128.56 - 0.29], "z": ["center", z]})
-        part(f"Stopper_L{k+1}", U + "Runners/Runner Stopper.stl", "accent", "module", [0, 0, 180],
-             {"x": ["min", mxmin + 0.16], "y": ["center", yf + 0.06 - 128.56 - 0.29], "z": ["center", z]})
+        # stopper: through the module side hole (its centre 128.56 mm behind the module front, L), head outside
+        part(f"Stopper_R{k+1}", U + "Runners/Runner Stopper.stl", "accent", "module", [0, -90, 0],
+             {"x": ["max", mxmax - 0.16], "y": ["center", yf + 0.06 - 128.56], "z": ["center", z]})
+        part(f"Stopper_L{k+1}", U + "Runners/Runner Stopper.stl", "accent", "module", [0, 90, 0],
+             {"x": ["min", mxmin + 0.16], "y": ["center", yf + 0.06 - 128.56], "z": ["center", z]})
     for side, dx in (("L", -82.3), ("R", 82.3)):
         part(f"Latch_{side}", U + "Latch.stl", "accent", "module", None,
              {"x": ["center", cx + dx], "y": ["max", yf + 0.06 - 248.6 - 1.94], "z": ["min", -3.3]})
