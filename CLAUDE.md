@@ -613,7 +613,8 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   (`userData.asmHid`) and units waiting to be stacked (`v.asmUnitHide`, read by `placeUnit`), lights the step's
   (`v.asmHot`) and runs `asmRun`: open, parts one at a time (`ASM_GAP`, `ASM_ALL` s at most), bolts turning, springs
   pressed (`userData.spring` = [axis, notch, fitted scale]: free 1/fit, pressed 0.72/fit, then fitted), slide in,
-  close, units dropped one by one; reduced motion: none. Drawers and lids are shut on entering and put back by
+  close, units dropped one by one; reduced motion: none. The drawer being built has its lock open (key turned, racks
+  in: `asmUnlocked`, Dols 2026-12-01) until the step that slides it in, which turns the key back after the slide. Drawers and lids are shut on entering and put back by
   `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`). `asmTools` replaces the toolbar and brush bar
   (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← → (`keyAssemble`). Not drawn: what the 3D lacks
   (the wheel axle, bearings, collars, the backbone and handle bolts).

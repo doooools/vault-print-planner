@@ -9472,7 +9472,7 @@ button.asn:hover { color: var(--ink); }
       { go: { join: true }, t: 'Set the lock to “open” so its gear meets the rails, bring the front onto the box and bolt it on.', p: /^Drawer front|^Drawer box/, hw: /M4 × 14/, src: 'Drawer Assembly 6/8' },
       { go: { from: l => /^Label/.test(l) ? [-70, 0, 0] : [0, 0, 40] }, t: 'Slide the label into its groove from the side and push the facade cap into the front.', p: /^Label|^Facade cap/, src: 'Drawer Assembly 6/8' },
       { go: { from: 'side' }, t: 'Clip the runner guides onto the slides, one each side.', p: /^Runner guide/, src: 'Drawer Assembly 7/8' },
-      { go: { from: 'none', move: 'drawer' }, t: 'Slide the whole drawer into the module, all the way in.', p: /^Module shell/, src: 'Drawer Assembly 7/8' },
+      { go: { from: 'none', move: 'drawer' }, t: 'Slide the whole drawer into the module, all the way in, then turn the key back: the geared rails go out and lock it.', p: /^Module shell/, src: 'Drawer Assembly 7/8' },
       { go: { from: 'side' }, t: 'Only once the box is fully in, push the two runner stoppers into the module sides.', p: /^Runner stopper/, src: 'Drawer Assembly 8/8' },
       { go: { from: [0, -50, 0] }, t: 'Turn the module over and push the latch into its slot underneath.', p: /^Latch/, src: 'Drawer Assembly 8/8' },
       { go: { from: [0, 80, 0], move: 'open' }, t: 'Open the drawer and drop the Gridfinity baseplate into the box.', p: /Gridfinity baseplate/, when: b => b.lines.some(l => /Gridfinity baseplate/.test(l.label)), src: 'Manual: Interiors' },
@@ -9872,6 +9872,9 @@ button.asn:hover { color: var(--ink); }
     const slideAt = stepIn('drawer', g => g.move === 'drawer');
     v.units.forEach(u => (u.movers || [u]).forEach(m => { m.open = false; m.t = 0; }));
     v.units.forEach(v3pose);
+    // the drawer being built has its lock open (key turned, geared rails drawn in: Dols, 2026-12-01, "quand on met la
+    // façade elle doit être en position ouverte, les geared rails aussi") until it has slid into its module
+    if (gid === 'drawer' && job && slideAt >= 0 && c.gi < slideAt) { job.m.t = asmUnlocked(job.m); v3pose(job.m); }
     const outBy = gid === 'drawer' && job && slideAt >= 0 ? (job.m.travel || job.u.d * 0.6) + 20 : 0;
     const out = outBy && c.gi < slideAt && jobs.drawer.findIndex(j => j.u === job.u) !== cur.drawer ? job.m : null;
     if (out) { out.drawer.position.z = outBy; if (out.rail) out.rail.position.z = outBy; }
@@ -9940,6 +9943,11 @@ button.asn:hover { color: var(--ink); }
   // A step's motion: the drawer or lid opens, the parts come in one at a time (the bench's assembly first, all
   // together; bolts last, turning; a spring pressed, pushed in, let go), the drawer slides in or the lid closes, the
   // units come down one at a time. It ends where the step is (asmApply's pose).
+  // A drawer's lock open, the drawer still in: u.t where every step before the one that slides it is done
+  function asmUnlocked(m) {
+    const st = m.steps || [], total = st.reduce((a, x) => a + (x.s || 0.5), 0), k = st.findIndex(x => x.joints.includes('drawer'));
+    return k > 0 && total ? st.slice(0, k).reduce((a, x) => a + (x.s || 0.5), 0) / total : 0;
+  }
   function asmRun(v, s, fly, join, job, outBy, caseOpen, hide) {
     const T = v.T, mv = s.go && s.go.move, cl = x => Math.min(1, Math.max(0, x));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9963,6 +9971,9 @@ button.asn:hover { color: var(--ink); }
     }
     const slide = mv === 'drawer' && outBy && job ? { m: job.m, at: t } : null;
     if (slide) t += ASM_SLIDE;
+    // in, the key turns back: the lock closes and the geared rails go out into the module
+    const lock = mv === 'drawer' && job && job.m && asmUnlocked(job.m) ? { m: job.m, at: t, u0: asmUnlocked(job.m) } : null;
+    if (lock) t += ASM_OPEN;
     const shut = opens ? { at: t } : null;
     if (shut) t += ASM_OPEN;
     const drops = mv === 'levels' ? v.units.filter(u => !u.stack && !u.column && !u.roof && !hide.has(u) && asmDropping(v, u))
@@ -9991,6 +10002,7 @@ button.asn:hover { color: var(--ink); }
         }
       }
       if (opens) openTo(sec < (shut ? shut.at : Infinity) ? asmEase(cl(sec / ASM_OPEN)) : 1 - asmEase(cl((sec - shut.at) / ASM_OPEN)));
+      if (lock) { lock.m.t = lock.u0 * (1 - asmEase(cl((sec - lock.at) / ASM_OPEN))); v3pose(lock.m); }
       if (slide) { const z = outBy * (1 - asmEase(cl((sec - slide.at) / ASM_SLIDE))); slide.m.drawer.position.z = z; if (slide.m.rail) slide.m.rail.position.z = z; }
       for (const x of drops) { v.placeUnit(x.u); if (sec < x.at) x.u.g.visible = false; else x.u.g.position.y += 160 * (1 - asmEase(cl((sec - x.at) / ASM_DROP))); }
     } };
