@@ -6726,7 +6726,7 @@ button.asn:hover { color: var(--ink); }
       if (/Rails\.stl$/i.test(p)) return !!d.gearedRails;
       return /Hidden Key/i.test(p) === (d.lock === 'hidden');
     };
-    const parts = pl.parts.filter(([p, , , , o]) => has.has(R.norm(p)) && !NOT_DRAWN.test(p) && mine(p, o)).map(([path, , group, m, o]) => { const l = has.get(R.norm(path)); return { path, group, m, piece: o && o.piece, joint: o && o.joint, guide: o && o.guide, mv: mvOf(o), role: l.role, cfg: l.cfg, label: l.label }; });
+    const parts = pl.parts.filter(([p, , , , o]) => has.has(R.norm(p)) && !NOT_DRAWN.test(p) && mine(p, o)).map(([path, , group, m, o]) => { const l = has.get(R.norm(path)); return { path, group, m, piece: o && o.piece, joint: o && o.joint, guide: o && o.guide, spring: o && o.spring, mv: mvOf(o), role: l.role, cfg: l.cfg, label: l.label }; });
     const placed = new Set(pl.parts.map(([p]) => R.norm(p)));
     const unplaced = unit.lines.filter(l => !placed.has(R.norm(l.file.path))).map(l => l.label + (l.qty > 1 ? ' ×' + l.qty : ''));
     // Its bolts (tools/placements/hardware.py): each is held by a part (`part`, an index in `parts`) and is drawn with
@@ -7909,7 +7909,8 @@ button.asn:hover { color: var(--ink); }
     const placeUnit = u => {
       if (u.on) { const o = u.on.lid.position; u.g.position.set(u.x - u.on.x - o.x, u.y + spreadOf(u) - u.on.y - spreadOf(u.on) - o.y, -o.z); }
       else u.g.position.y = u.y + spreadOf(u) + liftOf(u);
-      u.g.visible = !(u.roof && v.hideRoof) && !(u.column && v.explode); // the column runs up the whole stack: not when spread
+      // the column runs up the whole stack: not when spread; in Assemble, a unit waiting for the step that stacks it
+      u.g.visible = !(u.roof && v.hideRoof) && !(u.column && v.explode) && !(v.asmUnitHide && v.asmUnitHide.has(u));
     };
     // Spread levels apart (each level lifted a little more) and hide the roofs. The camera stays where it is (it never
     // reframes by itself): "Fit the stack in the view", on a right-click on the background, does it when asked.
@@ -8498,6 +8499,8 @@ button.asn:hover { color: var(--ink); }
         const mesh = v.painted(geomFor(p.piece), p.role, p.cfg, u.st), m = p.m;
         mesh.userData.file = path; // named after it in an export (export3d)
         mesh.userData.label = p.label; // its line's name, which Assemble's steps match (asmApply)
+        if (p.joint) mesh.userData.joint = p.joint; // a rack's side (Assemble: 'rails')
+        if (p.spring) mesh.userData.spring = p.spring; // a lock spring: its axis, notch and fitted scale (Assemble presses it)
         mesh.matrixAutoUpdate = false;
         mesh.matrix.set(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], 0, 0, 0, 1);
         const own = p.mv != null && u.movers && u.movers.find(x => x.id === p.mv) || (u.sorted && p.group === 'drawer' && sideOf(u, p.joint, mesh)) || u;
@@ -9335,62 +9338,77 @@ button.asn:hover { color: var(--ink); }
 
   // ---------- 4 · assembly guide ----------
   // Each step: what to do, which printed parts and bolts it uses (matched against your build), and where it comes from.
+  const ASM_FACE_DOWN = { x: 90, at: /^Drawer front/ }; // Drawer Assembly 1-2/8: the front laid face down, its back up
   const GUIDE = [
+    // `go`: how the step shows in 3D (section "Assemble in 3D"). from: where its new parts come from (a vector in the
+    // unit's frame, mm, +Y up, +Z towards the viewer; 'side' out of the side each sits on; 'front' from the front, by
+    // its own depth; 'rails' along the width, by its own length, the bottom rack from the left and the top one from the
+    // right; 'none' in place; a function of the part's name). bench: the parts are put together that far from their
+    // place (a vector, or a function of the unit), and turned by `turn` (ASM_FACE_DOWN), until a step of the section
+    // with `join` brings them in. move: 'drawer' the drawer slides into its module, 'open' the drawer or lid opens for
+    // the step and closes after it, 'levels' the units come down onto the one below, one at a time. lv: only the bottom
+    // (or top) level. pick: 'lowest' or 'top', only those backbones. order: 'top' the highest part first. together: its
+    // parts come in at once.
     { id: 'drawer', title: 'Drawers', when: b => b.lines.some(l => /Key lock|Hidden key|Drawer box/.test(l.label)),
-      intro: 'Repeat for every drawer. From the 8-page Drawer Assembly PDF.', steps: [
-      { go: { from: [0, -50, 0] }, t: 'Push the key lock up into the drawer front. Match the orientation in the manual\u2019s picture.', p: /^(Key lock|Hidden key)|Drawer front/, src: 'Drawer Assembly 1/8' },
-      { go: { from: [0, 0, 50] }, t: 'Tap the key cap onto the key with a hammer or mallet.', p: /^Key cap/, src: 'Drawer Assembly 1/8' },
-      { go: { from: [0, 0, 50] }, t: 'Push the two springs into the front, flat side up.', p: /^Springs/, src: 'Drawer Assembly 2/8' },
-      { go: { from: [0, 70, 0] }, t: 'Snap off the manual supports printed inside the drawer box.', p: /^Drawer box|^Box back panel/, src: 'Drawer Assembly 3/8' },
-      { go: { from: [0, 0, -80] }, t: 'Optional: slide the top and bottom geared rails into the box, all the way to the stop.', p: /^Geared rail/, src: 'Drawer Assembly 4/8' },
-      { go: { from: [0, 0, -80] }, t: 'Slide the runner slides into the box.', p: /^Runner slide/, src: 'Drawer Assembly 4/8' },
-      { go: { from: [0, 0, -60] }, t: 'Bolt the front to the box. Set the lock to \u201copen\u201d first so its gear meets the rails.', p: /Drawer front|^Drawer box/, hw: /M4 \u00d7 14/, src: 'Drawer Assembly 6/8' },
-      { go: { from: [0, 0, 50] }, t: 'Slide the label in and push the facade cap into the front.', p: /^Label|^Facade cap/, src: 'Drawer Assembly 6/8' },
-      { go: { from: 'side' }, t: 'Clip the runner guides onto both sides.', p: /^Runner guide/, src: 'Drawer Assembly 7/8' },
-      { go: { from: 'none', move: 'drawer' }, t: 'Slide the whole drawer into the module.', p: /^Module shell/, src: 'Drawer Assembly 7/8' },
+      intro: 'One drawer at a time. From the 8-page Drawer Assembly PDF.', steps: [
+      { go: { bench: [0, 0, 40], turn: ASM_FACE_DOWN, from: l => /^Drawer front/.test(l) ? 'none' : [0, 0, -60] }, t: 'Lay the drawer front down and push the key lock into it from behind. Match the orientation in the manual’s picture.', p: /^(Key lock|Hidden key)|^Drawer front/, src: 'Drawer Assembly 1/8' },
+      { go: { bench: [0, 0, 40], turn: ASM_FACE_DOWN, from: [0, 0, 50] }, t: 'Tap the key cap onto the key with a hammer or mallet.', p: /^Key cap/, when: b => b.lines.some(l => /^Key cap/.test(l.label)), src: 'Drawer Assembly 1/8' },
+      { go: { bench: [0, 0, 40], turn: ASM_FACE_DOWN, from: [0, 0, -50] }, t: 'Push the two springs into the back of the front, flat side up: each hooks round its post and presses on the key.', p: /^Springs/, src: 'Drawer Assembly 2/8' },
+      { go: { from: [0, 80, 0] }, t: 'Snap off the manual supports printed inside the drawer box.', p: /^Drawer box|^Box back panel/, src: 'Drawer Assembly 3/8' },
+      { go: { from: 'rails', order: 'top' }, t: 'Optional: slide the geared rails into their slots in the box, the top one first, all the way to the stop.', p: /^Geared rail/, when: b => b.lines.some(l => /^Geared rail/.test(l.label)), src: 'Drawer Assembly 4/8' },
+      { go: { from: 'front' }, t: 'Slide the runner slides into the box’s grooves, from the front.', p: /^Runner slide/, src: 'Drawer Assembly 4/8' },
+      { go: { join: true }, t: 'Set the lock to “open” so its gear meets the rails, bring the front onto the box and bolt it on.', p: /^Drawer front|^Drawer box/, hw: /M4 × 14/, src: 'Drawer Assembly 6/8' },
+      { go: { from: l => /^Label/.test(l) ? [-70, 0, 0] : [0, 0, 40] }, t: 'Slide the label into its groove from the side and push the facade cap into the front.', p: /^Label|^Facade cap/, src: 'Drawer Assembly 6/8' },
+      { go: { from: 'side' }, t: 'Clip the runner guides onto the slides, one each side.', p: /^Runner guide/, src: 'Drawer Assembly 7/8' },
+      { go: { from: 'none', move: 'drawer' }, t: 'Slide the whole drawer into the module, all the way in.', p: /^Module shell/, src: 'Drawer Assembly 7/8' },
       { go: { from: 'side' }, t: 'Only once the box is fully in, push the two runner stoppers into the module sides.', p: /^Runner stopper/, src: 'Drawer Assembly 8/8' },
-      { go: { from: [0, -50, 0] }, t: 'Flip the module over and push the latch into its slot.', p: /^Latch/, src: 'Drawer Assembly 8/8' },
+      { go: { from: [0, -50, 0] }, t: 'Turn the module over and push the latch into its slot underneath.', p: /^Latch/, src: 'Drawer Assembly 8/8' },
+      { go: { from: [0, 80, 0], move: 'open' }, t: 'Open the drawer and drop the Gridfinity baseplate into the box.', p: /Gridfinity baseplate/, when: b => b.lines.some(l => /Gridfinity baseplate/.test(l.label)), src: 'Manual: Interiors' },
+      { go: { from: [0, 60, 0], move: 'open' }, t: 'Open the drawer. Set the dividers that run from wall to wall first: pin each into its row of floor holes and slide a straight edge piece into each end, against the wall.', p: /Grid divider .*full|Divider edge piece, straight|Divider pin/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 1–2' },
+      { go: { from: [0, 60, 0], move: 'open' }, t: 'Then the ones that stop at a divider: a rounded edge piece in that end rides over the other divider’s foot. At a wall, a straight edge piece closes the gap. The number on a divider file is how many holes it covers.', p: /Grid divider \d+ \(\d+ holes\)|Divider edge piece, rounded/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 3–6' },
     ] },
-    { id: 'interior', title: 'Drawer interiors', when: b => b.lines.some(l => /Gridfinity baseplate|Grid divider/.test(l.label)), steps: [
-      { go: { from: [0, 80, 0] }, t: 'Drop the Gridfinity baseplate into the drawer box.', p: /Gridfinity baseplate/, when: b => b.lines.some(l => /Gridfinity baseplate/.test(l.label)), src: 'Manual: Interiors' },
-      { go: { from: [0, 60, 0] }, t: 'Set the dividers that run from wall to wall first: pin each into its row of floor holes and slide a straight edge piece into each end, against the wall.', p: /Grid divider .*full|Divider edge piece, straight|Divider pin/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 1\u20132' },
-      { go: { from: [0, 60, 0] }, t: 'Then the ones that stop at a divider: a rounded edge piece in that end rides over the other divider\u2019s foot. At a wall, a straight edge piece closes the gap. The number on a divider file is how many holes it covers.', p: /Grid divider \d+ \(\d+ holes\)|Divider edge piece, rounded/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 3\u20136' },
-    ] },
-    { id: 'case', title: 'Top-opening cases', inferred: 'USSA has no step-by-step for cases. This order is worked out from the naming and hardware pages.', when: b => b.lines.some(l => /^Case body/.test(l.label)), steps: [
-      { go: { from: l => /^Case body/.test(l) ? null : [0, 0, 60] }, t: 'Bolt the case front to the case body.', p: /^Case body|^Case front/, hw: /M4 \u00d7 20/, src: 'Manual: Required Hardware \u2013 Sustainers' },
-      { go: { from: l => /^Hinge rods/.test(l) ? [90, 0, 0] : [0, 0, -60] }, t: 'Fit the hinge rods through the two hinges.', p: /^Hinge rods|^Hinge$/, src: 'Manual: Sustainers Naming' },
-      { go: { from: [0, 0, -60] }, t: 'Bolt the hinges to the back of the body.', p: /^Hinge$/, hw: /M4 \u00d7 10/, src: 'Manual: Required Hardware \u2013 Sustainers' },
-      { go: { from: 'none', move: 'lid' }, t: 'Bolt the hinge tops to the lid, then join lid and body.', p: /^Hinge top|^Lid/, hw: /M4 \u00d7 14/, src: 'Manual: Required Hardware \u2013 Sustainers' },
-      { go: { from: [0, 0, 50] }, t: 'Build each lock: holder, inner part, outer part and its four pins. Bolt both locks to the front.', p: /^Lock/, hw: /M4 \u00d7 14/, src: 'Manual: Sustainers Naming' },
-      { go: { from: l => /label/i.test(l) ? [0, 0, 50] : [0, 80, 0] }, t: 'Slide in the case label and front label. Add any dividers or baseplate.', p: /label|divider|baseplate/i, src: 'Manual: Sustainers Naming' },
+    { id: 'case', title: 'Top-opening cases', inferred: 'USSA has no step-by-step for cases. This order is worked out from the naming and hardware pages.', when: b => b.lines.some(l => /^Case body/.test(l.label)),
+      intro: 'One case at a time.', steps: [
+      { go: { from: l => /^Case body/.test(l) ? [0, 60, 0] : [0, 0, 60] }, t: 'Set the case body down and bolt the front onto it.', p: /^Case body|^Case front/, hw: /M4 × 20/, src: 'Manual: Required Hardware – Sustainers' },
+      { go: { from: [0, 0, -60] }, t: 'Bolt the two hinges to the back of the body.', p: /^Hinge$/, hw: /M4 × 10/, src: 'Manual: Required Hardware – Sustainers' },
+      { go: { bench: u => [u.w + 40, 0, 0], from: l => /^Hinge top/.test(l) ? [0, -40, 0] : 'none' }, t: 'Lay the lid next to the case and bolt the hinge tops under it.', p: /^Hinge top|^Lid|^Split-lid/, hw: /M4 × 14/, src: 'Manual: Sustainers Naming; Required Hardware – Sustainers' },
+      { go: { join: true }, t: 'Lower the lid onto the body so that its hinges line up with the body’s.', p: /^Lid|^Split-lid|^Hinge top/, src: 'Manual: Sustainers Naming' },
+      { go: { from: 'side' }, t: 'Slide the two hinge rods in from the sides, through the body’s and the lid’s hinges.', p: /^Hinge rods/, src: 'Manual: Sustainers Naming' },
+      { go: { from: [0, 0, 50] }, t: 'Build each lock (holder, inner part, outer part and its four pins) and bolt it to the front.', p: /^Lock/, hw: /M4 × 14/, src: 'Manual: Sustainers Naming' },
+      { go: { from: l => /^Latch/.test(l) ? [0, -50, 0] : [-70, 0, 0] }, t: 'Slide the case label into its groove from the side, then push the latch into its slot under the case.', p: /^Case label|^Latch/, src: 'Manual: Sustainers Naming' },
+      { go: { from: [0, 80, 0], move: 'open' }, t: 'Open the lid and drop in the dividers or the Gridfinity baseplate.', p: /^Divider$|^Depth divider|^Width divider|^Seal divider|Gridfinity baseplate/, when: b => b.lines.some(l => /^Divider$|^Depth divider|^Width divider|^Seal divider/.test(l.label) || l.group === 'Interior'), src: 'Manual: Sustainers Naming' },
     ] },
     { id: 'base', title: 'Base and wheels', when: b => b.lines.some(l => l.group === 'Base'), intro: 'From the 15-page Modifications PDF.', steps: [
-      { go: { from: [0, -80, 0] }, t: 'Cut the M16 rod to length (248 mm S, 338 mm M, 414 mm L, 504 mm XL) and push it through the base.', p: /^Base/, hw: /M16 threaded rod/,
-        say: b => { const MM = { 248: 'S', 338: 'M', 414: 'L', 504: 'XL' }, ls = b.hardware.map(h => (h.item.match(/^M16 threaded rod, (\d+) mm/) || [])[1]).filter(Boolean);
-          return ls.length === 1 ? `Cut the M16 rod to ${ls[0]} mm, the length for an ${MM[ls[0]] || ''} base, and push it through the base.`
-            : `Cut each M16 rod to its base: ${ls.map(n => n + ' mm for ' + (MM[n] || '?')).join(', ')}. Push it through the base.`; }, when: b => b.lines.some(l => l.group === 'Wheels'), src: 'Modifications 2/15' },
-      { go: { from: 'side' }, t: 'Press a bushing onto each end with the jig, leaving 10 mm of rod showing. Remove the jig.', p: /^Bushing/, src: 'Modifications 3/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { go: { from: 'side' }, t: 'Slide a wheel disk onto each side, then press a 6205ZZ bearing onto each bushing.', p: /^Wheel disk/, hw: /6205ZZ/, src: 'Modifications 4/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { go: { from: 'side' }, t: 'Lock the bearings with the shaft collars. Stretch the TPU tires onto the disks.', p: /^Tire/, hw: /SCSAW/, src: 'Modifications 5/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { go: { from: 'side' }, t: 'Close each wheel with a cover and six M4 \u00d7 25 bolts.', p: /^Wheel cover/, hw: /M4 \u00d7 25/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { go: { from: [0, -60, 0] }, t: 'Flip the base and bolt on the foot with M6 \u00d7 90 bolts.', p: /^Foot/, hw: /M6 \u00d7 90/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.label === 'Foot') },
-      { go: { from: [0, -60, 0] }, t: 'For casters instead of wheels: flip the base and fit four casters with M8 bolts.', hw: /Caster/, when: b => b.hardware.some(h => /Caster/.test(h.item)), src: 'Modifications: Casters Mode' },
-      { go: { from: 'none', move: 'levels', lv: 'bottom' }, t: 'Put the first module on the base. USSA strongly recommends a 2F module here.', p: /^Module shell|^Case body/, src: 'Modifications 7/15' },
-      { go: { lv: 'top' }, t: 'Make the top module, the one under the roof, a 2F as well. USSA strongly recommends a 2F at both ends of a stack that uses the base, backbones or handles.', p: /^Module shell|^Case body/, src: 'Modifications 11/15; Manual: Important Notes' },
+      { go: { from: 'none' }, t: 'Set the base down where the stack will stand.', p: /^Base/, hw: /M16 threaded rod/,
+        say: b => { if (!b.lines.some(l => l.group === 'Wheels')) return 'Set the base down where the stack will stand.';
+          const MM = { 248: 'S', 338: 'M', 414: 'L', 504: 'XL' }, ls = b.hardware.map(h => (h.item.match(/^M16 threaded rod, (\d+) mm/) || [])[1]).filter(Boolean);
+          return ls.length === 1 ? `Cut the M16 rod to ${ls[0]} mm, the length for an ${MM[ls[0]] || ''} base, and push it through the base from the side.`
+            : `Cut each M16 rod to its base: ${ls.map(n => n + ' mm for ' + (MM[n] || '?')).join(', ')}. Push it through the base from the side.`; }, src: 'Modifications 2/15' },
+      { go: { from: 'side' }, t: 'Press a bushing onto each end of the rod with the jig, leaving 10 mm of rod showing. Remove the jig.', p: /^Bushing/, src: 'Modifications 2–3/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: 'side' }, t: 'Slide a wheel disk onto each side.', p: /^Wheel disk/, src: 'Modifications 4/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { t: 'Press a 6205ZZ bearing onto each bushing.', hw: /6205ZZ/, src: 'Modifications 4/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { t: 'Lock each bearing with a shaft collar.', hw: /SCSAW/, src: 'Modifications 5/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: 'side' }, t: 'Stretch the TPU tires onto the disks.', p: /^Tire/, src: 'Modifications 5/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: 'side' }, t: 'Close each wheel with a cover and six M4 × 25 bolts.', p: /^Wheel cover/, hw: /M4 × 25/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: [0, -60, 0] }, t: 'Turn the base over and bolt on the foot with M6 × 90 bolts.', p: /^Foot/, hw: /M6 × 90/, when: b => b.lines.some(l => l.label === 'Foot'), src: 'Modifications 6/15' },
+      { go: { from: [0, -60, 0] }, t: 'For casters instead of wheels: turn the base over and fit four casters with M8 bolts.', hw: /Caster/, when: b => b.hardware.some(h => /Caster/.test(h.item)), src: 'Modifications: Casters Mode' },
+      { go: { move: 'levels', lv: 'bottom' }, t: 'Put the first module on the base. USSA strongly recommends a 2F module here.', p: /^Module shell|^Case body/, src: 'Modifications 7/15' },
+      { t: 'Make the top module, the one under the roof, a 2F as well. USSA strongly recommends a 2F at both ends of a stack that uses the base, backbones or handles.', src: 'Modifications 11/15; Manual: Important Notes' },
+      { go: { from: [0, 0, -80], pick: 'lowest' }, t: '2F backbones come sealed: hold one against the module, mark the three spots and drill them through with a 4 mm bit. Then bolt the first backbone to the base and the first module.', p: /backbone/i, hw: /M4 × 80/, when: b => b.lines.some(l => /backbone/i.test(l.label)), src: 'Modifications 7–10/15' },
     ] },
     { id: 'stack', title: 'Stacking', when: b => b.list.some(t => t.levels.length > 1), steps: [
-      { go: { from: 'none', move: 'levels' }, t: 'Stack units with the same width and depth, lining up the \u201calign to connect\u201d marks. Drawers and cases stack on each other; two S side by side match one L, and S + M match one XL.', p: /^Module shell|^Case body/, src: 'Manual: Stacking Options' },
-      { go: { from: [0, 100, 0] }, t: 'Put the roof on the top drawer. Under-table roofs screw to the desk first; then hang the drawers from it.', p: /roof/i, src: 'Manual: Roof Types; Mounting: Table Mount' },
-      { go: { from: [0, 60, 0] }, t: 'Bolt the carry handle onto the grid roof.', p: /^Top handle/, hw: /M6 \u00d7 50/, when: b => b.lines.some(l => l.label === 'Top handle'), src: 'Manual: Required Hardware \u2013 Drawers' },
+      { go: { move: 'levels' }, t: 'Stack the other units one at a time, bottom up, lining up the “align to connect” marks. Drawers and cases stack on each other; two S side by side match one L, and S + M match one XL.', p: /^Module shell|^Case body/, src: 'Manual: Stacking Options; Modifications 10/15' },
+      { go: { from: [0, 100, 0] }, t: 'Put the roof on the top unit. Under-table roofs screw to the desk first; then hang the drawers from it.', p: /roof|^Latch/i, src: 'Manual: Roof Types; Mounting: Table Mount' },
+      { go: { from: [0, 60, 0] }, t: 'Bolt the carry handle onto the grid roof, the bolts from under the roof.', p: /^Top handle/, hw: /M6 × 50/, when: b => b.lines.some(l => l.label === 'Top handle'), src: 'Manual: Required Hardware – Drawers' },
     ] },
     { id: 'backbone', title: 'Backbones and handles', when: b => b.lines.some(l => /backbone|handle/i.test(l.label) && l.group !== 'Roof'), steps: [
-      { go: { from: [0, 0, -80] }, t: '2F backbones come sealed. Hold one against the module, mark the three spots, and drill them through with a 4 mm bit.', p: /backbone/i, src: 'Modifications 7\u20138/15' },
-      { go: { from: [0, 0, -80] }, t: 'Bolt the backbone to the base and the module, then connect the remaining modules the same way.', p: /backbone/i, hw: /M4 button-head bolt, 60/, src: 'Modifications 10\u201311/15' },
-      { go: { from: [0, 0, -80] }, t: 'Stationary handle: bolt it on from the other side of the backbone, before the backbone goes on the module.', p: /^Stationary handle/, hw: /M4 \u00d7 60/, when: b => b.lines.some(l => l.label === 'Stationary handle'), src: 'Modifications 12/15' },
+      { go: { bench: [0, 0, -140], from: l => /^Stationary handle/.test(l) ? [0, 0, -60] : 'none', pick: 'top' }, t: 'Stationary handle: bolt it to the top backbone from the backbone’s other side, before that backbone goes on the stack.', p: /^Stationary handle|backbone/i, hw: /M4 × 60/, when: b => b.lines.some(l => l.label === 'Stationary handle'), src: 'Modifications 12/15' },
+      { go: { from: [0, 0, -80], join: true }, t: 'Bolt the other backbones on, bottom up, each to the module beside it and to the backbone below.', p: /backbone|^Stationary handle/i, hw: /M4 × 80/, when: b => b.lines.some(l => /backbone/i.test(l.label)), src: 'Modifications 10–11/15' },
       { go: { from: [0, 0, -60] }, t: 'Heat the inserts and press them into the lock knobs, then cap them.', p: /knob/i, hw: /heat insert/, when: b => b.lines.some(l => /knob/i.test(l.label)), src: 'Modifications 13/15' },
-      { go: { from: [0, 0, -60] }, t: 'Fit the handle lock with M6 \u00d7 35 hex bolts from the back of the backbone.', p: /^Pull-out handle lock/, hw: /M6 \u00d7 35/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 13/15' },
-      { go: { from: [0, 120, 0] }, t: 'Cut two M16 rods to the stack height and slide them in with the handle. Drill and tap M6 holes in the rods and bolt on the handle.', p: /^Pull-out handle$/, hw: /M6 \u00d7 30|M16 rod, cut/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 14/15' },
-      { go: { from: [0, 0, -80] }, t: 'Bolt the pegboard attachments onto the backbones.', p: /pegboard/i, hw: /M4 \u00d7 40/, when: b => b.lines.some(l => /pegboard/i.test(l.label)), src: 'Modifications 15/15' },
+      { go: { from: [0, 0, -60] }, t: 'Fit the handle lock with M6 × 35 hex bolts from the back of the backbone.', p: /^Pull-out handle lock/, hw: /M6 × 35/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 13/15' },
+      { go: { from: [0, 150, 0], together: true }, t: 'Cut two M16 rods to the stack height and slide them down through the lock together with the pull-out handle.', p: /^Pull-out handle$/, hw: /M16 rod, cut/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 14/15' },
+      { t: 'Drill and tap an M6 hole in each rod and bolt the handle on with the four M6 × 30 bolts.', hw: /M6 × 30/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 14/15' },
+      { go: { from: [0, 0, -80] }, t: 'Bolt the pegboard attachments onto the backbones.', p: /pegboard/i, hw: /M4 × 40/, when: b => b.lines.some(l => /pegboard/i.test(l.label)), src: 'Modifications 15/15' },
     ] },
     { id: 'wall', title: 'Wall mounting', when: b => b.lines.some(l => l.group === 'Wall mount'), intro: 'From the 12-page Mounting Instructions PDF.', steps: [
       { go: { from: [0, 0, -100] }, t: 'Bolt a full-height wall mount plate to the back of the stack to use as a template.', p: /^Wall mount plate/, src: 'Mounting 1\u20133' },
@@ -9417,6 +9435,16 @@ button.asn:hover { color: var(--ink); }
       return st.length ? st.filter(x => stepsDone[g.id + ':' + x.t]).length / st.length : 0;
     });
     return Math.round(part.reduce((a, x) => a + x, 0) / part.length * 100);
+  }
+  // A section done once per drawer or case: the 3D view shows the stack that holds the one being built
+  function asmShowStack(b, id) {
+    if (!ASM_UNIT[id]) return;
+    let n = asmBuilt[id] || 0;
+    for (const t of b.list) {
+      const k = t.levels.flat().reduce((a, u) => a + ASM_UNIT[id][1](u), 0);
+      if (n < k) { if (t !== curTower()) { dsel = { t: t.id, l: null, u: 0 }; saveSel(); } return; }
+      n -= k;
+    }
   }
   const ASM_UNIT = { drawer: ['Drawer', u => u.type !== 'drawer' ? 0 : R.drawersOf(u).length * (u.w === 'L2' || u.w === 'XL2' ? 2 : 1)], case: ['Case', u => u.type === 'case' ? 1 : 0] };
   function renderAssemble() {
@@ -9473,7 +9501,7 @@ button.asn:hover { color: var(--ink); }
         <button type="button" class="btn" data-go="hardware">Open the hardware list</button>
         <p class="pnote" style="margin:0">Quantities are for the whole build.</p></aside></div>`;
     const V = $('view-assemble');
-    V.querySelectorAll('[data-sec]').forEach(btn => btn.onclick = () => { asmSec = btn.dataset.sec; store.set('asmSec', asmSec); renderAssemble(); });
+    V.querySelectorAll('[data-sec]').forEach(btn => btn.onclick = () => { asmSec = btn.dataset.sec; store.set('asmSec', asmSec); asmShowStack(b, asmSec); renderAssemble(); });
     V.querySelectorAll('[data-go]').forEach(btn => btn.onclick = () => { view = btn.dataset.go; renderAll(); });
     V.querySelectorAll('[data-stepkey]').forEach(cb => cb.onchange = () => {
       if (cb.checked) stepsDone[cb.dataset.stepkey] = 1; else delete stepsDone[cb.dataset.stepkey];
@@ -9497,13 +9525,14 @@ button.asn:hover { color: var(--ink); }
       asmAt[g.id] = 0; store.set('asmAt', asmAt);
       steps.forEach(s => { delete stepsDone[g.id + ':' + s.t]; });
       asmBuilt[g.id] = built + 1; store.set('asmBuilt', asmBuilt); store.set('steps', stepsDone);
+      asmShowStack(b, g.id);
       toast(built + 1 >= rep ? `All ${rep} ${unit.toLowerCase()}s built` : `${unit} ${built + 1} done`); renderAssemble(); renderTabs();
     };
     holdButton($('asmReset'), () => { delete asmBuilt[g.id]; store.set('asmBuilt', asmBuilt); renderAssemble(); renderTabs(); }, 'Hold it down to start the count again');
     // Right-click menus (section "right-click menus, everywhere"): a step (done or not, every step up to it), a section
     // in the rail (show it, tick or untick its steps); Assemble's own menu moves between sections
     const setSteps = (x, ss, on) => { ss.forEach(st => { const k = x.id + ':' + st.t; if (on) stepsDone[k] = 1; else delete stepsDone[k]; }); store.set('steps', stepsDone); renderAssemble(); renderTabs(); };
-    const show = id => { asmSec = id; store.set('asmSec', asmSec); renderAssemble(); window.scrollTo(0, 0); };
+    const show = id => { asmSec = id; store.set('asmSec', asmSec); asmShowStack(b, id); renderAssemble(); window.scrollTo(0, 0); };
     const at = sections.indexOf(g);
     CTXV.assemble = [
       ['assemble/step', '.astep', row => {
@@ -9536,57 +9565,131 @@ button.asn:hover { color: var(--ink); }
 
   // ---------- Assemble in 3D ----------
   // (Dols, 2026-12-01, the rival configurators' audit: "chaque étape montrée dans la vue 3D qu'on a déjà, avec ses pièces
-  // qui bougent".) The stack's 3D view sits over Assemble's steps and builds the stack up in the guide's order, every
-  // section counted (drawers, interiors, cases, base, stacking, backbones, wall): the parts of the steps before the one
-  // shown are in place, those of the steps after it aren't there yet, and the step's own parts are lit (v.asmHot, the
-  // paint highlight). Parts that come in at the step arrive from where they go in (GUIDE's `go.from`: a vector in the
-  // unit's frame, mm; 'side' out from the drawer's middle; 'none' in place; a bolt along its own axis, head first); a step
-  // can also move what is there (`go.move`: 'drawer' the drawers slide shut, 'lid' the lids close, 'levels' the levels
-  // come down onto the one below, bottom first; `go.lv` lights only the bottom or top level). A part belongs to the first
-  // step whose `p` names its line (mesh.userData.label, from placeParts), a bolt to the first whose `hw` names it with the
-  // part that holds it (userData.item, holder), else to its part's. Parts no step names are there all along.
-  // The camera never moves (Dols's rule): only "Fit the stack in the view" in the menu. Drawers and lids are shut while
-  // the view is in Assemble and put back as they were in Design (v.asmWas). Play runs the steps one after the other.
+  // qui bougent"; then, on the first version: "un seul à la fois", the order and directions of USSA's PDFs, the springs
+  // seen pressing.) The stack's 3D view sits over Assemble's steps and builds the stack up in the guide's order: the
+  // parts of the steps before the one shown are in place, those of the steps after it aren't there yet, and the step's
+  // own parts are lit (v.asmHot, the paint highlight). Drawers and cases are built one at a time (asmJobs: the one the
+  // section's count points at; those before it stand built, those after it aren't there), and between their sections
+  // and the step that stacks them the units are out of the way (v.asmUnitHide). A step's new parts come in one at a
+  // time (GUIDE's `go`, described above the guide), bolts turning along their axis, a spring pressed then let go onto
+  // the key; parts of a `bench` step are put together off their place until the section's `join` step brings them in.
+  // A part belongs to the first step whose `p` names its line (mesh.userData.label, from placeParts), a bolt to the
+  // first whose `hw` names it with the part that holds it (userData.item, holder), else to its part's. Parts no step
+  // names are there all along. The camera never moves (Dols's rule): only "Fit the stack in the view" in the menu.
+  // Drawers and lids are shut while the view is in Assemble and put back as they were in Design (v.asmWas); every part
+  // Assemble moved goes back to its rest (userData.asmRest). Play runs the steps one after the other.
   let asmAt = store.get('asmAt', {}); // the step shown, per section (this browser's view, not the project's)
   if (!asmAt || typeof asmAt !== 'object') asmAt = {};
   let asmCtx = null, asmPlaying = false, asmTimer = 0;
-  const ASM_HOLD = 1500, ASM_FLY = 0.9, ASM_SHUT = 1.5, ASM_DROP = 0.7, ASM_LAG = 0.22; // ms a step stays while playing; s
+  const ASM_HOLD = 1500, ASM_DROP = 0.7; // ms a step stays while playing; s a unit takes to come down
   const asmEase = k => k * k * (3 - 2 * k);
-  // a part (its userData) and a step: the step names it
-  function asmHits(d, s) {
+  // a part (its userData; o its mesh, for `pick`) and a step: the step names it
+  function asmHits(d, s, o) {
+    if (s.go && s.go.pick && o && /backbone/i.test(d.label || '') && !(asmPicks[s.go.pick] || new Set()).has(o)) return false;
     if (d.item) return !!(s.hw && s.hw.test(d.item) && (!s.p || !d.holder || s.p.test(d.holder)));
     return !!(d.label && s.p && s.p.test(d.label));
   }
+  let asmPicks = {}; // the backbones a step's `pick` takes: { lowest, top } (sets of meshes), worked out in asmApply
+  // A step of a section done once per drawer (or case) only names the parts of a unit of that kind
+  const asmKindOk = (x, kind) => !ASM_UNIT[x.g.id] || x.g.id === kind;
   // the step a part comes in at, in the whole build (-1: none, it is there all along)
-  function asmFirst(d) {
-    const c = asmCtx;
-    if (d.asmF && d.asmF[0] === c.sig) return d.asmF[1];
-    let i = c.all.findIndex(x => asmHits(d, x.s));
-    if (i < 0 && d.item && d.holder) i = c.all.findIndex(x => asmHits({ label: d.holder }, x.s));
-    d.asmF = [c.sig, i];
+  function asmFirst(o, d, kind) {
+    const c = asmCtx, key = c.sig + '|' + kind + '|' + (asmPicks.key || '');
+    if (d.asmF && d.asmF[0] === key && d.asmF[2] === o) return d.asmF[1];
+    let i = c.all.findIndex(x => asmKindOk(x, kind) && asmHits(d, x.s, o));
+    if (i < 0 && d.item && d.holder) i = c.all.findIndex(x => asmKindOk(x, kind) && asmHits({ label: d.holder }, x.s, o));
+    d.asmF = [key, i, o];
     return i;
   }
   // a mesh's part: its own userData, a label's text that of its Label part
   const asmData = (v, o) => { if (!o.userData.labelText) return o.userData; const e = v.labelParts.find(x => x.text === o); return e ? e.mesh.userData : null; };
+  // the unit a mesh is in, and what kind of unit it is
+  const asmUnitOf = (v, o) => { for (let p = o; p; p = p.parent) { const u = v.units.find(x => x.g === p); if (u) return u; } return null; };
+  const asmKind = u => !u ? '' : u.roof ? 'roof' : u.stack ? 'base' : u.column ? 'column' : (u.cfg && u.cfg.type) || '';
   // the step of the section shown that a part comes in at, or is first named by (-1: none)
   function asmStepOf(o) {
     const c = asmCtx, v = v3, d = c && v && asmData(v, o); if (!d || !(d.label || d.item)) return -1;
-    let k = c.steps.findIndex(s => asmHits(d, s));
-    if (k < 0 && d.item && d.holder) k = c.steps.findIndex(s => asmHits({ label: d.holder }, s));
+    const kind = asmKind(asmUnitOf(v, o)), x = { g: c.g };
+    if (!asmKindOk(x, kind)) return -1;
+    let k = c.steps.findIndex(s => asmHits(d, s, o));
+    if (k < 0 && d.item && d.holder) k = c.steps.findIndex(s => asmHits({ label: d.holder }, s, o));
     return k;
   }
-  // Where a part arrives from, as an offset in its own group's frame (null: it appears in place). GUIDE's directions
-  // are in the unit's frame (+Y up, +Z towards the viewer): turned into the group's, which a key's or a lid's joint turns.
+  // The modules built one at a time (Dols, 2026-12-01: "seulement un seul à la fois"): the stack's drawers, bottom up,
+  // left before right (a module holding several: each of its drawers, bottom up), and its cases. Each is { u, m }, m the
+  // drawer that moves (a mover, or the unit itself when it holds one drawer).
+  function asmJobs(v) {
+    const us = v.units.filter(u => !u.roof && !u.stack && !u.column).sort((a, b) => a.level - b.level || a.x - b.x);
+    const out = { drawer: [], case: [] };
+    for (const u of us) {
+      const k = asmKind(u);
+      if (k === 'drawer') (u.movers ? [...u.movers].sort((a, b) => (a.side === 'right') - (b.side === 'right') || a.level - b.level) : [u]).forEach(m => out.drawer.push({ u, m }));
+      else if (k === 'case') out.case.push({ u, m: u });
+    }
+    return out;
+  }
+  // which of them a mesh belongs to: the drawer it rides in (its box, or its guides' rail), else its unit's first
+  function asmJobOf(jobs, u, o) {
+    if (u.movers) for (let p = o; p && p !== u.g; p = p.parent) { const m = u.movers.find(x => x.drawer === p || x.rail === p); if (m) return jobs.findIndex(j => j.m === m); }
+    return jobs.findIndex(j => j.u === u);
+  }
+  // A part's resting placement (as loadParts set it), kept the first time Assemble moves it
+  const asmRest = o => o.userData.asmRest || (o.userData.asmRest = o.matrixAutoUpdate ? { p: o.position.clone() } : { m: o.matrix.clone() });
+  // Put a part at its rest: turned about its own axis by `spin` (a bolt), pressed along a spring's axis to `r` times its
+  // fitted length, moved by `pre` (a vector), then placed by `B` (a matrix: the bench); all in its parent's frame
+  function asmPut(v, o, k) {
+    const R = asmRest(o), T = v.T, { pre, B, spin, r } = k || {};
+    if (R.p) { o.position.copy(R.p); if (pre) o.position.add(pre); if (B) o.position.applyMatrix4(B); return; }
+    const M = o.matrix.copy(R.m);
+    if (spin) M.multiply(new T.Matrix4().makeRotationY(spin));
+    const sp = o.userData.spring;
+    if (sp && r != null && r !== 1) {
+      const ax = new T.Vector3(sp[0], sp[1], sp[2]), at = new T.Vector3(sp[3], sp[4], sp[5]), q = r - 1;
+      const S = new T.Matrix4().set(1 + q * ax.x * ax.x, q * ax.x * ax.y, q * ax.x * ax.z, 0, q * ax.y * ax.x, 1 + q * ax.y * ax.y, q * ax.y * ax.z, 0,
+        q * ax.z * ax.x, q * ax.z * ax.y, 1 + q * ax.z * ax.z, 0, 0, 0, 0, 1);
+      M.premultiply(new T.Matrix4().makeTranslation(-at.x, -at.y, -at.z)).premultiply(S).premultiply(new T.Matrix4().makeTranslation(at.x, at.y, at.z));
+    }
+    if (pre) M.premultiply(new T.Matrix4().makeTranslation(pre.x, pre.y, pre.z));
+    if (B) M.premultiply(B);
+    o.matrixWorldNeedsUpdate = true;
+  }
+  // The bench, w of the way there (0: in place, 1: on the bench), as a matrix in a part's parent's frame: moved by
+  // go.bench and turned by go.turn ({ x: degrees about the width, at: the parts whose bottom back edge it turns round:
+  // the drawer front laid face down, its back and the lock up), in the unit's frame
+  function asmBenchM(v, o, u, go, w, piv) {
+    const T = v.T, M = new T.Matrix4().makeTranslation(...(typeof go.bench === 'function' ? go.bench(u || {}) : go.bench).map(x => x * w));
+    if (go.turn && piv) M.multiply(new T.Matrix4().makeTranslation(piv.x, piv.y, piv.z)).multiply(new T.Matrix4().makeRotationX(go.turn.x * w * Math.PI / 180)).multiply(new T.Matrix4().makeTranslation(-piv.x, -piv.y, -piv.z));
+    if (!u || !o.parent) return M;
+    const P = u.g.matrixWorld.clone().invert().multiply(o.parent.matrixWorld); // the parent's frame in the unit's
+    return P.clone().invert().multiply(M).multiply(P);
+  }
+  // a vector in the unit's frame, in the mesh's parent's (the joints and the lid turn it)
+  function asmVec(v, o, vec, u) {
+    const T = v.T, w = new T.Vector3(...vec);
+    if (!u || !o.parent) return w;
+    return w.applyMatrix3(new T.Matrix3().setFromMatrix4(u.g.matrixWorld)).applyMatrix3(new T.Matrix3().setFromMatrix4(o.parent.matrixWorld).invert());
+  }
+  // a part's size at rest, in its unit's frame (its own bounds, placed)
+  function asmSize(v, o) {
+    const T = v.T, g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
+    const R = asmRest(o), m = R.m || new T.Matrix4().compose(R.p, o.quaternion, o.scale);
+    return g.boundingBox.clone().applyMatrix4(m).getSize(new T.Vector3());
+  }
+  // Where a part arrives from: { off } an offset in its parent's frame, with `spin` for a bolt turning in and `spring`
+  // for a spring pressed as it goes in; null: it appears in place
   function asmFrom(v, o, d, s, u) {
     const T = v.T;
-    if (d.spec) { // a bolt: along its axis (its frame's +Y, tip to head), from the head's side
-      const e = o.matrix.elements, n = Math.hypot(e[4], e[5], e[6]) || 1, k = /rod/.test(d.item) ? 120 : 35;
-      return new T.Vector3(e[4] / n * k, e[5] / n * k, e[6] / n * k);
+    if (d.spec) { // a bolt: along its axis (its frame's +Y, tip to head), from the head's side, turning; a rod pushed in
+      const rod = /rod/.test(d.item || '');
+      if (rod && s.go && Array.isArray(s.go.from)) return { off: asmVec(v, o, s.go.from, u) };
+      const e = asmRest(o).m.elements, n = Math.hypot(e[4], e[5], e[6]) || 1;
+      const k = rod ? (o.geometry.boundingBox || (o.geometry.computeBoundingBox(), o.geometry.boundingBox)).getSize(new T.Vector3()).y + 20 : 30;
+      return { off: new T.Vector3(e[4] / n * k, e[5] / n * k, e[6] / n * k), spin: rod ? 0 : 4 * 2 * Math.PI, bolt: true };
     }
     let f = s.go && s.go.from;
     if (typeof f === 'function') f = f(d.label || d.item || '') || 'none';
     if (f === 'none') return null;
-    let off;
+    let vec;
     if (f === 'side') { // out of the side it sits on, seen from the middle of its drawer
       let mid = 0;
       if (u && u.movers) for (let p = o; p && p !== u.g; p = p.parent) {
@@ -9595,63 +9698,177 @@ button.asn:hover { color: var(--ink); }
       }
       const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
       const c = g.boundingBox.getCenter(new T.Vector3()).applyMatrix4(o.matrixWorld), x = u ? u.g.worldToLocal(c).x : c.x;
-      off = new T.Vector3(x < mid ? -60 : 60, 0, 0);
-    } else off = new T.Vector3(...(Array.isArray(f) ? f : [0, 70, 0]));
-    if (!u || !o.parent) return off;
-    return off.applyMatrix3(new T.Matrix3().setFromMatrix4(u.g.matrixWorld)).applyMatrix3(new T.Matrix3().setFromMatrix4(o.parent.matrixWorld).invert());
+      vec = [(x < mid ? -1 : 1) * Math.max(60, asmSize(v, o).x + 10), 0, 0];
+    } else if (f === 'rails') vec = [(/^rack_lo/.test(o.userData.joint || '') ? -1 : 1) * (asmSize(v, o).x + 10), 0, 0]; // through its slot in the box's side
+    else if (f === 'front') vec = [0, 0, asmSize(v, o).z + 10];
+    else vec = Array.isArray(f) ? f : [0, 70, 0];
+    return { off: asmVec(v, o, vec, u), spring: !!o.userData.spring };
   }
+  const ASM_GAP = 0.45, ASM_ALL = 4, ASM_PART = 0.8, ASM_BOLT = 1.1, ASM_SPRING = 1.8, ASM_OPEN = 0.9, ASM_SLIDE = 1.3;
   // Show the step asmCtx says, on the model v: what is there, what is lit, and (unless quiet, and only when the step
-  // changed) its parts coming in
+  // changed) its parts coming in, one at a time
   function asmApply(v, quiet) {
     const c = asmCtx; if (!c || v3 !== v || !v.placeUnit) return;
     if (!v.asm) { // into Assemble: drawers and lids shut, Design's selection and highlights off
       v.asmWas = v.units.flatMap(u => u.movers || [u]).map(m => [m, m.open, m.t]);
-      v.asmWas.forEach(([m]) => { m.open = false; m.t = 0; });
-      v.units.forEach(v3pose); v.units.forEach(v.placeUnit);
       v.asm = { shown: '' }; v.sel = null; v.hot = null; v.hoverOff(); menuClose();
       v3mark();
     }
-    const st = c.all[c.gi], key = c.sig + '|' + c.gi, go = !quiet && v.asm.shown !== key;
+    const st = c.all[c.gi]; if (!st) return;
+    const T = v.T, gid = st.g.id, per = !!ASM_UNIT[gid];
+    const secs = [...new Set(c.all.map(x => x.g))], sOf = g => secs.indexOf(g), shownSec = sOf(st.g);
+    // the modules, and the one being built: the count says which ("Drawer 3 of 8"), less those of the stacks before
+    const jobs = asmJobs(v), cur = {};
+    for (const id of ['drawer', 'case']) {
+      let n = asmBuilt[id] || 0;
+      for (const t of c.b.list) { if (t === v.t) break; n -= t.levels.flat().reduce((a, u) => a + ASM_UNIT[id][1](u), 0); }
+      cur[id] = Math.max(0, Math.min(jobs[id].length - 1, n));
+    }
+    const job = per ? jobs[gid][cur[gid]] : null;
+    const key = c.sig + '|' + c.gi + '|' + (job ? cur[gid] : ''), go = !quiet && v.asm.shown !== key;
     if (go) { asmEnd(v); v.asm.shown = key; }
-    const gs = new Map(v.units.map(u => [u.g, u])), unitOf = o => { for (let p = o; p; p = p.parent) { const u = gs.get(p); if (u) return u; } return null; };
-    const lvs = v.units.filter(u => !u.stack && !u.column && !u.roof).map(u => u.level), lv = st && st.s.go && st.s.go.lv;
-    const lvOk = o => { if (!lv) return true; const u = unitOf(o); return !!u && !u.stack && !u.column && !u.roof && u.level === (lv === 'top' ? Math.max(...lvs) : Math.min(...lvs)); };
-    const hot = new Set(), fly = [];
-    if (go) v.scene.updateMatrixWorld(true); // asmFrom reads where the groups are
+    // the backbones `pick` takes: the lowest and the top ones (within 10 mm)
+    v.scene.updateMatrixWorld(true);
+    const bbs = [];
+    v.scene.traverse(o => { if (o.isMesh && /backbone/i.test(o.userData.label || '')) bbs.push(o); });
+    const pk = c.sig + bbs.length;
+    if (asmPicks.key !== pk) {
+      const y = o => { const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox.clone().applyMatrix4(o.matrixWorld); return [b.min.y, b.max.y]; };
+      const ys = bbs.map(o => [o, ...y(o)]), lo = Math.min(...ys.map(x => x[1])), hi = Math.max(...ys.map(x => x[2]));
+      asmPicks = { key: pk, lowest: new Set(ys.filter(x => x[1] < lo + 10).map(x => x[0])), top: new Set(ys.filter(x => x[2] > hi - 10).map(x => x[0])) };
+    }
+    // Where each module and unit stands: every drawer shut; the one being built, in a module already built (not its
+    // first drawer), pulled out of it until the step that slides it in; the units out of the way between their own section and the step that stacks them
+    const stepIn = (id, test) => c.all.findIndex(x => x.g.id === id && x.s.go && test(x.s.go));
+    const slideAt = stepIn('drawer', g => g.move === 'drawer');
+    v.units.forEach(u => (u.movers || [u]).forEach(m => { m.open = false; m.t = 0; }));
+    v.units.forEach(v3pose);
+    const outBy = gid === 'drawer' && job && slideAt >= 0 ? (job.m.travel || job.u.d * 0.6) + 20 : 0;
+    const out = outBy && c.gi < slideAt && jobs.drawer.findIndex(j => j.u === job.u) !== cur.drawer ? job.m : null;
+    if (out) { out.drawer.position.z = outBy; if (out.rail) out.rail.position.z = outBy; }
+    const lvUnits = v.units.filter(u => !u.roof && !u.stack && !u.column), lvs = lvUnits.map(u => u.level);
+    const lvMin = Math.min(...lvs), lvMax = Math.max(...lvs);
+    const dropAt = u => c.all.findIndex(x => x.s.go && x.s.go.move === 'levels' && (!x.s.go.lv || u.level === (x.s.go.lv === 'top' ? lvMax : lvMin)));
+    const perEnd = c.all.reduce((a, x, i) => ASM_UNIT[x.g.id] ? i : a, -1);
+    const hide = new Set();
+    if (!per && c.gi > perEnd) lvUnits.forEach(u => { const k = dropAt(u); if (k > c.gi) hide.add(u); });
+    // a case under another unit opens its lid for its inside: what stands on it steps aside meanwhile
+    const caseOpen = gid === 'case' && job && st.s.go && st.s.go.move === 'open';
+    if (caseOpen && job.u.lift) v.units.forEach(u => { if (!u.stack && !u.column && u.level > job.u.level) hide.add(u); });
+    v.asmUnitHide = hide;
+    v.units.forEach(v.placeUnit);
+    v.scene.updateMatrixWorld(true);
+    // Each part: shown or not, lit or not, put together on the bench, coming in
+    const lvOk = u => { const lv = st.s.go && st.s.go.lv; return !lv || (!!u && !u.stack && !u.column && !u.roof && u.level === (lv === 'top' ? lvMax : lvMin)); };
+    const joinAt = f => { const g = c.all[f].g; for (let i = f + 1; i < c.all.length && c.all[i].g === g; i++) if (c.all[i].s.go && c.all[i].s.go.join) return i; return -1; };
+    const hot = new Set(), fly = [], join = [], ms = [];
     v.scene.traverse(o => {
       if (!o.isMesh) return;
       const d = asmData(v, o); if (!d || !(d.label || d.item)) return;
-      const f = asmFirst(d), vis = f < 0 || f <= c.gi;
-      if (o.visible !== vis) { o.visible = vis; o.userData.asmHid = !vis; }
-      if (!vis || !st || f < 0) return;
-      if ((asmHits(d, st.s) || f === c.gi) && lvOk(o)) hot.add(o);
-      if (go && f === c.gi) { const off = asmFrom(v, o, d, st.s, unitOf(o)); if (off) fly.push({ o, off }); }
+      const u = asmUnitOf(v, o), kind = asmKind(u), f = asmFirst(o, d, kind);
+      const S = f >= 0 ? c.all[f].g : null, mine = S && ASM_UNIT[S.id] && S.id === kind;
+      const j = mine ? asmJobOf(jobs[kind], u, o) : -1, now = !per || (kind === gid && j === cur[gid]);
+      ms.push({ o, d, u, kind, f, S, mine, j, now });
     });
+    // what a bench step turns round: the bottom back edge of the parts its go.turn names, in the module being built
+    const pivs = new Map(), pivOf = (u, tn) => {
+      if (!tn) return null;
+      if (!pivs.has(tn)) {
+        const bb = new T.Box3();
+        for (const x of ms) if (x.now && x.u === u && tn.at.test(x.d.label || '')) {
+          const g = x.o.geometry; if (!g.boundingBox) g.computeBoundingBox();
+          const P = u.g.matrixWorld.clone().invert().multiply(x.o.parent.matrixWorld).multiply(asmRest(x.o).m || x.o.matrix);
+          bb.union(g.boundingBox.clone().applyMatrix4(P));
+        }
+        pivs.set(tn, bb.isEmpty() ? null : new T.Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, bb.min.z));
+      }
+      return pivs.get(tn);
+    };
+    for (const { o, d, u, kind, f, S, mine, j, now } of ms) {
+      let vis;
+      if (f < 0) vis = true;
+      else if (mine) { const so = sOf(S); vis = shownSec > so || (shownSec === so && (j < cur[kind] || (j === cur[kind] && f <= c.gi))); }
+      else vis = f <= c.gi;
+      if (o.visible !== vis) { o.visible = vis; o.userData.asmHid = !vis; }
+      // on the bench: a part of a `bench` step of the section shown, until its `join` step
+      const bg = f >= 0 && c.all[f].s.go && c.all[f].s.go.bench ? c.all[f].s.go : null, J = bg ? joinAt(f) : -1;
+      const benched = vis && bg && now && S === st.g && f <= c.gi && J > c.gi, joins = bg && now && J === c.gi;
+      const Bm = w => asmBenchM(v, o, u, bg, w, pivOf(u, bg.turn));
+      const B = benched ? Bm(1) : null;
+      if (o.userData.asmRest || benched) asmPut(v, o, { B });
+      if (!vis || f < 0) continue;
+      if (now && ((asmKindOk(st, kind) && asmHits(d, st.s, o)) || f === c.gi) && lvOk(u)) hot.add(o);
+      if (!go || !now) continue;
+      if (f === c.gi) { const a = asmFrom(v, o, d, st.s, u); if (a) fly.push({ o, ...a, B }); }
+      else if (joins) join.push({ o, Bw: Bm });
+    }
     v.asm.lit = hot.size;
+    v.asm.has = !job || !st.s.p || (job.u.lines || []).some(l => st.s.p.test(l.label));
     v.asmHot = hot.size ? o => hot.has(o) : null;
-    if (go && st) asmRun(v, fly, st.s, lvOk);
+    if (go) asmRun(v, st.s, fly, join, job, outBy, caseOpen, hide);
     v.recolor();
   }
-  // A step's motion: its parts come in, the drawers or lids shut, the levels come down; ends where the step is
-  function asmRun(v, fly, s, lvOk) {
-    const mv = s.go && s.go.move;
-    const items = fly.map(f => ({ ...f, auto: f.o.matrixAutoUpdate, m0: f.o.matrix.clone(), p0: f.o.position.clone() }));
-    const shut = mv === 'drawer' ? v.units.filter(u => u.g.visible).flatMap(u => u.movers || (u.travel ? [u] : []))
-      : mv === 'lid' ? v.units.filter(u => u.lid && !u.lift && u.g.visible) : [];
-    const units = mv === 'levels' ? v.units.filter(u => !u.stack && !u.column && !u.roof && !u.on && u.g.visible && lvOk(u.g)) : [];
-    const ls = [...new Set(units.map(u => u.level))].sort((a, b) => a - b), drops = units.map(u => ({ u, at: ls.indexOf(u.level) * ASM_LAG }));
+  // A step's motion: the drawer or lid opens, the parts come in one at a time (the bench's assembly first, all
+  // together; bolts last, turning; a spring pressed, pushed in, let go), the drawer slides in or the lid closes, the
+  // units come down one at a time. It ends where the step is (asmApply's pose).
+  function asmRun(v, s, fly, join, job, outBy, caseOpen, hide) {
+    const T = v.T, mv = s.go && s.go.move, cl = x => Math.min(1, Math.max(0, x));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dur = still ? 0 : Math.max(items.length ? ASM_FLY : 0, shut.length ? ASM_SHUT : 0, drops.length ? ASM_DROP + ASM_LAG * (ls.length - 1) : 0);
-    const cl = x => Math.min(1, Math.max(0, x));
+    const centre = o => { const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.getCenter(new T.Vector3()).applyMatrix4(o.matrixWorld); };
+    const opens = mv === 'open' && job ? job.m : null;
+    let t = opens ? ASM_OPEN : 0;
+    const items = [];
+    if (join.length) { join.forEach(x => items.push({ ...x, at: t, dur: ASM_PART + 0.2, stay: true })); t += ASM_PART + 0.3; }
+    const top = s.go && s.go.order === 'top' ? -1 : 1;
+    const sorted = list => list.map(x => ({ x, c: centre(x.o) })).sort((a, b) => top * (Math.round(a.c.y / 20) - Math.round(b.c.y / 20)) || a.c.x - b.c.x || a.c.z - b.c.z).map(e => e.x);
+    const parts = sorted(fly.filter(x => !x.bolt)), bolts = sorted(fly.filter(x => x.bolt));
+    for (const list of [parts, bolts]) {
+      const gap = s.go && s.go.together ? 0 : Math.min(ASM_GAP, list.length > 1 ? ASM_ALL / (list.length - 1) : ASM_GAP);
+      let last = t;
+      list.forEach((x, i) => {
+        const dur = x.spring ? ASM_SPRING : x.bolt ? ASM_BOLT : ASM_PART;
+        const at = x.spring && i ? last : t + i * gap; // a spring after the one before it
+        items.push({ ...x, at, dur }); last = at + dur;
+      });
+      if (list.length) t = Math.max(...items.map(x => x.at + x.dur)) + 0.15;
+    }
+    const slide = mv === 'drawer' && outBy && job ? { m: job.m, at: t } : null;
+    if (slide) t += ASM_SLIDE;
+    const shut = opens ? { at: t } : null;
+    if (shut) t += ASM_OPEN;
+    const drops = mv === 'levels' ? v.units.filter(u => !u.stack && !u.column && !u.roof && !hide.has(u) && asmDropping(v, u))
+      .sort((a, b) => a.level - b.level || a.x - b.x).map((u, i) => ({ u, at: t + i * (ASM_DROP + 0.1) })) : [];
+    if (drops.length) t = drops[drops.length - 1].at + ASM_DROP;
+    const dur = still ? 0 : t;
+    // a drawer (or a case's lid) open by w (0 shut, 1 open)
+    const openTo = w => {
+      if (!opens) return;
+      const u = job.u;
+      if (u.lid && u.lift) { const L = u.lid.userData; u.lid.quaternion.setFromAxisAngle(L.axis, L.max * w * Math.PI / 180); return; }
+      opens.t = w; v3pose(opens);
+    };
     const A = { dur, set: sec => {
       for (const it of items) {
-        const w = 1 - asmEase(cl(sec / ASM_FLY));
-        if (it.auto) it.o.position.copy(it.p0).addScaledVector(it.off, w);
-        else { it.o.matrix.copy(it.m0); const e = it.o.matrix.elements; e[12] += it.off.x * w; e[13] += it.off.y * w; e[14] += it.off.z * w; it.o.matrixWorldNeedsUpdate = true; }
+        const k = asmEase(cl((sec - it.at) / it.dur));
+        if (it.Bw) asmPut(v, it.o, { B: it.Bw(1 - k) }); // the bench's assembly, to its place
+        else if (it.spring) { // pressed at the back (0-30 %), pushed in (30-70 %), let go onto the key (70-100 %)
+          const fit = it.o.userData.spring[6], q = cl((sec - it.at) / it.dur), lo = 0.72 / fit;
+          const r = q < 0.3 ? 1 / fit + (lo - 1 / fit) * asmEase(q / 0.3) : q < 0.7 ? lo : lo + (1 - lo) * asmEase((q - 0.7) / 0.3);
+          const w = q < 0.3 ? 1 : q < 0.7 ? 1 - asmEase((q - 0.3) / 0.4) : 0;
+          asmPut(v, it.o, { pre: it.off.clone().multiplyScalar(w), B: it.B, r });
+        } else {
+          const w = 1 - k;
+          asmPut(v, it.o, { pre: it.off.clone().multiplyScalar(w), B: it.B, spin: it.spin ? it.spin * w : 0 });
+        }
       }
-      if (shut.length) { const t = 1 - cl(sec / ASM_SHUT); shut.forEach(m => { m.open = false; m.t = t; v3pose(m); }); }
-      for (const x of drops) { v.placeUnit(x.u); x.u.g.position.y += 160 * (1 - asmEase(cl((sec - x.at) / ASM_DROP))); }
+      if (opens) openTo(sec < (shut ? shut.at : Infinity) ? asmEase(cl(sec / ASM_OPEN)) : 1 - asmEase(cl((sec - shut.at) / ASM_OPEN)));
+      if (slide) { const z = outBy * (1 - asmEase(cl((sec - slide.at) / ASM_SLIDE))); slide.m.drawer.position.z = z; if (slide.m.rail) slide.m.rail.position.z = z; }
+      for (const x of drops) { v.placeUnit(x.u); if (sec < x.at) x.u.g.visible = false; else x.u.g.position.y += 160 * (1 - asmEase(cl((sec - x.at) / ASM_DROP))); }
     } };
+    // parts waiting for their turn stay out of sight
+    items.forEach(it => { it.vis = it.o.visible; });
+    const set0 = A.set;
+    A.set = sec => { items.forEach(it => { it.o.visible = it.vis && (it.stay || sec >= it.at - 1e-6); }); set0(sec); };
     v.asm.anim = A;
     if (!dur) { asmEnd(v); return; }
     A.set(0); v.render();
@@ -9664,6 +9881,12 @@ button.asn:hover { color: var(--ink); }
     };
     requestAnimationFrame(frame);
   }
+  // a unit the step shown stacks (the first 'levels' step that takes it)
+  function asmDropping(v, u) {
+    const c = asmCtx, lvs = v.units.filter(x => !x.roof && !x.stack && !x.column).map(x => x.level);
+    const k = c.all.findIndex(x => x.s.go && x.s.go.move === 'levels' && (!x.s.go.lv || u.level === (x.s.go.lv === 'top' ? Math.max(...lvs) : Math.min(...lvs))));
+    return k === c.gi;
+  }
   // The motion on its way, to its end
   function asmEnd(v) {
     const A = v.asm && v.asm.anim; if (!A) return;
@@ -9672,9 +9895,13 @@ button.asn:hover { color: var(--ink); }
   // Out of Assemble: every part back, drawers and lids as Design had them
   function asmClear(v) {
     asmEnd(v); asmPause();
-    v.scene.traverse(o => { if (o.userData.asmHid) { o.visible = true; delete o.userData.asmHid; } });
+    v.scene.traverse(o => {
+      if (o.userData.asmHid) { o.visible = true; delete o.userData.asmHid; }
+      if (o.userData.asmRest) { asmPut(v, o); delete o.userData.asmRest; }
+    });
     (v.asmWas || []).forEach(([m, open, t]) => { m.open = open; m.t = t; });
-    v.asm = v.asmHot = v.asmWas = null;
+    v.asm = v.asmHot = v.asmWas = v.asmUnitHide = null;
+    v.units.forEach(u => { if (u.lid && u.lift) u.lid.quaternion.identity(); });
     v.units.forEach(v3pose); v.units.forEach(v.placeUnit);
     v.recolor(); v3mark();
   }
@@ -9762,6 +9989,7 @@ button.asn:hover { color: var(--ink); }
       const names = s.p ? [...new Set(c.b.lines.filter(l => s.p.test(l.label)).map(l => l.label.replace(/ \(.*\)$/, '')))] : [];
       const note = parts ? 'Boxes until your Vault folder is open: then each step\u2019s parts come in here.'
         : v.units.some(u => u.loading) || v.asm.lit ? ''
+        : !v.asm.has ? `This ${c.g.id === 'case' ? 'case' : 'drawer'} has none: nothing to do here.`
         : names.length ? `Not in the 3D view: ${names.slice(0, 3).join(', ')}${names.length > 3 ? '\u2026' : ''}.` : 'A step done by hand: nothing new in the view.';
       B.innerHTML = `<div class="v3-asmnav" role="group" aria-label="Steps in 3D">
           <button type="button" class="v3-bsw" data-asm="previous" ${c.k ? '' : 'disabled'} aria-label="Previous step" title="Previous step (\u2190)" aria-keyshortcuts="ArrowLeft">${icon('prev')}</button>

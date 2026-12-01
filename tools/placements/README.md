@@ -408,10 +408,25 @@ inferred is said so (each script's docstring has the details).
   pins, one from each end. On pin B the lever's ears and the link make a 50 mm bore: the two 21.4 mm pins, thick end
   outwards. Flush with the outer faces (inferred), joint `latch_<k>.link` (A is its axis, B is carried by it).
 
-Not placed (`unplaced_reasons.json`): the key lock's springs (not in the CAD scene, and their pocket wasn't looked
-for), the L² accessories (neither the manual nor the CAD file shows where they go), and the "Connector for Modules"
+Not placed (`unplaced_reasons.json`): the L² accessories (neither the manual nor the CAD file shows where they go), and the "Connector for Modules"
 1F/2F (`03. MODIFICATIONS/Backbone`, which the planner never lists: 16 × 12 mm bars, 47 / 99 mm tall, 4 mm holes at
 the backbone screws' heights; the 2F one spans the backs of two stacked 1F modules).
+
+## Lock springs
+
+`measure_springs.py` (numpy, on the files) places the two springs of every key lock (`01. DRAWERS/07. Universal/
+Springs.stl`, one file for both) in each `drawer|*` unit and each of its layouts, one pair per key joint, tagged and
+grouped as that key is. Measured on the fronts S1F, S2F, M1F, L1F, L4F and XL Facade 1F and on the key: every front
+has the same lock pocket behind the key (a recess whose floor is 5.70 mm into the front, from its back face) and two
+bolt bosses, r 6.80, at the key's axis ± 51.50 mm along x, level with it. Each spring is a 5.16 mm thick zigzag with,
+at its outer end, a half-round notch of the bosses' radius and, at the other, a finger 36.83 mm from the notch's
+centre; its flat face (the printed one) goes towards the box (Drawer Assembly 2/8, "flat side up"). So each lies in
+the recess, notch round a boss, finger towards the key. The key's flange (17.0 mm from its axis at that height)
+meets the finger before its end: fitted, the spring is 6.3 % shorter, and the matrix holds that pressed length (a
+scale along the spring, about the notch). Each part's options carry `spring`: [axis (unit frame), notch centre
+(unit frame), fitted scale], which the page's Assemble uses to show the free spring pressed, pushed in and let go.
+Rerun it after `make_recipes.py` / a Blender export (it replaces its own springs, nothing else):
+`VAULT_RENDER=<download> python -I measure_springs.py ../../src/stl-placements.json`.
 
 ## Case dividers
 
@@ -643,6 +658,7 @@ The files are exported in print orientation (some at 45° to fit the bed) and sc
 | `measure_stack.py` | A tower's base, wheels and foot, measured on the files (README "Stacks"); `make_recipes.py STK` places them by its matrices. |
 | `measure_column.py` | The backbone column, handles, lock and knobs (`column|<w>`), measured on the files and written straight into the placements (README "Backbone column and handles"). |
 | `measure_envelope.py` | What a stack's outside size needs beyond the units' bboxes: the column pieces' bounds, a front without the key lock, a grid roof without its handle (README "A stack's outside size"). |
+| `measure_springs.py` | The key locks' two springs in every drawer unit and layout, pressed against the key, with what Assemble needs to show them pressed (README "Lock springs"). Rerun after an export. |
 | `measure_wall.py` | The wall mount plates and cleats (`wall|<w>|<h>`), measured on the files (README "Pegboards, wall mounts, baseplates and lock pins"). |
 | `measure_baseplates.py` | The XL drawers' Gridfinity baseplates (into `drawer|XL|<d>|1`) and the cases' (`casebase|<w>|<d>`). |
 | `measure_lock_pins.py` | The case locks' pins, one `piece` each, on the latches' pins A and B (every `case|*`). |

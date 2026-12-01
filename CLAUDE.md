@@ -314,12 +314,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   `measure_lock_pins.py` (the case latches' 4 pins, one `piece` each, on pins A and B). The baseplates and pins must be
   rerun after a Blender export. Inferred, not measured: which backbone section a pegboard takes, the wall plate's height,
   the pins' places along their bores (README "Pegboards, wall mounts, baseplates and lock pins"). Still not placed:
-  the key lock's springs, the L² accessories, the "Connector for Modules" (never listed by the planner).
+  the L² accessories, the "Connector for Modules" (never listed by the planner).
 - Manual supports are a Print option now (Print's right column, Plate options → "Manual supports", `printAids`, saved as
   `manualSupports`; on at first load if any unit had the old unit option): one `x<d>` prop per drawer roof (`roof()` in
   rules.js, `aids` argument), packed against its roof by `planPlates`. A roof printed diagonally (`care`) can't take one:
   the step says the prop was left out. L² and XL² take one set of accessories (1st + 2nd) per F (the user's rule,
-  2026-11-12). The springs are left out of the 3D on purpose for now.
+  2026-11-12). The lock springs are in the 3D since 2026-12-01 (`measure_springs.py`, README "Lock springs").
 - Case dividers (branch `claude/project-thread-jbhoyd`): a divider only goes in a slot moulded in the body's walls.
   `tools/placements/measure_dividers.py` measures every case body's slots (`dividers` in each `case|*`: S/M "plain" side
   slots; L/XL "dividers" side slots + 2 back slots, an egg crate; L/XL "sealed" cells with their own side slots; flat:
@@ -595,15 +595,24 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
 - Assemble in 3D (Dols, 2026-12-01, idea 2 of the rival configurators' audit, branch `claude/project-thread-ciybdy`):
   section "Assemble in 3D" after `renderAssemble` in `src/template.html`. `renderAssemble` puts a `.v3-slot` under the
   section's head (`.asm-3d`, sticky from 820 px tall) and sets `asmCtx` (`all`: every step of the whole guide in its
-  order, `k` the step shown, `asmAt[group]` in localStorage, not in the design file). `GUIDE` steps carry `go`:
-  `from` (offset in the unit frame, 'side', 'none', or a function of the part's label), `move` ('drawer', 'lid',
-  'levels'), `lv` ('bottom' / 'top'). `asmFirst` gives each mesh the first step it matches (`asmHits`: the step's `p`
-  on `userData.label`, or its `hw` on a bolt's `item` (`hwItemOf`) with its `holder` part); `asmApply` hides later
-  parts (`userData.asmHid`), lights the step's (`v.asmHot`, read by `recolor`'s `lit`) and runs `asmRun` (fly-in,
-  drawers / lids shut, levels dropped, `ASM_FLY`… ; reduced motion: none). Drawers and lids are shut on entering and
-  put back by `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`, called by `v3sync` and `open3d`).
-  `asmTools` replaces the toolbar and brush bar (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← →
-  (`keyAssemble`). A case under a unit (`u.lift`) gets no lid motion. Not drawn: springs and what the 3D lacks.
+  order, `k` the step shown, `asmAt[group]` in localStorage, not in the design file). `GUIDE` steps carry `go`
+  (described above `GUIDE`): `from` (unit-frame offset, 'side', 'front', 'rails', 'none', or a function of the
+  label), `bench` / `turn` / `join` (sub-assemblies off their place: the drawer front face down, `ASM_FACE_DOWN`; the
+  case lid beside the case; the stationary handle behind), `move` ('drawer', 'open', 'levels'), `lv`, `pick`
+  ('lowest' / 'top' backbones), `order`, `together`. One module at a time (Dols's feedback on PR #134, the order and
+  method of the Claude Doc https://claude.ai/artifact/QPW5S2jnDmPrdZonZxSbP9 approved): `asmJobs` (drawers bottom up,
+  left first, each mover; cases), the one built = `asmBuilt` less the stacks before (`asmShowStack` moves Design's
+  stack to it); a part's job `asmJobOf`; steps of the drawer / case sections only name parts of that kind of unit
+  (`asmKindOk`). `asmFirst(o, d, kind)` gives each mesh the first step it matches (`asmHits`: `p` on
+  `userData.label`, or `hw` on a bolt's `item` (`hwItemOf`) with its `holder`); `asmApply` poses everything (rest in
+  `userData.asmRest`, `asmPut`: spin, spring scale, pre-offset, bench matrix `asmBenchM`), hides later parts
+  (`userData.asmHid`) and units waiting to be stacked (`v.asmUnitHide`, read by `placeUnit`), lights the step's
+  (`v.asmHot`) and runs `asmRun`: open, parts one at a time (`ASM_GAP`, `ASM_ALL` s at most), bolts turning, springs
+  pressed (`userData.spring` = [axis, notch, fitted scale]: free 1/fit, pressed 0.72/fit, then fitted), slide in,
+  close, units dropped one by one; reduced motion: none. Drawers and lids are shut on entering and put back by
+  `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`). `asmTools` replaces the toolbar and brush bar
+  (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← → (`keyAssemble`). Not drawn: what the 3D lacks
+  (the wheel axle, bearings, collars, the backbone and handle bolts).
 - All stacks in the 3D view (Dols, 2026-12-01, "avoir côte à côte dans le viewport plusieurs stacks, avec un mode
   déplacement de stack"; section "several stacks in the view" after `v3ui` in `src/template.html`): the toolbar's
   "All stacks" (`data-v3all`, key S, `setTogether`, `v3ui.together` in localStorage `stacksTogether`, Design only, shown
@@ -650,7 +659,7 @@ Boxes from `R.exterior` before the folder is picked, then the real parts: read w
 browser** (a whole tower can top 20M triangles), cached in IndexedDB and placed with the matrices. Some source files
 are nasty (S1F facade: ~170k zero-area triangles that wreck naive decimators): weld and drop degenerate faces first.
 Placements are matched to the unit's lines by file path; parts with no placement are listed, never guessed. Every
-part the planner lists is placed now but a few (springs, L² accessories…): `tools/placements/COVERAGE.md`.
+part the planner lists is placed now but a few (L² accessories…): `tools/placements/COVERAGE.md`.
 
 ## Gotchas met in the page
 - Stacks, colours, loose parts and the selection are rebuilt on every load and on opening a design file
