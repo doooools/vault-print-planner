@@ -810,10 +810,10 @@ pre.code { margin: 0; background: var(--sheet-2); border-radius: 8px; padding: 1
 /* Design fills the window on wide screens (Dols, 2026-11-22): the page itself never scrolls, the 3D view takes all the
    height left under the stack's title, and only the rail and the inspector scroll, each in itself */
 @media (min-width: 1200px) {
-  body:has(#view-build:not([hidden]) > .design) { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0; }
-  body:has(#view-build:not([hidden]) > .design) > .wrap { flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding-bottom: 16px; grid-template-rows: minmax(0, 1fr); }
-  body:has(#view-build:not([hidden]) > .design) :is(.main, .results) { min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr); }
-  #view-build:not([hidden]) { min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr); }
+  body:has(:is(#view-build, #view-assemble):not([hidden]) > .design) { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0; }
+  body:has(:is(#view-build, #view-assemble):not([hidden]) > .design) > .wrap { flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding-bottom: 16px; grid-template-rows: minmax(0, 1fr); }
+  body:has(:is(#view-build, #view-assemble):not([hidden]) > .design) :is(.main, .results) { min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr); }
+  :is(#view-build, #view-assemble):not([hidden]):has(> .design) { min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr); }
   .design { height: 100%; min-height: 0; flex-wrap: nowrap; align-items: stretch; }
   .drail { min-height: 0; overflow-y: auto; overflow-x: hidden; align-content: start; padding: 0 4px 8px 0; }
   .dinsp { position: relative; top: auto; max-height: none; min-height: 0; contain: none; }
@@ -1160,11 +1160,10 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 .fstat span { color: var(--ink); }
 
 /* Assemble */
-/* Step 4 · Assemble: sections rail, steps, what the section needs */
-.asm { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
-.asm-rail { flex: 1 1 240px; min-width: 0; display: grid; gap: 8px; }
-.asm-rail .v3-sec { padding: 4px 2px 0; }
-.asec { display: grid; gap: 6px; min-height: 72px; padding: 10px 12px; text-align: left; background: var(--sheet); border: 2px solid var(--line); border-radius: 10px; }
+/* Step 4 · Assemble, laid out like Design (Dols, 2026-12-01): the sections (and the stacks) in Design's rail (.drail),
+   the section's title, its count and the 3D view in Design's middle card (.dcenter), the steps and what to have ready
+   in its inspector (.dinsp, folds); the page fills the window from 1200 px as Design does */
+.asec { display: grid; gap: 6px; min-height: 60px; padding: 8px 12px; text-align: left; background: var(--sheet); border: 2px solid var(--line); border-radius: 10px; }
 .asec[aria-pressed=true] { border-color: var(--ink); background: var(--raised); }
 .asec:hover { border-color: var(--muted); }
 .asec-t { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -1173,19 +1172,18 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 .asec-s { font-size: 12px; color: var(--muted); }
 .asec-bar { display: block; height: 4px; border-radius: 2px; background: var(--ground); overflow: hidden; }
 .asec-bar i { display: block; height: 100%; background: var(--accent); }
-.asm-steps { flex: 999 1 560px; min-width: 0; overflow: clip; } /* clip, not hidden: the 3D view inside stays in sight (sticky) */
-.asm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 18px 20px; }
-.asm-title { display: grid; gap: 4px; min-width: 0; }
-.asm-title h1 { margin: 0; font-family: var(--f-display); font-size: 28px; font-weight: 800; font-stretch: 125%; line-height: 1.1; }
-.asm-title > span:not(.asm-inf) { color: var(--muted); font-size: 13.5px; }
+.asm .drail > .v3-sec + .dstack, .asm .drail > .asec + .v3-sec { margin-top: 6px; }
+.asm-sub { color: var(--muted); font-size: 13.5px; }
 .asm-inf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; font-size: 13px; color: var(--muted); }
-.asm-rep { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.asm-rep { align-items: center; gap: 8px 12px; }
 .asm-rep > span { display: grid; line-height: 1.2; text-align: right; }
-.asm-rep b { font-size: 20px; font-weight: 800; font-stretch: 112%; }
+.asm-rep b { font-size: 16px; font-weight: 800; font-stretch: 112%; }
 .asm-rep small { font-size: 12px; color: var(--muted); }
 .asm-rep .linkbtn { flex-basis: 100%; text-align: right; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.astep { display: flex; align-items: flex-start; gap: 6px; padding: 8px 20px 10px 8px; border-top: 1px solid var(--line); }
+.astep { display: flex; align-items: flex-start; gap: 6px; margin: 0 -16px; padding: 6px 16px 10px 4px; border-top: 1px solid var(--line); }
+.ifold > .fbody:has(> .astep) { gap: 0; padding-bottom: 8px; }
+.ifold > .fbody > .astep:first-child { border-top: 0; }
 .astep .hwtick input { accent-color: var(--accent); }
 .asn { flex: 0 0 30px; padding-top: 10px; font-size: 18px; font-weight: 800; font-stretch: 112%; color: var(--muted); font-variant-numeric: tabular-nums; }
 .astext { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; padding-top: 11px; }
@@ -1199,22 +1197,13 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 .achip.hw { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 .achip.hw > span { color: inherit; opacity: .7; }
 .asrc { font-size: 12px; color: var(--muted); }
-.asm-need { flex: 1 1 260px; min-width: 0; display: grid; gap: 10px; padding: 16px; position: sticky; top: 12px; }
 .aneed { display: grid; }
 .aneed > div { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.aneed > div:first-child { border-top: 0; }
 .aneed .num { flex: 0 0 40px; text-align: right; font-weight: 800; }
-.asm-need .btn { min-height: 44px; }
-/* Assemble in 3D: the stack's view over the steps, its side column a strip under it (status, look, the folder); the
-   step shown is marked in the list, and its bar sits at the view's foot */
-.asm-3d { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sheet); }
-/* a tall window keeps the view in sight while the steps scroll under it */
-@media (min-height: 820px) and (min-width: 860px) { .asm-3d { position: sticky; top: 0; z-index: 3; } }
-.asm-3dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; }
-.asm-3dhead .v3-sec { margin: 0; }
-.asm-3d .v3-view { grid-template-columns: minmax(0, 1fr); }
-.asm-3d .v3-stage { height: clamp(320px, 46vh, 560px); }
-.asm-3d .v3-side { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; border-left: 0; border-top: 1px solid var(--line); max-height: none !important; overflow: visible; }
-.asm-3d #v3dSel, .asm-3d #v3dList, .asm-3d .v3-side > .v3-sec, .asm-3d #v3dColors, .asm-3d #v3dHint { display: none; }
+.asm .fbody > .btn { min-height: 44px; }
+/* The view's side column is a strip under it, as in Design (.design .v3-side); the step shown is marked in the list,
+   and its bar sits at the view's foot */
 .v3-asmbar { flex-wrap: nowrap; gap: 12px; }
 .v3-asmnav { flex: none; display: flex; gap: 6px; }
 .v3-asmbar .v3-bsw:disabled { opacity: .4; cursor: default; }
@@ -9601,29 +9590,42 @@ button.asn:hover { color: var(--ink); }
       return `<button type="button" class="asec" data-sec="${x.id}" aria-pressed="${x.id === g.id}"><span class="asec-t"><b>${esc(x.title)}</b><span class="mono">${r ? `${bt} of ${r} built` : `${n} of ${all}`}</span></span>
         <span class="asec-s">${esc(scopeOf(x))}</span><span class="asec-bar" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
     }).join('');
-    $('view-assemble').innerHTML = `<div class="asm">
-      <nav class="asm-rail" aria-label="Assembly sections"><div class="v3-sec">Sections</div>${rail}</nav>
-      <section class="panel asm-steps" aria-label="Steps">
-        <div class="asm-head"><div class="asm-title"><h1>${esc(g.title)}</h1><span>${esc([g.intro, scopeOf(g)].filter(Boolean).join(' · '))}</span>
+    const nDone = steps.filter(s => stepsDone[g.id + ':' + s.t]).length;
+    // Laid out like Design (Dols, 2026-12-01, "le plus proche de l'onglet design possible pour que l'utilisateur soit
+    // familier"): the sections (and the stacks, when there are several) in the rail, the section and its 3D view in the
+    // middle card, the steps and what to have ready in the inspector on the right, in folds
+    const stacks = b.list.length > 1 ? `<div class="v3-sec">Stack in 3D</div>${b.list.map(t => { const fp = fpOf(t);
+      return `<button type="button" class="dstack" data-asmt="${t.id}" aria-pressed="${t === t3}"><span class="dbadge" aria-hidden="true">${esc(fp.w)}</span><span class="dst"><b>${esc(t.name)}</b><small>${fpCode(fp)} · ${plural(t.levels.length, 'level')}</small></span></button>`; }).join('')}` : '';
+    const rows = steps.map((s, i) => {
+      const key = g.id + ':' + s.t, isDone = !!stepsDone[key];
+      const parts = s.p ? b.lines.filter(l => s.p.test(l.label)) : [];
+      const names = [...new Set(parts.map(l => l.label.replace(/ \(.*\)$/, '')))];
+      const hw = s.hw ? b.hardware.filter(h => s.hw.test(h.item)) : [];
+      return `<div class="astep${isDone ? ' done' : ''}${i === k3 ? ' cur' : ''}"><label class="hwtick"><input type="checkbox" data-stepkey="${esc(key)}" ${isDone ? 'checked' : ''} aria-label="Step ${i + 1} done"></label><button type="button" class="asn" data-asmshow="${i}" aria-label="Step ${i + 1}: show it in 3D" title="Show it in 3D"${i === k3 ? ' aria-current="step"' : ''}>${i + 1}</button>
+        <div class="astext"><span>${esc(s.say ? s.say(b) : s.t)}</span>
+          <div class="asuses">${names.length ? `<span class="achip"><span>Printed</span><b>${esc(names.slice(0, 6).join(', '))}${names.length > 6 ? '…' : ''}</b></span>` : ''}${hw.length ? `<span class="achip hw"><span>Hardware</span><b>${esc(hw.map(h => h.item).join(', '))}</b></span>` : ''}<span class="mono asrc">${esc(s.src)}</span></div></div></div>`;
+    }).join('');
+    const needBody = `${need.length ? `<div class="aneed">${need.map(h => `<div><span class="num">${h.total}×</span><span>${esc(h.item)}</span></div>`).join('')}</div>` : '<p class="pnote" style="margin:0">No hardware in this section, printed parts only.</p>'}
+      <button type="button" class="btn" data-go="hardware">Open the hardware list</button>
+      <p class="pnote" style="margin:0">Quantities are for the whole build.</p>`;
+    $('view-assemble').innerHTML = `<div class="design asm">
+      <aside class="drail" aria-label="Assembly sections"><div class="v3-sec">Sections</div>${rail}${stacks}</aside>
+      <section class="panel dcenter" aria-label="Section">
+        <div class="dhead"><div class="dtitle"><h1>${esc(g.title)}</h1><span class="asm-sub">${esc([g.intro, scopeOf(g)].filter(Boolean).join(' · '))}</span>
           ${g.inferred ? `<span class="asm-inf"><span class="badge inf">Inferred order</span><span>${esc(g.inferred)}</span></span>` : ''}</div>
-          ${rep ? `<div class="asm-rep"><span><b>${built >= rep ? `All ${rep} built` : `${unit} ${built + 1} of ${rep}`}</b><small>Same steps for every ${unit.toLowerCase()}</small></span>
-            <button type="button" class="btn primary big" id="asmNext" ${built >= rep ? 'disabled' : ''}>${unit} done, next one</button>${built ? '<button type="button" class="linkbtn" id="asmReset">Start the count again</button>' : ''}</div>` : ''}</div>
-        <div class="asm-3d">${b.list.length > 1 ? `<div class="asm-3dhead"><span class="v3-sec" id="asm3dLbl">Stack in 3D</span><div class="v3-seg" role="group" aria-labelledby="asm3dLbl">${b.list.map(t => `<button type="button" data-asmt="${t.id}" aria-pressed="${t === t3}">${esc(t.name)}</button>`).join('')}</div></div>` : ''}<div class="v3-slot"></div></div>
-        ${steps.map((s, i) => {
-          const key = g.id + ':' + s.t, isDone = !!stepsDone[key];
-          const parts = s.p ? b.lines.filter(l => s.p.test(l.label)) : [];
-          const names = [...new Set(parts.map(l => l.label.replace(/ \(.*\)$/, '')))];
-          const hw = s.hw ? b.hardware.filter(h => s.hw.test(h.item)) : [];
-          return `<div class="astep${isDone ? ' done' : ''}${i === k3 ? ' cur' : ''}"><label class="hwtick"><input type="checkbox" data-stepkey="${esc(key)}" ${isDone ? 'checked' : ''} aria-label="Step ${i + 1} done"></label><button type="button" class="asn" data-asmshow="${i}" aria-label="Step ${i + 1}: show it in 3D" title="Show it in 3D"${i === k3 ? ' aria-current="step"' : ''}>${i + 1}</button>
-            <div class="astext"><span>${esc(s.say ? s.say(b) : s.t)}</span>
-              <div class="asuses">${names.length ? `<span class="achip"><span>Printed</span><b>${esc(names.slice(0, 6).join(', '))}${names.length > 6 ? '…' : ''}</b></span>` : ''}${hw.length ? `<span class="achip hw"><span>Hardware</span><b>${esc(hw.map(h => h.item).join(', '))}</b></span>` : ''}<span class="mono asrc">${esc(s.src)}</span></div></div></div>`;
-        }).join('')}
+          ${rep ? `<div class="dacts asm-rep"><span><b>${built >= rep ? `All ${rep} built` : `${unit} ${built + 1} of ${rep}`}</b><small>Same steps for every ${unit.toLowerCase()}</small></span>
+            <button type="button" class="btn primary" id="asmNext" ${built >= rep ? 'disabled' : ''}>${icon('check')} ${unit} done, next one</button>${built ? '<button type="button" class="linkbtn" id="asmReset">Start the count again</button>' : ''}</div>` : ''}</div>
+        <div class="v3-slot"></div>
       </section>
-      <aside class="panel asm-need" aria-label="What this section needs"><div class="v3-sec">Have ready for this section</div>
-        ${need.length ? `<div class="aneed">${need.map(h => `<div><span class="num">${h.total}×</span><span>${esc(h.item)}</span></div>`).join('')}</div>` : '<p class="pnote" style="margin:0">No hardware in this section, printed parts only.</p>'}
-        <button type="button" class="btn" data-go="hardware">Open the hardware list</button>
-        <p class="pnote" style="margin:0">Quantities are for the whole build.</p></aside></div>`;
+      <aside class="panel dinsp" id="asmInsp" aria-label="Steps">
+        <div class="ihead"><span class="v3-sec">${esc(g.title)} · in 3D</span><h2 id="asmStepH">Step ${k3 + 1} of ${steps.length}</h2><span class="mono">${nDone} of ${plural(steps.length, 'step')} done</span></div>
+        <div class="ibody folds">
+          ${fold('a-steps', 'Steps', `${nDone} of ${steps.length} done`, true, rows)}
+          ${fold('a-need', 'Have ready for this section', need.length ? plural(need.length, 'kind') + ' of hardware' : 'printed parts only', true, needBody)}
+        </div>
+      </aside></div>`;
     const V = $('view-assemble');
+    bindFolds(V); // a fold left open or shut stays so over a redraw, for the page's life
     V.querySelectorAll('[data-sec]').forEach(btn => btn.onclick = () => { asmSec = btn.dataset.sec; store.set('asmSec', asmSec); asmShowStack(b, asmSec); renderAssemble(); });
     V.querySelectorAll('[data-go]').forEach(btn => btn.onclick = () => { view = btn.dataset.go; renderAll(); });
     V.querySelectorAll('[data-stepkey]').forEach(cb => cb.onchange = () => {
@@ -9669,6 +9671,10 @@ button.asn:hover { color: var(--ink); }
           hw ? [{ icon: 'chev', label: 'Open the hardware list', fn: () => { view = 'hardware'; renderAll(); window.scrollTo(0, 0); } }] : []) };
       }],
       ['assemble/3d-steps', '.v3-asmbar', () => v3 && v3.asm ? asmMenu(v3, -1) : null],
+      ['assemble/stack', '[data-asmt]', btn => { const t = towers.find(x => x.id === +btn.dataset.asmt); if (!t) return null;
+        return { head: 'Stack in 3D', sub: t.name, items: [
+          { icon: 'chev', label: 'Show it in 3D', dis: t === curTower(), fn: () => btn.click() },
+          { icon: 'pen', label: 'Change it in Design', fn: () => { asmPause(); dsel = { t: t.id, l: null, u: 0 }; saveSel(); view = 'build'; renderAll(); window.scrollTo(0, 0); } }] }; }],
       ['assemble/section', '[data-sec]', b => {
         const x = sections.find(y => y.id === b.dataset.sec); if (!x) return null;
         const ss = stepsOf(x);
@@ -10041,8 +10047,10 @@ button.asn:hover { color: var(--ink); }
     if (!playing) asmPause();
     if (k !== c.k) { asmAt[c.g.id] = k; store.set('asmAt', asmAt); }
     c.k = k; c.gi = c.all.findIndex(x => x.g === c.g && x.i === k);
+    const h = $('asmStepH'); if (h) h.textContent = `Step ${k + 1} of ${c.steps.length}`;
     document.querySelectorAll('#view-assemble .astep').forEach((r, i) => {
       r.classList.toggle('cur', i === k);
+      if (i === k && innerWidth >= 1200) r.scrollIntoView({ block: 'nearest' }); // the inspector scrolls in itself there
       const b = r.querySelector('[data-asmshow]'); if (b) { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }
     });
     const v = v3; if (v && v.asm) { asmApply(v); v3tools(); }

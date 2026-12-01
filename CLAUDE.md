@@ -593,8 +593,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   (`[data-inside]`). Measurements: tools/placements/README.md "Inside a module".
 
 - Assemble in 3D (Dols, 2026-12-01, idea 2 of the rival configurators' audit, branch `claude/project-thread-ciybdy`):
-  section "Assemble in 3D" after `renderAssemble` in `src/template.html`. `renderAssemble` puts a `.v3-slot` under the
-  section's head (`.asm-3d`, sticky from 820 px tall) and sets `asmCtx` (`all`: every step of the whole guide in its
+  section "Assemble in 3D" after `renderAssemble` in `src/template.html`. Assemble is laid out like Design (Dols,
+  2026-12-01, "le plus proche de l'onglet design possible"): `.design.asm` with Design's rail (`.asec` sections, then
+  "Stack in 3D" `.dstack[data-asmt]` cards when several stacks), centre card (`.dcenter`: `.dhead` with the section's
+  title and the counter `.asm-rep` in `.dacts`, then the `.v3-slot`) and inspector (`#asmInsp.dinsp`: `.ihead` "Step N
+  of M" `#asmStepH`, folds `a-steps` and `a-need`, `bindFolds`); the 1200 px full-window rules take `#view-assemble`
+  too. `renderAssemble` sets `asmCtx` (`all`: every step of the whole guide in its
   order, `k` the step shown, `asmAt[group]` in localStorage, not in the design file). `GUIDE` steps carry `go`
   (described above `GUIDE`): `from` (unit-frame offset, 'side', 'front', 'rails', 'none', or a function of the
   label), `bench` / `turn` / `join` (sub-assemblies off their place: the drawer front face down, `ASM_FACE_DOWN`; the

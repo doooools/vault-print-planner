@@ -253,16 +253,25 @@ A step of its own, fed by the same data as `hwTable` for the whole build.
   not Print's: UX audit E5).
 
 ### 4 · Assemble
-`GUIDE` and `stepsDone` as today, shown one section at a time.
-- Left: the sections the build needs, each with its progress and the stack it concerns.
-- Centre: the steps of the selected section, with a checkbox, the printed parts, the hardware and the manual page.
-- Sections repeated per unit (drawers, cases) get a counter: "Drawer 1 of 8", and a button "Drawer done, next one" that clears the ticks and counts one more.
-- Right: the hardware this section needs, with a link to Hardware.
+`GUIDE` and `stepsDone` as today, shown one section at a time. Laid out like Design (Dols, 2026-12-01: "pour le
+layout de la vue assemble j'aimerais que ce soit le plus proche de l'onglet design possible pour que l'utilisateur soit
+familier"): the same three columns, classes and sizes (`.design`, `.drail`, `.dcenter`, `.dinsp`, folds), and from
+1200 px the page fills the window as Design does, only the rail and the inspector scrolling.
+- Left, Design's rail: the sections the build needs ("Sections"), each with its progress and the stack it concerns;
+  under them, when the build has several stacks, "Stack in 3D" with the stacks as Design's stack cards (letter badge,
+  name, footprint and levels; blue = the one shown). Right-click a stack: Show it in 3D, Change it in Design.
+- Centre, Design's stack card: the section's title (where Design has the stack's name), its intro and the stacks it
+  concerns, the "Inferred order" note; on the right, where Design has its buttons, the counter of sections repeated
+  per unit (drawers, cases): "Drawer 1 of 8", and the orange "Drawer done, next one" that clears the ticks and counts
+  one more. Under it the 3D view, as large as Design's, with the steps' strip at its foot.
+- Right, Design's inspector (`#asmInsp`): its head names the section and the step shown ("Step 3 of 12", the steps
+  done), then two folds: "Steps" (the steps of the section, with a checkbox, the printed parts, the hardware and the
+  manual page; the step shown has the accent bar) and "Have ready for this section" (the hardware it needs, a link to
+  Hardware). The step shown is scrolled into the inspector.
 - Step texts can use the build: "Cut the M16 rod to 338 mm, the length for an M base" instead of listing the four lengths.
 - Cases keep the "Inferred order" badge and its note.
-- **The stack built in 3D** (Dols, 2026-12-01, idea 2 of the rival configurators' audit): the section's head is
-  followed by the same 3D view as Design (`#v3view` moved into the step's `.v3-slot`, kept in sight while the steps
-  scroll from 820 px tall), showing the stack being built: the parts of the steps done so far (of the whole guide,
+- **The stack built in 3D** (Dols, 2026-12-01, idea 2 of the rival configurators' audit): the section's card holds
+  the same 3D view as Design (`#v3view` moved into the step's `.v3-slot`), showing the stack being built: the parts of the steps done so far (of the whole guide,
   in its order: drawers, cases, base, stacking, backbones), the parts of the step shown lit in the highlight colour
   and coming in (from below, from the sides, from the front, bolts along their own axis), drawers sliding in, lids
   closing, levels stacked from the bottom up. A strip under the view: Previous, Play / Pause (each step plays, holds
@@ -273,8 +282,8 @@ A step of its own, fed by the same data as `hwTable` for the whole build.
   at; right-click: Show step N, where this part comes in, Previous / Next, Play, Show this step again, Fit the stack
   in the view, Rotate. ← → previous and next step. Drawers and lids are shut while Assemble shows them, and back as
   Design had them after. The camera never moves by itself (Rotate and Fit, asked for, as in Design). The step shown
-  per section is kept in this browser (`asmAt`), not in the design file. A stack picker above the view when the
-  build has several.
+  per section is kept in this browser (`asmAt`), not in the design file. The stack shown is picked in the rail when
+  the build has several.
 - **One at a time, as USSA's PDFs do it** (Dols, 2026-12-01, on the first version: "Ne fais pas tous à la fois mais
   seulement un seul à la fois", the geared rails through the box's slots, re-read the PDFs; the order and method of
   the Claude Doc "Assemble en 3D : ordre et méthode proposés" approved with "tu peux lancer", and "pour les ressorts,
@@ -348,7 +357,7 @@ stays. Where this section and the rules below disagree, this section wins.
   rows; 45° hatching = progress (Print's and Assemble's bars).
 - **The taped card**: one per screen, the key thing on it, on `--raised` (ink in light, paper in dark), turned 1° with
   a strip of tape (`::before`): the inspector's head (`.ihead`, blue for the stack), Print's selected plate (`.psel`),
-  Assemble's "Have ready" (`.asm-need`), Hardware's list options. The screen's key figure sits on it big (`kfig`: a
+  Assemble's inspector head, Hardware's list options. The screen's key figure sits on it big (`kfig`: a
   level's parts, the selected levels' parts, the hardware lines; Assemble's first item; Print's title says "22%
   printed"). In the rail, the stack shown is a taped card too.
 - **Design fills the window** from 1200 px (Dols, 2026-11-22): the page doesn't scroll; the 3D view takes all the
@@ -521,7 +530,7 @@ menu first (the 3D view, a plate card) is left alone. What each menu holds:
   List every stack, Show it in Design. The bolt finish: the two finishes.
 - **Assemble**: a step: Done / Not done yet, Done, with the N before it, Not done, nor those after it, Open the hardware
   list (a step with bolts), Show it in 3D. The 3D view and its strip: Show step N, where this part comes in, Previous
-  step, Next step, Play, Show this step again, Fit the stack in the view, Rotate. A section in the rail: Show it, Tick all its steps, Untick all its steps (held).
+  step, Next step, Play, Show this step again, Fit the stack in the view, Rotate. A section in the rail: Show it, Tick all its steps, Untick all its steps (held). A stack in the rail: Show it in 3D, Change it in Design.
 - **Windows** (What's new, About, a template…): Close (Esc); a template card: Add this stack. **A link**: Open it (in a
   new tab when it opens one), Copy the link; a link within the page ("Jump to"): Go there.
 - **The step's own menu**, anywhere else: Undo: <what> and Redo: <what> (greyed when there is none), what the step
