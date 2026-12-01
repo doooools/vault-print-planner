@@ -1140,7 +1140,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 .asec-s { font-size: 12px; color: var(--muted); }
 .asec-bar { display: block; height: 4px; border-radius: 2px; background: var(--ground); overflow: hidden; }
 .asec-bar i { display: block; height: 100%; background: var(--accent); }
-.asm-steps { flex: 999 1 560px; min-width: 0; overflow: hidden; }
+.asm-steps { flex: 999 1 560px; min-width: 0; overflow: clip; } /* clip, not hidden: the 3D view inside stays in sight (sticky) */
 .asm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 18px 20px; }
 .asm-title { display: grid; gap: 4px; min-width: 0; }
 .asm-title h1 { margin: 0; font-family: var(--f-display); font-size: 28px; font-weight: 800; font-stretch: 125%; line-height: 1.1; }
@@ -1171,6 +1171,34 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 .aneed > div { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
 .aneed .num { flex: 0 0 40px; text-align: right; font-weight: 800; }
 .asm-need .btn { min-height: 44px; }
+/* Assemble in 3D: the stack's view over the steps, its side column a strip under it (status, look, the folder); the
+   step shown is marked in the list, and its bar sits at the view's foot */
+.asm-3d { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sheet); }
+/* a tall window keeps the view in sight while the steps scroll under it */
+@media (min-height: 820px) and (min-width: 860px) { .asm-3d { position: sticky; top: 0; z-index: 3; } }
+.asm-3dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; }
+.asm-3dhead .v3-sec { margin: 0; }
+.asm-3d .v3-view { grid-template-columns: minmax(0, 1fr); }
+.asm-3d .v3-stage { height: clamp(320px, 46vh, 560px); }
+.asm-3d .v3-side { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; border-left: 0; border-top: 1px solid var(--line); max-height: none !important; overflow: visible; }
+.asm-3d #v3dSel, .asm-3d #v3dList, .asm-3d .v3-side > .v3-sec, .asm-3d #v3dColors, .asm-3d #v3dHint { display: none; }
+.v3-asmbar { flex-wrap: nowrap; gap: 12px; }
+.v3-asmnav { flex: none; display: flex; gap: 6px; }
+.v3-asmbar .v3-bsw:disabled { opacity: .4; cursor: default; }
+.v3-asmplay { padding: 0 12px 0 9px; }
+.v3-asmplay[aria-pressed=true] { border: 2px solid var(--ink); }
+.v3-asmplay b { font-size: 13px; }
+.v3-asmtxt { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; line-height: 1.3; }
+.v3-asmtxt b { font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.v3-asmtxt span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; }
+.v3-asmtxt small { color: var(--muted); font-size: 12px; }
+@container (max-width: 560px) { .v3-asmbar { flex-wrap: wrap; } .v3-asmtxt { flex-basis: 100%; order: -1; } }
+.astep { cursor: pointer; }
+.astep:hover { background: color-mix(in srgb, var(--raised) 60%, transparent); }
+.astep.cur { background: var(--raised); box-shadow: inset 3px 0 0 var(--accent); }
+button.asn { border: 0; background: none; padding: 10px 0 0; font-family: inherit; text-align: left; cursor: pointer; }
+button.asn:hover { color: var(--ink); }
+.astep.cur .asn { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -2604,6 +2632,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     ['[data-hw-bought], .hwrow', 'hardware/tick-bought'], ['#hwCopy', 'hardware/copy-list'], ['#hwCsv', 'hardware/export-csv'],
     // Assemble
     ['[data-stepkey]', 'assemble/step-ticked'], ['#asmNext', 'assemble/unit-done'],
+    ['[data-asm]', useVal('assemble/3d', 'data-asm')], ['[data-asmt]', 'assemble/3d-stack'], ['[data-asmshow], .astep', 'assemble/show-step-in-3d'],
     // steps' "go to" links (Design's "Go to Print"…)
     ['[data-go], [data-empty-go]', el => 'link/go-to-' + useWord(el.dataset.go || 'design', true)],
   ];
@@ -3565,7 +3594,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', plus: '<path d="M12 5v14M5 12h14"/>',
     more: '<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>',
     fit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', drawer: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 12h6"/>',
-    chev: '<path d="M9 6l6 6-6 6"/>', paste: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>', save: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>', prev: '<path d="M15 6l-6 6 6 6"/>', play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>', again: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/>', paste: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>', save: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
     open: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', check: '<path d="M5 12l5 5 9-10"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', pen: '<path d="M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/>',
@@ -6224,11 +6253,12 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   function placeColumn(unit) {
     if (!unit.placed) return null;
     const has = new Map(unit.lines.map(l => [R.norm(l.file.path), l]));
-    const parts = unit.placed.filter(([p]) => has.has(R.norm(p))).map(([path, , group, m, o]) => { const l = has.get(R.norm(path)); return { path, group, m, role: l.role, cfg: (o && o.cfg) || l.cfg }; });
+    const parts = unit.placed.filter(([p]) => has.has(R.norm(p))).map(([path, , group, m, o]) => { const l = has.get(R.norm(path)); return { path, group, m, role: l.role, cfg: (o && o.cfg) || l.cfg, label: l.label }; });
     const placed = new Set(parts.map(p => R.norm(p.path)));
     const unplaced = unit.lines.filter(l => !placed.has(R.norm(l.file.path))).map(l => l.label + (l.qty > 1 ? ' ×' + l.qty : ''));
     const pull = parts.find(p => /pull-out handle\.stl$/i.test(p.path));
-    const bolts = [...pull ? (unit.rods || []).map(r => ({ ...r, path: pull.path, cfg: null })) : [], ...(unit.bolts || []).filter(b => placed.has(R.norm(b.path)))];
+    const bolts = [...pull ? (unit.rods || []).map(r => ({ ...r, path: pull.path, cfg: null })) : [], ...(unit.bolts || []).filter(b => placed.has(R.norm(b.path)))]
+      .map(b => ({ ...b, holder: has.get(R.norm(b.path)).label }));
     return { parts, unplaced, bolts, lay: null };
   }
   // A case's dividers as placed parts: [path, role, group, m], one per filled slot. A divider standing in its own frame
@@ -6333,13 +6363,13 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       if (/Rails\.stl$/i.test(p)) return !!d.gearedRails;
       return /Hidden Key/i.test(p) === (d.lock === 'hidden');
     };
-    const parts = pl.parts.filter(([p, , , , o]) => has.has(R.norm(p)) && !NOT_DRAWN.test(p) && mine(p, o)).map(([path, , group, m, o]) => { const l = has.get(R.norm(path)); return { path, group, m, piece: o && o.piece, joint: o && o.joint, guide: o && o.guide, mv: mvOf(o), role: l.role, cfg: l.cfg }; });
+    const parts = pl.parts.filter(([p, , , , o]) => has.has(R.norm(p)) && !NOT_DRAWN.test(p) && mine(p, o)).map(([path, , group, m, o]) => { const l = has.get(R.norm(path)); return { path, group, m, piece: o && o.piece, joint: o && o.joint, guide: o && o.guide, mv: mvOf(o), role: l.role, cfg: l.cfg, label: l.label }; });
     const placed = new Set(pl.parts.map(([p]) => R.norm(p)));
     const unplaced = unit.lines.filter(l => !placed.has(R.norm(l.file.path))).map(l => l.label + (l.qty > 1 ? ' ×' + l.qty : ''));
     // Its bolts (tools/placements/hardware.py): each is held by a part (`part`, an index in `parts`) and is drawn with
     // it, so a variant that isn't in the list (another lock, no top handle) takes its bolts away too
     const bolts = (pl.hardware || []).filter(([, , , o]) => { const p = pl.parts[o.part]; return p && has.has(R.norm(p[0])) && !NOT_DRAWN.test(p[0]) && mine(p[0], p[4]); })
-      .map(([spec, group, m, o]) => { const q = pl.parts[o.part]; return { spec, group, m, path: q[0], joint: q[4] && q[4].joint, mv: mvOf(q[4]), cfg: has.get(R.norm(q[0])).cfg }; });
+      .map(([spec, group, m, o]) => { const q = pl.parts[o.part]; return { spec, group, m, path: q[0], joint: q[4] && q[4].joint, mv: mvOf(q[4]), cfg: has.get(R.norm(q[0])).cfg, holder: has.get(R.norm(q[0])).label }; });
     return { parts, unplaced, bolts, lay };
   }
 
@@ -6694,6 +6724,8 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const hwColor = () => hwFin()[1];
   const setHwFinish = id => { if (id === 'black') colorPrefs.hardware = HW_BLACK; else delete colorPrefs.hardware; saveColors(); };
   const hwLabel = spec => spec.replace(/^(M\d+)x([\d.]+) (\w+)$/, '$1 × $2 mm $3 head').replace(/ (rod|nut) head$/, ' $1');
+  // A bolt as Hardware's list names it ("M4 × 14 mm button-head bolt", "M16 rod, cut to stack height"), for Assemble's steps
+  const hwItemOf = spec => /^M16x[\d.]+ rod$/.test(spec) ? 'M16 rod, cut to stack height' : spec.replace(/^(M\d+)x([\d.]+) (\w+)$/, '$1 × $2 mm $3-head bolt');
   function hwSpec(spec) {
     const m = /^(M(\d+))(?:x([\d.]+))? (\w+)$/.exec(spec); if (!m) return null;
     const sz = m[4] === 'rod' ? { d: +m[2] } : PLACE.sizes && PLACE.sizes[m[4]] && PLACE.sizes[m[4]][m[1]];
@@ -7212,14 +7244,17 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       add(new T.BoxGeometry(28, 3, 34), 'hardware', 0, -10.5, -6, 'Caster (bought)');
       for (const sx of [-1, 1]) add(new T.BoxGeometry(2.5, 38, 22), 'hardware', sx * 12.25, -29, -12, 'Caster (bought)');
       add(new T.CylinderGeometry(25, 25, 20, 40).rotateZ(Math.PI / 2), 'caster', 0, -CASTER_H + 25, -15, 'Caster wheel (bought)');
+      c.children.forEach(m => { m.userData.item = 'Caster with M8 bolt'; }); // Assemble's step names it so
       const bg = v.hwGeom('M8x25 rod');
-      if (bg) { const b = painted(bg, 'hardware', null); b.rotation.x = Math.PI; Object.assign(b.userData, { name: 'Caster stem, M8 × 25 mm', hw: true }); c.add(b); }
+      if (bg) { const b = painted(bg, 'hardware', null); b.rotation.x = Math.PI; Object.assign(b.userData, { name: 'Caster stem, M8 × 25 mm', hw: true, item: 'Caster with M8 bolt' }); c.add(b); }
       return c;
     };
     const sig = { signal: v.ac.signal };
     const render = () => { scene.traverse(inked); renderer.getSize(res.value); px.value = renderer.getPixelRatio(); renderer.render(scene, camera); };
     v.render = render;
-    v.recolor = () => { scene.traverse(o => { if (!o.isMesh || !o.userData.role) return; if (o.userData.labelText) o.material.color.copy(v.hot && v.hot(o) ? hiCol : white); else o.material = mat(o.userData.role, o.userData.cfg, !!(v.hot && v.hot(o))); }); render(); };
+    // lit: what a click would paint (v.hot), or in Assemble the parts of the step shown (v.asmHot, asmApply)
+    const lit = o => !!((v.hot && v.hot(o)) || (v.asmHot && v.asmHot(o)));
+    v.recolor = () => { scene.traverse(o => { if (!o.isMesh || !o.userData.role) return; if (o.userData.labelText) o.material.color.copy(lit(o) ? hiCol : white); else o.material = mat(o.userData.role, o.userData.cfg, lit(o)); }); render(); };
     const white = new T.Color(1, 1, 1);
     // The fronts' labels: each Label part read from the folder (loadParts) gets its text, drawn again only when the
     // text, its colour or the letter height changed
@@ -7390,6 +7425,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       render();
     };
     v.units.forEach(placeUnit);
+    v.placeUnit = placeUnit; // Assemble's levels coming down (asmRun)
     const el = renderer.domElement, ray = new T.Raycaster(), ndc = new T.Vector2();
     const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
     // The part under the pointer, and the unit it belongs to (none for the base shapes)
@@ -7494,6 +7530,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     // A right-click (let go where it was pressed): on a level, it selects it as a click would, then opens its menu;
     // on the background, the roof, the base or the column, the whole stack's
     const rightAt = ev => {
+      if (v.asm) { asmMenuAt(v, ev, hitAt(ev)); return; } // in Assemble: the steps' menu
       const t = curTower(); if (t !== v.t) return;
       const h = hitAt(ev), i = levelOfHit(h);
       use(i < 0 ? '3d/right-click-stack' : '3d/right-click-level');
@@ -7532,6 +7569,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       if (ev.button === 2) { rightAt(ev); return; }
       if (ev.button !== 0 || performance.now() - d.t > 500) return;
       const h = hitAt(ev);
+      if (v.asm) { asmClickAt(v, h); return; } // in Assemble a part shows the step it comes in at
       if (v.tool === 'drawers') { toggleAt(h); return; }
       // With Select, Ctrl/Cmd + click adds the level to the selection or takes it out, Shift + click selects the levels
       // from the last one clicked to it (Dols, 2026-11-14: they no longer open drawers, a double-click or O does)
@@ -7552,6 +7590,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     // A double click opens or closes (its two clicks select, as one would; with Ctrl, Cmd or Shift they pick levels,
     // so it doesn't; with the old Open tool each click already toggles)
     el.addEventListener('dblclick', ev => {
+      if (v.asm) return; // Assemble poses the drawers itself
       if (v.tool === 'drawers' || ev.ctrlKey || ev.shiftKey || ev.metaKey) return;
       ev.preventDefault(); toggleAt(hitAt(ev));
     }, sig);
@@ -7561,6 +7600,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       requestAnimationFrame(() => {
         hoverQueued = false; if (v3 !== v) return;
         const h = hitAt(ev);
+        if (v.asm) { el.style.cursor = h && asmStepOf(h.mesh) >= 0 ? 'pointer' : ''; hoverOff(); return; }
         el.style.cursor = !h ? '' : v.tool === 'drawers' ? (canOpen(moverAt(h)) ? 'pointer' : '') : h.mesh.userData.role ? 'pointer' : '';
         if (v.tool === 'turn' && !menuNow) hoverOn(h); else hoverOff();
         if (v.tool !== 'paint' || !h) { hotKey = ''; setHot(null); return; }
@@ -7571,6 +7611,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     el.addEventListener('pointerleave', () => { hotKey = ''; setHot(null); hoverOff(); }, sig);
     resize();
     if (v.units.flatMap(x => x.movers || [x]).some(u => u.t !== (u.open ? 1 : 0))) glide(); // one caught on its way
+    asmSync(); // shown in Assemble: its step
     v3tools(); v3side();
     v.spin(); // still turning if Rotate was on for the model before
     if (vaultFolder) loadParts(v); else v3status(v.units.some(u => u.place) ? 'Boxes for now. Choose your Vault folder to see the real parts.' : 'Boxes from the published sizes.');
@@ -7606,6 +7647,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   // The toolbar over the view, and the brush bar while painting
   function v3tools() {
     const v = v3; if (!v) return;
+    if (v.asm) { asmTools(v); return; } // in Assemble: the steps' bar
     const P = colorPrefs.palette;
     if (!paletteOf(v.brush)) v.brush = P[0].id;
     v3ui.brush = v.brush;
@@ -7845,6 +7887,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
         if (!u.loaded) { u.boxes.visible = false; if (u.front) u.drawer.remove(u.front); (u.movers || []).forEach(m => m.drawer.remove(m.front)); }
         const mesh = v.painted(geomFor(p.piece), p.role, p.cfg), m = p.m;
         mesh.userData.file = path; // named after it in an export (export3d)
+        mesh.userData.label = p.label; // its line's name, which Assemble's steps match (asmApply)
         mesh.matrixAutoUpdate = false;
         mesh.matrix.set(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], 0, 0, 0, 1);
         const own = p.mv != null && u.movers && u.movers.find(x => x.id === p.mv) || (u.sorted && p.group === 'drawer' && sideOf(u, p.joint, mesh)) || u;
@@ -7860,7 +7903,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
         if (b.path !== path) continue;
         const g = v.hwGeom(b.spec); if (!g) continue;
         const mesh = v.painted(g, 'hardware', b.cfg), m = b.m;
-        Object.assign(mesh.userData, { name: hwLabel(b.spec), hw: true });
+        Object.assign(mesh.userData, { name: hwLabel(b.spec), hw: true, item: hwItemOf(b.spec), holder: b.holder, spec: true });
         mesh.matrixAutoUpdate = false;
         mesh.matrix.set(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], 0, 0, 0, 1);
         const own = b.mv != null && u.movers && u.movers.find(x => x.id === b.mv) || (u.sorted && b.group === 'drawer' && sideOf(u, b.joint, mesh)) || u;
@@ -7870,6 +7913,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       }
       todo.forEach(v3pose);
       v.relabel(false);
+      if (v.asm) asmApply(v, true); // in Assemble, the new parts hidden or lit as the step shown wants
     };
     await Promise.all(paths.map(p => partMesh(p).then(m => {
       if (!live()) return;
@@ -7881,6 +7925,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     if (!live()) return;
     todo.forEach(u => { u.loading = false; });
     v3list(); v3mark(); // the outline takes the parts' bounds now
+    if (v.asm) v3tools(); // Assemble's bar says what the step shows now
     let msg = `${plural(todo.reduce((a, u) => a + u.loaded, 0), 'part')} shown, ${Math.round(tris / 1000)}k triangles (from ${(src / 1e6).toFixed(1)}M in the files).`;
     simp.shown = { tris, src }; simpDraw();
     use('3d/real-parts');
@@ -8187,7 +8232,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const v = v3;
     if (v && v.key === mode.key && mode.cfgs.length === v.cfgs.length && mode.cfgs.every((x, i) => x === v.cfgs[i])) {
       if (vaultFolder && v.folder !== vaultFolder) loadParts(v); // the folder was chosen since
-      v.recolor(); v.relabel(); v3tools(); v3side(); maybeRelink();
+      v.relabel(false); asmSync(); v.recolor(); v3tools(); v3side(); maybeRelink();
       return;
     }
     // already on its way: the same stack, made of the same objects (an undo brings back equal levels as new objects,
@@ -8674,64 +8719,64 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const GUIDE = [
     { id: 'drawer', title: 'Drawers', when: b => b.lines.some(l => /Key lock|Hidden key|Drawer box/.test(l.label)),
       intro: 'Repeat for every drawer. From the 8-page Drawer Assembly PDF.', steps: [
-      { t: 'Push the key lock up into the drawer front. Match the orientation in the manual\u2019s picture.', p: /^(Key lock|Hidden key)|Drawer front/, src: 'Drawer Assembly 1/8' },
-      { t: 'Tap the key cap onto the key with a hammer or mallet.', p: /^Key cap/, src: 'Drawer Assembly 1/8' },
-      { t: 'Push the two springs into the front, flat side up.', p: /^Springs/, src: 'Drawer Assembly 2/8' },
-      { t: 'Snap off the manual supports printed inside the drawer box.', p: /^Drawer box/, src: 'Drawer Assembly 3/8' },
-      { t: 'Optional: slide the top and bottom geared rails into the box, all the way to the stop.', p: /^Geared rail/, src: 'Drawer Assembly 4/8' },
-      { t: 'Slide the runner slides into the box.', p: /^Runner slide/, src: 'Drawer Assembly 4/8' },
-      { t: 'Bolt the front to the box. Set the lock to \u201copen\u201d first so its gear meets the rails.', p: /Drawer front|^Drawer box/, hw: /M4 \u00d7 14/, src: 'Drawer Assembly 6/8' },
-      { t: 'Slide the label in and push the facade cap into the front.', p: /^Label|^Facade cap/, src: 'Drawer Assembly 6/8' },
-      { t: 'Clip the runner guides onto both sides.', p: /^Runner guide/, src: 'Drawer Assembly 7/8' },
-      { t: 'Slide the whole drawer into the module.', p: /^Module shell/, src: 'Drawer Assembly 7/8' },
-      { t: 'Only once the box is fully in, push the two runner stoppers into the module sides.', p: /^Runner stopper/, src: 'Drawer Assembly 8/8' },
-      { t: 'Flip the module over and push the latch into its slot.', p: /^Latch/, src: 'Drawer Assembly 8/8' },
+      { go: { from: [0, -50, 0] }, t: 'Push the key lock up into the drawer front. Match the orientation in the manual\u2019s picture.', p: /^(Key lock|Hidden key)|Drawer front/, src: 'Drawer Assembly 1/8' },
+      { go: { from: [0, 0, 50] }, t: 'Tap the key cap onto the key with a hammer or mallet.', p: /^Key cap/, src: 'Drawer Assembly 1/8' },
+      { go: { from: [0, 0, 50] }, t: 'Push the two springs into the front, flat side up.', p: /^Springs/, src: 'Drawer Assembly 2/8' },
+      { go: { from: [0, 70, 0] }, t: 'Snap off the manual supports printed inside the drawer box.', p: /^Drawer box|^Box back panel/, src: 'Drawer Assembly 3/8' },
+      { go: { from: [0, 0, -80] }, t: 'Optional: slide the top and bottom geared rails into the box, all the way to the stop.', p: /^Geared rail/, src: 'Drawer Assembly 4/8' },
+      { go: { from: [0, 0, -80] }, t: 'Slide the runner slides into the box.', p: /^Runner slide/, src: 'Drawer Assembly 4/8' },
+      { go: { from: [0, 0, -60] }, t: 'Bolt the front to the box. Set the lock to \u201copen\u201d first so its gear meets the rails.', p: /Drawer front|^Drawer box/, hw: /M4 \u00d7 14/, src: 'Drawer Assembly 6/8' },
+      { go: { from: [0, 0, 50] }, t: 'Slide the label in and push the facade cap into the front.', p: /^Label|^Facade cap/, src: 'Drawer Assembly 6/8' },
+      { go: { from: 'side' }, t: 'Clip the runner guides onto both sides.', p: /^Runner guide/, src: 'Drawer Assembly 7/8' },
+      { go: { from: 'none', move: 'drawer' }, t: 'Slide the whole drawer into the module.', p: /^Module shell/, src: 'Drawer Assembly 7/8' },
+      { go: { from: 'side' }, t: 'Only once the box is fully in, push the two runner stoppers into the module sides.', p: /^Runner stopper/, src: 'Drawer Assembly 8/8' },
+      { go: { from: [0, -50, 0] }, t: 'Flip the module over and push the latch into its slot.', p: /^Latch/, src: 'Drawer Assembly 8/8' },
     ] },
     { id: 'interior', title: 'Drawer interiors', when: b => b.lines.some(l => /Gridfinity baseplate|Grid divider/.test(l.label)), steps: [
-      { t: 'Drop the Gridfinity baseplate into the drawer box.', p: /Gridfinity baseplate/, when: b => b.lines.some(l => /Gridfinity baseplate/.test(l.label)), src: 'Manual: Interiors' },
-      { t: 'Set the dividers that run from wall to wall first: pin each into its row of floor holes and slide a straight edge piece into each end, against the wall.', p: /Grid divider .*full|Divider edge piece, straight|Divider pin/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 1\u20132' },
-      { t: 'Then the ones that stop at a divider: a rounded edge piece in that end rides over the other divider\u2019s foot. At a wall, a straight edge piece closes the gap. The number on a divider file is how many holes it covers.', p: /Grid divider \d+ \(\d+ holes\)|Divider edge piece, rounded/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 3\u20136' },
+      { go: { from: [0, 80, 0] }, t: 'Drop the Gridfinity baseplate into the drawer box.', p: /Gridfinity baseplate/, when: b => b.lines.some(l => /Gridfinity baseplate/.test(l.label)), src: 'Manual: Interiors' },
+      { go: { from: [0, 60, 0] }, t: 'Set the dividers that run from wall to wall first: pin each into its row of floor holes and slide a straight edge piece into each end, against the wall.', p: /Grid divider .*full|Divider edge piece, straight|Divider pin/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 1\u20132' },
+      { go: { from: [0, 60, 0] }, t: 'Then the ones that stop at a divider: a rounded edge piece in that end rides over the other divider\u2019s foot. At a wall, a straight edge piece closes the gap. The number on a divider file is how many holes it covers.', p: /Grid divider \d+ \(\d+ holes\)|Divider edge piece, rounded/, when: b => b.lines.some(l => /Grid divider/.test(l.label)), src: 'Grid Dividers instructions 3\u20136' },
     ] },
     { id: 'case', title: 'Top-opening cases', inferred: 'USSA has no step-by-step for cases. This order is worked out from the naming and hardware pages.', when: b => b.lines.some(l => /^Case body/.test(l.label)), steps: [
-      { t: 'Bolt the case front to the case body.', p: /^Case body|^Case front/, hw: /M4 \u00d7 20/, src: 'Manual: Required Hardware \u2013 Sustainers' },
-      { t: 'Fit the hinge rods through the two hinges.', p: /^Hinge rods|^Hinge$/, src: 'Manual: Sustainers Naming' },
-      { t: 'Bolt the hinges to the back of the body.', p: /^Hinge$/, hw: /M4 \u00d7 10/, src: 'Manual: Required Hardware \u2013 Sustainers' },
-      { t: 'Bolt the hinge tops to the lid, then join lid and body.', p: /^Hinge top|^Lid/, hw: /M4 \u00d7 14/, src: 'Manual: Required Hardware \u2013 Sustainers' },
-      { t: 'Build each lock: holder, inner part, outer part and its four pins. Bolt both locks to the front.', p: /^Lock/, hw: /M4 \u00d7 14/, src: 'Manual: Sustainers Naming' },
-      { t: 'Slide in the case label and front label. Add any dividers or baseplate.', p: /label|divider|baseplate/i, src: 'Manual: Sustainers Naming' },
-    ] },
-    { id: 'stack', title: 'Stacking', when: b => b.list.some(t => t.levels.length > 1), steps: [
-      { t: 'Stack units with the same width and depth, lining up the \u201calign to connect\u201d marks. Drawers and cases stack on each other; two S side by side match one L, and S + M match one XL.', p: /^Module shell|^Case body/, src: 'Manual: Stacking Options' },
-      { t: 'Put the roof on the top drawer. Under-table roofs screw to the desk first; then hang the drawers from it.', p: /roof/i, src: 'Manual: Roof Types; Mounting: Table Mount' },
-      { t: 'Bolt the carry handle onto the grid roof.', p: /^Top handle/, hw: /M6 \u00d7 50/, when: b => b.lines.some(l => l.label === 'Top handle'), src: 'Manual: Required Hardware \u2013 Drawers' },
+      { go: { from: l => /^Case body/.test(l) ? null : [0, 0, 60] }, t: 'Bolt the case front to the case body.', p: /^Case body|^Case front/, hw: /M4 \u00d7 20/, src: 'Manual: Required Hardware \u2013 Sustainers' },
+      { go: { from: l => /^Hinge rods/.test(l) ? [90, 0, 0] : [0, 0, -60] }, t: 'Fit the hinge rods through the two hinges.', p: /^Hinge rods|^Hinge$/, src: 'Manual: Sustainers Naming' },
+      { go: { from: [0, 0, -60] }, t: 'Bolt the hinges to the back of the body.', p: /^Hinge$/, hw: /M4 \u00d7 10/, src: 'Manual: Required Hardware \u2013 Sustainers' },
+      { go: { from: 'none', move: 'lid' }, t: 'Bolt the hinge tops to the lid, then join lid and body.', p: /^Hinge top|^Lid/, hw: /M4 \u00d7 14/, src: 'Manual: Required Hardware \u2013 Sustainers' },
+      { go: { from: [0, 0, 50] }, t: 'Build each lock: holder, inner part, outer part and its four pins. Bolt both locks to the front.', p: /^Lock/, hw: /M4 \u00d7 14/, src: 'Manual: Sustainers Naming' },
+      { go: { from: l => /label/i.test(l) ? [0, 0, 50] : [0, 80, 0] }, t: 'Slide in the case label and front label. Add any dividers or baseplate.', p: /label|divider|baseplate/i, src: 'Manual: Sustainers Naming' },
     ] },
     { id: 'base', title: 'Base and wheels', when: b => b.lines.some(l => l.group === 'Base'), intro: 'From the 15-page Modifications PDF.', steps: [
-      { t: 'Cut the M16 rod to length (248 mm S, 338 mm M, 414 mm L, 504 mm XL) and push it through the base.', p: /^Base/, hw: /M16 threaded rod/,
+      { go: { from: [0, -80, 0] }, t: 'Cut the M16 rod to length (248 mm S, 338 mm M, 414 mm L, 504 mm XL) and push it through the base.', p: /^Base/, hw: /M16 threaded rod/,
         say: b => { const MM = { 248: 'S', 338: 'M', 414: 'L', 504: 'XL' }, ls = b.hardware.map(h => (h.item.match(/^M16 threaded rod, (\d+) mm/) || [])[1]).filter(Boolean);
           return ls.length === 1 ? `Cut the M16 rod to ${ls[0]} mm, the length for an ${MM[ls[0]] || ''} base, and push it through the base.`
             : `Cut each M16 rod to its base: ${ls.map(n => n + ' mm for ' + (MM[n] || '?')).join(', ')}. Push it through the base.`; }, when: b => b.lines.some(l => l.group === 'Wheels'), src: 'Modifications 2/15' },
-      { t: 'Press a bushing onto each end with the jig, leaving 10 mm of rod showing. Remove the jig.', p: /^Bushing/, src: 'Modifications 3/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { t: 'Slide a wheel disk onto each side, then press a 6205ZZ bearing onto each bushing.', p: /^Wheel disk/, hw: /6205ZZ/, src: 'Modifications 4/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { t: 'Lock the bearings with the shaft collars. Stretch the TPU tires onto the disks.', p: /^Tire/, hw: /SCSAW/, src: 'Modifications 5/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { t: 'Close each wheel with a cover and six M4 \u00d7 25 bolts.', p: /^Wheel cover/, hw: /M4 \u00d7 25/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.group === 'Wheels') },
-      { t: 'Flip the base and bolt on the foot with M6 \u00d7 90 bolts.', p: /^Foot/, hw: /M6 \u00d7 90/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.label === 'Foot') },
-      { t: 'For casters instead of wheels: flip the base and fit four casters with M8 bolts.', hw: /Caster/, when: b => b.hardware.some(h => /Caster/.test(h.item)), src: 'Modifications: Casters Mode' },
-      { t: 'Put the first module on the base. USSA strongly recommends a 2F module here.', p: /^Module shell|^Case body/, src: 'Modifications 7/15' },
-      { t: 'Make the top module, the one under the roof, a 2F as well. USSA strongly recommends a 2F at both ends of a stack that uses the base, backbones or handles.', p: /^Module shell|^Case body/, src: 'Modifications 11/15; Manual: Important Notes' },
+      { go: { from: 'side' }, t: 'Press a bushing onto each end with the jig, leaving 10 mm of rod showing. Remove the jig.', p: /^Bushing/, src: 'Modifications 3/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: 'side' }, t: 'Slide a wheel disk onto each side, then press a 6205ZZ bearing onto each bushing.', p: /^Wheel disk/, hw: /6205ZZ/, src: 'Modifications 4/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: 'side' }, t: 'Lock the bearings with the shaft collars. Stretch the TPU tires onto the disks.', p: /^Tire/, hw: /SCSAW/, src: 'Modifications 5/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: 'side' }, t: 'Close each wheel with a cover and six M4 \u00d7 25 bolts.', p: /^Wheel cover/, hw: /M4 \u00d7 25/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.group === 'Wheels') },
+      { go: { from: [0, -60, 0] }, t: 'Flip the base and bolt on the foot with M6 \u00d7 90 bolts.', p: /^Foot/, hw: /M6 \u00d7 90/, src: 'Modifications 6/15', when: b => b.lines.some(l => l.label === 'Foot') },
+      { go: { from: [0, -60, 0] }, t: 'For casters instead of wheels: flip the base and fit four casters with M8 bolts.', hw: /Caster/, when: b => b.hardware.some(h => /Caster/.test(h.item)), src: 'Modifications: Casters Mode' },
+      { go: { from: 'none', move: 'levels', lv: 'bottom' }, t: 'Put the first module on the base. USSA strongly recommends a 2F module here.', p: /^Module shell|^Case body/, src: 'Modifications 7/15' },
+      { go: { lv: 'top' }, t: 'Make the top module, the one under the roof, a 2F as well. USSA strongly recommends a 2F at both ends of a stack that uses the base, backbones or handles.', p: /^Module shell|^Case body/, src: 'Modifications 11/15; Manual: Important Notes' },
+    ] },
+    { id: 'stack', title: 'Stacking', when: b => b.list.some(t => t.levels.length > 1), steps: [
+      { go: { from: 'none', move: 'levels' }, t: 'Stack units with the same width and depth, lining up the \u201calign to connect\u201d marks. Drawers and cases stack on each other; two S side by side match one L, and S + M match one XL.', p: /^Module shell|^Case body/, src: 'Manual: Stacking Options' },
+      { go: { from: [0, 100, 0] }, t: 'Put the roof on the top drawer. Under-table roofs screw to the desk first; then hang the drawers from it.', p: /roof/i, src: 'Manual: Roof Types; Mounting: Table Mount' },
+      { go: { from: [0, 60, 0] }, t: 'Bolt the carry handle onto the grid roof.', p: /^Top handle/, hw: /M6 \u00d7 50/, when: b => b.lines.some(l => l.label === 'Top handle'), src: 'Manual: Required Hardware \u2013 Drawers' },
     ] },
     { id: 'backbone', title: 'Backbones and handles', when: b => b.lines.some(l => /backbone|handle/i.test(l.label) && l.group !== 'Roof'), steps: [
-      { t: '2F backbones come sealed. Hold one against the module, mark the three spots, and drill them through with a 4 mm bit.', p: /backbone/i, src: 'Modifications 7\u20138/15' },
-      { t: 'Bolt the backbone to the base and the module, then connect the remaining modules the same way.', p: /backbone/i, hw: /M4 button-head bolt, 60/, src: 'Modifications 10\u201311/15' },
-      { t: 'Stationary handle: bolt it on from the other side of the backbone, before the backbone goes on the module.', p: /^Stationary handle/, hw: /M4 \u00d7 60/, when: b => b.lines.some(l => l.label === 'Stationary handle'), src: 'Modifications 12/15' },
-      { t: 'Heat the inserts and press them into the lock knobs, then cap them.', p: /knob/i, hw: /heat insert/, when: b => b.lines.some(l => /knob/i.test(l.label)), src: 'Modifications 13/15' },
-      { t: 'Fit the handle lock with M6 \u00d7 35 hex bolts from the back of the backbone.', p: /^Pull-out handle lock/, hw: /M6 \u00d7 35/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 13/15' },
-      { t: 'Cut two M16 rods to the stack height and slide them in with the handle. Drill and tap M6 holes in the rods and bolt on the handle.', p: /^Pull-out handle$/, hw: /M6 \u00d7 30|M16 rod, cut/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 14/15' },
-      { t: 'Bolt the pegboard attachments onto the backbones.', p: /pegboard/i, hw: /M4 \u00d7 40/, when: b => b.lines.some(l => /pegboard/i.test(l.label)), src: 'Modifications 15/15' },
+      { go: { from: [0, 0, -80] }, t: '2F backbones come sealed. Hold one against the module, mark the three spots, and drill them through with a 4 mm bit.', p: /backbone/i, src: 'Modifications 7\u20138/15' },
+      { go: { from: [0, 0, -80] }, t: 'Bolt the backbone to the base and the module, then connect the remaining modules the same way.', p: /backbone/i, hw: /M4 button-head bolt, 60/, src: 'Modifications 10\u201311/15' },
+      { go: { from: [0, 0, -80] }, t: 'Stationary handle: bolt it on from the other side of the backbone, before the backbone goes on the module.', p: /^Stationary handle/, hw: /M4 \u00d7 60/, when: b => b.lines.some(l => l.label === 'Stationary handle'), src: 'Modifications 12/15' },
+      { go: { from: [0, 0, -60] }, t: 'Heat the inserts and press them into the lock knobs, then cap them.', p: /knob/i, hw: /heat insert/, when: b => b.lines.some(l => /knob/i.test(l.label)), src: 'Modifications 13/15' },
+      { go: { from: [0, 0, -60] }, t: 'Fit the handle lock with M6 \u00d7 35 hex bolts from the back of the backbone.', p: /^Pull-out handle lock/, hw: /M6 \u00d7 35/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 13/15' },
+      { go: { from: [0, 120, 0] }, t: 'Cut two M16 rods to the stack height and slide them in with the handle. Drill and tap M6 holes in the rods and bolt on the handle.', p: /^Pull-out handle$/, hw: /M6 \u00d7 30|M16 rod, cut/, when: b => b.lines.some(l => /Pull-out handle/.test(l.label)), src: 'Modifications 14/15' },
+      { go: { from: [0, 0, -80] }, t: 'Bolt the pegboard attachments onto the backbones.', p: /pegboard/i, hw: /M4 \u00d7 40/, when: b => b.lines.some(l => /pegboard/i.test(l.label)), src: 'Modifications 15/15' },
     ] },
     { id: 'wall', title: 'Wall mounting', when: b => b.lines.some(l => l.group === 'Wall mount'), intro: 'From the 12-page Mounting Instructions PDF.', steps: [
-      { t: 'Bolt a full-height wall mount plate to the back of the stack to use as a template.', p: /^Wall mount plate/, src: 'Mounting 1\u20133' },
+      { go: { from: [0, 0, -100] }, t: 'Bolt a full-height wall mount plate to the back of the stack to use as a template.', p: /^Wall mount plate/, src: 'Mounting 1\u20133' },
       { t: 'Hold the stack where it will hang and mark its sides and bottom on the wall with a pencil.', src: 'Mounting 4' },
-      { t: 'Take the plate off. Put it and its wall cleats on the marks, drill for anchors (or screw into wood), and fix the cleats to the wall.', p: /second part/i, src: 'Mounting 5\u20136' },
+      { go: { from: [0, 0, -100] }, t: 'Take the plate off. Put it and its wall cleats on the marks, drill for anchors (or screw into wood), and fix the cleats to the wall.', p: /second part/i, src: 'Mounting 5\u20136' },
       { t: 'Repeat for the floors above, stacking each on the one below.', src: 'Mounting 7' },
       { t: 'Bolt the plates onto the stack and hang it on the cleats.', p: /^Wall mount plate/, src: 'Mounting 8\u20139' },
     ] },
@@ -8757,6 +8802,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const ASM_UNIT = { drawer: ['Drawer', u => u.type !== 'drawer' ? 0 : R.drawersOf(u).length * (u.w === 'L2' || u.w === 'XL2' ? 2 : 1)], case: ['Case', u => u.type === 'case' ? 1 : 0] };
   function renderAssemble() {
     CTXV.assemble = CTXP.assemble = null; // made again below, with these steps
+    v3park(); asmCtx = null; // the 3D view steps out before the step is drawn again (it comes back in v3sync)
     const b = computeBuild();
     if (b.empty) return emptyStep('view-assemble', 'to assemble');
     const sections = GUIDE.filter(g => g.when(b));
@@ -8770,6 +8816,13 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const stepsOf = g => g.steps.filter(s => !s.when || s.when(b));
     const doneOf = g => stepsOf(g).filter(s => stepsDone[g.id + ':' + s.t]).length;
     const g = sections.find(x => x.id === asmSec), steps = stepsOf(g), rep = repeatOf(g), built = Math.min(asmBuilt[g.id] || 0, rep);
+    // The 3D view (section "Assemble in 3D"): every step of the build in order, the one shown (kept per section, else
+    // the first not done), and the stack shown: Design's, or the first one built here
+    const all = sections.flatMap(x => stepsOf(x).map((st, i) => ({ g: x, s: st, i })));
+    const k3 = Number.isInteger(asmAt[g.id]) && asmAt[g.id] >= 0 && asmAt[g.id] < steps.length ? asmAt[g.id] : Math.max(0, steps.findIndex(st => !stepsDone[g.id + ':' + st.t]));
+    asmCtx = { b, g, steps, k: k3, all, gi: all.findIndex(x => x.g === g && x.i === k3), sig: all.map(x => x.g.id + x.g.steps.indexOf(x.s)).join() };
+    const t3 = b.list.includes(curTower()) ? curTower() : b.list[0];
+    if (t3 && t3 !== curTower()) { dsel = { t: t3.id, l: null, u: 0 }; saveSel(); }
     const unit = ASM_UNIT[g.id] ? ASM_UNIT[g.id][0] : '';
     const need = [...new Map(steps.flatMap(s => s.hw ? b.hardware.filter(h => s.hw.test(h.item)) : []).map(h => [h.item, h])).values()];
     const rail = sections.map(x => {
@@ -8785,12 +8838,13 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
           ${g.inferred ? `<span class="asm-inf"><span class="badge inf">Inferred order</span><span>${esc(g.inferred)}</span></span>` : ''}</div>
           ${rep ? `<div class="asm-rep"><span><b>${built >= rep ? `All ${rep} built` : `${unit} ${built + 1} of ${rep}`}</b><small>Same steps for every ${unit.toLowerCase()}</small></span>
             <button type="button" class="btn primary big" id="asmNext" ${built >= rep ? 'disabled' : ''}>${unit} done, next one</button>${built ? '<button type="button" class="linkbtn" id="asmReset">Start the count again</button>' : ''}</div>` : ''}</div>
+        <div class="asm-3d">${b.list.length > 1 ? `<div class="asm-3dhead"><span class="v3-sec" id="asm3dLbl">Stack in 3D</span><div class="v3-seg" role="group" aria-labelledby="asm3dLbl">${b.list.map(t => `<button type="button" data-asmt="${t.id}" aria-pressed="${t === t3}">${esc(t.name)}</button>`).join('')}</div></div>` : ''}<div class="v3-slot"></div></div>
         ${steps.map((s, i) => {
           const key = g.id + ':' + s.t, isDone = !!stepsDone[key];
           const parts = s.p ? b.lines.filter(l => s.p.test(l.label)) : [];
           const names = [...new Set(parts.map(l => l.label.replace(/ \(.*\)$/, '')))];
           const hw = s.hw ? b.hardware.filter(h => s.hw.test(h.item)) : [];
-          return `<div class="astep${isDone ? ' done' : ''}"><label class="hwtick"><input type="checkbox" data-stepkey="${esc(key)}" ${isDone ? 'checked' : ''} aria-label="Step ${i + 1} done"></label><span class="asn">${i + 1}</span>
+          return `<div class="astep${isDone ? ' done' : ''}${i === k3 ? ' cur' : ''}"><label class="hwtick"><input type="checkbox" data-stepkey="${esc(key)}" ${isDone ? 'checked' : ''} aria-label="Step ${i + 1} done"></label><button type="button" class="asn" data-asmshow="${i}" aria-label="Step ${i + 1}: show it in 3D" title="Show it in 3D"${i === k3 ? ' aria-current="step"' : ''}>${i + 1}</button>
             <div class="astext"><span>${esc(s.say ? s.say(b) : s.t)}</span>
               <div class="asuses">${names.length ? `<span class="achip"><span>Printed</span><b>${esc(names.slice(0, 6).join(', '))}${names.length > 6 ? '…' : ''}</b></span>` : ''}${hw.length ? `<span class="achip hw"><span>Hardware</span><b>${esc(hw.map(h => h.item).join(', '))}</b></span>` : ''}<span class="mono asrc">${esc(s.src)}</span></div></div></div>`;
         }).join('')}
@@ -8804,9 +8858,24 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     V.querySelectorAll('[data-go]').forEach(btn => btn.onclick = () => { view = btn.dataset.go; renderAll(); });
     V.querySelectorAll('[data-stepkey]').forEach(cb => cb.onchange = () => {
       if (cb.checked) stepsDone[cb.dataset.stepkey] = 1; else delete stepsDone[cb.dataset.stepkey];
+      // the step shown in 3D ticked: the view goes on to the next one
+      const k = steps.findIndex(st => g.id + ':' + st.t === cb.dataset.stepkey);
+      asmPause();
+      if (cb.checked && k === asmCtx.k && k < steps.length - 1) { asmAt[g.id] = k + 1; store.set('asmAt', asmAt); }
       store.set('steps', stepsDone); renderAssemble(); renderTabs();
     });
+    // A step's number, or a click on its row, shows it in 3D; another stack in the view
+    V.querySelectorAll('.astep').forEach((row, i) => row.onclick = e => {
+      if (e.target.closest('input, label')) return;
+      // the step already shown: its parts come in again
+      if (asmCtx && i === asmCtx.k) { asmPause(); asmAgain(); } else asmGo(i);
+      // a short window, where the view doesn't stay in sight: the page brings it back (the camera doesn't move)
+      const r = $('v3view').getBoundingClientRect();
+      if (r.bottom < 60 || r.top > innerHeight - 60) $('v3view').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    V.querySelectorAll('[data-asmt]').forEach(btn => btn.onclick = () => { asmPause(); dsel = { t: +btn.dataset.asmt, l: null, u: 0 }; saveSel(); renderAssemble(); });
     if ($('asmNext')) $('asmNext').onclick = () => {
+      asmAt[g.id] = 0; store.set('asmAt', asmAt);
       steps.forEach(s => { delete stepsDone[g.id + ':' + s.t]; });
       asmBuilt[g.id] = built + 1; store.set('asmBuilt', asmBuilt); store.set('steps', stepsDone);
       toast(built + 1 >= rep ? `All ${rep} ${unit.toLowerCase()}s built` : `${unit} ${built + 1} done`); renderAssemble(); renderTabs();
@@ -8825,8 +8894,10 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
           [{ icon: 'check', label: on ? 'Not done yet' : 'Done', fn: () => setSteps(g, [steps[k]], !on) },
             { icon: 'check', label: k ? `Done, with the ${k} before it` : 'Done, the first one', dis: steps.slice(0, k + 1).every(st => stepsDone[g.id + ':' + st.t]), fn: () => setSteps(g, steps.slice(0, k + 1), true) },
             { icon: 'up', label: 'Not done, nor those after it', dis: !steps.slice(k).some(st => stepsDone[g.id + ':' + st.t]), fn: () => setSteps(g, steps.slice(k), false) }],
+          [{ icon: 'chev', label: 'Show it in 3D', dis: k === asmCtx.k, fn: () => asmGo(k) }],
           hw ? [{ icon: 'chev', label: 'Open the hardware list', fn: () => { view = 'hardware'; renderAll(); window.scrollTo(0, 0); } }] : []) };
       }],
+      ['assemble/3d-steps', '.v3-asmbar', () => v3 && v3.asm ? asmMenu(v3, -1) : null],
       ['assemble/section', '[data-sec]', b => {
         const x = sections.find(y => y.id === b.dataset.sec); if (!x) return null;
         const ss = stepsOf(x);
@@ -8841,6 +8912,261 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
         { icon: 'down', label: at < sections.length - 1 ? `Next section: ${sections[at + 1].title}` : 'Next section', u: 'next-section', dis: at >= sections.length - 1, fn: () => show(sections[at + 1].id) }],
       ctxMirror([$('asmNext')], () => 'check'),
       [{ icon: 'chev', label: 'Open the hardware list', fn: () => { view = 'hardware'; renderAll(); window.scrollTo(0, 0); } }]);
+    v3sync(); // the 3D view into its place, at the step shown
+  }
+
+  // ---------- Assemble in 3D ----------
+  // (Dols, 2026-12-01, the rival configurators' audit: "chaque étape montrée dans la vue 3D qu'on a déjà, avec ses pièces
+  // qui bougent".) The stack's 3D view sits over Assemble's steps and builds the stack up in the guide's order, every
+  // section counted (drawers, interiors, cases, base, stacking, backbones, wall): the parts of the steps before the one
+  // shown are in place, those of the steps after it aren't there yet, and the step's own parts are lit (v.asmHot, the
+  // paint highlight). Parts that come in at the step arrive from where they go in (GUIDE's `go.from`: a vector in the
+  // unit's frame, mm; 'side' out from the drawer's middle; 'none' in place; a bolt along its own axis, head first); a step
+  // can also move what is there (`go.move`: 'drawer' the drawers slide shut, 'lid' the lids close, 'levels' the levels
+  // come down onto the one below, bottom first; `go.lv` lights only the bottom or top level). A part belongs to the first
+  // step whose `p` names its line (mesh.userData.label, from placeParts), a bolt to the first whose `hw` names it with the
+  // part that holds it (userData.item, holder), else to its part's. Parts no step names are there all along.
+  // The camera never moves (Dols's rule): only "Fit the stack in the view" in the menu. Drawers and lids are shut while
+  // the view is in Assemble and put back as they were in Design (v.asmWas). Play runs the steps one after the other.
+  let asmAt = store.get('asmAt', {}); // the step shown, per section (this browser's view, not the project's)
+  if (!asmAt || typeof asmAt !== 'object') asmAt = {};
+  let asmCtx = null, asmPlaying = false, asmTimer = 0;
+  const ASM_HOLD = 1500, ASM_FLY = 0.9, ASM_SHUT = 1.5, ASM_DROP = 0.7, ASM_LAG = 0.22; // ms a step stays while playing; s
+  const asmEase = k => k * k * (3 - 2 * k);
+  // a part (its userData) and a step: the step names it
+  function asmHits(d, s) {
+    if (d.item) return !!(s.hw && s.hw.test(d.item) && (!s.p || !d.holder || s.p.test(d.holder)));
+    return !!(d.label && s.p && s.p.test(d.label));
+  }
+  // the step a part comes in at, in the whole build (-1: none, it is there all along)
+  function asmFirst(d) {
+    const c = asmCtx;
+    if (d.asmF && d.asmF[0] === c.sig) return d.asmF[1];
+    let i = c.all.findIndex(x => asmHits(d, x.s));
+    if (i < 0 && d.item && d.holder) i = c.all.findIndex(x => asmHits({ label: d.holder }, x.s));
+    d.asmF = [c.sig, i];
+    return i;
+  }
+  // a mesh's part: its own userData, a label's text that of its Label part
+  const asmData = (v, o) => { if (!o.userData.labelText) return o.userData; const e = v.labelParts.find(x => x.text === o); return e ? e.mesh.userData : null; };
+  // the step of the section shown that a part comes in at, or is first named by (-1: none)
+  function asmStepOf(o) {
+    const c = asmCtx, v = v3, d = c && v && asmData(v, o); if (!d || !(d.label || d.item)) return -1;
+    let k = c.steps.findIndex(s => asmHits(d, s));
+    if (k < 0 && d.item && d.holder) k = c.steps.findIndex(s => asmHits({ label: d.holder }, s));
+    return k;
+  }
+  // Where a part arrives from, as an offset in its own group's frame (null: it appears in place). GUIDE's directions
+  // are in the unit's frame (+Y up, +Z towards the viewer): turned into the group's, which a key's or a lid's joint turns.
+  function asmFrom(v, o, d, s, u) {
+    const T = v.T;
+    if (d.spec) { // a bolt: along its axis (its frame's +Y, tip to head), from the head's side
+      const e = o.matrix.elements, n = Math.hypot(e[4], e[5], e[6]) || 1, k = /rod/.test(d.item) ? 120 : 35;
+      return new T.Vector3(e[4] / n * k, e[5] / n * k, e[6] / n * k);
+    }
+    let f = s.go && s.go.from;
+    if (typeof f === 'function') f = f(d.label || d.item || '') || 'none';
+    if (f === 'none') return null;
+    let off;
+    if (f === 'side') { // out of the side it sits on, seen from the middle of its drawer
+      let mid = 0;
+      if (u && u.movers) for (let p = o; p && p !== u.g; p = p.parent) {
+        const m = u.movers.find(x => x.drawer === p || x.rail === p);
+        if (m) { if (m.side) mid = m.side === 'left' ? (u.split - u.w / 2) / 2 : (u.split + u.w / 2) / 2; break; }
+      }
+      const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
+      const c = g.boundingBox.getCenter(new T.Vector3()).applyMatrix4(o.matrixWorld), x = u ? u.g.worldToLocal(c).x : c.x;
+      off = new T.Vector3(x < mid ? -60 : 60, 0, 0);
+    } else off = new T.Vector3(...(Array.isArray(f) ? f : [0, 70, 0]));
+    if (!u || !o.parent) return off;
+    return off.applyMatrix3(new T.Matrix3().setFromMatrix4(u.g.matrixWorld)).applyMatrix3(new T.Matrix3().setFromMatrix4(o.parent.matrixWorld).invert());
+  }
+  // Show the step asmCtx says, on the model v: what is there, what is lit, and (unless quiet, and only when the step
+  // changed) its parts coming in
+  function asmApply(v, quiet) {
+    const c = asmCtx; if (!c || v3 !== v || !v.placeUnit) return;
+    if (!v.asm) { // into Assemble: drawers and lids shut, Design's selection and highlights off
+      v.asmWas = v.units.flatMap(u => u.movers || [u]).map(m => [m, m.open, m.t]);
+      v.asmWas.forEach(([m]) => { m.open = false; m.t = 0; });
+      v.units.forEach(v3pose); v.units.forEach(v.placeUnit);
+      v.asm = { shown: '' }; v.sel = null; v.hot = null; v.hoverOff(); menuClose();
+      v3mark();
+    }
+    const st = c.all[c.gi], key = c.sig + '|' + c.gi, go = !quiet && v.asm.shown !== key;
+    if (go) { asmEnd(v); v.asm.shown = key; }
+    const gs = new Map(v.units.map(u => [u.g, u])), unitOf = o => { for (let p = o; p; p = p.parent) { const u = gs.get(p); if (u) return u; } return null; };
+    const lvs = v.units.filter(u => !u.stack && !u.column && !u.roof).map(u => u.level), lv = st && st.s.go && st.s.go.lv;
+    const lvOk = o => { if (!lv) return true; const u = unitOf(o); return !!u && !u.stack && !u.column && !u.roof && u.level === (lv === 'top' ? Math.max(...lvs) : Math.min(...lvs)); };
+    const hot = new Set(), fly = [];
+    if (go) v.scene.updateMatrixWorld(true); // asmFrom reads where the groups are
+    v.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const d = asmData(v, o); if (!d || !(d.label || d.item)) return;
+      const f = asmFirst(d), vis = f < 0 || f <= c.gi;
+      if (o.visible !== vis) { o.visible = vis; o.userData.asmHid = !vis; }
+      if (!vis || !st || f < 0) return;
+      if ((asmHits(d, st.s) || f === c.gi) && lvOk(o)) hot.add(o);
+      if (go && f === c.gi) { const off = asmFrom(v, o, d, st.s, unitOf(o)); if (off) fly.push({ o, off }); }
+    });
+    v.asm.lit = hot.size;
+    v.asmHot = hot.size ? o => hot.has(o) : null;
+    if (go && st) asmRun(v, fly, st.s, lvOk);
+    v.recolor();
+  }
+  // A step's motion: its parts come in, the drawers or lids shut, the levels come down; ends where the step is
+  function asmRun(v, fly, s, lvOk) {
+    const mv = s.go && s.go.move;
+    const items = fly.map(f => ({ ...f, auto: f.o.matrixAutoUpdate, m0: f.o.matrix.clone(), p0: f.o.position.clone() }));
+    const shut = mv === 'drawer' ? v.units.filter(u => u.g.visible).flatMap(u => u.movers || (u.travel ? [u] : []))
+      : mv === 'lid' ? v.units.filter(u => u.lid && !u.lift && u.g.visible) : [];
+    const units = mv === 'levels' ? v.units.filter(u => !u.stack && !u.column && !u.roof && !u.on && u.g.visible && lvOk(u.g)) : [];
+    const ls = [...new Set(units.map(u => u.level))].sort((a, b) => a - b), drops = units.map(u => ({ u, at: ls.indexOf(u.level) * ASM_LAG }));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dur = still ? 0 : Math.max(items.length ? ASM_FLY : 0, shut.length ? ASM_SHUT : 0, drops.length ? ASM_DROP + ASM_LAG * (ls.length - 1) : 0);
+    const cl = x => Math.min(1, Math.max(0, x));
+    const A = { dur, set: sec => {
+      for (const it of items) {
+        const w = 1 - asmEase(cl(sec / ASM_FLY));
+        if (it.auto) it.o.position.copy(it.p0).addScaledVector(it.off, w);
+        else { it.o.matrix.copy(it.m0); const e = it.o.matrix.elements; e[12] += it.off.x * w; e[13] += it.off.y * w; e[14] += it.off.z * w; it.o.matrixWorldNeedsUpdate = true; }
+      }
+      if (shut.length) { const t = 1 - cl(sec / ASM_SHUT); shut.forEach(m => { m.open = false; m.t = t; v3pose(m); }); }
+      for (const x of drops) { v.placeUnit(x.u); x.u.g.position.y += 160 * (1 - asmEase(cl((sec - x.at) / ASM_DROP))); }
+    } };
+    v.asm.anim = A;
+    if (!dur) { asmEnd(v); return; }
+    A.set(0); v.render();
+    const t0 = performance.now();
+    const frame = now => {
+      if (v3 !== v || !v.asm || v.asm.anim !== A) return;
+      const sec = (now - t0) / 1000;
+      if (sec >= dur) { asmEnd(v); return; }
+      A.set(sec); v.render(); requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  // The motion on its way, to its end
+  function asmEnd(v) {
+    const A = v.asm && v.asm.anim; if (!A) return;
+    v.asm.anim = null; A.set(1e3); v.render();
+  }
+  // Out of Assemble: every part back, drawers and lids as Design had them
+  function asmClear(v) {
+    asmEnd(v); asmPause();
+    v.scene.traverse(o => { if (o.userData.asmHid) { o.visible = true; delete o.userData.asmHid; } });
+    (v.asmWas || []).forEach(([m, open, t]) => { m.open = open; m.t = t; });
+    v.asm = v.asmHot = v.asmWas = null;
+    v.units.forEach(v3pose); v.units.forEach(v.placeUnit);
+    v.recolor(); v3mark();
+  }
+  // After every render of the view (v3sync, open3d): the step in Assemble, the whole stack elsewhere
+  function asmSync() {
+    const v = v3; if (!v) return;
+    if (view === 'assemble' && asmCtx && v.t === curTower()) asmApply(v);
+    else if (v.asm) asmClear(v);
+  }
+  // Show step k of the section (from Play: it goes on playing)
+  function asmGo(k, playing) {
+    const c = asmCtx; if (!c) return;
+    k = Math.max(0, Math.min(c.steps.length - 1, k));
+    if (!playing) asmPause();
+    if (k !== c.k) { asmAt[c.g.id] = k; store.set('asmAt', asmAt); }
+    c.k = k; c.gi = c.all.findIndex(x => x.g === c.g && x.i === k);
+    document.querySelectorAll('#view-assemble .astep').forEach((r, i) => {
+      r.classList.toggle('cur', i === k);
+      const b = r.querySelector('[data-asmshow]'); if (b) { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }
+    });
+    const v = v3; if (v && v.asm) { asmApply(v); v3tools(); }
+  }
+  function asmAgain() { const v = v3; if (v && v.asm) { v.asm.shown = ''; asmApply(v); } }
+  function asmPause() { const was = asmPlaying; asmPlaying = false; clearTimeout(asmTimer); if (was && v3 && v3.asm) v3tools(); }
+  function asmPlay() {
+    const c = asmCtx; if (!c) return;
+    if (asmPlaying) { asmPause(); return; }
+    use('assemble/3d-play');
+    asmPlaying = true;
+    if (c.k >= c.steps.length - 1) asmGo(0, true); else asmAgain();
+    if (v3 && v3.asm) v3tools();
+    asmNextLater();
+  }
+  // Play: the next step once this one has come in and stayed a moment; it stops at the section's last step
+  function asmNextLater() {
+    clearTimeout(asmTimer);
+    const A = v3 && v3.asm && v3.asm.anim;
+    asmTimer = setTimeout(() => {
+      const c = asmCtx;
+      if (!asmPlaying || !c || view !== 'assemble' || !v3 || !v3.asm) { asmPause(); return; }
+      if (c.k >= c.steps.length - 1) { asmPause(); return; }
+      asmGo(c.k + 1, true); asmNextLater();
+    }, (A ? A.dur * 1000 : 0) + ASM_HOLD);
+  }
+  // A click on a part: the step it comes in at
+  function asmClickAt(v, h) {
+    const k = h ? asmStepOf(h.mesh) : -1;
+    if (k < 0) return;
+    use('assemble/3d-click-part');
+    asmGo(k);
+  }
+  // The steps' menu (a right-click on the view or its bar)
+  function asmMenu(v, part) {
+    const c = asmCtx, n = c.steps.length;
+    return { head: 'Assemble in 3D', sub: `${c.g.title} \u00b7 step ${c.k + 1} of ${n}`, items: ctxJoin(
+      part >= 0 && part !== c.k ? [{ icon: 'chev', label: `Show step ${part + 1}, where this part comes in`, u: 'part-step', fn: () => asmGo(part) }] : [],
+      [{ icon: 'prev', label: 'Previous step', key: '\u2190', dis: !c.k, fn: () => asmGo(c.k - 1) },
+        { icon: 'chev', label: 'Next step', key: '\u2192', dis: c.k >= n - 1, fn: () => asmGo(c.k + 1) },
+        { icon: asmPlaying ? 'pause' : 'play', label: asmPlaying ? 'Pause' : 'Play the steps', fn: asmPlay },
+        { icon: 'again', label: 'Show this step again', fn: asmAgain }],
+      [{ icon: 'fit', label: 'Fit the stack in the view', fn: () => v.aim(null) },
+        { label: 'Rotate', on: !!v3ui.spin, fn: () => { v3ui.spin = !v3ui.spin; v.spin(); v3tools(); } }]) };
+  }
+  function asmMenuAt(v, ev, h) {
+    use('assemble/3d-right-click');
+    menuOpen({ ...asmMenu(v, h ? asmStepOf(h.mesh) : -1), x: ev.clientX, y: ev.clientY, opener: v.renderer.domElement });
+  }
+  // The toolbar over the view in Assemble (no Select or Paint: the view is the steps'), and the steps' bar at its foot
+  function asmTools(v) {
+    const c = asmCtx, roof = v.units.some(u => u.roof);
+    $('v3dTools').innerHTML = `<span></span><div class="v3-right">
+        <button type="button" class="v3-tog" data-v3spin aria-pressed="${!!v3ui.spin}" title="Rotate: the stack turns slowly until you press it again">Rotate</button>
+        ${v.units.length > 1 ? `<button type="button" class="v3-tog" data-v3tog="explode" aria-pressed="${v.explode}" title="Spread levels">Spread levels</button>` : ''}
+        ${roof ? `<button type="button" class="v3-tog" data-v3tog="hideRoof" aria-pressed="${v.hideRoof}" title="Hide roof">Hide roof</button>` : ''}
+        <button type="button" class="v3-tog v3-helpbtn" data-v3help aria-expanded="${!!v3ui.help}" aria-controls="v3dHelp" aria-label="How the view shows the steps" title="How the view shows the steps">${icon('help')}</button>
+        ${v3ui.help ? `<div class="v3-helppop" id="v3dHelp"><p>The view builds the stack up, step by step: the step\u2019s parts come in, lit; the parts of the steps after it aren\u2019t there yet.</p>
+          <p><b>Click</b> a part to see the step it comes in at. <b>Play</b> shows the section\u2019s steps one after the other.</p>
+          <p><b>Drag</b> to turn \u00b7 <b>scroll</b> to zoom \u00b7 <b>right-drag</b> to move the view \u00b7 <b>right-click</b> for the steps and to fit the stack in the view.</p>
+          <p><kbd>\u2190</kbd> <kbd>\u2192</kbd> previous and next step.</p></div>` : ''}</div>`;
+    const B = $('v3dBrush');
+    B.hidden = !c; B.className = 'v3-brush v3-asmbar';
+    if (c) {
+      const n = c.steps.length, s = c.steps[c.k], say = s.say ? s.say(c.b) : s.t;
+      const parts = !vaultFolder || v.folder !== vaultFolder || !v.units.some(u => u.loaded);
+      const names = s.p ? [...new Set(c.b.lines.filter(l => s.p.test(l.label)).map(l => l.label.replace(/ \(.*\)$/, '')))] : [];
+      const note = parts ? 'Boxes until your Vault folder is open: then each step\u2019s parts come in here.'
+        : v.units.some(u => u.loading) || v.asm.lit ? ''
+        : names.length ? `Not in the 3D view: ${names.slice(0, 3).join(', ')}${names.length > 3 ? '\u2026' : ''}.` : 'A step done by hand: nothing new in the view.';
+      B.innerHTML = `<div class="v3-asmnav" role="group" aria-label="Steps in 3D">
+          <button type="button" class="v3-bsw" data-asm="previous" ${c.k ? '' : 'disabled'} aria-label="Previous step" title="Previous step (\u2190)" aria-keyshortcuts="ArrowLeft">${icon('prev')}</button>
+          <button type="button" class="v3-bsw v3-asmplay" data-asm="play" aria-pressed="${asmPlaying}" title="${asmPlaying ? 'Pause' : 'Play the section\u2019s steps one after the other'}">${icon(asmPlaying ? 'pause' : 'play')}<b>${asmPlaying ? 'Pause' : 'Play'}</b></button>
+          <button type="button" class="v3-bsw" data-asm="next" ${c.k < n - 1 ? '' : 'disabled'} aria-label="Next step" title="Next step (\u2192)" aria-keyshortcuts="ArrowRight">${icon('chev')}</button></div>
+        <div class="v3-asmtxt" aria-live="polite"><b>Step ${c.k + 1} of ${n}</b><span>${esc(say)}</span>${note ? `<small>${esc(note)}</small>` : ''}</div>
+        <button type="button" class="v3-bsw" data-asm="again" title="Show this step again" aria-label="Show this step again">${icon('again')}</button>`;
+    }
+    const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
+    on('#v3view [data-v3spin]', () => { v3ui.spin = !v3ui.spin; v.spin(); v3tools(); });
+    on('#v3view [data-v3tog]', b => { v[b.dataset.v3tog] = !v[b.dataset.v3tog]; asmEnd(v); v.arrange(); v3tools(); });
+    on('#v3view [data-v3help]', () => { v3ui.help = !v3ui.help; v3tools(); const b = $('v3dTools').querySelector('[data-v3help]'); if (b) b.focus({ preventScroll: true }); });
+    on('[data-asm]', b => {
+      const a = b.dataset.asm;
+      if (a === 'previous') asmGo(asmCtx.k - 1); else if (a === 'next') asmGo(asmCtx.k + 1); else if (a === 'play') asmPlay(); else asmAgain();
+      const n = $('v3dBrush').querySelector(`[data-asm="${a}"]`); if (n && !n.disabled) n.focus({ preventScroll: true });
+    });
+    v3lookDraw();
+  }
+  // ← → in Assemble: the step before or after, in the view
+  function keyAssemble(e, k) {
+    if (e.altKey || e.shiftKey || !asmCtx || !v3 || !v3.asm) return false;
+    if (k === 'ArrowLeft' || k === 'ArrowRight') { asmGo(asmCtx.k + (k === 'ArrowLeft' ? -1 : 1)); return true; }
+    return false;
   }
 
   // ---------- tabs ----------
@@ -8922,6 +9248,8 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       [['O'], 'Open or close the level’s drawer or case'], [['P'], 'Paint on or off'],
       [['F'], 'Fit the stack in the view'], [['E'], 'Spread levels'], [['H'], 'Hide roof'],
       [['R'], 'Rotate: the stack turns slowly, on or off'], [['L'], 'Next look: Ink, Plain, Halftone']]],
+    ['Assemble', [
+      [['← →'], 'Previous step, next step in the 3D view']]],
   ];
   // 'Shift + ↑ ↓': Shift with ↑ or ↓; several combinations in a row are alternatives (or)
   const kbd = k => `<span class="kc">${k.split(' + ').map(x => x.split(' ').map(y => y === 'click' ? 'click' : `<kbd>${esc(y)}</kbd>`).join(' ')).join(' + ')}</span>`; // a click is no key
@@ -9043,6 +9371,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const step = !e.altKey && /^(Digit|Numpad)[1-4]$/.test(e.code) ? ['build', 'print', 'hardware', 'assemble'][+e.code.slice(-1) - 1] : null;
     if (step) { if (!e.repeat && !$('tab-' + step).disabled && view !== step) { useKey(e); view = step; renderAll(); } if (!e.repeat) e.preventDefault(); return; }
     if (view === 'build' && dsel && dsel.t !== 'loose' && keyDesign(e, k)) { useKey(e); e.preventDefault(); }
+    if (view === 'assemble' && keyAssemble(e, k)) { useKey(e); e.preventDefault(); }
   }, true);
 
   function renderAll() {
