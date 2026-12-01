@@ -495,7 +495,27 @@ lowest of the base, tyres, foot or casters. Measured on the files (2026-11-13), 
 
 `measure_envelope.py` writes `envelope` and the column pieces' `box`; the rest is the units' `bbox` from the export.
 
-## Later deliveries
+## Inside a module
+
+The level panel's "Inside" line, a drawer's "This drawer" line and the litres on the stack header and the template cards
+(`insideSpaces` in src/template.html; Dols, 2026-12-01) give each drawer box's and case's inside: width × depth × height,
+the Gridfinity cells of its baseplate and litres (the three multiplied). Measured on the files (2026-12-01, the first
+download), with the placements of `stl-placements.json`:
+
+- Drawer box: wall to wall and back wall to the front block from `grid_boxes` (`walls`, 4 mm above the floor; the box is
+  open at the front but for that block, so its depth stops there), floor from `grid_boxes` too (12.8, XL 14.3). Height to
+  the box's rim: the rim is at 47.3 above the module's bottom on a 1F box (S3, M3, L3, XL3, XL7: the same), 95.3 on S3 2F,
+  191.3 on S3 4F, so 47.3 + 48 per F more (`BOX_RIM`); the module's ceiling is 1.5 mm higher (48.8, 96.8, 192.8 on S3), so
+  nothing taller than the rim slides in. 1F boxes: 34.5 mm inside (XL 33), 2F 82.5, 4F 178.5.
+- Case: wall to wall from the body's `dividers` cells (a flat body as its "dividers" one: 408.8 against 408.5 on XL5),
+  back face to the front (z = 0, the facade's back: S3 1F), floor 9.8 (every case) to the lid's underside, measured by
+  rays through the lid placed closed: 58.48 on 1F (S3, L3, XL5), 92.48 on 2F (S3), 188.48 on 4F (S3, M5), so a case is
+  48.7, 82.7 and 178.7 mm tall inside (`CASE_LID`). A sealed body gives one space per cell (its fixed walls) and no
+  Gridfinity: it takes no baseplate.
+- Gridfinity: the 42 mm cells of the size's baseplate, counted on a height map of the files (`GF_COLS`): drawers S 3,
+  M 5, L 6, XL 8 across (an L drawer is 294.75 mm inside, but its baseplate has 6 cells and two lifting tabs); cases S 3,
+  M 5, L 7, XL 9; front to back as many as the depth (S7 and L7: 7). L² drawers are two S boxes, XL² an S and an M.
+
 
 Every number here was measured on the first Vault download (2026-10-21). USSA's update of 2026-11-18 (`Vault
 Archive_18.11.2026`, plus a 4 GB Rhino model that the page can't use: the configurator's project memory has the

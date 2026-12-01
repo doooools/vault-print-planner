@@ -543,6 +543,16 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   the STL folders download keeps USSA's bytes. A file of another size is read as it is, so both downloads work.
   New parts of that delivery ("Box … Upd", handles in parts…) aren't offered yet. README "Later deliveries".
 
+- Inside a module (Dols, 2026-12-01, idea 1 of the rival configurators' audit): `insideSpaces(u)` (section "inside a
+  module" before `insideLine` in `src/template.html`) gives each drawer box (`R.drawerIds`) or case (each cell of a
+  sealed body) as `{w, d, h, gf, l}`: walls and floor from `PLACE.grid` / the case's `dividers`, heights from `BOX_RIM`
+  (47.3 + 48 per F) and `CASE_LID`, Gridfinity cells from `GF_COLS` (the baseplates' cells), litres. Shown sober and in
+  muted mono: the level panel's second line under its size (`insideSheet`, `.isheet`: "Inside 130 × 132 × 35 mm ·
+  Gridfinity 3 × 3 · 0.6 L", or "Inside: 3 drawers · 13 L in all", "Inside the left module…" in a pair), the drawer
+  frame's first line ("This drawer: …", `.dfin`), "· N L inside" on the stack header, the stack's settings and the
+  template cards (`stackInside`, `stackLitres`). Counted `design/inside-read` when the pointer goes over one
+  (`[data-inside]`). Measurements: tools/placements/README.md "Inside a module".
+
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
