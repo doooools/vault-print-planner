@@ -7,15 +7,14 @@ Bambu Lab	PLA	PLA Basic	10201	Beige	#F7E6DE
 Bambu Lab	PLA	PLA Basic	10104	Light Gray	#D1D3D5
 Bambu Lab	PLA	PLA Basic	10400	Yellow	#F4EE2A
 Bambu Lab	PLA	PLA Basic	10402	Sunflower Yellow	#FEC600
-Bambu Lab	PLA	PLA Basic	10401	Gold	#E4BD68
 Bambu Lab	PLA	PLA Basic	10301	Pumpkin Orange	#FF9016
 Bambu Lab	PLA	PLA Basic	10300	Orange	#FF6A13
+Bambu Lab	PLA	PLA Basic	10401	Gold	#E4BD68
 Bambu Lab	PLA	PLA Basic	10503	Bright Green	#BECF00
 Bambu Lab	PLA	PLA Basic	10501	Bambu Green	#00AE42
 Bambu Lab	PLA	PLA Basic	10502	Mistletoe Green	#3F8E43
 Bambu Lab	PLA	PLA Basic	10203	Pink	#F55A74
 Bambu Lab	PLA	PLA Basic	10204	Hot Pink	#F5547C
-Bambu Lab	PLA	PLA Basic	10202	Magenta	#EC008C
 Bambu Lab	PLA	PLA Basic	10200	Red	#C12E1F
 Bambu Lab	PLA	PLA Basic	10205	Maroon Red	#9D2235
 Bambu Lab	PLA	PLA Basic	10700	Purple	#5E43B7
@@ -32,14 +31,15 @@ Bambu Lab	PLA	PLA Basic	10102	Silver	#A6A9AA
 Bambu Lab	PLA	PLA Basic	10602	Blue Grey	#5B6579
 Bambu Lab	PLA	PLA Basic	10105	Dark Gray	#545454
 Bambu Lab	PLA	PLA Basic	10101	Black	#000000
-Bambu Lab	PLA	PLA Basic Gradient	10907	Cotton Candy Cloud	#E7C1D5,#8EC9E9
-Bambu Lab	PLA	PLA Basic Gradient	10905	Blueberry Bubblegum	#6FCAEF,#8573DD
+Bambu Lab	PLA	PLA Basic	10202	Magenta	#EC008C
 Bambu Lab	PLA	PLA Basic Gradient	10903	Pink Citrus	#F78F77,#E4505A
-Bambu Lab	PLA	PLA Basic Gradient	10904	Mint Lime	#B6FF43,#4EC939
 Bambu Lab	PLA	PLA Basic Gradient	10906	Dusk Glare	#CE4406,#ED9558
 Bambu Lab	PLA	PLA Basic Gradient	10900	Arctic Whisper	#9CDBD9,#FFFFFF
 Bambu Lab	PLA	PLA Basic Gradient	10901	Solar Breeze	#E94B3C,#FFFFFF
+Bambu Lab	PLA	PLA Basic Gradient	10905	Blueberry Bubblegum	#6FCAEF,#8573DD
+Bambu Lab	PLA	PLA Basic Gradient	10904	Mint Lime	#B6FF43,#4EC939
 Bambu Lab	PLA	PLA Basic Gradient	10902	Ocean to Meadow	#307FE2,#54FF9B
+Bambu Lab	PLA	PLA Basic Gradient	10907	Cotton Candy Cloud	#E7C1D5,#8EC9E9
 Bambu Lab	PLA	PLA Matte	11100	Ivory White	#FFFFFF
 Bambu Lab	PLA	PLA Matte	11103	Bone White	#CBC6B8
 Bambu Lab	PLA	PLA Matte	11400	Lemon Yellow	#F7D959
@@ -65,46 +65,46 @@ Bambu Lab	PLA	PLA Matte	11802	Dark Chocolate	#4D3324
 Bambu Lab	PLA	PLA Matte	11102	Ash Gray	#9B9EA0
 Bambu Lab	PLA	PLA Matte	11104	Nardo Gray	#757575
 Bambu Lab	PLA	PLA Matte	11101	Charcoal	#000000
+Bambu Lab	PLA	PLA Silk+	13405	Gold	#F4A925
 Bambu Lab	PLA	PLA Silk+	13108	Titan Gray	#5F6367
-Bambu Lab	PLA	PLA Silk+	13206	Rose Gold	#BA9594
-Bambu Lab	PLA	PLA Silk+	13603	Baby Blue	#A8C6EE
-Bambu Lab	PLA	PLA Silk+	13404	Champagne	#F3CFB2
-Bambu Lab	PLA	PLA Silk+	13507	Mint	#96DCB9
+Bambu Lab	PLA	PLA Silk+	13109	Silver	#C8C8C8
+Bambu Lab	PLA	PLA Silk+	13110	White	#FFFFFF
 Bambu Lab	PLA	PLA Silk+	13205	Candy Red	#D02727
 Bambu Lab	PLA	PLA Silk+	13506	Candy Green	#018814
+Bambu Lab	PLA	PLA Silk+	13507	Mint	#96DCB9
 Bambu Lab	PLA	PLA Silk+	13604	Blue	#008BDA
+Bambu Lab	PLA	PLA Silk+	13603	Baby Blue	#A8C6EE
 Bambu Lab	PLA	PLA Silk+	13702	Purple	#8671CB
 Bambu Lab	PLA	PLA Silk+	13207	Pink	#F7ADA6
-Bambu Lab	PLA	PLA Silk+	13110	White	#FFFFFF
-Bambu Lab	PLA	PLA Silk+	13109	Silver	#C8C8C8
-Bambu Lab	PLA	PLA Silk+	13405	Gold	#F4A925
-Bambu Lab	PLA	PLA Silk Multi-Color	13913	Mystic Magenta	#720062,#3A913F
+Bambu Lab	PLA	PLA Silk+	13404	Champagne	#F3CFB2
+Bambu Lab	PLA	PLA Silk+	13206	Rose Gold	#BA9594
+Bambu Lab	PLA	PLA Silk Multi-Color	13912	Dawn Radiance	#EC984C,#6CD4BC,#A66EB9,#D87694
+Bambu Lab	PLA	PLA Silk Multi-Color	13909	Aurora Purple	#7F3696,#006EC9
+Bambu Lab	PLA	PLA Silk Multi-Color	13906	South Beach	#F772A4,#00918B
 Bambu Lab	PLA	PLA Silk Multi-Color	13916	Phantom Blue	#00629B,#000000
-Bambu Lab	PLA	PLA Silk Multi-Color	13905	Velvet Eclipse	#000000,#A34342
+Bambu Lab	PLA	PLA Silk Multi-Color	13913	Mystic Magenta	#720062,#3A913F
 Bambu Lab	PLA	PLA Silk Multi-Color	13903	Neon City	#0047BB,#BB22A3
 Bambu Lab	PLA	PLA Silk Multi-Color	13902	Midnight Blaze	#0047BB,#7D1B49
 Bambu Lab	PLA	PLA Silk Multi-Color	13901	Gilded Rose	#FF9425,#C16784
 Bambu Lab	PLA	PLA Silk Multi-Color	13904	Blue Hawaii	#418FDE,#70C884
-Bambu Lab	PLA	PLA Silk Multi-Color	13912	Dawn Radiance	#EC984C,#6CD4BC,#A66EB9,#D87694
-Bambu Lab	PLA	PLA Silk Multi-Color	13909	Aurora Purple	#7F3696,#006EC9
-Bambu Lab	PLA	PLA Silk Multi-Color	13906	South Beach	#F772A4,#00918B
+Bambu Lab	PLA	PLA Silk Multi-Color	13905	Velvet Eclipse	#000000,#A34342
 Bambu Lab	PLA	PLA Translucent	13612	Teal	#009FA1
 Bambu Lab	PLA	PLA Translucent	13611	Blue	#0047BB
-Bambu Lab	PLA	PLA Translucent	13710	Purple	#8344B0
 Bambu Lab	PLA	PLA Translucent	13301	Orange	#F74E02
+Bambu Lab	PLA	PLA Translucent	13710	Purple	#8344B0
 Bambu Lab	PLA	PLA Translucent	13210	Red	#B50011
 Bambu Lab	PLA	PLA Translucent	13510	Light Jade	#96D8AF
 Bambu Lab	PLA	PLA Translucent	13410	Mellow Yellow	#F5DBAB
 Bambu Lab	PLA	PLA Translucent	13211	Cherry Pink	#F5B6CD
 Bambu Lab	PLA	PLA Translucent	13610	Ice Blue	#B8CDE9
 Bambu Lab	PLA	PLA Translucent	13711	Lavender	#B8ACD6
-Bambu Lab	PLA	PLA Tough+	12401	Yellow	#F4D53F
+Bambu Lab	PLA	PLA Tough+	12104	Black	#000000
 Bambu Lab	PLA	PLA Tough+	12107	White	#FFFFFF
+Bambu Lab	PLA	PLA Tough+	12401	Yellow	#F4D53F
 Bambu Lab	PLA	PLA Tough+	12301	Orange	#DC3A27
 Bambu Lab	PLA	PLA Tough+	12105	Gray	#AFB1AE
 Bambu Lab	PLA	PLA Tough+	12106	Silver	#959698
 Bambu Lab	PLA	PLA Tough+	12601	Cyan	#009BD8
-Bambu Lab	PLA	PLA Tough+	12104	Black	#000000
 Bambu Lab	PLA	PLA Sparkle	13501	Alpine Green Sparkle	#3F5443
 Bambu Lab	PLA	PLA Sparkle	13102	Slate Gray Sparkle	#8E9089
 Bambu Lab	PLA	PLA Sparkle	13700	Royal Purple Sparkle	#483D8B
@@ -116,10 +116,10 @@ Bambu Lab	PLA	PLA Metal	13500	Oxide Green Metallic	#1D7C6A
 Bambu Lab	PLA	PLA Metal	13400	Iridium Gold Metallic	#B39B84
 Bambu Lab	PLA	PLA Metal	13800	Copper Brown Metallic	#AA6443
 Bambu Lab	PLA	PLA Metal	13100	Iron Gray Metallic	#43403D
-Bambu Lab	PLA	PLA Glow	15300	Glow Orange	#FF9D5B
-Bambu Lab	PLA	PLA Glow	15400	Glow Yellow	#F8FF80
 Bambu Lab	PLA	PLA Glow	15500	Glow Green	#A1FFAC
 Bambu Lab	PLA	PLA Glow	15200	Glow Pink	#F17B8F
+Bambu Lab	PLA	PLA Glow	15300	Glow Orange	#FF9D5B
+Bambu Lab	PLA	PLA Glow	15400	Glow Yellow	#F8FF80
 Bambu Lab	PLA	PLA Glow	15600	Glow Blue	#7AC0E9
 Bambu Lab	PLA	PLA Marble	13201	Red Granite	#AD4E38
 Bambu Lab	PLA	PLA Marble	13103	White Marble	#F7F3F0
@@ -127,10 +127,10 @@ Bambu Lab	PLA	PLA Galaxy	13602	Purple	#594177
 Bambu Lab	PLA	PLA Galaxy	13503	Green	#3B665E
 Bambu Lab	PLA	PLA Galaxy	13504	Nebulae	#424379
 Bambu Lab	PLA	PLA Galaxy	13203	Brown	#684A43
-Bambu Lab	PLA	PLA Wood	13505	Classic Birch	#918669
 Bambu Lab	PLA	PLA Wood	13107	Black Walnut	#4F3F24
 Bambu Lab	PLA	PLA Wood	13204	Rosewood	#4C241C
 Bambu Lab	PLA	PLA Wood	13801	Clay Brown	#995F11
+Bambu Lab	PLA	PLA Wood	13505	Classic Birch	#918669
 Bambu Lab	PLA	PLA Wood	13106	White Oak	#D6CCA3
 Bambu Lab	PLA	PLA Wood	13403	Ochre Yellow	#C98935
 Bambu Lab	PLA	PLA Pure	17200	Milky Pink	#F7CED7
@@ -140,11 +140,12 @@ Bambu Lab	PLA	PLA Pure	17100	Pure White	#FFFFFF
 Bambu Lab	PLA	PLA Pure	17101	Absolute Black	#000000
 Bambu Lab	PLA	PLA Palette	18600	Cyan	#0090DA
 Bambu Lab	PLA	PLA Palette	18200	Magenta	#E24585
-Bambu Lab	PLA	PLA Palette	18400	Yellow	#FCE300
 Bambu Lab	PLA	PLA Palette	18101	Key	#000000
 Bambu Lab	PLA	PLA Palette	18100	White	#FFFFFF
+Bambu Lab	PLA	PLA Palette	18400	Yellow	#FCE300
 Bambu Lab	PLA	PLA Aero	14102	White	#FFFFFF
 Bambu Lab	PLA	PLA Aero	14104	Gray	#CDCECA
+Bambu Lab	PETG	PETG Basic	30301	Orange	#FF671F
 Bambu Lab	PETG	PETG Basic	30201	Red	#D6001C
 Bambu Lab	PETG	PETG Basic	30702	Hot Pink	#F277C6
 Bambu Lab	PETG	PETG Basic	30701	Purple	#8A75D1
@@ -154,48 +155,61 @@ Bambu Lab	PETG	PETG Basic	30502	Green	#009639
 Bambu Lab	PETG	PETG Basic	30504	Bright Green	#97D700
 Bambu Lab	PETG	PETG Basic	30604	Navy Blue	#0086D6
 Bambu Lab	PETG	PETG Basic	30603	Reflex Blue	#001489
-Bambu Lab	PETG	PETG Basic	30403	Dark Beige	#DBC8B6
-Bambu Lab	PETG	PETG Basic	30106	White	#FFFFFF
 Bambu Lab	PETG	PETG Basic	30105	Black	#000000
+Bambu Lab	PETG	PETG Basic	30106	White	#FFFFFF
+Bambu Lab	PETG	PETG Basic	30403	Dark Beige	#DBC8B6
 Bambu Lab	PETG	PETG Basic	30800	Dark Brown	#4F2C1D
 Bambu Lab	PETG	PETG Basic	30107	Gray	#7F7E83
 Bambu Lab	PETG	PETG Basic	30108	Misty Blue	#688197
 Bambu Lab	PETG	PETG Basic	30503	Pine Green	#034638
-Bambu Lab	PETG	PETG Basic	30301	Orange	#FF671F
 Bambu Lab	PETG	PETG Matte	35101	Black	#000000
-Bambu Lab	PETG	PETG Matte	35100	White	#FFFFFF
 Bambu Lab	PETG	PETG Matte	35102	Gray	#7F7E83
 Bambu Lab	PETG	PETG Matte	35700	Pink	#FABBCB
 Bambu Lab	PETG	PETG Matte	35702	Violet	#A7A4E0
 Bambu Lab	PETG	PETG Matte	35600	Baby Blue	#B9D9EB
 Bambu Lab	PETG	PETG Matte	35501	Avocado Green	#BCE194
 Bambu Lab	PETG	PETG Matte	35500	Lime	#C0DF16
+Bambu Lab	PETG	PETG Matte	35100	White	#FFFFFF
+Bambu Lab	PETG	PETG HF	33100	White	#FFFFFF
+Bambu Lab	PETG	PETG HF	33200	Red	#BC0900
+Bambu Lab	PETG	PETG HF	33101	Gray	#ADB1B2
+Bambu Lab	PETG	PETG HF	33103	Dark Gray	#515151
+Bambu Lab	PETG	PETG HF	33401	Cream	#F9DFB9
+Bambu Lab	PETG	PETG HF	33400	Yellow	#FFD00B
+Bambu Lab	PETG	PETG HF	33300	Orange	#F75403
+Bambu Lab	PETG	PETG HF	33801	Peanut Brown	#875718
+Bambu Lab	PETG	PETG HF	33501	Lime Green	#6EE53C
+Bambu Lab	PETG	PETG HF	33500	Green	#00AE42
+Bambu Lab	PETG	PETG HF	33502	Forest Green	#39541A
+Bambu Lab	PETG	PETG HF	33601	Lake Blue	#1F79E5
+Bambu Lab	PETG	PETG HF	33600	Blue	#002E96
+Bambu Lab	PETG	PETG HF	33102	Black	#000000
 Bambu Lab	PETG	PETG Translucent	32501	Teal	#77EDD7
 Bambu Lab	PETG	PETG Translucent	32600	Light Blue	#61B0FF
 Bambu Lab	PETG	PETG Translucent	32101	Clear	#000000
-Bambu Lab	PETG	PETG Translucent	32200	Pink	#F9C1BD
-Bambu Lab	PETG	PETG Translucent	32500	Olive	#748C45
-Bambu Lab	PETG	PETG Translucent	32300	Orange	#FF911A
-Bambu Lab	PETG	PETG Translucent	32700	Purple	#D6ABFF
-Bambu Lab	PETG	PETG Translucent	32800	Brown	#C9A381
 Bambu Lab	PETG	PETG Translucent	32100	Gray	#8E8E8E
+Bambu Lab	PETG	PETG Translucent	32500	Olive	#748C45
+Bambu Lab	PETG	PETG Translucent	32800	Brown	#C9A381
+Bambu Lab	PETG	PETG Translucent	32300	Orange	#FF911A
+Bambu Lab	PETG	PETG Translucent	32200	Pink	#F9C1BD
+Bambu Lab	PETG	PETG Translucent	32700	Purple	#D6ABFF
 Bambu Lab	ABS	ABS	40102	Silver	#87909A
 Bambu Lab	ABS	ABS	40101	Black	#000000
 Bambu Lab	ABS	ABS	40100	White	#FFFFFF
-Bambu Lab	ABS	ABS	40200	Red	#D32941
 Bambu Lab	ABS	ABS	40500	Bambu Green	#00AE42
-Bambu Lab	ABS	ABS	40300	Orange	#FF6A13
-Bambu Lab	ABS	ABS	40602	Navy Blue	#0C2340
-Bambu Lab	ABS	ABS	40402	Tangerine Yellow	#FFC72C
-Bambu Lab	ABS	ABS	40600	Blue	#0A2CA5
 Bambu Lab	ABS	ABS	40502	Olive	#789D4A
+Bambu Lab	ABS	ABS	40402	Tangerine Yellow	#FFC72C
+Bambu Lab	ABS	ABS	40300	Orange	#FF6A13
+Bambu Lab	ABS	ABS	40200	Red	#D32941
 Bambu Lab	ABS	ABS	40601	Azure	#489FDF
+Bambu Lab	ABS	ABS	40600	Blue	#0A2CA5
+Bambu Lab	ABS	ABS	40602	Navy Blue	#0C2340
+Bambu Lab	ASA	ASA	45100	White	#FFFAF2
 Bambu Lab	ASA	ASA	45500	Green	#00A6A0
+Bambu Lab	ASA	ASA	45101	Black	#000000
+Bambu Lab	ASA	ASA	45102	Gray	#8A949E
 Bambu Lab	ASA	ASA	45200	Red	#E02928
 Bambu Lab	ASA	ASA	45600	Blue	#2140B4
-Bambu Lab	ASA	ASA	45100	White	#FFFAF2
-Bambu Lab	ASA	ASA	45102	Gray	#8A949E
-Bambu Lab	ASA	ASA	45101	Black	#000000
 Bambu Lab	ASA	ASA Aero	46100	White	#F5F1DD
 Anycubic	PETG	PETG		Black	#000000
 Anycubic	PETG	PETG		White	#FFFFFF
@@ -215,7 +229,6 @@ Anycubic	PLA	PLA Matte		Black	#000000
 Anycubic	PLA	PLA Matte		White	#FFFFFF
 Anycubic	PLA	PLA Matte		Yellow	#F3E500
 Anycubic	PLA	PLA Matte		Blue	#0047BB
-Anycubic	PLA	PLA Matte		Green-Brown	#744E10,#009639
 Anycubic	PLA	PLA Matte		Green	#009639
 Anycubic	PLA	PLA Matte		Ice Blue	#8AD8ED
 Anycubic	PLA	PLA Matte		Orange	#FF7F32
@@ -253,7 +266,6 @@ Anycubic	PLA	PLA+		Blue	#0762C8
 Anycubic	PLA	PLA+		Green	#2DC84D
 Anycubic	PLA	PLA+		Yellow	#FDDB27
 Anycubic	PLA	PLA+		Silver	#8A8D8F
-Anycubic	PLA	PLA+		Light Blue	#74D1EA
 Anycubic	PLA	PLA High Speed		Black	#212721
 Anycubic	PLA	PLA High Speed		Grey	#53565A
 Anycubic	PLA	PLA High Speed		White	#F3F4F5
@@ -348,7 +360,6 @@ Elegoo	PLA	PLA		Translucent	#E9E9E7
 Elegoo	PLA	PLA		Space Grey	#5D5D5D
 Elegoo	PLA	PLA		Wood Color	#B19870
 Elegoo	PLA	PLA		Wood Filled	#9D8058
-Elegoo	PLA	PLA		Bronze Filled	#895837
 Elegoo	PLA	PLA		Marble	#B1B6B6
 Elegoo	PLA	PLA		Marble Brick Red	#6E1C20
 Elegoo	PLA	PLA		Marble Cement Grey	#696969
@@ -613,10 +624,8 @@ eSUN	ABS	ABS+		Peak Green	#4DA036
 eSUN	ABS	ABS+		Pine Green	#244435
 eSUN	ABS	ABS+		Pink	#EB586A
 eSUN	ABS	ABS+		Fire Engine Red	#952428
-Overture	PLA	PLA		Marble	#ACA9A6
 Overture	PLA	PLA		White	#FFFEFA
 Overture	PLA	PLA		Black	#000000
-Overture	PLA	PLA		Midnight Black	#0F0E0E
 Overture	PLA	PLA		Cold White	#FFFFFF
 Overture	PLA	PLA		Space Gray	#63646B
 Overture	PLA	PLA		Light Gray	#C7D4D6
@@ -654,9 +663,7 @@ Overture	PLA	PLA Easy		Magenta	#FD3DB5
 Overture	PLA	PLA Easy		Pink	#FFC0CB
 Overture	PLA	PLA Easy		Beige	#F7F6ED
 Overture	PLA	PLA Easy		Purple	#7B49A2
-Overture	PLA	PLA Easy		Pine Green	#00A5A8
 Overture	PLA	PLA Easy		Cobalt Blue	#274DA0
-Overture	PLA	PLA Easy		Sky Blue	#3BC9ED
 Overture	PLA	PLA Easy		Shimmer Bronze	#81BA6D
 Overture	PLA	PLA Easy		Shimmer Purple	#906482
 Overture	PLA	PLA Easy		Shimmer Dark Green	#008059
@@ -668,8 +675,6 @@ Overture	PLA	PLA Easy		Glow Red	#FF7D7A
 Overture	PLA	PLA Rock		White	#FFFFFF
 Overture	PLA	PLA Rock		Fossil Rock	#C2C0BA
 Overture	PLA	PLA Rock		Sedimentary Rock	#C4B199
-Overture	PLA	PLA Rock		Mars Red	#D76D3B
-Overture	PLA	PLA Rock		Glacier Blue	#A3EAFF,#FFFFFF
 Overture	PLA	PLA Rock		Rainbow	#FF0000,#FF7F00,#FFFF00,#00FF00,#0000FF,#4B0082,#8B00FF
 Overture	PLA	PLA Silk		White	#DDD4CA
 Overture	PLA	PLA Silk		Copper	#641501
@@ -682,43 +687,31 @@ Overture	PLA	PLA Silk		Red	#DA445A
 Overture	PLA	PLA Silk		Purple	#7769BC
 Overture	PLA	PLA Silk		Silver	#818FA0
 Overture	PLA	PLA Silk		Fresh Red	#CC0201
-Overture	PLA	PLA Silk		Christmas Red	#CE5D4C
 Overture	PLA	PLA Matte		Carbon Fiber Black	#000000
-Overture	PLA	PLA Matte		Dark Orange	#DC4116
-Overture	PLA	PLA Matte		Gray Green	#666F60
 Overture	PLA	PLA Matte		Navy Blue	#072E4E
 Overture	PLA	PLA Matte		Black	#1D1E1E
 Overture	PLA	PLA Matte		Orange	#F3C102
 Overture	PLA	PLA Matte		Army Green	#6E8451
-Overture	PLA	PLA Matte		Lavender	#7E5777
-Overture	PLA	PLA Matte		Repose Gray	#B1A498
 Overture	PLA	PLA Matte		Yellow	#EFDC4C
 Overture	PLA	PLA Matte		Green	#519F62
 Overture	PLA	PLA Matte		Purple	#8C69B5
 Overture	PLA	PLA Matte		Light Grey	#BAC4C4
-Overture	PLA	PLA Matte		Light Orange	#F2B87B
-Overture	PLA	PLA Matte		Pale Green	#BECBA8
 Overture	PLA	PLA Matte		Black-White	#000000,#FFFFFF
 Overture	PLA	PLA Matte		White	#E6DEDE
 Overture	PLA	PLA Matte		Skin	#F0DDC2
 Overture	PLA	PLA Matte		Light Green	#AFDEB9
 Overture	PLA	PLA Matte		Orange-Red	#FCAB59,#F02800
-Overture	PLA	PLA Matte		Light Pink	#F7E6DE
 Overture	PLA	PLA Matte		Light Brown	#EDD5A6
-Overture	PLA	PLA Matte		Light Teal	#C7FFE3
 Overture	PLA	PLA Matte		Blue-Red	#0074BD,#F00024
 Overture	PLA	PLA Matte		Pink	#FFE0E1
 Overture	PLA	PLA Matte		Wood	#CAAC78
 Overture	PLA	PLA Matte		Light Blue	#99FFFA
 Overture	PLA	PLA Matte		Light Blue-Yellow	#B8FFFF,#FFF49E
-Overture	PLA	PLA Matte		Jeans Red	#F76E6E
 Overture	PLA	PLA Matte		Olive Green	#A88704
-Overture	PLA	PLA Matte		Jeans Blue	#6787AD
 Overture	PLA	PLA Matte		Rainbow	#FF0000,#FF7F00,#FFFF00,#00FF00,#0000FF,#4B0082,#8B00FF
 Overture	PLA	PLA Matte		Red	#EB3B41
 Overture	PLA	PLA Matte		Chocolate	#503529
 Overture	PLA	PLA Matte		Slate Gray	#4F6B86
-Overture	PLA	PLA Matte		Rainbow A1	#FF0000,#FF7F00,#FFFF00,#00FF00,#0000FF,#4B0082,#8B00FF
 Overture	PLA	PLA Matte		Brick Red	#D22D2F
 Overture	PLA	PLA Matte		Grass Green	#CEFF5C
 Overture	PLA	PLA Matte		Blue	#005DA4
@@ -821,7 +814,6 @@ Polymaker	ASA	ASA PolyLite		Pop Blue	#2A9BEE
 Polymaker	ASA	ASA PolyLite		Pop Pink	#EA4E8E
 Polymaker	ASA	ASA PolyLite		Pop Green	#3CEE2A
 Polymaker	ASA	ASA PolyLite		Dark Purple	#292036
-Polymaker	ASA	ASA PolyLite		Dark Green Grey	#4C5F46
 Polymaker	ASA	ASA PolyLite		Olive Brown	#A79565
 Polymaker	PLA	PLA PolyLite CosPLA		Version A	#B1B1B1
 Polymaker	PLA	PLA PolyLite CosPLA		Version B	#B1B1B1
@@ -840,7 +832,6 @@ Polymaker	PETG	PETG PolyLite		Blue	#004B87
 Polymaker	PETG	PETG PolyLite		Red	#DE4343
 Polymaker	PETG	PETG PolyLite		Green	#37AD68
 Polymaker	PETG	PETG PolyLite		Yellow	#FFC845
-Polymaker	PETG	PETG PolyLite		Polymaker Teal	#2DCCD3
 Polymaker	PETG	PETG PolyLite		Orange	#FF671F
 Polymaker	PETG	PETG PolyLite		Purple	#6E3FA3
 Polymaker	PETG	PETG PolyLite		Dark Blue	#13294B
@@ -916,7 +907,6 @@ Polymaker	PLA	PLA PolyLite Pro		Pink	#ED92B0
 Polymaker	PLA	PLA PolyLite Pro		Light Red	#CC4C4B
 Polymaker	PLA	PLA PolyLite Pro		Red	#E62216
 Polymaker	PLA	PLA PolyLite Pro		Brown	#4F2E1E
-Polymaker	PLA	PLA PolyLite Pro		Dark2 Grey	#6C6D71
 Polymaker	PLA	PLA PolyLite		Black	#08090D
 Polymaker	PLA	PLA PolyLite		Steel Grey	#616469
 Polymaker	PLA	PLA PolyLite		Grey	#8C9099
@@ -955,7 +945,6 @@ Polymaker	PLA	PLA PolyMax		Yellow	#FFE800
 Polymaker	PLA	PLA PolyMax		Orange	#FF9940
 Polymaker	PLA	PLA PolyMax		Polymaker Teal	#00B4BC
 Polymaker	PLA	PLA PolyMax		Purple	#7758B3
-Polymaker	PLA	PLA PolyMax		FDE	#8E7B63
 Polymaker	PLA	PLA PolyMax		Pink	#FD4BAB
 Polymaker	PLA	PLA PolySonic		Black	#080A0D
 Polymaker	PLA	PLA PolySonic		White	#E2DEDB
@@ -1193,7 +1182,6 @@ QIDI	ABS	ABS Rapido		White	#FFFFFF
 QIDI	ABS	ABS Rapido		Yellow	#FCE300
 QIDI	ASA	ASA Aero		Black	#000000
 QIDI	ASA	ASA Aero		Natural	#E5E9E3
-QIDI	PETG	PETG Basic		Beige	#D0B891
 QIDI	PETG	PETG Basic		Black	#000000
 QIDI	PETG	PETG Basic		Cyan	#00AEEF
 QIDI	PETG	PETG Basic		Green	#1F4E3A
@@ -1206,7 +1194,6 @@ QIDI	PETG	PETG Basic		Yellow	#F6D155
 QIDI	PETG	PETG Rapido		Black	#0E0E0F
 QIDI	PETG	PETG Rapido		Blue	#00187F
 QIDI	PETG	PETG Rapido		Copper	#604629
-QIDI	PETG	PETG Rapido		Diffuse Clear White	#FFFFFF
 QIDI	PETG	PETG Rapido		Grass Green	#7CCE51
 QIDI	PETG	PETG Rapido		Gray	#A0A0A0
 QIDI	PETG	PETG Rapido		Red	#AF0009
@@ -1215,7 +1202,6 @@ QIDI	PETG	PETG Rapido		Yellow	#FCE300
 QIDI	PETG	PETG Translucent		Black	#333333
 QIDI	PETG	PETG Translucent		Blue	#3399FF
 QIDI	PETG	PETG Translucent		Clear	#E0E0E0
-QIDI	PETG	PETG Translucent		Purple	#9933FF
 QIDI	PETG	PETG Translucent		Red	#FF4D4D
 QIDI	PETG	PETG Translucent		Yellow	#FFFF33
 QIDI	PLA	PLA Basic		Black	#000000
@@ -1547,7 +1533,6 @@ SUNLU	PLA	PLA+		Beige	#F0E0D6
 SUNLU	PLA	PLA+		Cherry Red	#E63034
 SUNLU	PLA	PLA+		Chocolate	#563835
 SUNLU	PLA	PLA+		Cyan	#00A3E0
-SUNLU	PLA	PLA+		Coffee	#715E3E
 SUNLU	PLA	PLA+		Fuchsia	#B63ED4
 SUNLU	PLA	PLA+		Gold	#EFA537
 SUNLU	PLA	PLA+		Grass Green	#328169
@@ -1558,7 +1543,6 @@ SUNLU	PLA	PLA+		Silver	#9299A9
 SUNLU	PLA	PLA+		Sunny Orange	#FC743A
 SUNLU	PLA	PLA+		Midnight	#28334A
 SUNLU	PLA	PLA+		Coffee Brown	#362111
-SUNLU	PLA	PLA+		Roasted Chestnut	#1D0E07
 SUNLU	ABS	ABS		Black	#000000
 SUNLU	ABS	ABS		White	#FFFFFF
 SUNLU	ABS	ABS		Red	#BC2726
@@ -1585,7 +1569,6 @@ SUNLU	PLA	PLA		White	#C7CDD7
 SUNLU	PLA	PLA		Grey	#636767
 SUNLU	PLA	PLA		Red	#AC3638
 SUNLU	PLA	PLA		Sunny Orange	#D8631E
-SUNLU	PLA	PLA		Clear	#FFFFFF
 SUNLU	PLA	PLA High Speed		Red	#BC2726
 SUNLU	PLA	PLA High Speed		White	#FFFFFF
 SUNLU	PLA	PLA High Speed		Black	#000000
@@ -1612,10 +1595,6 @@ SUNLU	PLA	PLA High Speed Matte		Mint Green	#00C7B1
 SUNLU	PLA	PLA High Speed Matte		Sky Blue	#AEEAFF
 SUNLU	PLA	PLA High Speed Matte		Sakura Pink	#FFE0E8
 SUNLU	PLA	PLA High Speed Matte		Chocolate	#906557
-SUNLU	PLA	PLA High Speed Matte		Pri-Magenta	#D5419E
-SUNLU	PLA	PLA High Speed Matte		Pri-White	#F9FDFF
-SUNLU	PLA	PLA High Speed Matte		Pri-Yellow	#F0EA02
-SUNLU	PLA	PLA High Speed Matte		Pri-Cyan	#00A4E1
 SUNLU	PLA	PLA Matte		Grey	#75787B
 SUNLU	PLA	PLA Matte		White	#FFFFFF
 SUNLU	PLA	PLA Matte		Black	#000000
@@ -1674,10 +1653,6 @@ SUNLU	PLA	PLA Lite		Mint Green	#00C7B1
 SUNLU	PLA	PLA Lite		Sky Blue	#AEEAFF
 SUNLU	PLA	PLA Lite		Sakura Pink	#FFE0E8
 SUNLU	PLA	PLA Lite		Chocolate	#906557
-SUNLU	PLA	PLA Lite		Pri-Magenta	#D5419E
-SUNLU	PLA	PLA Lite		Pri-White	#F9FDFF
-SUNLU	PLA	PLA Lite		Pri-Cyan	#00A4E1
-SUNLU	PLA	PLA Lite		Pri-Yellow	#F0EA02
 SUNLU	PLA	PLA Lite		White	#FFFFF9
 SUNLU	PLA	PLA Transparent		Mist Black	#000000
 SUNLU	PLA	PLA Transparent		Strawberry Jam	#F87272
@@ -1709,10 +1684,8 @@ SUNLU	PETG	PETG		Transparent Green	#44F867
 SUNLU	PETG	PETG		Transparent Blue	#3A87FE
 SUNLU	PETG	PETG		Chocolate	#793D00
 SUNLU	PETG	PETG		Roasted Chestnut	#3C3027
-SUNLU	PETG	PETG		Midnight	#0B1F2D
 SUNLU	PETG	PETG High Speed Matte		Yellow	#FBFB49
 SUNLU	PETG	PETG High Speed Matte		Pink	#FCA2D3
-SUNLU	PETG	PETG High Speed Matte		Mint	#40AA98
 SUNLU	PETG	PETG High Speed Matte		Sky Blue	#5DC0F0
 SUNLU	PETG	PETG High Speed Matte		Grey	#838589
 SUNLU	PETG	PETG High Speed Matte		Blue	#3A39BB
@@ -1739,8 +1712,6 @@ SUNLU	PETG	PETG 2.0		Oak	#C2B29A
 SUNLU	PETG	PETG 2.0		Olive Green	#5A6D3D
 SUNLU	PETG	PETG 2.0		Sunny Orange	#FF6A14
 SUNLU	PETG	PETG 2.0		Yellow	#FEDD00
-SUNLU	PETG	PETG 2.0		Aqua Blue	#00ADAD
-SUNLU	PETG	PETG 2.0		Blush Pink	#F9C5C2
 SUNLU	PETG	PETG 2.0		Peach Pink	#FF9A8D
 SUNLU	PLA	PLA High Speed Marble		Chestnut Brown	#E1E0DE
 SUNLU	PLA	PLA High Speed Marble		Brick Red	#8F4938
@@ -1763,7 +1734,6 @@ SUNLU	PLA	PLA+ 2.0		Bone White	#EEE7D4
 SUNLU	PLA	PLA+ 2.0		Oak	#C2B29A
 SUNLU	PLA	PLA+ 2.0		Coffee Brown	#362111
 SUNLU	PLA	PLA+ 2.0		Magenta	#C52E79
-SUNLU	PLA	PLA+ 2.0		Roasted Chestnut	#1D0E07
 SUNLU	PLA	PLA+ 2.0		Olive Green	#5A6D3D
 SUNLU	PLA	PLA+ 2.0		Sunny Orange	#ED7334
 SUNLU	PLA	PLA+ 2.0		Midnight	#28334A
