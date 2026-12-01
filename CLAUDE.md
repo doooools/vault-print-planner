@@ -213,6 +213,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   'catalogue-color' (event `fp-line` on `.fp`). Counted `paint/picker-brand=…`, `paint/picker-color=<brand>`,
   `paint/picker-material=…`. The Bambu project still gives every filament PLA settings: Paint's note names the
   other materials in the tray.
+- Filament by colour (Dols, 2026-12-01, idea 2 of the rival configurators' audit): `filamentUse(lines)` sums
+  `gramsOf` per filament (`l.tpu ? 'tpu' : l.color`, parts that don't fit left out, printed from `have`), `spoolsOf`
+  counts 1 kg spools per colour (a spool started is one). Print's "Filament" panel (`filamentPanel`, `#pFil`, under
+  the selected plate; "Copy the filament list" `#pFilCopy`, `filamentText`, right-click rule `print/filament-use`) for
+  the stacks in the plates; Paint's "Your filaments" (each card, the fold's summary, a line above) for the whole project
+  (`computeBuild(false)`).
 - Choosing colours: one filament picker everywhere (`filamentPicker`, step 1 of `docs/colors-3d-redesign.md`): header
   (role, where it was opened), "Whole stack" (or "Whole project" with no stack) / "Only this <unit>" when a unit is
   known (writes the stack's `roles`, `colorPrefs.roles` or the unit's `cfg.colors`), your tray, the filament catalogue (brand, search, material, line

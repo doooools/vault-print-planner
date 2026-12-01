@@ -1034,6 +1034,15 @@ button.prole:hover { background: var(--sheet-2); }
 .pselbar .pnote { margin: 0; }
 .pselbar .btn { min-height: 40px; }
 .psel { min-width: 0; display: grid; gap: 12px; padding: 16px; }
+/* Print's Filament panel: one line per colour, its weight at the right */
+.pfuse .ibody { gap: 12px; }
+.pfuse .actions { margin: 0; }
+.fuse { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fuse li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fuse .fn { flex: 1 1 auto; display: grid; line-height: 1.2; min-width: 0; }
+.fuse .fn b { font-size: 13.5px; overflow-wrap: anywhere; }
+.fuse .fn small { font-size: 12px; color: var(--muted); }
+.fuse .fg { flex: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .psel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .psel-head > div:first-child { display: grid; gap: 2px; min-width: 0; }
 .psel-head h2 { margin: 2px 0 0; font-family: var(--f-display); font-size: 22px; font-weight: 800; font-stretch: 112%; line-height: 1.15; }
@@ -2352,6 +2361,23 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const bad = lines.filter(l => l.fit.s === 'no' || l.fit.s === 'reorient'), warn = lines.filter(l => l.fit.s === 'diag' || l.fit.s === 'asis');
     return { prints, files: lines.length, g, bad, warn };
   }
+  // Filament by colour (Dols, 2026-12-01, the rivals audit's idea 2, seen on VAULTaway: "≈ 2.6 kg, 3 spools"): the
+  // grams of printProgress, summed by filament (TPU apart, labels in their own colour wherever they print), with what is
+  // printed already. Parts that don't fit the printer are on no plate, so left out. Print's "Filament" panel (scope:
+  // the stacks in the plates) and Paint's "Your filaments" (the whole project) read it.
+  function filamentUse(lines) {
+    const m = new Map();
+    lines.forEach(l => {
+      if (l.fit.s === 'no' || l.fit.s === 'reorient') return;
+      const k = l.tpu ? 'tpu' : l.color, w = gramsOf(l.file), n = Math.min(l.total, have(pkey(l)));
+      if (!m.has(k)) m.set(k, { k, g: 0, gDone: 0 });
+      const e = m.get(k); e.g += l.total * w; e.gDone += n * w;
+    });
+    return [...m.values()].filter(e => e.g > 0).sort((a, b) => colorOrder(a.k) - colorOrder(b.k));
+  }
+  // 1 kg spools for some grams of one colour: an estimate, so a spool started is a spool to buy
+  const spoolsOf = g => g > 0 ? Math.ceil(g / SPOOL_G - 1e-9) : 0;
+  const spoolStr = g => plural(spoolsOf(g), 'spool');
   const gramsStr = g => g >= 1000 ? (g / 1000).toFixed(2) + ' kg' : Math.round(g / 10) * 10 + ' g';
   // An estimate: "≈ 120 g", but "< 5 g" for the few grams a plate of labels weighs (it rounded to "≈ 0 g")
   const aboutG = g => g > 0 && g < 5 ? '< 5 g' : '≈ ' + gramsStr(g);
@@ -2568,7 +2594,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     ['#gMake', el => /Bambu/.test(el.textContent) ? 'print/download-bambu-project' : /plate files/.test(el.textContent) ? 'print/download-plate-files' : 'print/choose-folder'],
     ['#gFolders', 'print/download-stl-folders'], ['#gPick', 'print/choose-another-folder'], ['#gShowMissing', 'print/show-missing-parts'],
     ['[data-phave]', 'print/already-printed'], ['[data-hadd]', 'print/already-printed-add'], ['[data-hstep]', 'print/already-printed-stepper'],
-    ['details.info[data-k=hours] > summary', 'print/hours-where-from'], ['[data-pbool]', useKv('print', 'data-pbool')], ['#copyAll', 'print/copy-part-list'], ['#resetPrinted', 'print/reset-all-progress'],
+    ['details.info[data-k=hours] > summary', 'print/hours-where-from'], ['[data-pbool]', useKv('print', 'data-pbool')], ['#copyAll', 'print/copy-part-list'], ['#pFilCopy', 'print/copy-filament-list'], ['#resetPrinted', 'print/reset-all-progress'],
     // Hardware
     ['[data-hwskip]', 'hardware/stacks-in-list'], ['[data-hwjump]', 'hardware/jump-to'], ['[data-hwfin]', useVal('hardware/bolts', 'data-hwfin')],
     ['[data-hw-bought], .hwrow', 'hardware/tick-bought'], ['#hwCopy', 'hardware/copy-list'], ['#hwCsv', 'hardware/export-csv'],
@@ -2889,7 +2915,11 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const XMARK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function paintPanel(box) {
     const P = colorPrefs.palette, use = trayUse(), brush = brushId(), own = ownColors(), bName = shortName(brush);
-    const usedTxt = p => { const r = use.roles.get(p.id) || 0, u = use.units.get(p.id) || 0; return r || u ? [r && plural(r, 'part type'), u && plural(u, 'module')].filter(Boolean).join(' · ') : 'not used yet'; };
+    // What each filament weighs over the whole project (every stack and the loose parts) and its 1 kg spools (filamentUse)
+    const fu = new Map(filamentUse(computeBuild(false).lines).map(e => [e.k, e])), fAll = [...fu.values()];
+    const weighs = id => { const e = fu.get(id); return e ? `${aboutG(e.g)}, ${spoolStr(e.g)}` : ''; };
+    const usedTxt = p => { const r = use.roles.get(p.id) || 0, u = use.units.get(p.id) || 0; return r || u ? [r && plural(r, 'part type'), u && plural(u, 'module'), weighs(p.id)].filter(Boolean).join(' · ') : 'not used yet'; };
+    const fTotal = fAll.reduce((a, e) => a + e.g, 0), fSpools = fAll.reduce((a, e) => a + spoolsOf(e.g), 0);
     const inUse = P.filter(p => use.slot.has(p.id)).length;
     const roleRow = id => { const r = ROLE_BY_ID.get(id), cur = colorFor(id, null), n = use.owned.get(id) || 0;
       return `<button type="button" class="prole" data-prole="${id}" title="Paint ${esc(r.label.toLowerCase())} ${esc(bName)}"><span class="dot2 big" style="background:${colorHex(cur)}"></span><span><b>${esc(r.label)}</b><small>${esc(colorName(cur))}${following(id, null) ? ` · same as ${esc(ROLE_BY_ID.get(r.follow).label.toLowerCase())}` : ''}${n ? ` · ${plural(n, 'module')} with ${n === 1 ? 'its' : 'their'} own` : ''}${id === 'label' && labelsApart ? ' · own plate' : ''}</small></span></button>`; };
@@ -2905,8 +2935,8 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       <div class="ibody ipaintb">
         ${ROLE_GROUPS.map(grp).join('')}
         ${own.length ? fold('paint-own', 'Modules with their own color', String(own.length), true, own.map((x, k) => `<div class="pown"><span class="dot2" style="background:${colorHex(x.id)}"></span><span><b>${esc(ROLE_BY_ID.get(x.role).label)}</b>, ${esc(x.where)}</span><button type="button" class="linkbtn" data-pown="${k}">Back to the stack color</button></div>`).join('')) : ''}
-        ${fold('paint-fil', 'Your filaments', `${inUse} in use · add, remove`, false, `<div class="ptray">${P.map(p => `<div class="pfil"><button type="button" class="pbrush" data-brush="${esc(p.id)}" aria-pressed="${p.id === brush}" title="Paint with ${esc(p.name)}"><span class="dot2 big" style="background:${p.hex}"></span><span><b>${esc(p.name)}</b><small>${esc(usedTxt(p))}</small></span></button>${P.length > 1 ? `<button type="button" class="pdel" data-pal-del="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" title="Remove this filament">${XMARK}</button>` : ''}</div>`).join('')}
-            <div class="pfil fixed"><span class="dot2 big" style="background:${colorHex('tpu')}"></span><span><b>TPU</b><small>tires only, fixed</small></span></div>
+        ${fold('paint-fil', 'Your filaments', `${inUse} in use${fTotal ? ` · ${aboutG(fTotal)}` : ''}`, false, `<div class="ptray">${fTotal ? `<p class="pnote" style="margin:0 0 4px">The whole project: ${aboutG(fTotal)}, about ${plural(fSpools, 'spool')} of 1 kg. Print gives it for the stacks you pick there.</p>` : ''}${P.map(p => `<div class="pfil"><button type="button" class="pbrush" data-brush="${esc(p.id)}" aria-pressed="${p.id === brush}" title="Paint with ${esc(p.name)}"><span class="dot2 big" style="background:${p.hex}"></span><span><b>${esc(p.name)}</b><small>${esc(usedTxt(p))}</small></span></button>${P.length > 1 ? `<button type="button" class="pdel" data-pal-del="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" title="Remove this filament">${XMARK}</button>` : ''}</div>`).join('')}
+            <div class="pfil fixed"><span class="dot2 big" style="background:${colorHex('tpu')}"></span><span><b>TPU</b><small>tires only, fixed${fu.has('tpu') ? ' · ' + weighs('tpu') : ''}</small></span></div>
             <button type="button" class="btn padd" data-padd>${icon('plus')} Add a filament</button></div>`)}
         ${preset().bambu && P.some(p => palMat(p) !== 'PLA') ? `<p class="pnote" style="margin:0">${[...new Set(P.map(palMat).filter(m => m !== 'PLA'))].join(', ')} colors: the Bambu Studio project gives every color PLA settings. In Bambu Studio, set those filaments to their own profile.</p>` : ''}
         <p class="pnote" style="margin:0">Each filament prints on its own plates. Fewer filaments, fewer plates. <button type="button" class="linkbtn" data-go="print" style="display:inline;margin:0;padding:0">See the plates</button></p>
@@ -5148,6 +5178,20 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const PS_NAMES = { walls: 'Walls', infill: 'Infill', pattern: 'Infill pattern', shells: 'Top and bottom layers', supports: 'Supports' };
   const psWord = (k, v) => k === 'walls' ? v + ' walls' : k === 'infill' ? v + '%' : k === 'shells' ? v + ' layers' : k === 'supports' ? 'supports ' + v : PS_OPTS.pattern.find(o => o.v === v).label.toLowerCase();
   const psSum = s => PS_KEYS.filter(k => s[k]).map(k => psWord(k, s[k])).join(' \u00b7 ');
+  // Print's "Filament" panel: each colour on these plates, its weight and its 1 kg spools, and what is left of it once
+  // some is printed (filamentUse). An estimate: supports, brims and purge are not counted.
+  function filamentPanel(fu) {
+    if (!fu.length) return '';
+    const g = fu.reduce((a, e) => a + e.g, 0), sp = fu.reduce((a, e) => a + spoolsOf(e.g), 0);
+    const left = e => e.gDone <= 0 ? '' : e.gDone >= e.g - 0.5 ? ' \u00b7 all printed' : ` \u00b7 ${aboutG(e.g - e.gDone)} left`;
+    return `<section class="panel pfuse" id="pFil" aria-label="Filament">
+      <div class="ihead"><span class="v3-sec">Filament</span><h2>${aboutG(g)}</h2><div class="mono">${plural(sp, 'spool')} of 1 kg \u00b7 ${plural(fu.length, 'color')}</div></div>
+      <div class="ibody"><ul class="fuse">${fu.map(e => `<li><span class="dot2 big" style="background:${colorHex(e.k)}"></span><span class="fn"><b>${esc(colorName(e.k))}</b><small>${spoolStr(e.g)}${left(e)}</small></span><span class="fg mono">${aboutG(e.g)}</span></li>`).join('')}</ul>
+        <p class="pnote" style="margin:0">An estimate from each part\u2019s volume, for the parts on these plates. Supports, brims and purge come on top: a spool started is a spool counted.</p>
+        <div class="actions"><button type="button" class="btn" id="pFilCopy">Copy the filament list</button></div></div></section>`;
+  }
+  const filamentText = (fu, what) => [`Filament for ${what}: ${aboutG(fu.reduce((a, e) => a + e.g, 0))}, ${plural(fu.reduce((a, e) => a + spoolsOf(e.g), 0), 'spool')} of 1 kg (an estimate)`,
+    ...fu.map(e => `${colorName(e.k)}: ${aboutG(e.g)}, ${spoolStr(e.g)}${e.gDone > 0 && e.gDone < e.g - 0.5 ? ` (${aboutG(e.g - e.gDone)} left to print)` : ''}`)].join('\n');
   function partsPanel(lines) {
     const kinds = PS_ROLES.map(r => ({ r, ls: haveLines(lines).filter(l => l.role === r.id) })).filter(x => x.ls.length);
     if (!kinds.length) return '';
@@ -5184,6 +5228,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     labelTexts = labelAssign(b.list, plates);
     // Progress counts what goes on the plates: parts that no longer fit the printer are left out of every figure
     const { total, done, g: gTotal, gDone, s: sTotal, sDone, sUssa } = printProgress(b.lines);
+    const fUse = filamentUse(b.lines);
     const pct = total ? Math.round(done / total * 100) : 0;
     const next = plates[0];
     const missing = vaultFolder ? neededPaths(target).filter(p => !findFile(vaultFolder.files, p)) : [];
@@ -5301,7 +5346,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
         <div class="actions" style="padding:0 18px 16px"><button class="btn" id="copyAll">Copy part list</button></div></details>`}
       `}
       </div>
-      <div class="pside">${detail}${opts}${none ? '' : partsPanel(b.lines)}</div></div>`;
+      <div class="pside">${detail}${none ? '' : filamentPanel(fUse)}${opts}${none ? '' : partsPanel(b.lines)}</div></div>`;
     const V = $('view-print');
     const markPlate = (pl, on, quiet) => {
       if (on) { pl.lines.forEach(x => { printed[pkey(x.l)] = (printed[pkey(x.l)] || 0) + x.count; }); pst.done.push({ n: pl.n, sig: pl.sig }); }
@@ -5409,6 +5454,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       ['print/downloads', '.ptop', () => ({ head: 'Downloads', sub: picked.length ? plural(picked.length, 'plate') + ' ticked' : plural(plates.length, 'plate') + ' left', items: ctxJoin(ctxMirror([$('gMake'), $('gFolders')], () => 'save'), tickItems()) })],
       ['print/selection', '.pselbar', bar => ({ head: 'Ticked plates', sub: plural(picked.length, 'plate'), items: ctxMirror(bar.querySelectorAll('button'), () => 'check') })],
       ['print/part-settings', '#pParts', (box, e) => ({ head: 'Print settings by part', sub: 'Walls, infill, supports', items: ctxJoin(ctxMirror((e.target.closest('details') || box).querySelectorAll('[data-psreset]')), ctxFolds(e.target)) })],
+      ['print/filament-use', '#pFil', () => ({ head: 'Filament', sub: plural(fUse.length, 'color'), items: ctxMirror([$('pFilCopy')], () => 'dup') })],
       ['print/options', '.popts', (box, e) => ({ head: 'Plate options', sub: plural(allPlates.length, 'plate'), items: ctxJoin(ctxFolds(e.target), ctxMirror([$('resetPrinted')], () => 'del')) })],
     ];
     const tickItems = () => [
@@ -5452,6 +5498,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     holdButton($('hClear'), () => { undoAs('Already printed list cleared', true); onHand = {}; saveHave(); renderPrint(); renderTabs(); }, 'Hold the button down to clear the list');
     holdButton($('resetPrinted'), () => { undoAs('Progress reset', true); printed = {}; store.set('printed', printed); onHand = {}; saveHave(); renderPrint(); renderTabs(); }, 'Hold the button down to reset all progress');
     if ($('copyAll')) $('copyAll').onclick = () => copy(listText(b.lines, 'Vault build'), 'Part list copied');
+    if ($('pFilCopy')) $('pFilCopy').onclick = () => copy(filamentText(fUse, b.whole ? 'the whole build' : b.list.map(t => t.name).concat(b.extras ? ['loose parts'] : []).join(', ')), 'Filament list copied');
     if ($('gMake')) $('gMake').onclick = () => hasFolder ? makeDownload(target, false, 'project') : openFolder(false);
     if ($('gFolders')) $('gFolders').onclick = () => makeDownload(target, false, 'folders');
     if ($('gPick')) $('gPick').onclick = () => openFolder(true);
