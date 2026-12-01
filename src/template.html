@@ -300,6 +300,9 @@ dialog#keys { width: min(540px, calc(100vw - 32px)); }
 .licons button:hover { background: var(--sheet); }
 .licons button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
 .licons .lnone { grid-column: span 2; font-size: 12px; font-weight: 600; }
+.licons .lup { grid-column: span 3; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1px dashed var(--line); }
+.licons .lup:hover { color: var(--ink); border-color: var(--ink); }
+.licons .mine { box-shadow: inset 0 -2px 0 var(--line); }
 .lwarn { margin: 0; font-size: 12.5px; padding: 6px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); }
 .lwarn[hidden] { display: none; }
 .ltools { display: grid; gap: 14px; }
@@ -1463,7 +1466,7 @@ button.asn:hover { color: var(--ink); }
     const [tw, sq, cp, ex] = JSON.parse(st.d), aux = JSON.parse(st.s), had = new Set(towers.map(t => t.id));
     undo.applying = true;
     try {
-      towers = tw; seq = sq; colorPrefs = cp; extras = ex;
+      towers = tw; seq = sq; colorPrefs = cp; extras = ex; myIconsSync();
       // Stacks that come back keep whether Print and Hardware had them left out
       const back = towers.map(t => t.id).filter(id => !had.has(id));
       if (printSkip) { printSkip = printSkip.filter(id => id === 'loose' || towers.some(t => t.id === id)); back.forEach(id => { if ((aux.skip || []).includes(id)) printSkip.push(id); }); savePrintSkip(); }
@@ -1547,7 +1550,10 @@ button.asn:hover { color: var(--ink); }
     return out;
   }
   const LABEL_MAX = 24; // a line of a front's label (section "labels"), which has two at most
-  const LABEL_ICONS = window.LABEL_ICONS || [], ICON_BY = new Map(LABEL_ICONS.map(x => [x[0], x])), ICON_BOX = [-1.2, 26.4]; // the outlines' box: from, size
+  const LABEL_ICONS = window.LABEL_ICONS || [], ICON_BOX = [-1.2, 26.4]; // the outlines' box: from, size
+  // An icon is one of LABEL_ICONS or one the person added from an SVG file (colorPrefs.icons, id "my…": myIconsSync)
+  const ICONS_BUILT = new Map(LABEL_ICONS.map(x => [x[0], x])), ICONS_MINE = new Map(), MY_ICON = /^my[a-z0-9]{1,12}$/;
+  const ICON_BY = { has: id => ICONS_BUILT.has(id) || ICONS_MINE.has(id), get: id => ICONS_BUILT.get(id) || ICONS_MINE.get(id) };
   const labelLines = s => (s ? String(s).split('\n').slice(0, 2) : []);
   const labelTidy = s => labelLines(s).map(x => x.slice(0, LABEL_MAX).trim()).filter(Boolean).join('\n');
   const freeText = (v, max = 80) => typeof v === 'string' || typeof v === 'number' ? String(v).slice(0, max) : '';
@@ -1568,11 +1574,12 @@ button.asn:hover { color: var(--ink); }
       for (const [id, x] of Object.entries(u.labels)) { const s = labelTidy(freeText(x, 2 * LABEL_MAX + 1)); if (s && SAFE_KEY.test(id) && !NO_KEY.has(id)) L[id] = s; }
       if (Object.keys(L).length) k.labels = L;
     }
-    // its icon: one of LABEL_ICONS by id
+    // its icon: one of LABEL_ICONS by id, or one of the project's own (kept even before colorPrefs is read: iconOf
+    // shows only those it knows)
     delete k.labelIcons;
     if (isObj(u.labelIcons)) {
       const I = {};
-      for (const [id, x] of Object.entries(u.labelIcons)) if (typeof x === 'string' && ICON_BY.has(x) && SAFE_KEY.test(id) && !NO_KEY.has(id)) I[id] = x;
+      for (const [id, x] of Object.entries(u.labelIcons)) if (typeof x === 'string' && (ICONS_BUILT.has(x) || MY_ICON.test(x)) && SAFE_KEY.test(id) && !NO_KEY.has(id)) I[id] = x;
       if (Object.keys(I).length) k.labelIcons = I;
     }
     return clean(k);
@@ -1607,8 +1614,14 @@ button.asn:hover { color: var(--ink); }
     if (!palette.length) return null;
     const out = { palette, roles: plainRoles(c.roles) };
     if (typeof c.hardware === 'string' && SAFE_ID.test(c.hardware)) out.hardware = c.hardware;
+    const icons = plainIcons(c.icons); if (icons.length) out.icons = icons;
     return out;
   }
+  // The labels' icons added from SVG files: [id, name, outlines] (the outlines as tools/label_icons.py writes them)
+  const ICON_PATH = /^(M-?\d+(\.\d+)? -?\d+(\.\d+)?(L-?\d+(\.\d+)? -?\d+(\.\d+)?)+Z)+$/, ICON_MINE_MAX = 30, ICON_PATH_MAX = 40000;
+  const plainIcons = a => { const seen = new Set(); return (Array.isArray(a) ? a : []).filter(x => Array.isArray(x) && typeof x[0] === 'string' && MY_ICON.test(x[0]) && !seen.has(x[0]) && seen.add(x[0])
+    && typeof x[2] === 'string' && x[2].length <= ICON_PATH_MAX && ICON_PATH.test(x[2])).slice(0, ICON_MINE_MAX).map(x => [x[0], freeText(x[1], 40).trim() || 'My icon', x[2]]); };
+  function myIconsSync() { ICONS_MINE.clear(); (colorPrefs.icons || []).forEach(x => ICONS_MINE.set(x[0], x)); }
   const plainExtras = list => (Array.isArray(list) ? list : []).filter(e => isObj(e) && typeof e.path === 'string' && FILE_BY_PATH.has(e.path))
     .map(e => ({ path: e.path, qty: Math.max(1, Math.min(999, Math.round(+e.qty) || 1)) }));
 
@@ -1620,6 +1633,7 @@ button.asn:hover { color: var(--ink); }
   // with no choice keeps its role's default, which is what colorOf has always given it.
   const PALETTE_DEFAULT = [{ id: 'body', name: 'Light grey', hex: '#d4d6d3' }, { id: 'inner', name: 'Charcoal', hex: '#3a3d3f' }, { id: 'accent', name: 'Orange', hex: '#e8742f' }];
   let colorPrefs = plainColors(store.get('colors', null)) || { palette: PALETTE_DEFAULT.map(p => ({ ...p })), roles: {} };
+  myIconsSync();
   if (store.get('colors', null)) store.set('colors', colorPrefs);
   const saveColors = () => { store.set('colors', colorPrefs); undoNote(); };
   const ROLE_BY_ID = new Map(R.ROLES.map(r => [r.id, r]));
@@ -2640,7 +2654,7 @@ button.asn:hover { color: var(--ink); }
     ['[data-fpw]', useVal('stack/width', 'data-fpw')], ['[data-fpd]', useVal('stack/depth', 'data-fpd')], ['[data-roof]', useVal('stack/roof', 'data-roof')],
     ['[data-sbool]', useKv('stack', 'data-sbool')], ['[data-hlock]', useVal('stack/handle-lock', 'data-hlock')],
     ['[data-mseg]', useKv('levels', 'data-mseg')], ['[data-labset]', useKv('label', 'data-labset')],
-    ['[data-licon], [data-micon]', 'label/icon-button'], ['[data-lnumdir]', useVal('label/number-from', 'data-lnumdir')], ['[data-lnum]', 'label/number'],
+    ['[data-licon], [data-micon]', 'label/icon-button'], ['[data-lup]', 'label/icon-upload-button'], ['[data-lnumdir]', useVal('label/number-from', 'data-lnumdir')], ['[data-lnum]', 'label/number'],
     ['[data-lpastego]', 'label/paste-a-list'], ['[data-lclear]', 'label/clear-all'],
     // the 3D view
     ['[data-v3tool]', useVal('3d/tool', 'data-v3tool')], ['[data-v3tog="explode"]', '3d/spread-levels'], ['[data-v3tog="hideRoof"]', '3d/hide-roof'],
@@ -2919,7 +2933,7 @@ button.asn:hover { color: var(--ink); }
   function applyColorPreset(id) {
     const t = stackNow();
     if (id === 'render') {
-      if (!t) { colorPrefs = { palette: PALETTE_DEFAULT.map(p => ({ ...p })), roles: {} }; saveColors(); return; }
+      if (!t) { colorPrefs = { palette: PALETTE_DEFAULT.map(p => ({ ...p })), roles: {}, ...(colorPrefs.icons ? { icons: colorPrefs.icons } : {}) }; saveColors(); return; }
       // This stack only: USSA's three colours back in the tray if they were taken out, every part type on its default
       for (const d of PALETTE_DEFAULT) if (!paletteOf(d.id)) colorPrefs.palette.push({ ...d });
       t.roles = Object.fromEntries(R.ROLES.map(r => [r.id, r.def]));
@@ -3568,6 +3582,10 @@ button.asn:hover { color: var(--ink); }
       ...(u ? [{ icon: 'del', label: 'Take the icon off', dis: !iconOf(u, id), fn: () => { undoAs('Icon taken off the label'); setLabelIcon(u, id, ''); redo(); } },
         { sep: true, icon: 'del', label: 'Clear this label', hold: true, dis: !labelSpec(u, id), fn: () => { undoAs('Label cleared'); setLabel(u, id, ''); setLabelIcon(u, id, ''); redo(); } }] : [])] };
   });
+  // One of the person's own icons, in the icons
+  ctxRule('my-icon', '#dInsp .licons .mine', b => { const x = ICON_BY.get(b.dataset.ic); return x ? { head: x[1], sub: 'Your icon, from an SVG file', items: [
+    { label: 'Put it on the label', fn: () => b.click() },
+    { sep: true, icon: 'del', label: 'Remove it from the project', hold: true, tip: 'Every label that has it loses it', fn: () => iconRemove(b.dataset.ic) }] } : null; });
   ctxRule('label-tools', '#dInsp [data-ltools]', T => ({ head: 'Labels', sub: 'Many fronts at once', items: ctxMirror(T.querySelectorAll('[data-lnum], [data-lpastego], [data-lclear]')) }));
   ctxRule('panel', '#dInsp', (box, ev) => {
     const t = curTower(); if (!t) return null;
@@ -3795,7 +3813,7 @@ button.asn:hover { color: var(--ink); }
       && !confirm(share ? 'Open the shared design? It replaces this project: stacks, loose parts, colors, print settings, and what is printed, bought and assembled. To keep yours, cancel and save it first (File › Save).'
         : whole ? `Open “${name}”? It replaces this project: stacks, loose parts, colors, and what is printed, bought and assembled.` : `Open “${name}”? It replaces the stacks and loose parts here. What you marked printed stays.`)) return false;
     // Rebuilt from what the planner writes (plainTowers, plainColors, plainExtras): never kept as the file has it
-    const cp = plainColors(d.colors); if (cp) { colorPrefs = cp; saveColors(); }
+    const cp = plainColors(d.colors); if (cp) { colorPrefs = cp; myIconsSync(); saveColors(); }
     if (whole) loadProject(d); // before the stacks: fixTower reads the printer
     towers = plainTowers(d.towers);
     towers.forEach(t => { t.fp = fpOf(t); if (!t.roles) t.roles = { ...colorPrefs.roles }; if (!(d.version >= 2)) dropAutoBackbones(t); t.levels.flat().forEach(fixUnit); fixTower(t); });
@@ -4419,15 +4437,17 @@ button.asn:hover { color: var(--ink); }
       };
     });
     { const ib = box.querySelector('[data-micon]'); if (ib) ib.onclick = () => { iconOpen = mOpen ? null : { m: t.id }; renderInspector(); const g = $('dInsp').querySelector('[data-mpick][aria-pressed="true"]') || $('dInsp').querySelector('[data-micon]'); if (g) g.focus({ preventScroll: true }); }; }
-    box.querySelectorAll('[data-mpick]').forEach(b => b.onclick = () => {
-      const ic = b.dataset.ic; iconOpen = null;
+    const mPick = ic => {
+      iconOpen = null;
       if (fronts.some(f => iconOf(f.u, f.id) !== ic)) {
         undoAs(ic ? `${ICON_BY.get(ic)[1]} icon on ${plural(fronts.length, 'front')}, ${levelsName(s).toLowerCase()}` : `Icons taken off, ${levelsName(s).toLowerCase()}`);
         fronts.forEach(f => setLabelIcon(f.u, f.id, ic)); save();
       }
       renderInspector(); if (v3 && v3.relabel) v3.relabel();
       const n = $('dInsp').querySelector('[data-micon]'); if (n) n.focus({ preventScroll: true });
-    });
+    };
+    box.querySelectorAll('[data-mpick]').forEach(b => b.onclick = () => mPick(b.dataset.ic));
+    box.querySelectorAll('.lfront[data-mfront] [data-lup]').forEach(b => b.onclick = () => iconUpload(mPick));
     bindLabelTools(box, fronts, levelsName(s).toLowerCase());
     box.querySelectorAll('[data-mone]').forEach(b => b.onclick = () => { setLevels(t, [+b.dataset.mone], +b.dataset.mone); gpend = null; saveSel(); renderInspector(); v3mark(); markLevels(); });
     const mb = box.querySelector('[data-lmenu]');
@@ -4775,7 +4795,7 @@ button.asn:hover { color: var(--ink); }
   }
   function setLabelIcon(u, id, icon) {
     const I = { ...(u.labelIcons || {}) };
-    if (ICON_BY.has(icon)) { I[id] = icon; use('label/icon=' + icon); } else delete I[id];
+    if (ICON_BY.has(icon)) { I[id] = icon; use('label/icon=' + (ICONS_MINE.has(icon) ? 'mine' : icon)); } else delete I[id];
     if (Object.keys(I).length) u.labelIcons = I; else delete u.labelIcons;
   }
   // Each line trimmed where it stands (a first line left blank keeps the second one second while it is typed)
@@ -4786,8 +4806,120 @@ button.asn:hover { color: var(--ink); }
   let iconOpen = null;
   const iconIsOpen = (u, id) => !!iconOpen && iconOpen.u === u && iconOpen.id === id;
   function iconGrid(cur, attr) {
-    return `<div class="licons" role="group" aria-label="Icon on the label"><button type="button" class="lnone" ${attr} data-ic="" aria-pressed="${cur === ''}" title="No icon">None</button>${LABEL_ICONS.map(([k, name]) =>
-      `<button type="button" ${attr} data-ic="${k}" aria-pressed="${cur === k}" title="${esc(name)}" aria-label="${esc(name)}">${iconSvg(k, 20)}</button>`).join('')}</div>`;
+    const mine = [...ICONS_MINE.values()];
+    return `<div class="licons" role="group" aria-label="Icon on the label"><button type="button" class="lnone" ${attr} data-ic="" aria-pressed="${cur === ''}" title="No icon">None</button>${[...LABEL_ICONS, ...mine].map(([k, name]) =>
+      `<button type="button" ${attr} data-ic="${k}"${ICONS_MINE.has(k) ? ' class="mine"' : ''} aria-pressed="${cur === k}" title="${esc(name)}${ICONS_MINE.has(k) ? ' (yours: right-click to remove it)' : ''}" aria-label="${esc(name)}">${iconSvg(k, 20)}</button>`).join('')}<button type="button" class="lup" data-lup title="Your own icon, from an SVG file: what it draws becomes a filled shape, raised like the text. It is kept in this project.">${icon('plus')}<span>Upload SVG\u2026</span></button></div>`;
+  }
+  // ---------- an icon from an SVG file (Dols, 2026-12-01) ----------
+  // Any SVG (filled shapes or strokes, a logo, an icon from another set): drawn by the browser as a picture (an <img>:
+  // its scripts never run, outside files are never fetched), then traced. What is drawn on a transparent background is
+  // the icon; on a background of its own (a white or dark square), what differs from it. The outline is traced along
+  // the half-way line between pixels (marching squares, 240 px), simplified, fitted in the icons' box and written as
+  // tools/label_icons.py writes Lucide's: rings "M x yL…Z" filled even-odd, extruded like the glyphs in Print.
+  async function svgOutline(text) {
+    const doc = new DOMParser().parseFromString(text, 'image/svg+xml'), svg = doc.documentElement;
+    if (!svg || svg.localName !== 'svg' || doc.getElementsByTagName('parsererror').length) throw new Error('this file isn\u2019t an SVG drawing.');
+    [...svg.querySelectorAll('script, foreignObject')].forEach(e => e.remove());
+    if (!svg.getAttribute('viewBox')) { const w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height')); if (w > 0 && h > 0) svg.setAttribute('viewBox', `0 0 ${w} ${h}`); }
+    const N = 240, P = N + 2;
+    svg.setAttribute('width', N); svg.setAttribute('height', N); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
+    const cv = document.createElement('canvas'); cv.width = cv.height = P;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    let px;
+    try {
+      const img = new Image(); img.src = url;
+      try { await img.decode(); } catch (e) { throw new Error('the browser can\u2019t draw this SVG.'); }
+      x.drawImage(img, 1, 1, N, N);
+      try { px = x.getImageData(0, 0, P, P).data; } catch (e) { throw new Error('the browser won\u2019t let the page read it (it holds HTML or outside pictures).'); }
+    } finally { URL.revokeObjectURL(url); }
+    // how much of each pixel is the icon, 0 to 1: its opacity, or on a background (the edge of what is drawn mostly
+    // opaque, and other shades inside), how far its shade is from the background's, against the farthest one
+    const lumOf = i => (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+    let bx0 = P, by0 = P, bx1 = -1, by1 = -1;
+    for (let k = 0; k < P * P; k++) if (px[k * 4 + 3] > 127) { const cx = k % P, cy = (k - cx) / P; bx0 = Math.min(bx0, cx); bx1 = Math.max(bx1, cx); by0 = Math.min(by0, cy); by1 = Math.max(by1, cy); }
+    if (bx1 < 0) throw new Error('nothing in it to print: it draws nothing.');
+    let edgeA = 0, edgeL = 0, ne = 0;
+    const edge = (cx, cy) => { const i = (cy * P + cx) * 4; edgeA += px[i + 3] / 255; edgeL += lumOf(i) * px[i + 3] / 255; ne++; };
+    for (let cx = bx0; cx <= bx1; cx++) { edge(cx, by0); edge(cx, by1); }
+    for (let cy = by0; cy <= by1; cy++) { edge(bx0, cy); edge(bx1, cy); }
+    const Lb = edgeA ? edgeL / edgeA : 1, f = new Float32Array(P * P);
+    let far = 0;
+    for (let k = 0; k < P * P; k++) { const i = k * 4; if (px[i + 3] > 127) far = Math.max(far, Math.abs(lumOf(i) - Lb)); }
+    const back = edgeA / ne > 0.9 && far > 0.2;
+    let ink = 0;
+    for (let k = 0; k < P * P; k++) { const i = k * 4, a = px[i + 3] / 255; f[k] = !back ? a : a * Math.abs(lumOf(i) - Lb) / far; if (f[k] >= 0.5) ink++; }
+    if (ink < 12) throw new Error('nothing in it to print: it draws nothing, or only in the color of its background.');
+    // marching squares: a point on each cell side the half-way line crosses (side ids: 2 × corner + 0 across, 1 down)
+    const pt = new Map(), at = (a, b) => { const fa = f[a], fb = f[b]; return (0.5 - fa) / (fb - fa); };
+    const side = (cx, cy, s) => { const id = (cy * P + cx) * 2 + s; if (!pt.has(id)) { const k = cy * P + cx, t = at(k, s ? k + P : k + 1); pt.set(id, s ? [cx, cy + t] : [cx + t, cy]); } return id; };
+    const nb = new Map(), link = (a, b) => { for (const [p, q] of [[a, b], [b, a]]) { const l = nb.get(p); if (l) l.push(q); else nb.set(p, [q]); } };
+    for (let cy = 0; cy < P - 1; cy++) for (let cx = 0; cx < P - 1; cx++) {
+      const k = cy * P + cx, tl = f[k] >= 0.5, tr = f[k + 1] >= 0.5, br = f[k + P + 1] >= 0.5, bl = f[k + P] >= 0.5, c = tl * 8 + tr * 4 + br * 2 + bl;
+      if (!c || c === 15) continue;
+      const T = () => side(cx, cy, 0), B = () => side(cx, cy + 1, 0), L = () => side(cx, cy, 1), Rt = () => side(cx + 1, cy, 1);
+      const mid = (f[k] + f[k + 1] + f[k + P + 1] + f[k + P]) / 4 >= 0.5;
+      switch (c) {
+        case 1: case 14: link(L(), B()); break; case 2: case 13: link(B(), Rt()); break; case 3: case 12: link(L(), Rt()); break;
+        case 4: case 11: link(T(), Rt()); break; case 6: case 9: link(T(), B()); break; case 7: case 8: link(T(), L()); break;
+        case 5: if (mid) { link(T(), L()); link(B(), Rt()); } else { link(T(), Rt()); link(L(), B()); } break;
+        case 10: if (mid) { link(T(), Rt()); link(L(), B()); } else { link(T(), L()); link(B(), Rt()); } break;
+      }
+    }
+    // the rings: each side point has two neighbours
+    const rings = [], done = new Set();
+    for (const start of nb.keys()) {
+      if (done.has(start)) continue;
+      const ring = []; let prev = -1, cur = start;
+      while (!done.has(cur)) { done.add(cur); ring.push(pt.get(cur)); const n = nb.get(cur); const nx = n[0] !== prev ? n[0] : n[1]; prev = cur; cur = nx; if (cur === undefined) break; }
+      if (ring.length > 2) rings.push(ring);
+    }
+    const area = r => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+    const simp = (r, tol) => { // Douglas-Peucker on a closed ring, cut at its two points farthest apart
+      const far = (a, b) => { let m = -1, at = -1; for (let i = a + 1; i < b; i++) { const [x0, y0] = r[a], [x1, y1] = r[b % r.length], [x2, y2] = r[i], dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1e-12;
+        const d = Math.abs(dy * (x2 - x0) - dx * (y2 - y0)) / Math.sqrt(L2); if (d > m) { m = d; at = i; } } return [m, at]; };
+      let o = 0, od = 0; r.forEach((p, i) => { const d = (p[0] - r[0][0]) ** 2 + (p[1] - r[0][1]) ** 2; if (d > od) { od = d; o = i; } });
+      const keep = new Set([0, o]), go = (a, b) => { if (b - a < 2) return; const [m, i] = far(a, b); if (m > tol) { keep.add(i); go(a, i); go(i, b); } };
+      go(0, o); go(o, r.length);
+      return [...keep].sort((a, b) => a - b).map(i => r[i]);
+    };
+    const kept = rings.filter(r => Math.abs(area(r)) >= 3);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    kept.flat().forEach(([a, b]) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, a); y1 = Math.max(y1, b); });
+    const sc = ICON_BOX[1] / Math.max(x1 - x0, y1 - y0), ox = ICON_BOX[0] + (ICON_BOX[1] - (x1 - x0) * sc) / 2, oy = ICON_BOX[0] + (ICON_BOX[1] - (y1 - y0) * sc) / 2;
+    const n2 = v => String(+v.toFixed(2));
+    for (let tol = 0.35; tol < 6; tol *= 1.6) {
+      const d = kept.map(r => simp(r, tol)).filter(r => r.length > 2).map(r => 'M' + r.map(([a, b]) => `${n2(ox + (a - x0) * sc)} ${n2(oy + (b - y0) * sc)}`).join('L') + 'Z').join('');
+      if (d.length <= ICON_PATH_MAX && ICON_PATH.test(d)) return d;
+    }
+    throw new Error('it is too detailed for a label: simplify it, or keep its main shapes.');
+  }
+  const iconInp = Object.assign(document.createElement('input'), { type: 'file', accept: '.svg,image/svg+xml' });
+  // Picks an SVG, adds its icon to the project (the same drawing twice is one icon) and hands its id to pick
+  function iconUpload(pick) {
+    if (ICONS_MINE.size >= ICON_MINE_MAX) { toast(`This project holds ${ICON_MINE_MAX} icons of yours already: right-click one in the icons to remove it first`, { long: true }); return; }
+    iconInp.value = '';
+    iconInp.onchange = async () => {
+      const file = iconInp.files[0]; if (!file) return;
+      try {
+        if (file.size > 3e6) throw new Error('it is over 3 MB, too big for an icon.');
+        const d = await svgOutline(await file.text());
+        let h = 0x811c9dc5; for (let i = 0; i < d.length; i++) { h ^= d.charCodeAt(i); h = Math.imul(h, 16777619); }
+        const id = 'my' + (h >>> 0).toString(36);
+        if (!ICONS_MINE.has(id)) { colorPrefs.icons = [...(colorPrefs.icons || []), [id, freeText(file.name.replace(/\.svg$/i, ''), 40).trim() || 'My icon', d]]; myIconsSync(); saveColors(); }
+        use('label/icon-upload'); pick(id);
+      } catch (e) { use('label/icon-upload-failed'); toast(`${file.name}: ${e.message}`, { long: true }); }
+    };
+    iconInp.click();
+  }
+  // Takes one of the person's icons out of the project, and off every label that had it
+  function iconRemove(id) {
+    const x = ICONS_MINE.get(id); if (!x) return;
+    undoAs(`${x[1]} icon removed`);
+    colorPrefs.icons = (colorPrefs.icons || []).filter(y => y[0] !== id); if (!colorPrefs.icons.length) delete colorPrefs.icons;
+    myIconsSync();
+    towers.forEach(t => t.levels.flat().forEach(u => { if (u.labelIcons) for (const k of Object.keys(u.labelIcons)) if (u.labelIcons[k] === id) setLabelIcon(u, k, ''); }));
+    saveColors(); save(); renderInspector(); if (v3 && v3.relabel) v3.relabel();
   }
   const iconBtn = (ic, attr, open, mixed) => `<button type="button" class="licon${ic ? ' on' : ''}" ${attr} aria-expanded="${open}" aria-label="${mixed ? 'Icons: mixed. Choose one for all' : ic ? `Icon: ${esc(ICON_BY.get(ic)[1])}. Change it` : 'Add an icon'}" title="${ic ? 'Change the icon' : 'Add an icon'}">${ic ? iconSvg(ic, 24) : mixed ? '<b>?</b>' : icon('plus')}<small>${ic || mixed ? 'Icon' : 'Add icon'}</small></button>`;
   function labelEditor(u, id, title) {
@@ -4818,12 +4950,14 @@ button.asn:hover { color: var(--ink); }
       });
       const ib = fr.querySelector('[data-licon]');
       if (ib) ib.onclick = () => { iconOpen = iconIsOpen(u, id) ? null : { u, id }; renderInspector(); const g = $('dInsp').querySelector(`[data-lpick="${CSS.escape(id)}"][aria-pressed="true"]`) || $('dInsp').querySelector(`[data-licon="${CSS.escape(id)}"]`); if (g) g.focus({ preventScroll: true }); };
-      fr.querySelectorAll('[data-lpick]').forEach(b => b.onclick = () => {
-        const ic = b.dataset.ic; iconOpen = null;
+      const pick = ic => {
+        iconOpen = null;
         if (ic !== iconOf(u, id)) { if (!ic) undoAs('Icon taken off the label'); setLabelIcon(u, id, ic); save(); }
         renderInspector(); redraw();
         const n = $('dInsp').querySelector(`[data-licon="${CSS.escape(id)}"]`); if (n) n.focus({ preventScroll: true });
-      });
+      };
+      fr.querySelectorAll('[data-lpick]').forEach(b => b.onclick = () => pick(b.dataset.ic));
+      fr.querySelectorAll('[data-lup]').forEach(b => b.onclick = () => iconUpload(pick));
     });
   }
   // ---------- many fronts at once: Number, Paste a list (Dols, 2026-12-01, from VAULTaway) ----------
