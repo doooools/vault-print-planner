@@ -647,6 +647,11 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   turns, `gzR`) on `pivot`, `v.gzSync` (from `v3tools`), `v.gzPlace`, `v.gzOn` (a press without a drag on a stack with
   Move; with Select it is on the stack picked), `v.gzAt` (the body drag leaves the gizmo's presses alone), `gzMove` (floorFreeze, floorSnap, Shift free),
   `v3ui.gz` the stack it is on; `close3d` disposes them (they listen on the shared canvas).
+  Height (Dols, 2026-12-01: "le guizmo doit marcher en Z aussi", Blender's Z = the view's y): `t.at.y` (mm, left out on
+  the floor, `floorRound`), `floorItem`'s `y` / `h` (`stackSize`), `floorMatrix` lifts, the gizmo's green arrow
+  (`floorSnap(…, vert)`: tops, bottoms, floor within `V3_SNAP`, out of a stack up or down, never below 0; the sideways
+  push only meets stacks at the same height), shadows kept on the floor (`v.place`), `floorDown` ("Set it down on the
+  floor", in `floorItems`).
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site

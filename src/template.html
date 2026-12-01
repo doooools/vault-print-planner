@@ -1589,6 +1589,7 @@ button.asn:hover { color: var(--ink); }
       // its place on the floor with the other stacks (3D view, stacks shown side by side): middle of its footprint in mm, quarter turns
       const fin = n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 1e6;
       if (isObj(t.at) && fin(t.at.x) && fin(t.at.z)) x.at = { x: Math.round(t.at.x * 10) / 10, z: Math.round(t.at.z * 10) / 10, r: Number.isInteger(t.at.r) ? ((t.at.r % 4) + 4) % 4 : 0 };
+      if (x.at && fin(t.at.y) && t.at.y > 0.05) x.at.y = Math.min(Math.round(t.at.y * 10) / 10, 20000);
       if (x.id != null) ids.add(x.id);
       out.push(x);
     }
@@ -7347,16 +7348,20 @@ button.asn:hover { color: var(--ink); }
   // click ou ctrl click sur un ou plusieurs stack dans le panneau de gauche pour les afficher") draws them in the view
   // with the one picked (dsel.w: their ids, part of the selection; a plain click on a stack shows it alone), each at
   // its place on the floor: t.at = { x, z: the middle of its footprint, mm, the view's axes (x right, z towards the viewer); r:
-  // quarter turns, counterclockwise seen from above }. A stack with no place yet stands in a row to the right of the
+  // quarter turns, counterclockwise seen from above; y: how high its bottom stands, mm, left out on the floor }. A stack with no place yet stands in a row to the right of the
   // others, fronts in line (V3_ROW_GAP apart). The stack shown is the one every tool works on (open3d's stage, at its
   // place: the view is then the floor's); the others are drawn around it, still, and a click on one shows it. The Move
   // tool's gizmo (or a drag) moves a stack on the floor: it snaps against the others' sides and in line with their
   // fronts and backs (V3_SNAP), never goes into one; Shift places it freely; the gizmo's ring or the menu turns it a
-  // quarter.
+  // quarter. Its green arrow lifts it (Dols, 2026-12-01: "le guizmo doit marcher en Z aussi", Z up as in Blender): onto
+  // another stack's top, level with another's bottom or back to the floor within V3_SNAP, never into one, never under
+  // the floor; a stack lifted slides over the lower ones.
   // The places are the project's (towers, its design file), and undoable.
   const V3_ROW_GAP = 20, V3_SNAP = 40;
   const fpSize = t => ({ w: Math.max(...t.levels.map(levelWidth)), d: Math.max(...t.levels.map(lv => unitExt(lv[0])[1])) });
-  const floorItem = (t, at) => { const f = fpSize(t), r = at.r || 0; return { t, x: at.x, z: at.z, r, w: f.w, d: f.d, hx: (r % 2 ? f.d : f.w) / 2, hz: (r % 2 ? f.w : f.d) / 2 }; };
+  const floorItem = (t, at) => { const f = fpSize(t), r = at.r || 0; return { t, x: at.x, y: at.y || 0, z: at.z, r, w: f.w, d: f.d, h: (stackSize(t) || { h: 0 }).h, hx: (r % 2 ? f.d : f.w) / 2, hz: (r % 2 ? f.w : f.d) / 2 }; };
+  // A place as kept (t.at): tenths of a mm, y only off the floor
+  const floorRound = (x, z, r, y) => { const a = { x: Math.round(x * 10) / 10, z: Math.round(z * 10) / 10, r }; if (y > 0.05) a.y = Math.round(y * 10) / 10; return a; };
   // The stacks shown with t (t too, even left out), each at its place
   function floorPlan(t) {
     const list = towers.filter(s => s === t ? s.levels.length : shownWith(t).includes(s)), out = new Map();
@@ -7386,12 +7391,30 @@ button.asn:hover { color: var(--ink); }
     saveSel(); renderAll();
   }
   // A stack's frame (its front's middle at the floor, where the view draws it) on the floor
-  const floorMatrix = (T, p) => new T.Matrix4().makeTranslation(p.x, 0, p.z).multiply(new T.Matrix4().makeRotationY(p.r * Math.PI / 2)).multiply(new T.Matrix4().makeTranslation(0, 0, p.d / 2));
+  const floorMatrix = (T, p) => new T.Matrix4().makeTranslation(p.x, p.y || 0, p.z).multiply(new T.Matrix4().makeRotationY(p.r * Math.PI / 2)).multiply(new T.Matrix4().makeTranslation(0, 0, p.d / 2));
   // A stack moved to (p.x, p.z): against the sides of the others nearby and in line with their fronts, backs or middles
-  // when within V3_SNAP mm (not with free), then pushed out of any it would go into, the shorter way
-  function floorSnap(p, others, free) {
-    let { x, z } = p;
+  // when within V3_SNAP mm (not with free), then pushed out of any it would go into, the shorter way. Lifted (vert: the
+  // gizmo's green arrow, p.y): onto the tops of the others nearby, level with their bottoms or on the floor within
+  // V3_SNAP, then up or down out of any it would go into, never under the floor. One above another doesn't meet it.
+  function floorSnap(p, others, free, vert) {
+    let { x, z } = p, y = Math.max(0, p.y || 0);
     const gap = o => Math.max(o.x - o.hx - (x + p.hx), x - p.hx - (o.x + o.hx), o.z - o.hz - (z + p.hz), z - p.hz - (o.z + o.hz));
+    const level = o => y < o.y + o.h - 0.5 && o.y < y + p.h - 0.5; // at the same height, partly
+    const over = o => Math.min(x + p.hx - (o.x - o.hx), o.x + o.hx - (x - p.hx)) > 0.5 && Math.min(z + p.hz - (o.z - o.hz), o.z + o.hz - (z - p.hz)) > 0.5;
+    if (vert) {
+      if (!free) {
+        let by = Math.abs(y) < V3_SNAP ? 0 : null;
+        for (const o of others.filter(o => gap(o) < 150))
+          for (const c of [o.y + o.h, o.y, o.y - p.h]) if (c >= 0 && Math.abs(c - y) < V3_SNAP && (by == null || Math.abs(c - y) < Math.abs(by - y))) by = c;
+        if (by != null) y = by;
+      }
+      for (let k = 0; k < 8; k++) {
+        const o = others.find(o => over(o) && level(o)); if (!o) break;
+        const up = o.y + o.h, down = o.y - p.h;
+        y = down >= 0 && y + p.h / 2 < o.y + o.h / 2 ? down : up;
+      }
+      return { x, y, z };
+    }
     if (!free) {
       let bx = null, bz = null;
       for (const o of others.filter(o => gap(o) < 150)) {
@@ -7404,6 +7427,7 @@ button.asn:hover { color: var(--ink); }
     for (let k = 0; k < 6; k++) {
       let moved = false;
       for (const o of others) {
+        if (!level(o)) continue;
         const px = Math.min(x + p.hx - (o.x - o.hx), o.x + o.hx - (x - p.hx)), pz = Math.min(z + p.hz - (o.z - o.hz), o.z + o.hz - (z - p.hz));
         if (px <= 0.5 || pz <= 0.5) continue;
         if (px <= pz) x += x < o.x ? -px : px; else z += z < o.z ? -pz : pz;
@@ -7411,7 +7435,7 @@ button.asn:hover { color: var(--ink); }
       }
       if (!moved) break;
     }
-    return { x, z };
+    return { x, y, z };
   }
   // Every stack shown with t gets its place as it stands, before one moves: the row doesn't close up behind it
   function floorFreeze(t) { for (const p of floorPlan(t)) if (!p.t.at) p.t.at = { x: Math.round(p.x * 10) / 10, z: Math.round(p.z * 10) / 10, r: 0 }; }
@@ -7422,8 +7446,8 @@ button.asn:hover { color: var(--ink); }
     use('3d/turn-stack');
     floorFreeze(t);
     const plan = floorPlan(t), p = plan.find(q => q.t === s); if (!p) return;
-    const r = (p.r + d + 4) % 4, q = floorSnap(floorItem(s, { x: p.x, z: p.z, r }), plan.filter(o => o.t !== s), true);
-    s.at = { x: Math.round(q.x * 10) / 10, z: Math.round(q.z * 10) / 10, r };
+    const r = (p.r + d + 4) % 4, q = floorSnap(floorItem(s, { x: p.x, y: p.y, z: p.z, r }), plan.filter(o => o.t !== s), true);
+    s.at = floorRound(q.x, q.z, r, q.y);
     save(); floorRedraw();
   }
   // Every stack back in a row, in the rail's order (their places are lost: Undo brings them back)
@@ -7431,6 +7455,15 @@ button.asn:hover { color: var(--ink); }
     use('3d/line-up-stacks');
     undoAs('Stacks put back in a row');
     towers.forEach(s => { delete s.at; });
+    save(); floorRedraw();
+  }
+  // A stack lifted put back on the floor, pushed out of the others there
+  function floorDown(s) {
+    const t = curTower(); if (!t || !s.at) return;
+    use('3d/set-stack-down');
+    const plan = floorPlan(t), p = plan.find(q => q.t === s); if (!p) return;
+    const q = floorSnap({ ...p, y: 0 }, plan.filter(o => o.t !== s), true);
+    s.at = floorRound(q.x, q.z, p.r, 0);
     save(); floorRedraw();
   }
   // Another stack drawn in the view: the one picked in its turn, the others still beside it
@@ -7447,6 +7480,7 @@ button.asn:hover { color: var(--ink); }
       { sep: true, icon: 'fit', label: 'Fit every stack in the view', key: 'Shift+F', fn: () => { if (v3) v3.aimAll(); } },
       { icon: 'rotl', label: 'Turn it a quarter, to the left', fn: () => floorTurn(s, -1) },
       { icon: 'rotr', label: 'Turn it a quarter, to the right', fn: () => floorTurn(s, 1) },
+      { icon: 'chev', label: 'Set it down on the floor', dis: !(s.at && s.at.y), fn: () => floorDown(s) },
       { icon: 'chev', label: 'Put every stack back in a row', dis: !towers.some(x => x.at), fn: floorLineUp }];
   }
   function floorMenu(s) {
@@ -7533,6 +7567,7 @@ button.asn:hover { color: var(--ink); }
     shx.fillStyle = shg; shx.fillRect(0, 0, 128, 128);
     const softShadow = new T.Mesh(new T.PlaneGeometry(lay.width * 1.35 + 40, lay.depth * 1.35 + 40), new T.MeshBasicMaterial({ map: new T.CanvasTexture(shc), transparent: true, depthWrite: false }));
     softShadow.rotation.x = -Math.PI / 2; softShadow.position.set(0, 0, -lay.depth / 2); softShadow.renderOrder = -1; softShadow.userData.own = true; stage.add(softShadow);
+    shadow.userData.soft = softShadow;
     // Another stack's (stacks side by side): the same two under it, never clicked. The hard one is pushed back and to the right
     // as the view sees it, whichever way the stack is turned (v.place)
     const shadows = [shadow], softs = [softShadow];
@@ -7541,7 +7576,7 @@ button.asn:hover { color: var(--ink); }
       a.userData.off = Math.max(sl.width, sl.depth, sl.height) * 0.06; a.userData.mid = -sl.depth / 2;
       a.position.set(a.userData.off, 0, -sl.depth / 2 - a.userData.off); b.position.set(0, 0, -sl.depth / 2);
       for (const m of [a, b]) { m.rotation.x = -Math.PI / 2; m.renderOrder = -1; m.userData.own = true; m.raycast = () => {}; parent.add(m); }
-      shadows.push(a); softs.push(b);
+      shadows.push(a); softs.push(b); a.userData.soft = b;
       return a;
     };
     // The colours that differ between the themes, read from the tokens (an rgba() too: three.js takes no alpha)
@@ -7992,7 +8027,8 @@ button.asn:hover { color: var(--ink); }
         if (o.root) { o.p = p; o.root.matrix.copy(floorMatrix(T, p)); o.root.matrixWorldNeedsUpdate = true; }
         // its hard shadow back and to the right as the light falls, whichever way the stack is turned
         const a = (p.r % 4 + 4) % 4 * Math.PI / 2, f = o.sh.userData.off, c = Math.cos(a), s = Math.sin(a);
-        o.sh.position.set(f * c + f * s, 0, o.sh.userData.mid + f * s - f * c);
+        // on the floor under a stack lifted (y)
+        o.sh.position.set(f * c + f * s, -(p.y || 0), o.sh.userData.mid + f * s - f * c); o.sh.userData.soft.position.y = -(p.y || 0);
       }
       if (v.gzPlace) v.gzPlace(plan);
       render();
@@ -8172,27 +8208,28 @@ button.asn:hover { color: var(--ink); }
       if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 4) return;
       const at = floorAt(ev); if (!at) return;
       if (!drag.moved) { drag.moved = true; floorFreeze(t); }
-      const q = floorSnap({ ...drag.p, x: drag.p.x + at.x - drag.at.x, z: drag.p.z + at.z - drag.at.z }, drag.rest, ev.shiftKey);
-      drag.s.at = { x: q.x, z: q.z, r: drag.p.r };
+      const q = floorSnap({ ...drag.p, x: drag.p.x + at.x - drag.at.x, z: drag.p.z + at.z - drag.at.z }, drag.rest, ev.shiftKey); // at its height
+      drag.s.at = { x: q.x, y: q.y, z: q.z, r: drag.p.r };
       v.place(floorPlan(t));
     }, sig);
     const dragEnd = ev => {
       if (!drag || ev.pointerId !== drag.id) return;
       const d = drag; drag = null; el.style.cursor = 'grab';
       if (!d.moved) { v.gzOn(d.s); return; } // pressed and let go: the gizmo goes on it
-      d.s.at = { x: Math.round(d.s.at.x * 10) / 10, z: Math.round(d.s.at.z * 10) / 10, r: d.p.r };
+      d.s.at = floorRound(d.s.at.x, d.s.at.z, d.p.r, d.s.at.y);
       use('3d/move-stack'); save(); v.place(floorPlan(t));
     };
     el.addEventListener('pointerup', dragEnd, sig);
     el.addEventListener('pointercancel', dragEnd, sig);
     // The gizmo (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo"), whenever other
-    // stacks are shown beside the one picked (Select: on it; Move: on the one last clicked): its two arrows and its square slide the stack on the floor
-    // (snapped as a drag is, Shift: freely), its ring turns it a quarter at a time about its middle. Two of three.js's
+    // stacks are shown beside the one picked (Select: on it; Move: on the one last clicked): its red and blue arrows and its square slide the stack on the floor
+    // (snapped as a drag is, Shift: freely), its green arrow lifts it (Dols, 2026-12-01: "le guizmo doit marcher en Z aussi":
+    // onto another, floorSnap's vert; its two upright squares too), its ring turns it a quarter at a time about its middle. Two of three.js's
     // TransformControls on one point (pivot) at the middle of the stack's footprint: the arrows' first, the ring's only
     // when the arrows' aren't under the pointer. The camera's controls stop while one is dragged.
     const pivot = new T.Object3D(); scene.add(pivot);
     const gzT = new TransformControls(camera, el), gzR = new TransformControls(camera, el);
-    gzT.setSpace('world'); gzT.showY = false; gzT.setSize(1.1);
+    gzT.setSpace('world'); gzT.setSize(1.1);
     gzR.setMode('rotate'); gzR.setSpace('world'); gzR.showX = gzR.showZ = gzR.showE = false; gzR.setSize(1.75); gzR.setRotationSnap(Math.PI / 2);
     scene.add(gzT.getHelper(), gzR.getHelper());
     let gz = null, shiftNow = false;
@@ -8200,7 +8237,7 @@ button.asn:hover { color: var(--ink); }
     const gzStack = () => (v.together && v.tool === 'move' && v.others.find(o => o.t.id === v3ui.gz) || { t }).t; // Select: the stack picked
     v.gzPlace = plan => {
       const p = (plan || floorPlan(t)).find(q => q.t === gzStack()); if (!p) return;
-      pivot.position.set(p.x, 0, p.z); pivot.rotation.set(0, p.r * Math.PI / 2, 0); pivot.updateMatrixWorld();
+      pivot.position.set(p.x, p.y, p.z); pivot.rotation.set(0, p.r * Math.PI / 2, 0); pivot.updateMatrixWorld();
     };
     v.gzSync = () => {
       // with stacks side by side, always there (Select and Move; not while painting) so that it is found at once
@@ -8227,24 +8264,25 @@ button.asn:hover { color: var(--ink); }
       g.addEventListener('mouseUp', () => {
         const d = gz; gz = null; if (!d) return;
         if (d.moved) {
-          d.s.at = { x: Math.round(d.s.at.x * 10) / 10, z: Math.round(d.s.at.z * 10) / 10, r: d.s.at.r };
-          use(g === gzR ? '3d/gizmo-turn' : '3d/gizmo-move'); save();
+          d.s.at = floorRound(d.s.at.x, d.s.at.z, d.s.at.r, d.s.at.y);
+          use(g === gzR ? '3d/gizmo-turn' : d.vert ? '3d/gizmo-lift' : '3d/gizmo-move'); save();
         }
         v.place(floorPlan(t));
       });
     }
     // every stack shown gets its place the first time one moves (floorFreeze), as with a drag
-    const gzMove = (x, z, r, free) => {
+    const gzMove = (x, y, z, r, free, vert) => {
       if (!gz.moved) { gz.moved = true; floorFreeze(t); }
-      const q = floorSnap(floorItem(gz.s, { x, z, r }), gz.rest, free);
-      gz.s.at = { x: q.x, z: q.z, r };
+      if (vert) gz.vert = true;
+      const q = floorSnap(floorItem(gz.s, { x, y, z, r }), gz.rest, free, vert);
+      gz.s.at = { x: q.x, y: q.y, z: q.z, r };
       v.place(floorPlan(t));
     };
-    gzT.addEventListener('objectChange', () => { if (gz && gzT.dragging) gzMove(pivot.position.x, pivot.position.z, gz.p.r, shiftNow); });
+    gzT.addEventListener('objectChange', () => { if (gz && gzT.dragging) gzMove(pivot.position.x, pivot.position.y, pivot.position.z, gz.p.r, shiftNow, /Y/.test(gzT.axis || '')); });
     gzR.addEventListener('objectChange', () => {
       if (!gz || !gzR.dragging) return;
       const r = ((Math.round(new T.Euler().setFromQuaternion(pivot.quaternion, 'YXZ').y / (Math.PI / 2)) % 4) + 4) % 4;
-      if (gz.moved || r !== gz.p.r) gzMove(gz.p.x, gz.p.z, r, true); // turned about its middle, then pushed out of the others
+      if (gz.moved || r !== gz.p.r) gzMove(gz.p.x, gz.p.y, gz.p.z, r, true, false); // turned about its middle, then pushed out of the others
     });
     v.gizmo = [gzT, gzR];
     v.gzDispose = () => { gzT.detach(); gzR.detach(); gzT.dispose(); gzR.dispose(); };
@@ -8375,7 +8413,7 @@ button.asn:hover { color: var(--ink); }
       const tip = !store.get('openTip', false) && v.units.some(u => u.travel || u.movers || u.lid);
       B.hidden = false; B.className = 'v3-hintbar' + (tip ? ' tip' : '');
       B.innerHTML = tip ? '<span><b>Open a drawer:</b> double-click it, or select its level and press <kbd>O</kbd>. Cases open the same way.</span><button type="button" class="btn" data-v3tipok>Got it</button>'
-        : `<b>Click</b> a level to set it up \u00b7 <b>${MOD}+click</b> for several \u00b7 <b>right-click</b> for actions \u00b7 <b>double-click</b> opens a drawer${v.others.length ? ' \u00b7 <b>click</b> another stack to work on it \u00b7 the <b>gizmo</b> places the stack: arrows slide it, ring turns it' : ''}`;
+        : `<b>Click</b> a level to set it up \u00b7 <b>${MOD}+click</b> for several \u00b7 <b>right-click</b> for actions \u00b7 <b>double-click</b> opens a drawer${v.others.length ? ' \u00b7 <b>click</b> another stack to work on it \u00b7 the <b>gizmo</b> places the stack: arrows slide it, the green one lifts it, ring turns it' : ''}`;
     }
     const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
     on('[data-v3tool]', b => { v.tool = b.dataset.v3tool; fpAdding = false; v.hot = null; v.hoverOff(); v.recolor(); v3tools(); v3side(); });

@@ -147,21 +147,26 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
   then the floor's, so moving any stack never moves the camera. Paint never paints another stack.
   - **The gizmo** (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo"): shown on the
     floor at the middle of the stack picked as soon as other stacks are beside it (with Select and Move, not while
-    painting): two arrows (red along the width, blue along the depth) and a green square slide the stack, a green ring
-    turns it a quarter at a time about its middle (three.js's TransformControls, loaded with the view). A press on it
+    painting): two arrows (red along the width, blue along the depth) and a green square slide the stack, the green
+    arrow lifts it (Dols, 2026-12-01: "le guizmo doit marcher en Z aussi", Z up as in Blender; the two upright squares
+    slide and lift at once), a green ring turns it a quarter at a time about its middle (three.js's TransformControls, loaded with the view). A press on it
     never selects what is under it. It snaps against the sides of the stacks nearby and in line with their fronts,
     backs or middles within 40 mm, and never goes into another (pushed out the shorter way); Shift held places it
-    freely. The camera never moves.
+    freely. Lifted, it snaps onto the top of a stack nearby, level with another's bottom or back on the floor within
+    40 mm, and never goes into a stack or under the floor (pushed up or down, the shorter way); a stack lifted above
+    another slides over it, and its shadow stays on the floor. The camera never moves.
   - **Move** (a third tool after Select and Paint, shown while other stacks are beside the one picked; key M, Esc back
     to Select): a click on a stack puts the gizmo on it, and a stack can be dragged by itself, snapped the same way.
-  - The places are the project's: each stack's `at` (the middle of its footprint in mm, and quarter turns), saved with
+  - The places are the project's: each stack's `at` (the middle of its footprint in mm, quarter turns, and its height
+    when lifted), saved with
     the stacks, in the design file and the share links, undone by Ctrl/Cmd + Z. The first move gives every stack shown
     its place as it stands, so the row doesn't close up behind it. A duplicated or pasted stack takes the next place in
     the row.
   - Menus: another stack's right-click in the view: Show this stack, Fit every stack in the view (Shift + F), Turn it a
-    quarter, to the left / to the right (about its middle, pushed out of the others), Put every stack back in a row
+    quarter, to the left / to the right (about its middle, pushed out of the others), Set it down on the floor (a stack
+    lifted, pushed out of the others there), Put every stack back in a row
     (with "Undo"), Take it out of the view. The stack picked's menu (right-click the background) adds Fit every stack,
-    the two turns and Put every stack back in a row. A stack card's menu in the rail has "In the 3D view beside
+    the two turns, Set it down on the floor and Put every stack back in a row. A stack card's menu in the rail has "In the 3D view beside
     <stack picked>" (ticked while shown, Ctrl/Cmd + click).
 - The "Paint" tool button carries the stack's filaments as small swatches (up to four, then "+N"; the names in its `title`), so the toolbar says where colours are set (UX audit C7, 2026-11-14).
 - Right: the inspector.
@@ -573,8 +578,8 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   view), `3d/look-in-use/<look>` (the look of a visit's Design step, once per visit).
   Stacks side by side (Dols, 2026-12-01): `3d/stack-with-ctrl-click`, `3d/stacks-with-shift-click` (the rail),
   `3d/tool=move`, `3d/move-stack` (a stack dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a
-  click on another stack), `3d/leave-stack-out`, `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-turn` (the
-  gizmo let go after a change).
+  click on another stack), `3d/leave-stack-out`, `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-lift`,
+  `3d/gizmo-turn` (the gizmo let go after a change), `3d/set-stack-down`.
 - `paint/…`: a click in 3D, brush, "A click paints", add a filament, part type or group painted, module exception,
   the presets ("Start from"), the filament picker (opened, scope, brand, catalogue colour with its brand, material and line filters, tray colour, "Use it"),
   the Selected card's buttons.
