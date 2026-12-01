@@ -1,0 +1,736 @@
+# Print time per Vault file: USSA's figures (Bambu Lab H2S, basic settings, ussadesign.com/pages/vault) or,
+# where USSA gives none, estimated from the file's volume and size (tools/print_times.py).
+# path	seconds	grams	source (u = USSA, e = estimated)
+01. DRAWERS/01. S Families/Facades/S1F (Turn On Supports).stl	3600	32	u
+01. DRAWERS/01. S Families/Facades/S2F (Turn On Supports).stl	5400	63	u
+01. DRAWERS/01. S Families/Facades/S4F (Turn On Supports).stl	9000	125	u
+01. DRAWERS/01. S Families/S3/Boxes/S3 Box 1F.stl	9120	99	u
+01. DRAWERS/01. S Families/S3/Boxes/S3 Box 2F.stl	13980	164	u
+01. DRAWERS/01. S Families/S3/Boxes/S3 Box 4F.stl	23220	292	u
+01. DRAWERS/01. S Families/S3/Gridfinity Baseplate/S3 Baseplate.stl	1020		e
+01. DRAWERS/01. S Families/S3/Gridfinity Baseplate/S3 Baseplate_With 1 Handle.stl	2460		e
+01. DRAWERS/01. S Families/S3/Gridfinity Baseplate/S3 Baseplate_With 2 Handles.stl	2880		e
+01. DRAWERS/01. S Families/S3/Modules/S3 Module 1F.stl	17640	202.53	u
+01. DRAWERS/01. S Families/S3/Modules/S3 Module 2F.stl	22860	284	u
+01. DRAWERS/01. S Families/S3/Modules/S3 Module 4f.stl	35700	442	u
+01. DRAWERS/01. S Families/S3/Roofs/S3 Bowl Roof.stl	10440		e
+01. DRAWERS/01. S Families/S3/Roofs/S3 Grid Roof.stl	9180		e
+01. DRAWERS/01. S Families/S3/Roofs/S3 Table Roof.stl	12420		e
+01. DRAWERS/01. S Families/S3/Roofs/S3 Under Table Mount Roof.stl	19020		e
+01. DRAWERS/01. S Families/S4/Boxes/S4 Box 1F.stl	10980	122	u
+01. DRAWERS/01. S Families/S4/Boxes/S4 Box 2F.stl	16260	199	u
+01. DRAWERS/01. S Families/S4/Boxes/S4 Box 4F.stl	26580	353	u
+01. DRAWERS/01. S Families/S4/Gridfinity Baseplate/S4 Baseplate.stl	1260		e
+01. DRAWERS/01. S Families/S4/Gridfinity Baseplate/S4 Baseplate_With 1 Handle.stl	3120		e
+01. DRAWERS/01. S Families/S4/Gridfinity Baseplate/S4 Baseplate_With 2 Handles.stl	3660		e
+01. DRAWERS/01. S Families/S4/Modules/S4 Module 1f.stl	20880	250.93	u
+01. DRAWERS/01. S Families/S4/Modules/S4 Module 2f.stl	28500	351	u
+01. DRAWERS/01. S Families/S4/Modules/S4 Module 4F.stl	43380	544	u
+01. DRAWERS/01. S Families/S4/Roofs/S4 Bowl Roof.stl	12780		e
+01. DRAWERS/01. S Families/S4/Roofs/S4 Grid Roof.stl	12000		e
+01. DRAWERS/01. S Families/S4/Roofs/S4 Table Roof.stl	15720		e
+01. DRAWERS/01. S Families/S4/Roofs/S4 Under Table Mount Roof.stl	24180		e
+01. DRAWERS/01. S Families/S5/Boxes/S5 Box 1F.stl	13080	145	u
+01. DRAWERS/01. S Families/S5/Boxes/S5 Box 2F.stl	19260	236	u
+01. DRAWERS/01. S Families/S5/Boxes/S5 Box 4F.stl	31380	416	u
+01. DRAWERS/01. S Families/S5/Gridfinity Baseplate/S5 Baseplate.stl	1440		e
+01. DRAWERS/01. S Families/S5/Gridfinity Baseplate/S5 Baseplate_With 1 Handle.stl	3720		e
+01. DRAWERS/01. S Families/S5/Gridfinity Baseplate/S5 Baseplate_With 2 Handles.stl	4440		e
+01. DRAWERS/01. S Families/S5/Modules/S5 Module 1F.stl	24780	299.2	u
+01. DRAWERS/01. S Families/S5/Modules/S5 Module 2F.stl	33300	418	u
+01. DRAWERS/01. S Families/S5/Modules/S5 Module 4F.stl	50820	646	u
+01. DRAWERS/01. S Families/S5/Roofs/S5 Bowl Roof.stl	14940		e
+01. DRAWERS/01. S Families/S5/Roofs/S5 Grid Roof.stl	14820		e
+01. DRAWERS/01. S Families/S5/Roofs/S5 Table Roof.stl	18960		e
+01. DRAWERS/01. S Families/S5/Roofs/S5 Under Table Mount Roof.stl	29400		e
+01. DRAWERS/01. S Families/S6/Boxes/S6 Box 1F.stl	17280	168	u
+01. DRAWERS/01. S Families/S6/Boxes/S6 Box 2F.stl	25380	271	u
+01. DRAWERS/01. S Families/S6/Boxes/S6 Box 4F.stl	43020	476	u
+01. DRAWERS/01. S Families/S6/Gridfinity Baseplate/S6 Baseplate.stl	1620		e
+01. DRAWERS/01. S Families/S6/Gridfinity Baseplate/S6 Baseplate_With 1 Handle.stl	4320		e
+01. DRAWERS/01. S Families/S6/Gridfinity Baseplate/S6 Baseplate_With 2 Handles.stl	5220		e
+01. DRAWERS/01. S Families/S6/Modules/S6 Module 1F.stl	27840	355	u
+01. DRAWERS/01. S Families/S6/Modules/S6 Module 2F.stl	38460	494	u
+01. DRAWERS/01. S Families/S6/Modules/S6 Module 4F.stl	58560	755	u
+01. DRAWERS/01. S Families/S6/Roofs/S6 Bowl Roof.stl	18120		e
+01. DRAWERS/01. S Families/S6/Roofs/S6 Grid Roof.stl	18480		e
+01. DRAWERS/01. S Families/S6/Roofs/S6 Table Roof.stl	23220		e
+01. DRAWERS/01. S Families/S6/Roofs/S6 Under Table Mount Roof.stl	35460		e
+01. DRAWERS/01. S Families/S7/Boxes/S7 Box 1F.stl	19560	192	u
+01. DRAWERS/01. S Families/S7/Boxes/S7 Box 2F.stl	28560	308	u
+01. DRAWERS/01. S Families/S7/Boxes/S7 Box 4F.stl	48000	538	u
+01. DRAWERS/01. S Families/S7/Gridfinity Baseplate/S7 Baseplate.stl	1800		e
+01. DRAWERS/01. S Families/S7/Gridfinity Baseplate/S7 Baseplate_With 1 Handle.stl	4980		e
+01. DRAWERS/01. S Families/S7/Gridfinity Baseplate/S7 Baseplate_With 2 Handles.stl	6000		e
+01. DRAWERS/01. S Families/S7/Modules/S7 Module 1F.stl	31440	403.76	u
+01. DRAWERS/01. S Families/S7/Modules/S7 Module 2F.stl	43380	561	u
+01. DRAWERS/01. S Families/S7/Modules/S7 Module 4F.stl	66300	856	u
+01. DRAWERS/01. S Families/S7/Roofs/S7 Bowl Roof.stl	20280		e
+01. DRAWERS/01. S Families/S7/Roofs/S7 Grid Roof.stl	21300		e
+01. DRAWERS/01. S Families/S7/Roofs/S7 Table Roof.stl	26460		e
+01. DRAWERS/01. S Families/S7/Roofs/S7 Under Table Mount Roof.stl	40620		e
+01. DRAWERS/02. M Families/Facades/M1F (Turn On Supports).stl	4800	50	u
+01. DRAWERS/02. M Families/Facades/M2F (Turn On Supports).stl	7320	96	u
+01. DRAWERS/02. M Families/Facades/M4F (Turn On Supports).stl	12300	190	u
+01. DRAWERS/02. M Families/M3/Boxes/M3 Box 1F.stl	13680	147	u
+01. DRAWERS/02. M Families/M3/Boxes/M3 Box 2F.stl	18660	222	u
+01. DRAWERS/02. M Families/M3/Boxes/M3 Box 4F.stl	29280	370	u
+01. DRAWERS/02. M Families/M3/Gridfinity Baseplate/M3 Baseplate.stl	1560		e
+01. DRAWERS/02. M Families/M3/Gridfinity Baseplate/M3 Baseplate_With 2 Handles.stl	3540		e
+01. DRAWERS/02. M Families/M3/Modules/M3 Module 1F.stl	22560	278	u
+01. DRAWERS/02. M Families/M3/Modules/M3 Module 2F.stl	30060	373	u
+01. DRAWERS/02. M Families/M3/Modules/M3 Module 4F.stl	42180	549	u
+01. DRAWERS/02. M Families/M3/Roofs/M3 Bowl Roof.stl	14700		e
+01. DRAWERS/02. M Families/M3/Roofs/M3 Grid Roof.stl	13680		e
+01. DRAWERS/02. M Families/M3/Roofs/M3 Table Roof.stl	18720		e
+01. DRAWERS/02. M Families/M3/Roofs/M3 Under Table Mount Roof.stl	29400		e
+01. DRAWERS/02. M Families/M4/Boxes/M4 Box 1F.stl	16440	178	u
+01. DRAWERS/02. M Families/M4/Boxes/M4 Box 2F.stl	22200	264	u
+01. DRAWERS/02. M Families/M4/Boxes/M4 Box 4F.stl	33420	434	u
+01. DRAWERS/02. M Families/M4/Gridfinity Baseplate/M4 Baseplate.stl	1920		e
+01. DRAWERS/02. M Families/M4/Gridfinity Baseplate/M4 Baseplate_With 2 Handles.stl	4500		e
+01. DRAWERS/02. M Families/M4/Modules/M4 Module 1F.stl	27480	347	u
+01. DRAWERS/02. M Families/M4/Modules/M4 Module 2F.stl	36540	461	u
+01. DRAWERS/02. M Families/M4/Modules/M4 Module 4F.stl	51000	671	u
+01. DRAWERS/02. M Families/M4/Roofs/M4 Bowl Roof.stl	17940		e
+01. DRAWERS/02. M Families/M4/Roofs/M4 Grid Roof.stl	17760		e
+01. DRAWERS/02. M Families/M4/Roofs/M4 Table Roof.stl	23820		e
+01. DRAWERS/02. M Families/M4/Roofs/M4 Under Table Mount Roof.stl	37620		e
+01. DRAWERS/02. M Families/M5/Boxes/M5 Box 1F.stl	19260	211	u
+01. DRAWERS/02. M Families/M5/Boxes/M5 Box 2F.stl	26160	308.5	u
+01. DRAWERS/02. M Families/M5/Boxes/M5 Box 4F.stl	39240	505	u
+01. DRAWERS/02. M Families/M5/Gridfinity Baseplate/M5 Baseplate.stl	2220		e
+01. DRAWERS/02. M Families/M5/Gridfinity Baseplate/M5 Baseplate_With 2 Handles.stl	5460		e
+01. DRAWERS/02. M Families/M5/Modules/M5 Module 1F.stl	32100	414	u
+01. DRAWERS/02. M Families/M5/Modules/M5 Module 2F.stl	42600	548	u
+01. DRAWERS/02. M Families/M5/Modules/M5 Module 4F.stl	59100	792	u
+01. DRAWERS/02. M Families/M5/Roofs/M5 Bowl Roof.stl	21060		e
+01. DRAWERS/02. M Families/M5/Roofs/M5 Grid Roof.stl	21960		e
+01. DRAWERS/02. M Families/M5/Roofs/M5 Table Roof.stl	28860		e
+01. DRAWERS/02. M Families/M5/Roofs/M5 Under Table Mount Roof.stl	45780		e
+01. DRAWERS/02. M Families/M6/Boxes/M6 Box 1F.stl	22620	243	u
+01. DRAWERS/02. M Families/M6/Boxes/M6 Box 2F.stl	30000	353	u
+01. DRAWERS/02. M Families/M6/Boxes/M6 Box 4F.stl	44700	571	u
+01. DRAWERS/02. M Families/M6/Gridfinity Baseplate/M6 Baseplate.stl	2580		e
+01. DRAWERS/02. M Families/M6/Gridfinity Baseplate/M6 Baseplate_With 2 Handles.stl	6360		e
+01. DRAWERS/02. M Families/M6/Modules/M6 Module 1F.stl	37200	489	u
+01. DRAWERS/02. M Families/M6/Modules/M6 Module 2F.stl	48840	644	u
+01. DRAWERS/02. M Families/M6/Modules/M6 Module 4F.stl	67920	921	u
+01. DRAWERS/02. M Families/M6/Roofs/M6 Bowl Roof.stl	25140		e
+01. DRAWERS/02. M Families/M6/Roofs/M6 Grid Roof.stl	26880		e
+01. DRAWERS/02. M Families/M6/Roofs/M6 Table Roof.stl	34980		e
+01. DRAWERS/02. M Families/M6/Roofs/M6 Under Table Mount Roof.stl	54900		e
+01. DRAWERS/02. M Families/M7/Boxes/M7 Box 1F.stl	25500	275	u
+01. DRAWERS/02. M Families/M7/Boxes/M7 Box 2F.stl	33480	397	u
+01. DRAWERS/02. M Families/M7/Boxes/M7 Box 4F.stl	49500	641	u
+01. DRAWERS/02. M Families/M7/Gridfinity Baseplate/M7 Baseplate.stl	2940		e
+01. DRAWERS/02. M Families/M7/Gridfinity Baseplate/M7 Baseplate_With 2 Handles.stl	7320		e
+01. DRAWERS/02. M Families/M7/Modules/M7 Module 1F.stl	41940	557	u
+01. DRAWERS/02. M Families/M7/Modules/M7 Module 2F.stl	54960	731	u
+01. DRAWERS/02. M Families/M7/Modules/M7 Module 4F.stl	76500	1042	u
+01. DRAWERS/02. M Families/M7/Roofs/M7 Bowl Roof.stl	28260		e
+01. DRAWERS/02. M Families/M7/Roofs/M7 Grid Roof.stl	31080		e
+01. DRAWERS/02. M Families/M7/Roofs/M7 Table Roof.stl	40080		e
+01. DRAWERS/02. M Families/M7/Roofs/M7 Under Table Mount Roof.stl	63060		e
+01. DRAWERS/03. L Families/Facades/L1F (Turn On Supports).stl	6060	63	u
+01. DRAWERS/03. L Families/Facades/L2F (Turn On Supports).stl	9480	124	u
+01. DRAWERS/03. L Families/Facades/L4F (Turn On Supports).stl	15960	246	u
+01. DRAWERS/03. L Families/L3/Boxes/L3 Box 1F.stl	16680	188	u
+01. DRAWERS/03. L Families/L3/Boxes/L3 Box 2F.stl	23040	272	u
+01. DRAWERS/03. L Families/L3/Boxes/L3 Box 4F.stl	34440	436	u
+01. DRAWERS/03. L Families/L3/Gridfinity Baseplate/L3 Baseplate.stl	3780		e
+01. DRAWERS/03. L Families/L3/Modules/L3 Module 1F.stl	29280	357	u
+01. DRAWERS/03. L Families/L3/Modules/L3 Module 2F.stl	37140	461	u
+01. DRAWERS/03. L Families/L3/Modules/L3 Module 4F.stl	50940	652	u
+01. DRAWERS/03. L Families/L3/Roofs/L3 Bowl Roof.stl	17580		e
+01. DRAWERS/03. L Families/L3/Roofs/L3 Grid Roof.stl	18720		e
+01. DRAWERS/03. L Families/L3/Roofs/L3 Heawyweight Roof.stl	68220		e
+01. DRAWERS/03. L Families/L3/Roofs/L3 Table Roof.stl	24300		e
+01. DRAWERS/03. L Families/L3/Roofs/L3 Under Table Mount Roof.stl	38520		e
+01. DRAWERS/03. L Families/L4/Boxes/L4 Box 1F.stl	20460	226	u
+01. DRAWERS/03. L Families/L4/Boxes/L4 Box 2F.stl	26940	322	u
+01. DRAWERS/03. L Families/L4/Boxes/L4 Box 4F.stl	39180	508	u
+01. DRAWERS/03. L Families/L4/Gridfinity Baseplate/L4 Baseplate.stl	4800		e
+01. DRAWERS/03. L Families/L4/Modules/L4 Module 1F.stl	35280	444	u
+01. DRAWERS/03. L Families/L4/Modules/L4 Module 2F.stl	44160	566	u
+01. DRAWERS/03. L Families/L4/Modules/L4 Module 4F.stl	60660	791	u
+01. DRAWERS/03. L Families/L4/Roofs/L4 Bowl Roof.stl	21180		e
+01. DRAWERS/03. L Families/L4/Roofs/L4 Grid Roof.stl	23520		e
+01. DRAWERS/03. L Families/L4/Roofs/L4 Heawyweight Roof.stl	82140		e
+01. DRAWERS/03. L Families/L4/Roofs/L4 Table Roof.stl	30900		e
+01. DRAWERS/03. L Families/L4/Roofs/L4 Under Table Mount Roof.stl	49200		e
+01. DRAWERS/03. L Families/L5/Boxes/L5 Box 1F.stl	24000	267	u
+01. DRAWERS/03. L Families/L5/Boxes/L5 Box 2F.stl	31680	375	u
+01. DRAWERS/03. L Families/L5/Boxes/L5 Box 4F.stl	45900	587	u
+01. DRAWERS/03. L Families/L5/Gridfinity Baseplate/L5 Baseplate.stl	5820		e
+01. DRAWERS/03. L Families/L5/Modules/L5 Module 1F.stl	41280	531	u
+01. DRAWERS/03. L Families/L5/Modules/L5 Module 2F.stl	51720	671	u
+01. DRAWERS/03. L Families/L5/Modules/L5 Module 4F.stl	70500	929	u
+01. DRAWERS/03. L Families/L5/Roofs/L5 Bowl Roof.stl	24720		e
+01. DRAWERS/03. L Families/L5/Roofs/L5 Grid Roof.stl	28740		e
+01. DRAWERS/03. L Families/L5/Roofs/L5 Heawyweight Roof.stl	95880		e
+01. DRAWERS/03. L Families/L5/Roofs/L5 Table Roof.stl	37560		e
+01. DRAWERS/03. L Families/L5/Roofs/L5 Under Table Mount Roof.stl	59820		e
+01. DRAWERS/03. L Families/L6/Boxes/L6 Box 1F.stl	28020	305	u
+01. DRAWERS/03. L Families/L6/Boxes/L6 Box 2F.stl	36240	426	u
+01. DRAWERS/03. L Families/L6/Boxes/L6 Box 4F.stl	51900	661	u
+01. DRAWERS/03. L Families/L6/Gridfinity Baseplate/L6 Baseplate.stl	6840		e
+01. DRAWERS/03. L Families/L6/Modules/L6 Module 1F.stl	47280	618	u
+01. DRAWERS/03. L Families/L6/Modules/L6 Module 2F.stl	59190	779.5	u
+01. DRAWERS/03. L Families/L6/Modules/L6 Module 4F.stl	79920	1074	u
+01. DRAWERS/03. L Families/L6/Roofs/L6 Bowl Roof.stl	29340		e
+01. DRAWERS/03. L Families/L6/Roofs/L6 Grid Roof.stl	34560		e
+01. DRAWERS/03. L Families/L6/Roofs/L6 Heawyweight Roof.stl	110280		e
+01. DRAWERS/03. L Families/L6/Roofs/L6 Table Roof.stl	45240		e
+01. DRAWERS/03. L Families/L6/Roofs/L6 Under Table Mount Roof.stl	71460		e
+01. DRAWERS/03. L Families/L7/Boxes/L7 Box 1F.stl	31740	346	u
+01. DRAWERS/03. L Families/L7/Boxes/L7 Box 2F.stl	40620	478	u
+01. DRAWERS/03. L Families/L7/Boxes/L7 Box 4F.stl	57840	738	u
+01. DRAWERS/03. L Families/L7/Gridfinity Baseplate/L7 Baseplate.stl	7860		e
+01. DRAWERS/03. L Families/L7/Modules/L7 Module 1F.stl	53100	703	u
+01. DRAWERS/03. L Families/L7/Modules/L7 Module 2F.stl	66660	888	u
+01. DRAWERS/03. L Families/L7/Modules/L7 Module 4F.stl	89580	1212	u
+01. DRAWERS/03. L Families/L7/Roofs/L7 Bowl Roof.stl	32940		e
+01. DRAWERS/03. L Families/L7/Roofs/L7 Grid Roof.stl	39720		e
+01. DRAWERS/03. L Families/L7/Roofs/L7 Heawyweight Roof.stl	124020		e
+01. DRAWERS/03. L Families/L7/Roofs/L7 Table Roof.stl	51840		e
+01. DRAWERS/03. L Families/L7/Roofs/L7 Under Table Mount Roof.stl	82080		e
+01. DRAWERS/04. L² Families/L3²/L3² Module 1F.stl	23820		e
+01. DRAWERS/04. L² Families/L3²/L3² Module 2F.stl	35580		e
+01. DRAWERS/04. L² Families/L3²/L3² Module 4F.stl	58860		e
+01. DRAWERS/04. L² Families/L4²/L4² Module 1F.stl	31500		e
+01. DRAWERS/04. L² Families/L4²/L4² Module 2F.stl	46320		e
+01. DRAWERS/04. L² Families/L4²/L4² Module 4F.stl	73980		e
+01. DRAWERS/04. L² Families/L5²/L5² Module 1F.stl	37620		e
+01. DRAWERS/04. L² Families/L5²/L5² Module 2F.stl	55620		e
+01. DRAWERS/04. L² Families/L5²/L5² Module 4F.stl	89100		e
+01. DRAWERS/04. L² Families/L6²/L6² Module 1F.stl	45240		e
+01. DRAWERS/04. L² Families/L6²/L6² Module 2F.stl	66240		e
+01. DRAWERS/04. L² Families/L6²/L6² Module 4F.stl	105600		e
+01. DRAWERS/04. L² Families/L7²/L7² Module 1F.stl	51300		e
+01. DRAWERS/04. L² Families/L7²/L7² Module 2F.stl	75480		e
+01. DRAWERS/04. L² Families/L7²/L7² Module 4F.stl	120720		e
+01. DRAWERS/05. XL Families/XL Facade 1F.stl	6180	81	u
+01. DRAWERS/05. XL Families/XL3/Boxes/XL3 Back Panel.stl	3360		e
+01. DRAWERS/05. XL Families/XL3/Boxes/XL3 Box 1F.stl	25620	233	u
+01. DRAWERS/05. XL Families/XL3/Gridfinity Baseplate/XL3 Baseplate.stl	6540		e
+01. DRAWERS/05. XL Families/XL3/Modules/XL3 Module 1F.stl	35100	437	u
+01. DRAWERS/05. XL Families/XL3/Roofs/XL3 Bowl Roof.stl	21540		e
+01. DRAWERS/05. XL Families/XL3/Roofs/XL3 Grid Roof.stl	23280		e
+01. DRAWERS/05. XL Families/XL3/Roofs/XL3 Heavyweight Roof Cut.stl	82860		e
+01. DRAWERS/05. XL Families/XL3/Roofs/XL3 Heawyweight Roof.stl	86640		e
+01. DRAWERS/05. XL Families/XL3/Roofs/XL3 Table Roof.stl	30600		e
+01. DRAWERS/05. XL Families/XL3/Roofs/XL3 Under Table Mount Roof.stl	48960		e
+01. DRAWERS/05. XL Families/XL4/Boxes/XL4 Back Panel.stl	3300		e
+01. DRAWERS/05. XL Families/XL4/Boxes/XL4 Box 1F.stl	32460	290	u
+01. DRAWERS/05. XL Families/XL4/Gridfinity Baseplate/XL4 Baseplate.stl	9060		e
+01. DRAWERS/05. XL Families/XL4/Modules/XL4 Module 1F.stl	42300	544.5	u
+01. DRAWERS/05. XL Families/XL4/Roofs/XL4 Bowl Roof.stl	25920		e
+01. DRAWERS/05. XL Families/XL4/Roofs/XL4 Grid Roof.stl	29280		e
+01. DRAWERS/05. XL Families/XL4/Roofs/XL4 Heavyweight Roof Cut.stl	98100		e
+01. DRAWERS/05. XL Families/XL4/Roofs/XL4 Heawyweight Roof.stl	102540		e
+01. DRAWERS/05. XL Families/XL4/Roofs/XL4 Table Roof.stl	39060		e
+01. DRAWERS/05. XL Families/XL4/Roofs/XL4 Under Table Mount Roof.stl	62700		e
+01. DRAWERS/05. XL Families/XL5/Boxes/XL5 Back Panel.stl	3300		e
+01. DRAWERS/05. XL Families/XL5/Boxes/XL5 Box 1F.stl	39060	347	u
+01. DRAWERS/05. XL Families/XL5/Gridfinity Baseplate/XL5 Baseplate.stl	11160		e
+01. DRAWERS/05. XL Families/XL5/Modules/XL5 Module 1F.stl	49500	652	u
+01. DRAWERS/05. XL Families/XL5/Roofs/XL5 Bowl Roof.stl	30360		e
+01. DRAWERS/05. XL Families/XL5/Roofs/XL5 Grid Roof.stl	35820		e
+01. DRAWERS/05. XL Families/XL5/Roofs/XL5 Heavyweight Roof Cut.stl	113220		e
+01. DRAWERS/05. XL Families/XL5/Roofs/XL5 Heawyweight Roof.stl	118200		e
+01. DRAWERS/05. XL Families/XL5/Roofs/XL5 Table Roof.stl	47520		e
+01. DRAWERS/05. XL Families/XL5/Roofs/XL5 Under Table Mount Roof.stl	76320		e
+01. DRAWERS/05. XL Families/XL6/Boxes/XL6 Box 1F Part 1.stl	23258	204.56	u
+01. DRAWERS/05. XL Families/XL6/Boxes/XL6 Box 1F Part 2.stl	19492	171.44	u
+01. DRAWERS/05. XL Families/XL6/Gridfinity Baseplate/XL6 Baseplate Part 1.stl	6780		e
+01. DRAWERS/05. XL Families/XL6/Gridfinity Baseplate/XL6 Baseplate Part 2.stl	5880		e
+01. DRAWERS/05. XL Families/XL6/Modules/XL6 Module 1F.stl	56460	762	u
+01. DRAWERS/05. XL Families/XL6/Roofs/XL6 Bowl Roof.stl	35820		e
+01. DRAWERS/05. XL Families/XL6/Roofs/XL6 Grid Roof.stl	42900		e
+01. DRAWERS/05. XL Families/XL6/Roofs/XL6 Heavyweight Roof Cut.stl	128940		e
+01. DRAWERS/05. XL Families/XL6/Roofs/XL6 Heawyweight Roof.stl	134520		e
+01. DRAWERS/05. XL Families/XL6/Roofs/XL6 Table Roof.stl	57000		e
+01. DRAWERS/05. XL Families/XL6/Roofs/XL6 Under Table Mount Roof.stl	90960		e
+01. DRAWERS/05. XL Families/XL7/Boxes/XL7 Box 1F Part 1.stl	25124	219.1	u
+01. DRAWERS/05. XL Families/XL7/Boxes/XL7 Box 1F Part 2.stl	21316	185.9	u
+01. DRAWERS/05. XL Families/XL7/Gridfinity Baseplate/XL7 Baseplate Part 1.stl	6780		e
+01. DRAWERS/05. XL Families/XL7/Gridfinity Baseplate/XL7 Baseplate Part 2.stl	7500		e
+01. DRAWERS/05. XL Families/XL7/Modules/XL7 Module 1F.stl	63900	867	u
+01. DRAWERS/05. XL Families/XL7/Roofs/XL7 Bowl Roof.stl	40200		e
+01. DRAWERS/05. XL Families/XL7/Roofs/XL7 Grid Roof.stl	49440		e
+01. DRAWERS/05. XL Families/XL7/Roofs/XL7 Heavyweight Roof Cut.stl	144000		e
+01. DRAWERS/05. XL Families/XL7/Roofs/XL7 Heawyweight Roof.stl	150120		e
+01. DRAWERS/05. XL Families/XL7/Roofs/XL7 Table Roof.stl	65460		e
+01. DRAWERS/05. XL Families/XL7/Roofs/XL7 Under Table Mount Roof.stl	104580		e
+01. DRAWERS/06. XL² Families/XL3²/XL3² Module 1F.stl	29520		e
+01. DRAWERS/06. XL² Families/XL4²/XL4² Module 1F.stl	36840		e
+01. DRAWERS/06. XL² Families/XL5²/XL5² Module 1F.stl	44100		e
+01. DRAWERS/06. XL² Families/XL6²/XL6² Module 1F.stl	52860		e
+01. DRAWERS/06. XL² Families/XL7²/XL7² Module 1F.stl	60120		e
+01. DRAWERS/07. Universal/Facade Cap.stl	420		e
+01. DRAWERS/07. Universal/Geared Rails/L Rails.stl	600		e
+01. DRAWERS/07. Universal/Geared Rails/M Rails.stl	600		e
+01. DRAWERS/07. Universal/Geared Rails/S Rails.stl	540		e
+01. DRAWERS/07. Universal/Geared Rails/XL Rails.stl	660		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/10-S, x3.stl	1140		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/11.stl	1200		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/12.stl	1260		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/13.stl	1380		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/14, x4.stl	1440		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/15.stl	1500		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/16.stl	1620		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/17.stl	1680		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/18-M, x5.stl	1740		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/19.stl	1800		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/20.stl	1920		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/21.stl	1980		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/22, x6.stl	2040		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/23.stl	2160		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/24.stl	2220		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/25.stl	2280		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/26-L, x7.stl	2400		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/27.stl	2460		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/28.stl	2520		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/29.stl	2640		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/30.stl	2700		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/31.stl	2760		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/32-XL.stl	2820		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/5.stl	720		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/6.stl	780		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/7.stl	900		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/8.stl	960		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/9.stl	1020		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/Rounded Edge Piece 20MM.stl	480		e
+01. DRAWERS/07. Universal/Grid Dividers/20MM TALL/Straight Edge Piece 20MM.stl	480		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/10-S, x3.stl	1500		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/11.stl	1620		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/12.stl	1740		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/13.stl	1860		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/14, x4.stl	1980		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/15.stl	2100		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/16.stl	2220		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/17.stl	2340		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/18-M, x5.stl	2460		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/19.stl	2580		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/20.stl	2700		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/21.stl	2820		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/22, x6.stl	2940		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/23.stl	3060		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/24.stl	3180		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/25.stl	3300		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/26-L, x7.stl	3480		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/27.stl	3600		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/28.stl	3720		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/29.stl	3840		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/30.stl	3960		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/31.stl	4080		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/32-XL.stl	4200		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/5.stl	900		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/6.stl	1020		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/7.stl	1140		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/8.stl	1260		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/9.stl	1380		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/Rounded Edge Piece 1F.stl	600		e
+01. DRAWERS/07. Universal/Grid Dividers/34.5MM TALL (full height of 1F drawers)/Straight Edge Piece 1F.stl	540		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/10-S, x3.stl	2820		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/11.stl	3060		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/12.stl	3300		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/13.stl	3600		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/14, x4.stl	3840		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/15.stl	4080		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/16.stl	4380		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/17.stl	4620		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/18-M, x5.stl	4860		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/19.stl	5160		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/20.stl	5400		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/21.stl	5700		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/22, x6.stl	5940		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/23.stl	6180		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/24.stl	6480		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/25.stl	6720		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/26-L, x7.stl	6960		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/27.stl	7260		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/28.stl	7500		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/29.stl	7740		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/30.stl	8040		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/31.stl	8280		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/32-XL.stl	8580		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/5.stl	1500		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/6.stl	1740		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/7.stl	1980		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/8.stl	2280		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/9.stl	2520		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/Rounded Edge Piece 2F.stl	720		e
+01. DRAWERS/07. Universal/Grid Dividers/82.5MM TALL (full height of 2F drawers)/Straight Edge Piece 2F.stl	720		e
+01. DRAWERS/07. Universal/Grid Dividers/grid divider pin_loose.stl	420		e
+01. DRAWERS/07. Universal/Grid Dividers/grid divider pin_tight.stl	420		e
+01. DRAWERS/07. Universal/Heawyweight Roof Handle.stl	4020		e
+01. DRAWERS/07. Universal/Heawyweight Roof Insert.stl	840		e
+01. DRAWERS/07. Universal/Hidden Key (Turn On Supports).stl	840		e
+01. DRAWERS/07. Universal/Hidden Key Part 2 (Turn on Supports).stl	780		e
+01. DRAWERS/07. Universal/Key (Turn On Supports).stl	1804	9.98	u
+01. DRAWERS/07. Universal/Key Cap.stl	369	2.95	u
+01. DRAWERS/07. Universal/Label.stl	480		e
+01. DRAWERS/07. Universal/Latch.stl	840		e
+01. DRAWERS/07. Universal/L² Accessories/x3 Accessory 1st.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x3 Accessory 2nd.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x4 Accessory 1st.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x4 Accessory 2nd.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x5 Accessory 1st.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x5 Accessory 2nd.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x6 Accessory 1st.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x6 Accessory 2nd.stl	480		e
+01. DRAWERS/07. Universal/L² Accessories/x7 Accessory 1st.stl	540		e
+01. DRAWERS/07. Universal/L² Accessories/x7 Accessory 2nd.stl	540		e
+01. DRAWERS/07. Universal/Manual Supports/x3.stl	840		e
+01. DRAWERS/07. Universal/Manual Supports/x4.stl	960		e
+01. DRAWERS/07. Universal/Manual Supports/x5.stl	1080		e
+01. DRAWERS/07. Universal/Manual Supports/x6.stl	1200		e
+01. DRAWERS/07. Universal/Manual Supports/x7.stl	1320		e
+01. DRAWERS/07. Universal/Runners/Runner Stopper.stl	420		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x3 Runner Guide XL.stl	1620		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x3 Runner Slide XL.stl	1260		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x4 Runner Guide XL.stl	1980		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x4 Runner Slide XL.stl	1620		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x5 Runner Guide XL.stl	2340		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x5 Runner Slide XL.stl	2100		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x6 Runner Guide XL.stl	2700		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x6 Runner Slide XL.stl	2520		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x7 Runner Guide XL.stl	3060		e
+01. DRAWERS/07. Universal/Runners/XL Runners/x7 Runner Slide XL.stl	3060		e
+01. DRAWERS/07. Universal/Runners/x3 Runner Guide.stl	1044	15	u
+01. DRAWERS/07. Universal/Runners/x3 Runner Slide.stl	799	8.95	u
+01. DRAWERS/07. Universal/Runners/x4 Runner Guide.stl	1402	19.3	u
+01. DRAWERS/07. Universal/Runners/x4 Runner Slide.stl	1046	12	u
+01. DRAWERS/07. Universal/Runners/x5 Runner Guide.stl	2074	23.77	u
+01. DRAWERS/07. Universal/Runners/x5 Runner Slide.stl	1290	15	u
+01. DRAWERS/07. Universal/Runners/x6 Runner Guide.stl	2433	29.13	u
+01. DRAWERS/07. Universal/Runners/x6 Runner Slide.stl	1540	18	u
+01. DRAWERS/07. Universal/Runners/x7 Runner Guide.stl	2808	32.6	u
+01. DRAWERS/07. Universal/Runners/x7 Runner Slide.stl	1780	21	u
+01. DRAWERS/07. Universal/Springs.stl	884	7.38	u
+01. DRAWERS/07. Universal/Top Handle (Turn On Supports).stl	6000		e
+02. SUSTAINERS/01. S Families/Facades/S1F Facade.stl	2700	30	u
+02. SUSTAINERS/01. S Families/Facades/S2F Facade.stl	3900	51	u
+02. SUSTAINERS/01. S Families/Facades/S4F Facade.stl	7200	112	u
+02. SUSTAINERS/01. S Families/S3/Modules/S3 1F Module.stl	12360	140	u
+02. SUSTAINERS/01. S Families/S3/Modules/S3 2F Module.stl	15180	189	u
+02. SUSTAINERS/01. S Families/S3/Modules/S3 4F Module.stl	22620	315	u
+02. SUSTAINERS/01. S Families/S3/Roofs/S3 Roof.stl	9120	114	u
+02. SUSTAINERS/01. S Families/S4/Modules/S4 1F Module.stl	14580	171	u
+02. SUSTAINERS/01. S Families/S4/Modules/S4 2F Module.stl	18300	229	u
+02. SUSTAINERS/01. S Families/S4/Modules/S4 4F Module.stl	26700	378	u
+02. SUSTAINERS/01. S Families/S4/Roof/S4 Roof.stl	10560	140	u
+02. SUSTAINERS/01. S Families/S5/Modules/S5 1F Module.stl	17040	203	u
+02. SUSTAINERS/01. S Families/S5/Modules/S5 2F Module.stl	21480	270	u
+02. SUSTAINERS/01. S Families/S5/Modules/S5 4F Module.stl	31560	443	u
+02. SUSTAINERS/01. S Families/S5/Roofs/S5 Roof.stl	12000	166	u
+02. SUSTAINERS/01. S Families/S6/Modules/S6 1F Module.stl	19380	241	u
+02. SUSTAINERS/01. S Families/S6/Modules/S6 2F Module.stl	24720	318	u
+02. SUSTAINERS/01. S Families/S6/Modules/S6 4F Module.stl	36360	514	u
+02. SUSTAINERS/01. S Families/S6/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/01. S Families/S6/Roofs/S6 Roof Part 1.stl	11100		e
+02. SUSTAINERS/01. S Families/S6/Roofs/S6 Roof Part 2.stl	8460		e
+02. SUSTAINERS/01. S Families/S6/Roofs/S6 Roof Whole.stl	14220	193	u
+02. SUSTAINERS/01. S Families/S7/Modules/S7 1F Module.stl	22200	272	u
+02. SUSTAINERS/01. S Families/S7/Modules/S7 2F Module.stl	27780	359	u
+02. SUSTAINERS/01. S Families/S7/Modules/S7 4F Module.stl	40800	579	u
+02. SUSTAINERS/01. S Families/S7/Roof/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/01. S Families/S7/Roof/S7 Roof Part 1.stl	11100		e
+02. SUSTAINERS/01. S Families/S7/Roof/S7 Roof Part 2.stl	11160		e
+02. SUSTAINERS/01. S Families/S7/Roof/S7 Roof Whole.stl	15840	220	u
+02. SUSTAINERS/02. M Families/Facades/M1F Facade.stl	3600	47	u
+02. SUSTAINERS/02. M Families/Facades/M2F Facade.stl	5280	79	u
+02. SUSTAINERS/02. M Families/Facades/M4f Facade.stl	10260	173	u
+02. SUSTAINERS/02. M Families/M3/Modules/M3 1F Module .stl	15180	189	u
+02. SUSTAINERS/02. M Families/M3/Modules/M3 2F Module .stl	19080	247	u
+02. SUSTAINERS/02. M Families/M3/Modules/M3 4F Module .stl	27360	390	u
+02. SUSTAINERS/02. M Families/M3/Roofs/M3 Roof.stl	12180	167	u
+02. SUSTAINERS/02. M Families/M4/Modules/M4 1F Module .stl	18360	230	u
+02. SUSTAINERS/02. M Families/M4/Modules/M4 2F Module .stl	22500	298	u
+02. SUSTAINERS/02. M Families/M4/Modules/M4 4F Module .stl	31800	460	u
+02. SUSTAINERS/02. M Families/M4/Roof/M4 Roof.stl	14520	206	u
+02. SUSTAINERS/02. M Families/M5/Modules/M5 1F Module .stl	21180	270	u
+02. SUSTAINERS/02. M Families/M5/Modules/M5 2F Module .stl	25920	347	u
+02. SUSTAINERS/02. M Families/M5/Modules/M5 4F Module .stl	36240	530	u
+02. SUSTAINERS/02. M Families/M5/Roofs/M5 Roof.stl	16800	245	u
+02. SUSTAINERS/02. M Families/M6/Modules/M6 1F Module .stl	24840	321	u
+02. SUSTAINERS/02. M Families/M6/Modules/M6 2F Module .stl	30180	408	u
+02. SUSTAINERS/02. M Families/M6/Modules/M6 4F Module .stl	42120	613	u
+02. SUSTAINERS/02. M Families/M6/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/02. M Families/M6/Roofs/M6 Roof Part 1.stl	14400		e
+02. SUSTAINERS/02. M Families/M6/Roofs/M6 Roof Part 2.stl	14640		e
+02. SUSTAINERS/02. M Families/M6/Roofs/M6 Roof Whole.stl	19200	284.5	u
+02. SUSTAINERS/02. M Families/M7/Modules/M7 1F Module .stl	28020	364	u
+02. SUSTAINERS/02. M Families/M7/Modules/M7 2F Module .stl	33960	460	u
+02. SUSTAINERS/02. M Families/M7/Modules/M7 4F Module .stl	47160	687	u
+02. SUSTAINERS/02. M Families/M7/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/02. M Families/M7/Roofs/M7 Roof Part 1.stl	16500		e
+02. SUSTAINERS/02. M Families/M7/Roofs/M7 Roof Part 2.stl	16680		e
+02. SUSTAINERS/02. M Families/M7/Roofs/M7 Roof Whole.stl	21600	324	u
+02. SUSTAINERS/03. L Families/Facades/L1F Facade.stl	5400	60	u
+02. SUSTAINERS/03. L Families/Facades/L2F Facade.stl	7800	102	u
+02. SUSTAINERS/03. L Families/Facades/L4F' Facade.stl	14580	225	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 1F Dividers Module.stl	20340	241	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 1F Flat Module.stl	20340	241	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 1F Sealed Module.stl	20340	241	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 2F Dividers Module.stl	24420	307	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 2F Flat Module.stl	24420	307	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 2F Sealed Module.stl	24420	307	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 4F Dividers Module.stl	34140	472	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 4F Flat Module.stl	34140	472	u
+02. SUSTAINERS/03. L Families/L3/Modules/L3 4F Sealed Module.stl	34140	472	u
+02. SUSTAINERS/03. L Families/L3/Roofs/L3 Roof.stl	15978	222.05	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 1F Dividers Module.stl	23820	291	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 1F Flat Module.stl	23820	291	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 1F Sealed Module.stl	23820	291	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 2F Dividers Module.stl	28620	367	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 2F Flat Module.stl	28620	367	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 2F Sealed Module.stl	28620	367	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 4F Dividers Module.stl	39480	553	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 4F Flat Module.stl	39480	553	u
+02. SUSTAINERS/03. L Families/L4/Modules/L4 4F Sealed Module.stl	39480	553	u
+02. SUSTAINERS/03. L Families/L4/Roof/L4 Roof.stl	19006	273.43	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 1F Dividers Module.stl	27780	344	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 1F Flat Module.stl	27780	344	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 1F Sealed Module.stl	27780	344	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 2F Dividers Module.stl	33180	430	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 2F Flat Module.stl	33180	430	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 2F Sealed Module.stl	33180	430	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 4F Dividers Module.stl	45300	637	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 4F Flat Module.stl	45300	637	u
+02. SUSTAINERS/03. L Families/L5/Modules/L5 4F Sealed Module.stl	45300	637	u
+02. SUSTAINERS/03. L Families/L5/Roofs/L5 Roof.stl	22112	324.82	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 1F Dividers Module.stl	31920	403	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 1F Flat Module.stl	31920	403	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 1F Sealed Module.stl	31920	403	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 2F Dividers Module.stl	38160	498	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 2F Flat Module.stl	38160	498	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 2F Sealed Module.stl	38160	498	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 4F Dividers Module.stl	51420	728	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 4F Flat Module.stl	51420	728	u
+02. SUSTAINERS/03. L Families/L6/Modules/L6 4F Sealed Module.stl	51420	728	u
+02. SUSTAINERS/03. L Families/L6/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/03. L Families/L6/Roofs/L6 Roof Part 1.stl	18540		e
+02. SUSTAINERS/03. L Families/L6/Roofs/L6 Roof Part 2.stl	19140		e
+02. SUSTAINERS/03. L Families/L6/Roofs/L6 Roof Whole.stl	25365	377.39	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 1F Dividers Module.stl	35820	456	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 1F Flat Module.stl	35820	456	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 1F Sealed Module.stl	35820	456	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 2F Dividers Module.stl	42660	561	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 2F Flat Module.stl	42660	561	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 2F Sealed Module.stl	42660	561	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 4F Dividers Module.stl	57240	812	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 4F Flat Module.stl	57240	812	u
+02. SUSTAINERS/03. L Families/L7/Modules/L7 4F Sealed Module.stl	57240	812	u
+02. SUSTAINERS/03. L Families/L7/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/03. L Families/L7/Roofs/L7 Roof Part 1.stl	21240		e
+02. SUSTAINERS/03. L Families/L7/Roofs/L7 Roof Part 2.stl	21840		e
+02. SUSTAINERS/03. L Families/L7/Roofs/L7 Roof Whole.stl	28316	429.51	u
+02. SUSTAINERS/04. XL Families/XL1F Facade.stl	6180	81	u
+02. SUSTAINERS/04. XL Families/XL3/Modules/XL3 1F Dividers Module.stl	22020	294	u
+02. SUSTAINERS/04. XL Families/XL3/Modules/XL3 1F Flat Module.stl	22020	294	u
+02. SUSTAINERS/04. XL Families/XL3/Modules/XL3 1F Sealed Module.stl	22020	294	u
+02. SUSTAINERS/04. XL Families/XL3/Roofs/XL3  Roof.stl	20460	287	u
+02. SUSTAINERS/04. XL Families/XL4/Modules/XL4 1F Dividers Module.stl	26400	359	u
+02. SUSTAINERS/04. XL Families/XL4/Modules/XL4 1F Flat Module.stl	26400	359	u
+02. SUSTAINERS/04. XL Families/XL4/Modules/XL4 1F Sealed Module.stl	26400	359	u
+02. SUSTAINERS/04. XL Families/XL4/Roofs/XL4  Roof.stl	24300	353	u
+02. SUSTAINERS/04. XL Families/XL5/Modules/XL5 1F Dividers Module.stl	30660	426	u
+02. SUSTAINERS/04. XL Families/XL5/Modules/XL5 1F Flat Module.stl	30660	426	u
+02. SUSTAINERS/04. XL Families/XL5/Modules/XL5 1F Sealed Module.stl	30660	426	u
+02. SUSTAINERS/04. XL Families/XL5/Roofs/XL5  Roof.stl	28380	419	u
+02. SUSTAINERS/04. XL Families/XL6/Modules/XL6 1F Dividers Module.stl	34950	492	u
+02. SUSTAINERS/04. XL Families/XL6/Modules/XL6 1F Flat Module.stl	34950	492	u
+02. SUSTAINERS/04. XL Families/XL6/Modules/XL6 1F Sealed Module.stl	34950	492	u
+02. SUSTAINERS/04. XL Families/XL6/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/04. XL Families/XL6/Roofs/XL6  Roof Whole.stl	32640	487	u
+02. SUSTAINERS/04. XL Families/XL6/Roofs/XL6 Roof Part 1.stl	23160		e
+02. SUSTAINERS/04. XL Families/XL6/Roofs/XL6 Roof Part 2.stl	23940		e
+02. SUSTAINERS/04. XL Families/XL7/Modules/XL7 1F Dividers Module.stl	39240	558	u
+02. SUSTAINERS/04. XL Families/XL7/Modules/XL7 1F Flat Module.stl	39240	558	u
+02. SUSTAINERS/04. XL Families/XL7/Modules/XL7 1F Sealed Module.stl	39240	558	u
+02. SUSTAINERS/04. XL Families/XL7/Roofs/Connector For Split Roof.stl	900		e
+02. SUSTAINERS/04. XL Families/XL7/Roofs/XL7  Roof Whole.stl	36240	554	u
+02. SUSTAINERS/04. XL Families/XL7/Roofs/XL7 Roof Part 1.stl	26580		e
+02. SUSTAINERS/04. XL Families/XL7/Roofs/XL7 Roof Part 2.stl	27360		e
+02. SUSTAINERS/05. Universal/Baseplates/01. S/S3 Baseplate.stl	2460		e
+02. SUSTAINERS/05. Universal/Baseplates/01. S/S4 Baseplate.stl	3120		e
+02. SUSTAINERS/05. Universal/Baseplates/01. S/S5 Baseplate.stl	3780		e
+02. SUSTAINERS/05. Universal/Baseplates/01. S/S6 Baseplate.stl	4440		e
+02. SUSTAINERS/05. Universal/Baseplates/01. S/S7 Baseplate.stl	5100		e
+02. SUSTAINERS/05. Universal/Baseplates/02. M/M3 Baseplate.stl	3300		e
+02. SUSTAINERS/05. Universal/Baseplates/02. M/M4 Baseplate.stl	4200		e
+02. SUSTAINERS/05. Universal/Baseplates/02. M/M5 Baseplate.stl	5040		e
+02. SUSTAINERS/05. Universal/Baseplates/02. M/M6 Baseplate.stl	5880		e
+02. SUSTAINERS/05. Universal/Baseplates/02. M/M7 Baseplate.stl	6720		e
+02. SUSTAINERS/05. Universal/Baseplates/03. L/L3 Baseplate.stl	3540		e
+02. SUSTAINERS/05. Universal/Baseplates/03. L/L4 Baseplate.stl	4320		e
+02. SUSTAINERS/05. Universal/Baseplates/03. L/L5 Baseplate.stl	5100		e
+02. SUSTAINERS/05. Universal/Baseplates/03. L/L6 Baseplate.stl	5940		e
+02. SUSTAINERS/05. Universal/Baseplates/03. L/L7 Baseplate.stl	6720		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL3  Gridfinity Baseplate.stl	6600		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL4  Gridfinity Baseplate.stl	8340		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL5  Gridfinity Baseplate.stl	10080		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL6 Part 1  Gridfinity Baseplate.stl	6120		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL6 Part 2  Gridfinity Baseplate.stl	6120		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL7 Part 1  Gridfinity Baseplate.stl	7860		e
+02. SUSTAINERS/05. Universal/Baseplates/04. XL/XL7 Part 2  Gridfinity Baseplate.stl	6120		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L3-1F Depth Divider.stl	780		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L3-2F Depth Divider.stl	1080		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L3-4F Depth Divider.stl	1860		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L4-1F Depth Divider.stl	840		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L4-2F Depth Divider.stl	1260		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L4-4F Depth Divider.stl	2340		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L5-1F Depth Divider.stl	960		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L5-2F Depth Divider.stl	1440		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L5-4F Depth Divider.stl	2760		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L6-1F Depth Divider.stl	1080		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L6-2F Depth Divider.stl	1620		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L6-4F Depth Divider.stl	3180		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L7-1F Depth Divider.stl	1140		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L7-2F Depth Divider.stl	1800		e
+02. SUSTAINERS/05. Universal/Dividers/L Depth Dividers/L7-4F Depth Divider.stl	3660		e
+02. SUSTAINERS/05. Universal/Dividers/L Seal Dividers/L-1F Seal Divider.stl	900		e
+02. SUSTAINERS/05. Universal/Dividers/L Seal Dividers/L-2F Seal Divider.stl	1260		e
+02. SUSTAINERS/05. Universal/Dividers/L Seal Dividers/L-4F Seal Divider.stl	2220		e
+02. SUSTAINERS/05. Universal/Dividers/L Width Dividers/L-1F Width Divider.stl	1200		e
+02. SUSTAINERS/05. Universal/Dividers/L Width Dividers/L-2F Width Divider.stl	1920		e
+02. SUSTAINERS/05. Universal/Dividers/L Width Dividers/L-4F Width Divider.stl	3840		e
+02. SUSTAINERS/05. Universal/Dividers/M Dividers/M1F Divider.stl	1140		e
+02. SUSTAINERS/05. Universal/Dividers/M Dividers/M2F Divider.stl	1680		e
+02. SUSTAINERS/05. Universal/Dividers/M Dividers/M4F Divider.stl	3180		e
+02. SUSTAINERS/05. Universal/Dividers/S Dividers/S1F Divider.stl	900		e
+02. SUSTAINERS/05. Universal/Dividers/S Dividers/S2F Divider.stl	1200		e
+02. SUSTAINERS/05. Universal/Dividers/S Dividers/S4F Divider.stl	2160		e
+02. SUSTAINERS/05. Universal/Dividers/XL Depth Dividers/XL3 Depth Divider.stl	780		e
+02. SUSTAINERS/05. Universal/Dividers/XL Depth Dividers/XL4 Depth Divider.stl	840		e
+02. SUSTAINERS/05. Universal/Dividers/XL Depth Dividers/XL5 Depth Divider.stl	960		e
+02. SUSTAINERS/05. Universal/Dividers/XL Depth Dividers/XL6 Depth Divider.stl	1080		e
+02. SUSTAINERS/05. Universal/Dividers/XL Depth Dividers/XL7 Depth Divider.stl	1200		e
+02. SUSTAINERS/05. Universal/Dividers/XL Seal Divider (Center).stl	780		e
+02. SUSTAINERS/05. Universal/Dividers/XL Seal Divider (Sides).stl	840		e
+02. SUSTAINERS/05. Universal/Dividers/XL Width Divider.stl	1440		e
+02. SUSTAINERS/05. Universal/Facades/L1F.stl	4440		e
+02. SUSTAINERS/05. Universal/Facades/L2F.stl	7560		e
+02. SUSTAINERS/05. Universal/Facades/L4F.stl	17340		e
+02. SUSTAINERS/05. Universal/Facades/M1F.stl	3600		e
+02. SUSTAINERS/05. Universal/Facades/M2F.stl	6120		e
+02. SUSTAINERS/05. Universal/Facades/M4F.stl	13740		e
+02. SUSTAINERS/05. Universal/Facades/S1F.stl	2400		e
+02. SUSTAINERS/05. Universal/Facades/S2F.stl	3960		e
+02. SUSTAINERS/05. Universal/Facades/S4F.stl	8820		e
+02. SUSTAINERS/05. Universal/Hinges/L 2-4F Hinge.stl	2220		e
+02. SUSTAINERS/05. Universal/Hinges/L-XL 1F Hinge.stl	1860		e
+02. SUSTAINERS/05. Universal/Hinges/L-XL Hinge Top.stl	1560		e
+02. SUSTAINERS/05. Universal/Hinges/M Hinge Top.stl	1800		e
+02. SUSTAINERS/05. Universal/Hinges/S Hinge Top.stl	1260		e
+02. SUSTAINERS/05. Universal/Hinges/S-M 1F Hinge.stl	1560		e
+02. SUSTAINERS/05. Universal/Hinges/S-M 2-4F Hinge.stl	1860		e
+02. SUSTAINERS/05. Universal/Label for Sustainers.stl	420		e
+02. SUSTAINERS/05. Universal/Locks/1 SET OF PINS FOR 1 LOCK.stl	480		e
+02. SUSTAINERS/05. Universal/Locks/LOCK HOLDER.stl	840		e
+02. SUSTAINERS/05. Universal/Locks/LOCK INNER PART.stl	540		e
+02. SUSTAINERS/05. Universal/Locks/LOCK OUTER PART 1F.stl	1080		e
+02. SUSTAINERS/05. Universal/Locks/LOCK OUTER PART 2-4F.stl	1200		e
+02. SUSTAINERS/05. Universal/Rods/L-XL Rods.stl	840		e
+02. SUSTAINERS/05. Universal/Rods/S-M Rods.stl	720		e
+03. MODIFICATIONS/Backbone/Connector for Modules 1F.stl	660		e
+03. MODIFICATIONS/Backbone/Connector for Modules 2F.stl	960		e
+03. MODIFICATIONS/Backbone/Handle Lock Knob Part 1.stl	780		e
+03. MODIFICATIONS/Backbone/Handle Lock Knob Part 2.stl	540		e
+03. MODIFICATIONS/Backbone/L Pull-out Handle Lock.stl	11460		e
+03. MODIFICATIONS/Backbone/L1F Backbone.stl	9780		e
+03. MODIFICATIONS/Backbone/L2F Backbone.stl	20340		e
+03. MODIFICATIONS/Backbone/M Pull-out Handle Lock.stl	9480		e
+03. MODIFICATIONS/Backbone/M1F Backbone.stl	8040		e
+03. MODIFICATIONS/Backbone/M2F Backbone.stl	16680		e
+03. MODIFICATIONS/Backbone/S Pull-out Handle Lock Part 2.stl	1980		e
+03. MODIFICATIONS/Backbone/S Pull-out Handle Lock.stl	5820		e
+03. MODIFICATIONS/Backbone/S1F Backbone.stl	5700		e
+03. MODIFICATIONS/Backbone/S2F Backbone.stl	11640		e
+03. MODIFICATIONS/Backbone/Universal 1F Backbone.stl	2520		e
+03. MODIFICATIONS/Backbone/Universal 2F Backbone.stl	4980		e
+03. MODIFICATIONS/Backbone/Universal Pull-out Handle Lock.stl	3840		e
+03. MODIFICATIONS/Backbone/XL Pull-out Handle Lock.stl	13740		e
+03. MODIFICATIONS/Backbone/XL1F Backbone.stl	12180		e
+03. MODIFICATIONS/Base/Base Connector.stl	2460		e
+03. MODIFICATIONS/Base/L/L3 Base.stl	103920		e
+03. MODIFICATIONS/Base/L/L4 Base.stl	132600		e
+03. MODIFICATIONS/Base/L/L5 Base.stl	161280		e
+03. MODIFICATIONS/Base/L/L6 Base Part 1.stl	88800		e
+03. MODIFICATIONS/Base/L/L6 Base Part 2.stl	91140		e
+03. MODIFICATIONS/Base/L/L6 Base Whole.stl	190140		e
+03. MODIFICATIONS/Base/L/L7 Base Part 1.stl	103140		e
+03. MODIFICATIONS/Base/L/L7 Base Part 2.stl	105480		e
+03. MODIFICATIONS/Base/L/L7 Base Whole.stl	218880		e
+03. MODIFICATIONS/Base/M/M3 Base.stl	57120		e
+03. MODIFICATIONS/Base/M/M4 Base.stl	72660		e
+03. MODIFICATIONS/Base/M/M5 Base.stl	88200		e
+03. MODIFICATIONS/Base/M/M6 Base Part 1.stl	50280		e
+03. MODIFICATIONS/Base/M/M6 Base Part 2.stl	50880		e
+03. MODIFICATIONS/Base/M/M6 Base Whole.stl	104040		e
+03. MODIFICATIONS/Base/M/M7 Base Part 1.stl	58080		e
+03. MODIFICATIONS/Base/M/M7 Base Part 2.stl	58680		e
+03. MODIFICATIONS/Base/M/M7 Base Whole.stl	119760		e
+03. MODIFICATIONS/Base/S/S3 Base.stl	37200		e
+03. MODIFICATIONS/Base/S/S4 Base.stl	47220		e
+03. MODIFICATIONS/Base/S/S5 Base.stl	57300		e
+03. MODIFICATIONS/Base/S/S6 Base Part 1.stl	32640		e
+03. MODIFICATIONS/Base/S/S6 Base Part 2.stl	33120		e
+03. MODIFICATIONS/Base/S/S6 Base Whole.stl	67440		e
+03. MODIFICATIONS/Base/S/S7 Base Part 1.stl	37680		e
+03. MODIFICATIONS/Base/S/S7 Base Part 2.stl	38160		e
+03. MODIFICATIONS/Base/S/S7 Base Whole.stl	77580		e
+03. MODIFICATIONS/Base/XL/XL3 Base.stl	134160		e
+03. MODIFICATIONS/Base/XL/XL4 Base.stl	171300		e
+03. MODIFICATIONS/Base/XL/XL5 Base.stl	208440		e
+03. MODIFICATIONS/Base/XL/XL6 Base Part 1.stl	118080		e
+03. MODIFICATIONS/Base/XL/XL6 Base Part 2.stl	117660		e
+03. MODIFICATIONS/Base/XL/XL6 Base Whole.stl	249060		e
+03. MODIFICATIONS/Base/XL/XL7 Base Part 1.stl	133260		e
+03. MODIFICATIONS/Base/XL/XL7 Base Part 2.stl	136200		e
+03. MODIFICATIONS/Base/XL/XL7 Base Whole.stl	282840		e
+03. MODIFICATIONS/Feet/L Feet.stl	35700		e
+03. MODIFICATIONS/Feet/M Feet.stl	27240		e
+03. MODIFICATIONS/Feet/S Feet.stl	15540		e
+03. MODIFICATIONS/Feet/XL Feet.stl	45480		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/L1F.stl	2400		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/L2F.stl	4560		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/M1F.stl	1860		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/M2F.stl	3420		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/S1F.stl	1200		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/S2F.stl	2100		e
+03. MODIFICATIONS/Pegboard Attachment/IKEA Skadis Pegboard/XL1F.stl	3000		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/L1F.stl	5100		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/L2F.stl	10080		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/M1F.stl	3900		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/M2F.stl	7620		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/S1F.stl	2400		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/S2F.stl	4560		e
+03. MODIFICATIONS/Pegboard Attachment/USSA Pegboard/XL1F.stl	6540		e
+03. MODIFICATIONS/Pull-out Handle/L Pull-out Handle.stl	12900		e
+03. MODIFICATIONS/Pull-out Handle/M Pull-out Handle.stl	9900		e
+03. MODIFICATIONS/Pull-out Handle/S Pull-out Handle.stl	6240		e
+03. MODIFICATIONS/Pull-out Handle/XL Pull-out Handle.stl	16440		e
+03. MODIFICATIONS/Stationary Handle/L Stationary Handle.stl	15660		e
+03. MODIFICATIONS/Stationary Handle/M Stationary Handle.stl	12240		e
+03. MODIFICATIONS/Stationary Handle/S Stationary Handle.stl	8100		e
+03. MODIFICATIONS/Stationary Handle/XL Stationary Handle.stl	19620		e
+03. MODIFICATIONS/Wall Mounts/L1F Wall Mount.stl	5520		e
+03. MODIFICATIONS/Wall Mounts/L2F Wall Mount.stl	10200		e
+03. MODIFICATIONS/Wall Mounts/L4F Wall Mount.stl	19380		e
+03. MODIFICATIONS/Wall Mounts/M1F Wall Mount.stl	5280		e
+03. MODIFICATIONS/Wall Mounts/M2F Wall Mount.stl	8460		e
+03. MODIFICATIONS/Wall Mounts/M4F Wall Mount.stl	16080		e
+03. MODIFICATIONS/Wall Mounts/S1F Wall Mount.stl	2940		e
+03. MODIFICATIONS/Wall Mounts/S2F Wall Mount.stl	5280		e
+03. MODIFICATIONS/Wall Mounts/S4F Wall Mount.stl	9900		e
+03. MODIFICATIONS/Wall Mounts/Wall Mount Second Part.stl	1200		e
+03. MODIFICATIONS/Wall Mounts/XL1F Wall Mount.stl	7860		e
+03. MODIFICATIONS/Wheels/Bushing.stl	960		e
+03. MODIFICATIONS/Wheels/Cover.stl	9780		e
+03. MODIFICATIONS/Wheels/Disk.stl	9360		e
+03. MODIFICATIONS/Wheels/Jig.stl	1080		e
+03. MODIFICATIONS/Wheels/Tyre (TPU).stl	11940		e

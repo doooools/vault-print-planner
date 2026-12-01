@@ -43,6 +43,16 @@ if rf.exists():
         if len(c) > 2 and c[2] and not line.startswith("#"):
             reach[c[0]] = round(float(c[2]), 1)
 
+# Print time per file (src/print-times.tsv, from tools/print_times.py): seconds, and 1 when it is USSA's own figure
+# (Bambu Lab H2S, basic settings), 0 when estimated from the file's volume. Print's hours.
+secs = {}
+tf = here / "print-times.tsv"
+if tf.exists():
+    for line in tf.read_text(encoding="utf-8").splitlines():
+        c = line.split("\t")
+        if len(c) > 3 and not line.startswith("#"):
+            secs[c[0]] = [int(c[1]), 1 if c[3] == "u" else 0]
+
 rows = []
 for line in pathlib.Path(foot).read_text(encoding="utf-8").strip().split("\n"):
     p, bx, by, bz, vol, fa, fb, ang = line.split("\t")
@@ -50,7 +60,7 @@ for line in pathlib.Path(foot).read_text(encoding="utf-8").strip().split("\n"):
     # Round parts (keys, knobs, disks): turning them doesn't shrink their footprint, so keep them as exported
     if float(bx) * float(by) <= float(fa) * float(fb) * 1.03:
         a, b, ang = *sorted((float(bx), float(by)), reverse=True), "0"
-    rows.append([p, a, b, float(bz), int(float(vol)), float(ang)] + thumbs.get(p, [0, 0]) + [1 if p in needs else 0, reach.get(p, -1), float(bx), float(by)])
+    rows.append([p, a, b, float(bz), int(float(vol)), float(ang)] + thumbs.get(p, [0, 0]) + [1 if p in needs else 0, reach.get(p, -1), float(bx), float(by)] + secs.get(p, [0, 0]))
 
 catalog = "window.VAULT_FILES=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";"
 # Bambu Studio's own project settings per printer (src/bambu-settings/<printer id>.json, each saved by Bambu Studio itself).

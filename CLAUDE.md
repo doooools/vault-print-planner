@@ -213,6 +213,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   'catalogue-color' (event `fp-line` on `.fp`). Counted `paint/picker-brand=…`, `paint/picker-color=<brand>`,
   `paint/picker-material=…`. The Bambu project still gives every filament PLA settings: Paint's note names the
   other materials in the tray.
+- Filament by colour (Dols, 2026-12-01, idea 2 of the rival configurators' audit): `filamentUse(lines)` sums
+  `gramsOf` per filament (`l.tpu ? 'tpu' : l.color`, parts that don't fit left out, printed from `have`), `spoolsOf`
+  counts 1 kg spools per colour (a spool started is one). Print's "Filament" panel (`filamentPanel`, `#pFil`, under
+  the selected plate; "Copy the filament list" `#pFilCopy`, `filamentText`, right-click rule `print/filament-use`) for
+  the stacks in the plates; Paint's "Your filaments" (each card, the fold's summary, a line above) for the whole project
+  (`computeBuild(false)`).
 - Choosing colours: one filament picker everywhere (`filamentPicker`, step 1 of `docs/colors-3d-redesign.md`): header
   (role, where it was opened), "Whole stack" (or "Whole project" with no stack) / "Only this <unit>" when a unit is
   known (writes the stack's `roles`, `colorPrefs.roles` or the unit's `cfg.colors`), your tray, the filament catalogue (brand, search, material, line
@@ -543,6 +549,16 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   the STL folders download keeps USSA's bytes. A file of another size is read as it is, so both downloads work.
   New parts of that delivery ("Box … Upd", handles in parts…) aren't offered yet. README "Later deliveries".
 
+- Print hours (Dols, 2026-12-01, the rival configurators audit's idea 3): `src/print-times.tsv` (path, seconds, grams,
+  `u` USSA / `e` estimated) made by `tools/print_times.py` from USSA's own print data (`VAULT_PRINT_DATA` on
+  https://www.ussadesign.com/pages/vault, its estimator: Bambu Lab H2S, basic settings, 211 entries) matched to the
+  files (245; L/XL case bodies take their size's one figure for each floor; XL6/XL7 box parts share theirs by volume),
+  the rest (roofs, bases, handles, wheels, dividers, hinges, locks…) fitted on USSA's figures from the page's own gram
+  estimate and the volume (median 17 % off on USSA's files). `build.py` appends `[secs, ussa]` to each `VAULT_FILES`
+  row (`f.secs`, `f.ussa`); `secsOf`, `hoursStr` / `aboutH`, `pl.secs` (`planPlates`), `printProgress` (`s`, `sDone`,
+  `sUssa`). Shown in Print: under the progress bar (`.phours`, left / in all, "Where the hours come from" with USSA's
+  share, counted `print/hours-where-from`), each plate card, group header, the ticked plates' bar, the selected plate
+  and its menu. Grams are unchanged (still `gramsOf`). Rerun the tool if USSA's data changes.
 - Inside a module (Dols, 2026-12-01, idea 1 of the rival configurators' audit): `insideSpaces(u)` (section "inside a
   module" before `insideLine` in `src/template.html`) gives each drawer box (`R.drawerIds`) or case (each cell of a
   sealed body) as `{w, d, h, gf, l}`: walls and floor from `PLACE.grid` / the case's `dividers`, heights from `BOX_RIM`
