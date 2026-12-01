@@ -222,6 +222,21 @@ A step of its own, fed by the same data as `hwTable` for the whole build.
 - Right: the hardware this section needs, with a link to Hardware.
 - Step texts can use the build: "Cut the M16 rod to 338 mm, the length for an M base" instead of listing the four lengths.
 - Cases keep the "Inferred order" badge and its note.
+- **The stack built in 3D** (Dols, 2026-12-01, idea 2 of the rival configurators' audit): the section's head is
+  followed by the same 3D view as Design (`#v3view` moved into the step's `.v3-slot`, kept in sight while the steps
+  scroll from 820 px tall), showing the stack being built: the parts of the steps done so far (of the whole guide,
+  in its order: drawers, cases, base, stacking, backbones), the parts of the step shown lit in the highlight colour
+  and coming in (from below, from the sides, from the front, bolts along their own axis), drawers sliding in, lids
+  closing, levels stacked from the bottom up. A strip under the view: Previous, Play / Pause (each step plays, holds
+  a moment, then the next, to the section's end), Next, "Step N of M" and the step's text, "Show this step again";
+  a line says what the step adds that the view doesn't draw ("Not in the 3D view: …") or that it is done by hand.
+  The step shown is the row with the accent bar (`.astep.cur`); a click on a row or its number shows it (again: its
+  parts come in again); ticking the step shown goes on to the next one. A click on a part shows the step it comes in
+  at; right-click: Show step N, where this part comes in, Previous / Next, Play, Show this step again, Fit the stack
+  in the view, Rotate. ← → previous and next step. Drawers and lids are shut while Assemble shows them, and back as
+  Design had them after. The camera never moves by itself (Rotate and Fit, asked for, as in Design). The step shown
+  per section is kept in this browser (`asmAt`), not in the design file. A stack picker above the view when the
+  build has several. Directions and motions are drawn to show the step, not measured from USSA's manual.
 
 ## The look: the workshop sheet again (Dols, 2026-11-29, issue #117)
 
@@ -388,7 +403,7 @@ The pass of thread "Unifier l'interface de tout le planner" set these rules for 
   footprint is made to it; a paste says what it did, with "Undo"; text selected on the page is copied as usual; the
   level menu has "Copy level" / "Paste a level above", the stack menu "Copy stack" / "Paste …"); in the 3D view O opens or closes
   the level's drawer or case, P Paint on or off, F fits the stack in the view (the one reframing, asked for), E Spread
-  levels, H Hide roof, R Rotate, L the next look (Ink, Plain, Halftone); Ctrl/Cmd + click and Shift + click select several levels (listed in the 3D view's group, "click" not drawn as a key), and with several selected Alt + ↑ ↓, D, Shift + D, Delete, O, Ctrl/Cmd + C and V act on all of them. Rules: never while typing in a field or with a menu, a dialog, the filament picker or the
+  levels, H Hide roof, R Rotate, L the next look (Ink, Plain, Halftone); in Assemble ← → the previous and next step in the 3D view; Ctrl/Cmd + click and Shift + click select several levels (listed in the 3D view's group, "click" not drawn as a key), and with several selected Alt + ↑ ↓, D, Shift + D, Delete, O, Ctrl/Cmd + C and V act on all of them. Rules: never while typing in a field or with a menu, a dialog, the filament picker or the
   printer list open; bare keys take no Ctrl, Cmd or Alt, so the browser's own shortcuts stay theirs (only Ctrl/Cmd + S
   and O are taken, for the design file); a key held down acts once (but the arrows repeat); no shortcut removes
   anything that is pressed and held with the mouse. Discoverable where the action is: the menus show the key on the
@@ -448,7 +463,8 @@ menu first (the 3D view, a plate card) is left alone. What each menu holds:
   of the <group> bought yet. A stack in the rail: Leave it out of the list / Put it in the list, List only this one,
   List every stack, Show it in Design. The bolt finish: the two finishes.
 - **Assemble**: a step: Done / Not done yet, Done, with the N before it, Not done, nor those after it, Open the hardware
-  list (a step with bolts). A section in the rail: Show it, Tick all its steps, Untick all its steps (held).
+  list (a step with bolts), Show it in 3D. The 3D view and its strip: Show step N, where this part comes in, Previous
+  step, Next step, Play, Show this step again, Fit the stack in the view, Rotate. A section in the rail: Show it, Tick all its steps, Untick all its steps (held).
 - **Windows** (What's new, About, a template…): Close (Esc); a template card: Add this stack. **A link**: Open it (in a
   new tab when it opens one), Copy the link; a link within the page ("Jump to"): Go there.
 - **The step's own menu**, anywhere else: Undo: <what> and Redo: <what> (greyed when there is none), what the step
@@ -516,7 +532,10 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   (`print/<option>=<value>`), print settings by part (`print/part-settings/<setting>`), a plate's menu opened (`print/plate-menu`, its items as `menu/…`), "Where the hours come from" opened (`print/hours-where-from`), copy the part list, copy the filament list (`print/copy-filament-list`), reset all progress; `printer/<id>` once Print is shown.
 - `hardware/…`: stacks in the list, jump to, bolt finish, ticked bought, copy, CSV; `store/<id>` once Hardware is
   shown or a store is picked; `buy/<store>` (each store link opened, as before).
-- `assemble/…`: a step ticked, a unit done.
+- `assemble/…`: a step ticked, a unit done; in 3D `assemble/3d=previous` / `=play` / `=next` / `=again` (the strip's
+  buttons), `assemble/3d-play` (playing started, buttons or menu), `assemble/3d-stack` (the stack picker),
+  `assemble/show-step-in-3d` (a row or its number), `assemble/3d-click-part`, `assemble/3d-right-click`, and
+  `right-click/assemble/3d-steps` (the strip's menu).
 - `link/…`: What's new, Report (bug, idea), Shortcuts, About, the steps' "Go to …" buttons; `kofi` as before.
 - What the visit comes with: `theme/dark` or `light` (`-system` when not chosen), `lang/<language>`,
   `window/<width range>` (the page's breakpoints: under 860, 860–1239, 1240–1599, 1600 up), `device/touch`,
@@ -559,4 +578,4 @@ Steps 1 to 3 do not depend on the new Design model and can ship first.
 
 ## Later (not now)
 
-- Assemble: a short animated GIF for each action (a drawer slid in, a latch fitted, a bolt driven), next to its step. Asked by the user on 2026-11-11; not started.
+- Assemble: a short animated GIF for each action (a drawer slid in, a latch fitted, a bolt driven), next to its step. Asked by the user on 2026-11-11; the 3D view in Assemble (2026-12-01) shows each step's parts coming in, which covers most of it.
