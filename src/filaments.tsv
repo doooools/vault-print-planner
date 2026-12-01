@@ -1,0 +1,1755 @@
+# Filament colours for the filament picker, made by tools/filaments.py (docs/filaments.md): Bambu Lab's on
+# sale in its EU store with the hex from Bambu's own table; the other brands' from SpoolmanDB (MIT licence),
+# checked against their Shopify stores where they have one.
+# brand	material	line	code	name	hex (several for a multicolour filament)
+Bambu Lab	PLA	PLA Basic	10100	Jade White	#FFFFFF
+Bambu Lab	PLA	PLA Basic	10201	Beige	#F7E6DE
+Bambu Lab	PLA	PLA Basic	10104	Light Gray	#D1D3D5
+Bambu Lab	PLA	PLA Basic	10400	Yellow	#F4EE2A
+Bambu Lab	PLA	PLA Basic	10402	Sunflower Yellow	#FEC600
+Bambu Lab	PLA	PLA Basic	10301	Pumpkin Orange	#FF9016
+Bambu Lab	PLA	PLA Basic	10300	Orange	#FF6A13
+Bambu Lab	PLA	PLA Basic	10401	Gold	#E4BD68
+Bambu Lab	PLA	PLA Basic	10503	Bright Green	#BECF00
+Bambu Lab	PLA	PLA Basic	10501	Bambu Green	#00AE42
+Bambu Lab	PLA	PLA Basic	10502	Mistletoe Green	#3F8E43
+Bambu Lab	PLA	PLA Basic	10203	Pink	#F55A74
+Bambu Lab	PLA	PLA Basic	10204	Hot Pink	#F5547C
+Bambu Lab	PLA	PLA Basic	10200	Red	#C12E1F
+Bambu Lab	PLA	PLA Basic	10205	Maroon Red	#9D2235
+Bambu Lab	PLA	PLA Basic	10700	Purple	#5E43B7
+Bambu Lab	PLA	PLA Basic	10701	Indigo Purple	#482960
+Bambu Lab	PLA	PLA Basic	10605	Turquoise	#00B1B7
+Bambu Lab	PLA	PLA Basic	10603	Cyan	#0086D6
+Bambu Lab	PLA	PLA Basic	10604	Cobalt Blue	#0056B8
+Bambu Lab	PLA	PLA Basic	10601	Blue	#0A2989
+Bambu Lab	PLA	PLA Basic	10800	Brown	#9D432C
+Bambu Lab	PLA	PLA Basic	10802	Cocoa Brown	#6F5034
+Bambu Lab	PLA	PLA Basic	10801	Bronze	#847D48
+Bambu Lab	PLA	PLA Basic	10103	Gray	#8E9089
+Bambu Lab	PLA	PLA Basic	10102	Silver	#A6A9AA
+Bambu Lab	PLA	PLA Basic	10602	Blue Grey	#5B6579
+Bambu Lab	PLA	PLA Basic	10105	Dark Gray	#545454
+Bambu Lab	PLA	PLA Basic	10101	Black	#000000
+Bambu Lab	PLA	PLA Basic	10202	Magenta	#EC008C
+Bambu Lab	PLA	PLA Basic Gradient	10903	Pink Citrus	#F78F77,#E4505A
+Bambu Lab	PLA	PLA Basic Gradient	10906	Dusk Glare	#CE4406,#ED9558
+Bambu Lab	PLA	PLA Basic Gradient	10900	Arctic Whisper	#9CDBD9,#FFFFFF
+Bambu Lab	PLA	PLA Basic Gradient	10901	Solar Breeze	#E94B3C,#FFFFFF
+Bambu Lab	PLA	PLA Basic Gradient	10905	Blueberry Bubblegum	#6FCAEF,#8573DD
+Bambu Lab	PLA	PLA Basic Gradient	10904	Mint Lime	#B6FF43,#4EC939
+Bambu Lab	PLA	PLA Basic Gradient	10902	Ocean to Meadow	#307FE2,#54FF9B
+Bambu Lab	PLA	PLA Basic Gradient	10907	Cotton Candy Cloud	#E7C1D5,#8EC9E9
+Bambu Lab	PLA	PLA Matte	11100	Ivory White	#FFFFFF
+Bambu Lab	PLA	PLA Matte	11103	Bone White	#CBC6B8
+Bambu Lab	PLA	PLA Matte	11400	Lemon Yellow	#F7D959
+Bambu Lab	PLA	PLA Matte	11300	Mandarin Orange	#F99963
+Bambu Lab	PLA	PLA Matte	11201	Sakura Pink	#E8AFCF
+Bambu Lab	PLA	PLA Matte	11700	Lilac purple	#AE96D4
+Bambu Lab	PLA	PLA Matte	11204	Plum	#950051
+Bambu Lab	PLA	PLA Matte	11200	Scarlet Red	#DE4343
+Bambu Lab	PLA	PLA Matte	11202	Dark Red	#BB3D43
+Bambu Lab	PLA	PLA Matte	11502	Apple Green	#C2E189
+Bambu Lab	PLA	PLA Matte	11500	Grass Green	#61C680
+Bambu Lab	PLA	PLA Matte	11501	Dark Green	#68724D
+Bambu Lab	PLA	PLA Matte	11601	Ice Blue	#A3D8E1
+Bambu Lab	PLA	PLA Matte	11603	Sky Blue	#56B7E6
+Bambu Lab	PLA	PLA Matte	11600	Marine Blue	#0078BF
+Bambu Lab	PLA	PLA Matte	11602	Dark Blue	#042F56
+Bambu Lab	PLA	PLA Matte	11401	Desert Tan	#E8DBB7
+Bambu Lab	PLA	PLA Matte	11800	Latte Brown	#D3B7A7
+Bambu Lab	PLA	PLA Matte	11803	Caramel	#AE835B
+Bambu Lab	PLA	PLA Matte	11203	Terracotta	#B15533
+Bambu Lab	PLA	PLA Matte	11801	Dark Brown	#7D6556
+Bambu Lab	PLA	PLA Matte	11802	Dark Chocolate	#4D3324
+Bambu Lab	PLA	PLA Matte	11102	Ash Gray	#9B9EA0
+Bambu Lab	PLA	PLA Matte	11104	Nardo Gray	#757575
+Bambu Lab	PLA	PLA Matte	11101	Charcoal	#000000
+Bambu Lab	PLA	PLA Silk+	13405	Gold	#F4A925
+Bambu Lab	PLA	PLA Silk+	13108	Titan Gray	#5F6367
+Bambu Lab	PLA	PLA Silk+	13109	Silver	#C8C8C8
+Bambu Lab	PLA	PLA Silk+	13110	White	#FFFFFF
+Bambu Lab	PLA	PLA Silk+	13205	Candy Red	#D02727
+Bambu Lab	PLA	PLA Silk+	13506	Candy Green	#018814
+Bambu Lab	PLA	PLA Silk+	13507	Mint	#96DCB9
+Bambu Lab	PLA	PLA Silk+	13604	Blue	#008BDA
+Bambu Lab	PLA	PLA Silk+	13603	Baby Blue	#A8C6EE
+Bambu Lab	PLA	PLA Silk+	13702	Purple	#8671CB
+Bambu Lab	PLA	PLA Silk+	13207	Pink	#F7ADA6
+Bambu Lab	PLA	PLA Silk+	13404	Champagne	#F3CFB2
+Bambu Lab	PLA	PLA Silk+	13206	Rose Gold	#BA9594
+Bambu Lab	PLA	PLA Silk Multi-Color	13912	Dawn Radiance	#EC984C,#6CD4BC,#A66EB9,#D87694
+Bambu Lab	PLA	PLA Silk Multi-Color	13909	Aurora Purple	#7F3696,#006EC9
+Bambu Lab	PLA	PLA Silk Multi-Color	13906	South Beach	#F772A4,#00918B
+Bambu Lab	PLA	PLA Silk Multi-Color	13916	Phantom Blue	#00629B,#000000
+Bambu Lab	PLA	PLA Silk Multi-Color	13913	Mystic Magenta	#720062,#3A913F
+Bambu Lab	PLA	PLA Silk Multi-Color	13903	Neon City	#0047BB,#BB22A3
+Bambu Lab	PLA	PLA Silk Multi-Color	13902	Midnight Blaze	#0047BB,#7D1B49
+Bambu Lab	PLA	PLA Silk Multi-Color	13901	Gilded Rose	#FF9425,#C16784
+Bambu Lab	PLA	PLA Silk Multi-Color	13904	Blue Hawaii	#418FDE,#70C884
+Bambu Lab	PLA	PLA Silk Multi-Color	13905	Velvet Eclipse	#000000,#A34342
+Bambu Lab	PLA	PLA Translucent	13612	Teal	#009FA1
+Bambu Lab	PLA	PLA Translucent	13611	Blue	#0047BB
+Bambu Lab	PLA	PLA Translucent	13301	Orange	#F74E02
+Bambu Lab	PLA	PLA Translucent	13710	Purple	#8344B0
+Bambu Lab	PLA	PLA Translucent	13210	Red	#B50011
+Bambu Lab	PLA	PLA Translucent	13510	Light Jade	#96D8AF
+Bambu Lab	PLA	PLA Translucent	13410	Mellow Yellow	#F5DBAB
+Bambu Lab	PLA	PLA Translucent	13211	Cherry Pink	#F5B6CD
+Bambu Lab	PLA	PLA Translucent	13610	Ice Blue	#B8CDE9
+Bambu Lab	PLA	PLA Translucent	13711	Lavender	#B8ACD6
+Bambu Lab	PLA	PLA Tough+	12104	Black	#000000
+Bambu Lab	PLA	PLA Tough+	12107	White	#FFFFFF
+Bambu Lab	PLA	PLA Tough+	12401	Yellow	#F4D53F
+Bambu Lab	PLA	PLA Tough+	12301	Orange	#DC3A27
+Bambu Lab	PLA	PLA Tough+	12105	Gray	#AFB1AE
+Bambu Lab	PLA	PLA Tough+	12106	Silver	#959698
+Bambu Lab	PLA	PLA Tough+	12601	Cyan	#009BD8
+Bambu Lab	PLA	PLA Sparkle	13501	Alpine Green Sparkle	#3F5443
+Bambu Lab	PLA	PLA Sparkle	13102	Slate Gray Sparkle	#8E9089
+Bambu Lab	PLA	PLA Sparkle	13700	Royal Purple Sparkle	#483D8B
+Bambu Lab	PLA	PLA Sparkle	13200	Crimson Red Sparkle	#792B36
+Bambu Lab	PLA	PLA Sparkle	13101	Onyx Black Sparkle	#2D2B28
+Bambu Lab	PLA	PLA Sparkle	13402	Classic Gold Sparkle	#CEA629
+Bambu Lab	PLA	PLA Metal	13600	Cobalt Blue Metallic	#39699E
+Bambu Lab	PLA	PLA Metal	13500	Oxide Green Metallic	#1D7C6A
+Bambu Lab	PLA	PLA Metal	13400	Iridium Gold Metallic	#B39B84
+Bambu Lab	PLA	PLA Metal	13800	Copper Brown Metallic	#AA6443
+Bambu Lab	PLA	PLA Metal	13100	Iron Gray Metallic	#43403D
+Bambu Lab	PLA	PLA Glow	15500	Glow Green	#A1FFAC
+Bambu Lab	PLA	PLA Glow	15200	Glow Pink	#F17B8F
+Bambu Lab	PLA	PLA Glow	15300	Glow Orange	#FF9D5B
+Bambu Lab	PLA	PLA Glow	15400	Glow Yellow	#F8FF80
+Bambu Lab	PLA	PLA Glow	15600	Glow Blue	#7AC0E9
+Bambu Lab	PLA	PLA Marble	13201	Red Granite	#AD4E38
+Bambu Lab	PLA	PLA Marble	13103	White Marble	#F7F3F0
+Bambu Lab	PLA	PLA Galaxy	13602	Purple	#594177
+Bambu Lab	PLA	PLA Galaxy	13503	Green	#3B665E
+Bambu Lab	PLA	PLA Galaxy	13504	Nebulae	#424379
+Bambu Lab	PLA	PLA Galaxy	13203	Brown	#684A43
+Bambu Lab	PLA	PLA Wood	13107	Black Walnut	#4F3F24
+Bambu Lab	PLA	PLA Wood	13204	Rosewood	#4C241C
+Bambu Lab	PLA	PLA Wood	13801	Clay Brown	#995F11
+Bambu Lab	PLA	PLA Wood	13505	Classic Birch	#918669
+Bambu Lab	PLA	PLA Wood	13106	White Oak	#D6CCA3
+Bambu Lab	PLA	PLA Wood	13403	Ochre Yellow	#C98935
+Bambu Lab	PLA	PLA Pure	17200	Milky Pink	#F7CED7
+Bambu Lab	PLA	PLA Pure	17600	Baby Blue	#A4DBE8
+Bambu Lab	PLA	PLA Pure	17300	Apricot	#FFB673
+Bambu Lab	PLA	PLA Pure	17100	Pure White	#FFFFFF
+Bambu Lab	PLA	PLA Pure	17101	Absolute Black	#000000
+Bambu Lab	PLA	PLA Palette	18600	Cyan	#0090DA
+Bambu Lab	PLA	PLA Palette	18200	Magenta	#E24585
+Bambu Lab	PLA	PLA Palette	18101	Key	#000000
+Bambu Lab	PLA	PLA Palette	18100	White	#FFFFFF
+Bambu Lab	PLA	PLA Palette	18400	Yellow	#FCE300
+Bambu Lab	PLA	PLA Aero	14102	White	#FFFFFF
+Bambu Lab	PLA	PLA Aero	14104	Gray	#CDCECA
+Bambu Lab	PETG	PETG Basic	30301	Orange	#FF671F
+Bambu Lab	PETG	PETG Basic	30201	Red	#D6001C
+Bambu Lab	PETG	PETG Basic	30702	Hot Pink	#F277C6
+Bambu Lab	PETG	PETG Basic	30701	Purple	#8A75D1
+Bambu Lab	PETG	PETG Basic	30402	Yellow	#FCE300
+Bambu Lab	PETG	PETG Basic	30404	Sunflower Yellow	#FFB81C
+Bambu Lab	PETG	PETG Basic	30502	Green	#009639
+Bambu Lab	PETG	PETG Basic	30504	Bright Green	#97D700
+Bambu Lab	PETG	PETG Basic	30604	Navy Blue	#0086D6
+Bambu Lab	PETG	PETG Basic	30603	Reflex Blue	#001489
+Bambu Lab	PETG	PETG Basic	30105	Black	#000000
+Bambu Lab	PETG	PETG Basic	30106	White	#FFFFFF
+Bambu Lab	PETG	PETG Basic	30403	Dark Beige	#DBC8B6
+Bambu Lab	PETG	PETG Basic	30800	Dark Brown	#4F2C1D
+Bambu Lab	PETG	PETG Basic	30107	Gray	#7F7E83
+Bambu Lab	PETG	PETG Basic	30108	Misty Blue	#688197
+Bambu Lab	PETG	PETG Basic	30503	Pine Green	#034638
+Bambu Lab	PETG	PETG Matte	35101	Black	#000000
+Bambu Lab	PETG	PETG Matte	35102	Gray	#7F7E83
+Bambu Lab	PETG	PETG Matte	35700	Pink	#FABBCB
+Bambu Lab	PETG	PETG Matte	35702	Violet	#A7A4E0
+Bambu Lab	PETG	PETG Matte	35600	Baby Blue	#B9D9EB
+Bambu Lab	PETG	PETG Matte	35501	Avocado Green	#BCE194
+Bambu Lab	PETG	PETG Matte	35500	Lime	#C0DF16
+Bambu Lab	PETG	PETG Matte	35100	White	#FFFFFF
+Bambu Lab	PETG	PETG HF	33100	White	#FFFFFF
+Bambu Lab	PETG	PETG HF	33200	Red	#BC0900
+Bambu Lab	PETG	PETG HF	33101	Gray	#ADB1B2
+Bambu Lab	PETG	PETG HF	33103	Dark Gray	#515151
+Bambu Lab	PETG	PETG HF	33401	Cream	#F9DFB9
+Bambu Lab	PETG	PETG HF	33400	Yellow	#FFD00B
+Bambu Lab	PETG	PETG HF	33300	Orange	#F75403
+Bambu Lab	PETG	PETG HF	33801	Peanut Brown	#875718
+Bambu Lab	PETG	PETG HF	33501	Lime Green	#6EE53C
+Bambu Lab	PETG	PETG HF	33500	Green	#00AE42
+Bambu Lab	PETG	PETG HF	33502	Forest Green	#39541A
+Bambu Lab	PETG	PETG HF	33601	Lake Blue	#1F79E5
+Bambu Lab	PETG	PETG HF	33600	Blue	#002E96
+Bambu Lab	PETG	PETG HF	33102	Black	#000000
+Bambu Lab	PETG	PETG Translucent	32501	Teal	#77EDD7
+Bambu Lab	PETG	PETG Translucent	32600	Light Blue	#61B0FF
+Bambu Lab	PETG	PETG Translucent	32101	Clear	#000000
+Bambu Lab	PETG	PETG Translucent	32100	Gray	#8E8E8E
+Bambu Lab	PETG	PETG Translucent	32500	Olive	#748C45
+Bambu Lab	PETG	PETG Translucent	32800	Brown	#C9A381
+Bambu Lab	PETG	PETG Translucent	32300	Orange	#FF911A
+Bambu Lab	PETG	PETG Translucent	32200	Pink	#F9C1BD
+Bambu Lab	PETG	PETG Translucent	32700	Purple	#D6ABFF
+Bambu Lab	ABS	ABS	40102	Silver	#87909A
+Bambu Lab	ABS	ABS	40101	Black	#000000
+Bambu Lab	ABS	ABS	40100	White	#FFFFFF
+Bambu Lab	ABS	ABS	40500	Bambu Green	#00AE42
+Bambu Lab	ABS	ABS	40502	Olive	#789D4A
+Bambu Lab	ABS	ABS	40402	Tangerine Yellow	#FFC72C
+Bambu Lab	ABS	ABS	40300	Orange	#FF6A13
+Bambu Lab	ABS	ABS	40200	Red	#D32941
+Bambu Lab	ABS	ABS	40601	Azure	#489FDF
+Bambu Lab	ABS	ABS	40600	Blue	#0A2CA5
+Bambu Lab	ABS	ABS	40602	Navy Blue	#0C2340
+Bambu Lab	ASA	ASA	45100	White	#FFFAF2
+Bambu Lab	ASA	ASA	45500	Green	#00A6A0
+Bambu Lab	ASA	ASA	45101	Black	#000000
+Bambu Lab	ASA	ASA	45102	Gray	#8A949E
+Bambu Lab	ASA	ASA	45200	Red	#E02928
+Bambu Lab	ASA	ASA	45600	Blue	#2140B4
+Bambu Lab	ASA	ASA Aero	46100	White	#F5F1DD
+Anycubic	PETG	PETG		Black	#000000
+Anycubic	PETG	PETG		White	#FFFFFF
+Anycubic	PETG	PETG		Grey	#B1B3B3
+Anycubic	PETG	PETG		Yellow	#F3E500
+Anycubic	PETG	PETG		Green	#009639
+Anycubic	PETG	PETG		Orange	#FF7F32
+Anycubic	PETG	PETG		Purple	#6A6DCD
+Anycubic	PETG	PETG		Blue	#0762C8
+Anycubic	PETG	PETG		Clear	#00FFFF
+Anycubic	PLA	PLA		Black	#212721
+Anycubic	PLA	PLA Glow		Yellow	#F3E500
+Anycubic	PLA	PLA Glow		Green	#009639
+Anycubic	PLA	PLA Glow		Blue	#0762C8
+Anycubic	PLA	PLA Matte		Grey	#E8E8E8
+Anycubic	PLA	PLA Matte		Black	#000000
+Anycubic	PLA	PLA Matte		White	#FFFFFF
+Anycubic	PLA	PLA Matte		Yellow	#F3E500
+Anycubic	PLA	PLA Matte		Blue	#0047BB
+Anycubic	PLA	PLA Matte		Green	#009639
+Anycubic	PLA	PLA Matte		Ice Blue	#8AD8ED
+Anycubic	PLA	PLA Matte		Orange	#FF7F32
+Anycubic	PLA	PLA Matte		Purple	#6558B1
+Anycubic	PLA	PLA Matte		Red-Blue	#C8102E,#0047BB
+Anycubic	PLA	PLA Matte		Red	#C8102E
+Anycubic	PLA	PLA Matte		Sakura Pink	#F4C1E1
+Anycubic	PLA	PLA Basic		Black	#212721
+Anycubic	PLA	PLA Basic		White	#EFF0F1
+Anycubic	PLA	PLA Basic		Grey	#B1B3B3
+Anycubic	PLA	PLA Basic		Texture Grey	#75787B
+Anycubic	PLA	PLA Basic		Red	#C8102E
+Anycubic	PLA	PLA Basic		Blue (Navy Blue)	#003594
+Anycubic	PLA	PLA Basic		Yellow	#F3E500
+Anycubic	PLA	PLA Basic		Green	#009639
+Anycubic	PLA	PLA Basic		Green Flash	#75CB5D
+Anycubic	PLA	PLA Basic		Orange	#FF7F32
+Anycubic	PLA	PLA Basic		Purple	#6A6DCD
+Anycubic	PLA	PLA Basic		Pink	#FF8DA1
+Anycubic	PLA	PLA Basic		Texture Silver	#8A8D8F
+Anycubic	PLA	PLA Basic		Beige	#D4B996
+Anycubic	PLA	PLA Basic		Bronze	#7C4D3A
+Anycubic	PLA	PLA Basic		Brown	#927968
+Anycubic	PLA	PLA Basic		Dark Brown	#975E3E
+Anycubic	PLA	PLA Basic		Cyan	#23A3C7
+Anycubic	PLA	PLA Basic		Magenta	#CF4F80
+Anycubic	PLA	PLA Basic		Clear	#00FFFF
+Anycubic	PLA	PLA+		Black	#212721
+Anycubic	PLA	PLA+		Grey	#F1F0ED
+Anycubic	PLA	PLA+		White	#FFFFFF
+Anycubic	PLA	PLA+		Red	#E10600
+Anycubic	PLA	PLA+		Orange	#FF7338
+Anycubic	PLA	PLA+		Purple	#695FA2
+Anycubic	PLA	PLA+		Blue	#0762C8
+Anycubic	PLA	PLA+		Green	#2DC84D
+Anycubic	PLA	PLA+		Yellow	#FDDB27
+Anycubic	PLA	PLA+		Silver	#8A8D8F
+Anycubic	PLA	PLA High Speed		Black	#212721
+Anycubic	PLA	PLA High Speed		Grey	#53565A
+Anycubic	PLA	PLA High Speed		White	#F3F4F5
+Anycubic	PLA	PLA High Speed		Red	#BA0C2F
+Anycubic	PLA	PLA High Speed		Orange	#FF7338
+Anycubic	PLA	PLA High Speed		Blue	#0762C8
+Anycubic	PLA	PLA High Speed		Green	#2DC84D
+Anycubic	PLA	PLA Metal		Black	#43403D
+Anycubic	PLA	PLA Metal		Blue	#3177A3
+Anycubic	PLA	PLA Metal		Copper	#956C58
+Anycubic	PLA	PLA Metal		Champagne	#B59C7D
+Anycubic	ABS	ABS		Black	#000000
+Anycubic	ABS	ABS		Grey	#63666A
+Anycubic	ABS	ABS		White	#FFFFFF
+Creality	PLA	PLA Hyper		White	#FFFFFF
+Creality	PLA	PLA Hyper		Grey	#AAA9A8
+Creality	PLA	PLA Hyper		Red	#FF0000
+Creality	PLA	PLA Hyper		Very Peri	#2222FF
+Creality	PLA	PLA Hyper		Yellow	#FFFF00
+Creality	PLA	PLA Hyper		Green	#00FF00
+Creality	PLA	PLA Hyper		Orange	#FF8000
+Creality	PLA	PLA Hyper		Brown	#6E1F1F
+Creality	PLA	PLA Hyper		Flesh	#FFE6E6
+Creality	PLA	PLA Hyper		Peach Fuzz	#FF7373
+Creality	PLA	PLA Hyper		Viva Magenta	#FF00FF
+Creality	PLA	PLA Hyper		Purple	#BF00FF
+Creality	PLA	PLA Hyper		Gold	#FCC200
+Creality	PLA	PLA Hyper		Black	#000000
+Creality	PLA	PLA Hyper		Blue	#0000FF
+Creality	PLA	PLA Hyper		Skin	#FFE6E6
+Creality	ABS	ABS Hyper		White	#FFFFFF
+Creality	ABS	ABS Hyper		Grey	#AAA9A8
+Creality	ABS	ABS Hyper		Black	#000000
+Creality	PLA	PLA		White	#FFFFFF
+Creality	PLA	PLA		Silver	#ABB3B9
+Creality	PLA	PLA		Grey	#666D78
+Creality	PLA	PLA		Black	#000000
+Creality	PLA	PLA		Yellow	#E5D660
+Creality	PLA	PLA		Green	#5EEAAB
+Creality	PLA	PLA		Blue	#2D8CD5
+Creality	PLA	PLA		Red	#DE3530
+Creality	PLA	PLA		Raindow	#37C597,#FDFF79,#E95F2A,#A15160,#84ADCF
+Creality	PLA	PLA Ender		White	#FFFFFF
+Creality	PLA	PLA Ender		Black	#000000
+Creality	PLA	PLA Ender		Blue	#2D8CD5
+Creality	PLA	PLA Ender		Red	#DE3530
+Creality	PETG	PETG CR		White	#FFFFFF
+Creality	PETG	PETG CR		Black	#000000
+Creality	PETG	PETG CR		Transparent	#00FFFF
+Creality	PETG	PETG CR		Red	#DE3530
+Creality	PETG	PETG CR		Blue	#0000FF
+Creality	PETG	PETG CR		Grey	#AAA9A8
+Elegoo	PETG	PETG RAPID		Beige	#EDE8D0
+Elegoo	PETG	PETG RAPID		Black	#000000
+Elegoo	PETG	PETG RAPID		Blue	#0000FF
+Elegoo	PETG	PETG RAPID		Brown	#743824
+Elegoo	PETG	PETG RAPID		Green	#2B9A84
+Elegoo	PETG	PETG RAPID		Grey	#828282
+Elegoo	PETG	PETG RAPID		Orange	#D0864C
+Elegoo	PETG	PETG RAPID		Red	#FF0000
+Elegoo	PETG	PETG RAPID		Transparent	#00FFFF
+Elegoo	PETG	PETG RAPID		White	#FFFFFF
+Elegoo	PETG	PETG RAPID		Yellow	#DBFF80
+Elegoo	PETG	PETG PRO		Black	#000000
+Elegoo	PETG	PETG PRO		White	#FFFFFF
+Elegoo	PETG	PETG PRO		Grey	#8F949B
+Elegoo	PETG	PETG PRO		Silver	#9F9F9F
+Elegoo	PETG	PETG PRO		Pink	#F9B0BD
+Elegoo	PETG	PETG PRO		Red	#EA140E
+Elegoo	PETG	PETG PRO		Olive Green	#25460F
+Elegoo	PETG	PETG PRO		Blue	#2240AF
+Elegoo	PETG	PETG PRO		Burgundy Red	#9C2129
+Elegoo	PETG	PETG PRO		Light Blue	#339BF7
+Elegoo	PETG	PETG PRO		Green	#08E327
+Elegoo	PETG	PETG PRO		Yellow	#FBEC07
+Elegoo	PETG	PETG PRO		Purple	#603BA0
+Elegoo	PLA	PLA		Black	#000000
+Elegoo	PLA	PLA		Brown	#9E6A4B
+Elegoo	PLA	PLA		Beige	#FEE7BF
+Elegoo	PLA	PLA		Grey	#8F949B
+Elegoo	PLA	PLA		Purple	#603BA0
+Elegoo	PLA	PLA		Pink	#F9B0BD
+Elegoo	PLA	PLA		Sky Blue	#27B2D0
+Elegoo	PLA	PLA		Sea Green	#1ABC83
+Elegoo	PLA	PLA		White	#FFFFFF
+Elegoo	PLA	PLA		Neon Green	#02E601
+Elegoo	PLA	PLA		Dark Blue	#2240AF
+Elegoo	PLA	PLA		Red	#EA140E
+Elegoo	PLA	PLA		Yellow	#F6D701
+Elegoo	PLA	PLA		Orange	#FD7C18
+Elegoo	PLA	PLA		Translucent	#E9E9E7
+Elegoo	PLA	PLA		Space Grey	#5D5D5D
+Elegoo	PLA	PLA		Wood Color	#B19870
+Elegoo	PLA	PLA		Wood Filled	#9D8058
+Elegoo	PLA	PLA		Marble	#B1B6B6
+Elegoo	PLA	PLA		Marble Brick Red	#6E1C20
+Elegoo	PLA	PLA		Marble Cement Grey	#696969
+Elegoo	PLA	PLA Silk		Gold	#FFD10E
+Elegoo	PLA	PLA Silk		Silver	#DBDDE2
+Elegoo	PLA	PLA Silk		Bronze	#965C39
+Elegoo	PLA	PLA Silk		White	#FFFFFF
+Elegoo	PLA	PLA Silk		Coral Pink	#F4717D
+Elegoo	PLA	PLA Silk		Mint Green	#53D8D4
+Elegoo	PLA	PLA Silk		Holly Green	#408E67
+Elegoo	PLA	PLA Silk		Red	#ED646B
+Elegoo	PLA	PLA Silk		Black Red	#000000,#ED646B
+Elegoo	PLA	PLA Silk		Blue Magenta	#294FBA,#A92D6F
+Elegoo	PLA	PLA Silk		Green Red	#E76099,#5CBC82
+Elegoo	PLA	PLA Silk		Black Purple	#000000,#7433BA
+Elegoo	PLA	PLA Silk		Blue Green	#0565D1,#22C36C
+Elegoo	PLA	PLA Silk		Blue Purple Black	#0565D1,#7433BA,#000000
+Elegoo	PLA	PLA Silk		Blue Green Orange	#125CA3,#DE6A21,#3F9510
+Elegoo	PLA	PLA Matte		Beige	#F4E0B8
+Elegoo	PLA	PLA Matte		Black	#090909
+Elegoo	PLA	PLA Matte		Ice Blue	#B3F3FD
+Elegoo	PLA	PLA Matte		Lavender Purple	#9D85D1
+Elegoo	PLA	PLA Matte		Mint Green	#DBEBBA
+Elegoo	PLA	PLA Matte		Navy Blue	#2D3F6F
+Elegoo	PLA	PLA Matte		Ruby Red	#BB2C2E
+Elegoo	PLA	PLA Matte		Sakura Pink	#F9C2D5
+Elegoo	PLA	PLA Matte		Slate Grey	#969799
+Elegoo	PLA	PLA Matte		Sunshine Yellow	#F7D863
+Elegoo	PLA	PLA Matte		Teal Green	#74CDC7
+Elegoo	PLA	PLA Matte		White	#F6F6F6
+Elegoo	PLA	PLA+		Black	#000000
+Elegoo	PLA	PLA+		White	#FFFFFF
+Elegoo	PLA	PLA+		Grey	#B5B7B8
+Elegoo	PLA	PLA+		Blue	#2240AF
+Elegoo	PLA	PLA+		Red	#EA140E
+Elegoo	PLA	PLA+		Orange	#FD7C18
+Elegoo	PLA	PLA+		Yellow	#FEF406
+Elegoo	PLA	PLA+		Sky Blue	#27B2D0
+Elegoo	PLA	PLA+		Space Grey	#5D5D5D
+Elegoo	PLA	PLA+		Purple	#603BA0
+Elegoo	PLA	PLA+		Sea Green	#1ABC83
+Elegoo	PLA	PLA+		Wood Color	#B19870
+Elegoo	PLA	PLA+		Brown	#9E6A4B
+Elegoo	PLA	PLA+ RAPID		Black	#000000
+Elegoo	PLA	PLA+ RAPID		White	#FFFFFF
+Elegoo	PLA	PLA+ RAPID		Grey	#B5B7B8
+Elegoo	PLA	PLA+ RAPID		Green	#02E601
+Elegoo	PLA	PLA+ RAPID		Blue	#2240AF
+Elegoo	PLA	PLA+ RAPID		Red	#EA140E
+Elegoo	PLA	PLA+ RAPID		Yellow	#FEF406
+Elegoo	PLA	PLA+ RAPID		Orange	#FD7C18
+Elegoo	PLA	PLA+ RAPID		Silver	#9F9F9F
+Elegoo	PLA	PLA+ RAPID		Brown	#9E6A4B
+Elegoo	PLA	PLA+ RAPID		Beige	#FEE7BF
+Elegoo	ASA	ASA		Black	#000000
+Elegoo	ASA	ASA		White	#FFFFFF
+eSUN	PLA	PLA Basic		Orange	#FDA42E
+eSUN	PLA	PLA Basic		Concrete Grey	#B3B3B3
+eSUN	PLA	PLA Basic		Purple	#A60056
+eSUN	PLA	PLA Basic		Light Grey	#536C8B
+eSUN	PLA	PLA Basic		Green	#068E1F
+eSUN	PLA	PLA Basic		Grey	#536782
+eSUN	PLA	PLA Basic		Light Blue	#4D9CE1
+eSUN	PLA	PLA Basic		Pink	#FF6762
+eSUN	PLA	PLA Basic		Barbie Pink	#FD838E
+eSUN	PLA	PLA Basic		Beige	#E1AC8C
+eSUN	PLA	PLA Basic		Black	#0F0F0F
+eSUN	PLA	PLA Basic		Blue	#1533C5
+eSUN	PLA	PLA Basic		Bone White	#DCC7B2
+eSUN	PLA	PLA Basic		Brown	#634432
+eSUN	PLA	PLA Basic		Cold White	#DBEEFD
+eSUN	PLA	PLA Basic		Dark Blue	#3A4056
+eSUN	PLA	PLA Basic		Fire Engine Red	#8D091E
+eSUN	PLA	PLA Basic		Grape Purple	#6E2D91
+eSUN	PLA	PLA Basic		Holly Green	#3F8278
+eSUN	PLA	PLA Basic		Olive Green	#535645
+eSUN	PLA	PLA Basic		Red	#D54837
+eSUN	PLA	PLA Basic		Silver	#888D93
+eSUN	PLA	PLA Basic		Sky Blue	#63D0F9
+eSUN	PLA	PLA Basic		White	#FFFFFF
+eSUN	PLA	PLA Basic		Yellow	#F8DF20
+eSUN	PLA	PLA Basic		Aqua	#42C3D7
+eSUN	PLA	PLA Basic		Peak Green	#A9D47B
+eSUN	PLA	PLA+		Black	#000000
+eSUN	PLA	PLA+		Purple	#793EB6
+eSUN	PLA	PLA+		Red	#DC4638
+eSUN	PLA	PLA+		Silver	#9B9AA2
+eSUN	PLA	PLA+		Sky Blue	#7CD1F6
+eSUN	PLA	PLA+		Space Blue	#33AAEE
+eSUN	PLA	PLA+		Very peri	#8683EA
+eSUN	PLA	PLA+		White	#FFFFFF
+eSUN	PLA	PLA+		Yellow	#D9AA26
+eSUN	PLA	PLA+		Beige	#EABCA2
+eSUN	PLA	PLA+		Blue	#1932B3
+eSUN	PLA	PLA+		Bone White	#E0D7B6
+eSUN	PLA	PLA+		Brown	#935931
+eSUN	PLA	PLA+		Cold White	#E2F6F7
+eSUN	PLA	PLA+		Dark Blue	#232845
+eSUN	PLA	PLA+		Fire Engine Red	#952426
+eSUN	PLA	PLA+		Gold	#F2B01C
+eSUN	PLA	PLA+		Green	#00101A
+eSUN	PLA	PLA+		Grey	#606783
+eSUN	PLA	PLA+		Light Blue	#169BEA
+eSUN	PLA	PLA+		Light Brown	#9E744A
+eSUN	PLA	PLA+		Magenta	#E02552
+eSUN	PLA	PLA+		Olive Green	#455C40
+eSUN	PLA	PLA+		Orange	#E47B20
+eSUN	PLA	PLA+		Peak Green	#46CA43
+eSUN	PLA	PLA+		Pine Green	#063C22
+eSUN	PLA	PLA+		Pink	#EF7AA4
+eSUN	PLA	PLA+		Grass Green	#049840
+eSUN	PLA	PLA+		Mustard Green	#DEDF93
+eSUN	PLA	PLA+		Jade Green	#02C5A7
+eSUN	PLA	PLA+		Holly Green	#014D41
+eSUN	PLA	PLA+		Haze Blue	#468DB9
+eSUN	PLA	PLA+		RGB RED	#E62409
+eSUN	PLA	PLA+		ALMOND YELLOW	#DFD590
+eSUN	PLA	PLA+		APRICOT	#E68A1D
+eSUN	PLA	PLA+		BABY BLUE	#75C2CA
+eSUN	PLA	PLA+		BABY PINK	#CD8E89
+eSUN	PLA	PLA+		CORAL ORANGE	#FF7E23
+eSUN	PLA	PLA+		LIGHT KHAKI	#BDB7A1
+eSUN	PLA	PLA+		LILAC	#C78DBF
+eSUN	PLA	PLA+		MATCHA GREEN	#91994C
+eSUN	PLA	PLA+		MILKY WHITE	#D6D5D0
+eSUN	PLA	PLA+		MINT GREEN	#69C296
+eSUN	PLA	PLA+		PEACH PINK	#DAB4B1
+eSUN	PLA	PLA+		RGB BLUE	#303ED2
+eSUN	PLA	PLA+		RGB GREEN	#0CB234
+eSUN	PLA	PLA		Wood	#EBCFA7
+eSUN	PLA	PLA ePLA+HS		Beige	#E8B99F
+eSUN	PLA	PLA ePLA+HS		Black	#000000
+eSUN	PLA	PLA ePLA+HS		Blue	#12296F
+eSUN	PLA	PLA ePLA+HS		Bone White	#A88567
+eSUN	PLA	PLA ePLA+HS		Brown	#6A4A3D
+eSUN	PLA	PLA ePLA+HS		Cold White	#EFEEF3
+eSUN	PLA	PLA ePLA+HS		Dark Blue	#1D2333
+eSUN	PLA	PLA ePLA+HS		Fire Engine Red	#A40F15
+eSUN	PLA	PLA ePLA+HS		Gold	#E39D3E
+eSUN	PLA	PLA ePLA+HS		Green	#4B585E
+eSUN	PLA	PLA ePLA+HS		Grey	#A6A9AE
+eSUN	PLA	PLA ePLA+HS		Light Blue	#29B9DE
+eSUN	PLA	PLA ePLA+HS		Light Brown	#B47F5F
+eSUN	PLA	PLA ePLA+HS		Magenta	#ED5973
+eSUN	PLA	PLA ePLA+HS		Olive Green	#6D6B5E
+eSUN	PLA	PLA ePLA+HS		Orange	#FF5216
+eSUN	PLA	PLA ePLA+HS		Peak Green	#7AC163
+eSUN	PLA	PLA ePLA+HS		Pine Green	#43634E
+eSUN	PLA	PLA ePLA+HS		Pink	#FF7083
+eSUN	PLA	PLA ePLA+HS		Purple	#3B1D4F
+eSUN	PLA	PLA ePLA+HS		Red	#FE4A3B
+eSUN	PLA	PLA ePLA+HS		Silver	#757376
+eSUN	PLA	PLA ePLA+HS		Space Blue	#5CB5DF
+eSUN	PLA	PLA ePLA+HS		Very Peri	#867EC9
+eSUN	PLA	PLA ePLA+HS		White	#FFFFFF
+eSUN	PLA	PLA ePLA+HS		Yellow	#FAD900
+eSUN	PLA	PLA ePLA-Silk		Lime	#A7E51E
+eSUN	PLA	PLA ePLA-Silk		Jacinth	#EE422A
+eSUN	PLA	PLA ePLA-Silk		Green	#00CD20
+eSUN	PLA	PLA ePLA-Silk		Gold	#E89104
+eSUN	PLA	PLA ePLA-Silk		Dark Yellow	#FBB351
+eSUN	PLA	PLA ePLA-Silk		Cyan	#0A75C3
+eSUN	PLA	PLA ePLA-Silk		Copper	#EE771B
+eSUN	PLA	PLA ePLA-Silk		Bronze	#5B5F50
+eSUN	PLA	PLA ePLA-Silk		Blue	#0064EE
+eSUN	PLA	PLA ePLA-Silk		Yellow	#E1BE1A
+eSUN	PLA	PLA ePLA-Silk		White	#FFFFFF
+eSUN	PLA	PLA ePLA-Silk		Violet	#FB78BC
+eSUN	PLA	PLA ePLA-Silk		Silver	#B1B1B3
+eSUN	PLA	PLA ePLA-Silk		Rose Gold	#ED5973
+eSUN	PLA	PLA ePLA-Silk		Red	#FF2C30
+eSUN	PLA	PLA ePLA-Silk		Purple	#6D22A3
+eSUN	PLA	PLA ePLA-Silk		Pink	#FF8FCA
+eSUN	PLA	PLA Silk Mystic		GOLD BLUE PURPLE	#3F409A
+eSUN	PLA	PLA Silk Mystic		GOLD GREEN BLACK	#534737
+eSUN	PLA	PLA Silk Mystic		GOLD GREEN PURPLE	#C58A0C
+eSUN	PLA	PLA Silk Mystic		GOLD RED GREEN	#B5334D
+eSUN	PLA	PLA Silk Mystic		GOLD SILVER COPPER	#BDBAB1
+eSUN	PLA	PLA Silk Mystic		RED BLACK GOLD	#2A2426
+eSUN	PLA	PLA Silk Mystic		RED GOLD PURPLE	#FD9E0C
+eSUN	PLA	PLA Silk Mystic		RED GREEN BLUE	#223265
+eSUN	PLA	PLA Silk Mystic		RED YELLOW BLUE	#ECE280
+eSUN	PLA	PLA Silk Mystic		BLUE ORANGE GREEN	#F7B585
+eSUN	PLA	PLA Silk Mystic		BLUE RED PURPLE	#5C0242
+eSUN	PLA	PLA Silk Mystic		COPPER PURPLE GREEN	#7C5F95
+eSUN	PLA	PLA lite		BLACK	#101211
+eSUN	PLA	PLA lite		BLUE	#0D2C7C
+eSUN	PLA	PLA lite		COLD WHITE	#FFFFFF
+eSUN	PLA	PLA lite		FIRE ENGINE RED	#8B282D
+eSUN	PLA	PLA lite		GREEN	#3E484A
+eSUN	PLA	PLA lite		GREY	#1A3059
+eSUN	PLA	PLA lite		ORANGE	#FC6401
+eSUN	PLA	PLA lite		VERY PERI	#675DF1
+eSUN	PLA	PLA lite		WHITE	#C2C1BD
+eSUN	PLA	PLA lite		YELLOW	#F6DC01
+eSUN	PLA	PLA Matte		Rainbow	#D1D8AE
+eSUN	PLA	PLA Matte		TANGERINE	#FF7537
+eSUN	PLA	PLA Matte		STRAWBERRY RED	#F88BA2
+eSUN	PLA	PLA Matte		PEACH PINK	#F4B1C2
+eSUN	PLA	PLA Matte		MORANDI PURPLE	#C77B87
+eSUN	PLA	PLA Matte		MORANDI GREEN	#0D353D
+eSUN	PLA	PLA Matte		MINT GREEN	#8DBDA3
+eSUN	PLA	PLA Matte		MILKY WHITE	#DFDBD8
+eSUN	PLA	PLA Matte		MATCHA GREEN	#90BA66
+eSUN	PLA	PLA Matte		LILAC	#E1BAE6
+eSUN	PLA	PLA Matte		LIGHT KHAKI	#C7B8A5
+eSUN	PLA	PLA Matte		LIGHT BLUE	#85BACA
+eSUN	PLA	PLA Matte		DARK GREY	#596484
+eSUN	PLA	PLA Matte		BLACK	#272928
+eSUN	PLA	PLA Matte		ALMOND YELLOW	#DDECB3
+eSUN	PLA	PLA Silk Magic		Red Gold	#EE3137
+eSUN	PLA	PLA Silk Magic		Red Blue	#0061AF
+eSUN	PLA	PLA Silk Magic		Purple Gold	#C592A5
+eSUN	PLA	PLA Silk Magic		Gold Silver	#FDCF91
+eSUN	PLA	PLA Silk Magic		Blue Green	#02254B
+eSUN	PLA	PLA Silk Magic		Black Red	#A82C2C
+eSUN	PLA	PLA Silk Magic		Black Purple	#583A60
+eSUN	PLA	PLA Silk Magic		Black Green	#5D9288
+eSUN	PLA	PLA Silk Magic		Black Gold	#AB5B26
+eSUN	PLA	PLA Silk Magic		Silver Blue	#0E2F8E
+eSUN	PLA	PLA Silk Magic		Red Green	#0A4C1E
+eSUN	PLA	PLA Cored Luminous		Orange	#FF977F
+eSUN	PLA	PLA Cored Luminous		Purple	#997ABD
+eSUN	PLA	PLA Cored Luminous		Blue	#2C95CC
+eSUN	PLA	PLA Cored Luminous		Green	#3C4242
+eSUN	PLA	PLA Luminous		Green	#3C4242
+eSUN	PLA	PLA Luminous		Blue	#2C95CC
+eSUN	PETG	PETG Basic Translucent		Translucent Orange	#FF8126
+eSUN	PETG	PETG		Solid Black	#070707
+eSUN	PETG	PETG		Solid White	#D4CAD2
+eSUN	PETG	PETG		Solid Grey	#878696
+eSUN	PETG	PETG		Natural	#BEB4B5
+eSUN	PETG	PETG		Blue	#0D1553
+eSUN	PETG	PETG		Yellow	#CD9700
+eSUN	PETG	PETG		Magenta	#C1484F
+eSUN	PETG	PETG		Green	#01300E
+eSUN	PETG	PETG		Orange	#DC4518
+eSUN	PETG	PETG		Solid Red	#D82A33
+eSUN	PETG	PETG		Solid Silver	#878286
+eSUN	PETG	PETG		Solid Blue	#0F1D5C
+eSUN	PETG	PETG		Solid Gold	#E0A000
+eSUN	PETG	PETG		Solid Yellow	#E0A000
+eSUN	PETG	PETG		Solid Green	#015A44
+eSUN	PETG	PETG		Solid Purple	#865D97
+eSUN	PETG	PETG		Solid Orange	#FF6924
+eSUN	PETG	PETG		Fire Engine Red	#BD363A
+eSUN	PETG	PETG		Grey	#615F6C
+eSUN	PETG	PETG		Purple	#3E1750
+eSUN	ABS	ABS+		Black	#111214
+eSUN	ABS	ABS+		Cold White	#DBDBDD
+eSUN	ABS	ABS+		Solid Grey	#435A83
+eSUN	ABS	ABS+		Natural	#BEB8AC
+eSUN	ABS	ABS+		Blue	#153A66
+eSUN	ABS	ABS+		Yellow	#EAE412
+eSUN	ABS	ABS+		Brown	#5B4337
+eSUN	ABS	ABS+		Green	#00AB84
+eSUN	ABS	ABS+		Orange	#E89746
+eSUN	ABS	ABS+		Red	#D12A31
+eSUN	ABS	ABS+		Silver	#797876
+eSUN	ABS	ABS+		Light Blue	#0097B7
+eSUN	ABS	ABS+		Peak Green	#4DA036
+eSUN	ABS	ABS+		Pine Green	#244435
+eSUN	ABS	ABS+		Pink	#EB586A
+eSUN	ABS	ABS+		Fire Engine Red	#952428
+Overture	PLA	PLA		White	#FFFEFA
+Overture	PLA	PLA		Black	#000000
+Overture	PLA	PLA		Cold White	#FFFFFF
+Overture	PLA	PLA		Space Gray	#63646B
+Overture	PLA	PLA		Light Gray	#C7D4D6
+Overture	PLA	PLA		Cement Gray	#697272
+Overture	PLA	PLA		Orange	#FF8E24
+Overture	PLA	PLA		Pink	#F09BB5
+Overture	PLA	PLA		Red	#E9301E
+Overture	PLA	PLA		Fresh Red	#E31A1F
+Overture	PLA	PLA		Blue	#033877
+Overture	PLA	PLA		Light Blue	#3ABBDE
+Overture	PLA	PLA		Gray Blue	#81BAC1
+Overture	PLA	PLA		Green	#00C26B
+Overture	PLA	PLA		Olive Green	#97A014
+Overture	PLA	PLA		Glow in Dark	#EBF1E0
+Overture	PLA	PLA		Yellow	#E6B535
+Overture	PLA	PLA		Highlight Yellow	#E4FF33
+Overture	PLA	PLA		Royal Gold	#FFCB47
+Overture	PLA	PLA		Brown	#D7A86A
+Overture	PLA	PLA		Chocolate	#57361C
+Overture	PLA	PLA		Purple	#6F4AB2
+Overture	PLA	PLA Easy		Black	#000000
+Overture	PLA	PLA Easy		Caramel	#A88D5D
+Overture	PLA	PLA Easy		Space Gray	#B2B8B8
+Overture	PLA	PLA Easy		Rock White	#EDF0F2
+Overture	PLA	PLA Easy		Natural	#CCCCCC
+Overture	PLA	PLA Easy		White	#FFFFFF
+Overture	PLA	PLA Easy		Red	#FF2C29
+Overture	PLA	PLA Easy		Orange	#FF5F2E
+Overture	PLA	PLA Easy		Green	#4DFF64
+Overture	PLA	PLA Easy		Digital Blue	#0696EF
+Overture	PLA	PLA Easy		Yellow	#FCFF66
+Overture	PLA	PLA Easy		Yolk Yellow	#FFE357
+Overture	PLA	PLA Easy		Pumpkin Orange	#FF8D5C
+Overture	PLA	PLA Easy		Magenta	#FD3DB5
+Overture	PLA	PLA Easy		Pink	#FFC0CB
+Overture	PLA	PLA Easy		Beige	#F7F6ED
+Overture	PLA	PLA Easy		Purple	#7B49A2
+Overture	PLA	PLA Easy		Cobalt Blue	#274DA0
+Overture	PLA	PLA Easy		Shimmer Bronze	#81BA6D
+Overture	PLA	PLA Easy		Shimmer Purple	#906482
+Overture	PLA	PLA Easy		Shimmer Dark Green	#008059
+Overture	PLA	PLA Easy		Shimmer Silver Green	#9ECB86
+Overture	PLA	PLA Easy		Glow Orange	#FF9C66
+Overture	PLA	PLA Easy		Glow Blue	#5EB7D4
+Overture	PLA	PLA Easy		Glow Yellow	#EBFF6B
+Overture	PLA	PLA Easy		Glow Red	#FF7D7A
+Overture	PLA	PLA Rock		White	#FFFFFF
+Overture	PLA	PLA Rock		Fossil Rock	#C2C0BA
+Overture	PLA	PLA Rock		Sedimentary Rock	#C4B199
+Overture	PLA	PLA Rock		Rainbow	#FF0000,#FF7F00,#FFFF00,#00FF00,#0000FF,#4B0082,#8B00FF
+Overture	PLA	PLA Silk		White	#DDD4CA
+Overture	PLA	PLA Silk		Copper	#641501
+Overture	PLA	PLA Silk		Gray	#394658
+Overture	PLA	PLA Silk		Gold	#F9E352
+Overture	PLA	PLA Silk		Neon green	#91C800
+Overture	PLA	PLA Silk		Green	#018E63
+Overture	PLA	PLA Silk		Blue	#0353BA
+Overture	PLA	PLA Silk		Red	#DA445A
+Overture	PLA	PLA Silk		Purple	#7769BC
+Overture	PLA	PLA Silk		Silver	#818FA0
+Overture	PLA	PLA Silk		Fresh Red	#CC0201
+Overture	PLA	PLA Matte		Carbon Fiber Black	#000000
+Overture	PLA	PLA Matte		Navy Blue	#072E4E
+Overture	PLA	PLA Matte		Black	#1D1E1E
+Overture	PLA	PLA Matte		Orange	#F3C102
+Overture	PLA	PLA Matte		Army Green	#6E8451
+Overture	PLA	PLA Matte		Yellow	#EFDC4C
+Overture	PLA	PLA Matte		Green	#519F62
+Overture	PLA	PLA Matte		Purple	#8C69B5
+Overture	PLA	PLA Matte		Light Grey	#BAC4C4
+Overture	PLA	PLA Matte		Black-White	#000000,#FFFFFF
+Overture	PLA	PLA Matte		White	#E6DEDE
+Overture	PLA	PLA Matte		Skin	#F0DDC2
+Overture	PLA	PLA Matte		Light Green	#AFDEB9
+Overture	PLA	PLA Matte		Orange-Red	#FCAB59,#F02800
+Overture	PLA	PLA Matte		Light Brown	#EDD5A6
+Overture	PLA	PLA Matte		Blue-Red	#0074BD,#F00024
+Overture	PLA	PLA Matte		Pink	#FFE0E1
+Overture	PLA	PLA Matte		Wood	#CAAC78
+Overture	PLA	PLA Matte		Light Blue	#99FFFA
+Overture	PLA	PLA Matte		Light Blue-Yellow	#B8FFFF,#FFF49E
+Overture	PLA	PLA Matte		Olive Green	#A88704
+Overture	PLA	PLA Matte		Rainbow	#FF0000,#FF7F00,#FFFF00,#00FF00,#0000FF,#4B0082,#8B00FF
+Overture	PLA	PLA Matte		Red	#EB3B41
+Overture	PLA	PLA Matte		Chocolate	#503529
+Overture	PLA	PLA Matte		Slate Gray	#4F6B86
+Overture	PLA	PLA Matte		Brick Red	#D22D2F
+Overture	PLA	PLA Matte		Grass Green	#CEFF5C
+Overture	PLA	PLA Matte		Blue	#005DA4
+Overture	PETG	PETG		Army green	#404720
+Overture	PETG	PETG		Black	#000000
+Overture	PETG	PETG		Blue	#034E89
+Overture	PETG	PETG		Brown	#A47C48
+Overture	PETG	PETG		Digital Blue	#0378D0
+Overture	PETG	PETG		Gold	#CE8D00
+Overture	PETG	PETG		Grass Green	#C4D802
+Overture	PETG	PETG		Green	#38AF69
+Overture	PETG	PETG		Light Gray	#D5D8DD
+Overture	PETG	PETG		Magenta	#C80181
+Overture	PETG	PETG		Orange	#FF854D
+Overture	PETG	PETG		Pink	#F79DBC
+Overture	PETG	PETG		Purple	#7142A3
+Overture	PETG	PETG		Red	#FF0000
+Overture	PETG	PETG		Rock White	#F5F5F4
+Overture	PETG	PETG		Space Gray	#76797D
+Overture	PETG	PETG		Sparkle Blue	#253F56
+Overture	PETG	PETG		Starry Blue	#142B4B
+Overture	PETG	PETG		Transparent	#FFFFFF
+Overture	PETG	PETG		Transparent Blue	#0933A5
+Overture	PETG	PETG		Transparent Green	#29B646
+Overture	PETG	PETG		Transparent Red	#FF0000
+Overture	PETG	PETG		White	#F5F5F4
+Overture	PETG	PETG		Yellow	#FFC946
+Overture	ABS	ABS		White	#FFFFFF
+Overture	ABS	ABS		Black	#000000
+Overture	ABS	ABS		Gray	#CACAC9
+Overture	ABS	ABS		Blue	#00628F
+Overture	ABS	ABS		Slate Gray	#91A0B6
+Overture	ABS	ABS		Yellow	#FFFF47
+Overture	ABS	ABS		Dark Red	#FF311F
+Overture	ABS	ABS		Natural	#F8F8EE
+Overture	ABS	ABS		Green	#3D9441
+Overture	ABS	ABS		Purple	#7142A3
+Overture	ABS	ABS		Glow Green	#EBEFEE
+Overture	ABS	ABS		Diamond Purple	#A04ED0
+Overture	ABS	ABS		Diamond Gray	#8C8C8C
+Overture	ABS	ABS		Diamond Orange	#FF8133
+Overture	ASA	ASA		Black	#000000
+Overture	ASA	ASA		Blue	#002979
+Overture	ASA	ASA		Brown	#785F53
+Overture	ASA	ASA		Diamond Blue	#324485
+Overture	ASA	ASA		Diamond Green	#26A648
+Overture	ASA	ASA		Diamond Red	#C01616
+Overture	ASA	ASA		Gray	#B5B9BA
+Overture	ASA	ASA		Green	#01AA5E
+Overture	ASA	ASA		Natural	#F1E6B3
+Overture	ASA	ASA		Olive Green	#6B7550
+Overture	ASA	ASA		Orange	#FF9A40
+Overture	ASA	ASA		Red	#AF251E
+Overture	ASA	ASA		White	#FFFFFF
+Overture	ASA	ASA		Yellow	#FFE802
+Polymaker	ABS	ABS PolyLite		Galaxy Dark Grey	#474648
+Polymaker	ABS	ABS PolyLite		Green	#479161
+Polymaker	ABS	ABS PolyLite		Lime	#C4D100
+Polymaker	ABS	ABS PolyLite		Dark Purple	#292036
+Polymaker	ABS	ABS PolyLite		Natural	#E2E0C9
+Polymaker	ABS	ABS PolyLite		Black	#16161A
+Polymaker	ABS	ABS PolyLite		Galaxy Black	#474648
+Polymaker	ABS	ABS PolyLite		Dark Grey	#474648
+Polymaker	ABS	ABS PolyLite		Grey	#8C8D93
+Polymaker	ABS	ABS PolyLite		White	#F0EBE8
+Polymaker	ABS	ABS PolyLite		Neon Magenta	#F6162E
+Polymaker	ABS	ABS PolyLite		Pink	#FFA7C4
+Polymaker	ABS	ABS PolyLite		Red	#F3442B
+Polymaker	ABS	ABS PolyLite		Galaxy Orange	#F57517
+Polymaker	ABS	ABS PolyLite		Neon Orange	#FE602B
+Polymaker	ABS	ABS PolyLite		Orange	#F57517
+Polymaker	ABS	ABS PolyLite		Gold	#BD6200
+Polymaker	ABS	ABS PolyLite		Neon Yellow	#FFC001
+Polymaker	ABS	ABS PolyLite		Yellow	#EDA900
+Polymaker	ABS	ABS PolyLite		Metallic Green	#3D441E
+Polymaker	ABS	ABS PolyLite		Neon Green	#77F0A2
+Polymaker	ABS	ABS PolyLite		Blue	#003276
+Polymaker	ABS	ABS PolyLite		Light Blue	#8EDBEB
+Polymaker	ABS	ABS PolyLite		Metallic Blue	#043371
+Polymaker	ABS	ABS PolyLite		Galaxy Purple	#6545A5
+Polymaker	ABS	ABS PolyLite		Galaxy Teal	#2DCCD3
+Polymaker	ABS	ABS PolyLite		Teal	#01ACBA
+Polymaker	ABS	ABS PolyLite		Purple	#6545A5
+Polymaker	ASA	ASA PolyLite		Jet Black	#0A0A0A
+Polymaker	ASA	ASA PolyLite		Black	#101820
+Polymaker	ASA	ASA PolyLite		White	#FFFFFF
+Polymaker	ASA	ASA PolyLite		Grey	#888B8D
+Polymaker	ASA	ASA PolyLite		Blue	#002677
+Polymaker	ASA	ASA PolyLite		Red	#AF231C
+Polymaker	ASA	ASA PolyLite		Green	#00A95C
+Polymaker	ASA	ASA PolyLite		Orange	#FF6A13
+Polymaker	ASA	ASA PolyLite		Yellow	#FFE800
+Polymaker	ASA	ASA PolyLite		Purple	#7758B3
+Polymaker	ASA	ASA PolyLite		Polymaker Teal	#00B4BC
+Polymaker	ASA	ASA PolyLite		Natural	#F1E6B2
+Polymaker	ASA	ASA PolyLite		Army Green	#68724D
+Polymaker	ASA	ASA PolyLite		Army Brown	#775C50
+Polymaker	ASA	ASA PolyLite		Dark Grey	#6C6D71
+Polymaker	ASA	ASA PolyLite		Pop Blue	#2A9BEE
+Polymaker	ASA	ASA PolyLite		Pop Pink	#EA4E8E
+Polymaker	ASA	ASA PolyLite		Pop Green	#3CEE2A
+Polymaker	ASA	ASA PolyLite		Dark Purple	#292036
+Polymaker	ASA	ASA PolyLite		Olive Brown	#A79565
+Polymaker	PLA	PLA PolyLite CosPLA		Version A	#B1B1B1
+Polymaker	PLA	PLA PolyLite CosPLA		Version B	#B1B1B1
+Polymaker	PLA	PLA PolyLite LW		Black	#4C4E56
+Polymaker	PLA	PLA PolyLite LW		White	#E1DCCD
+Polymaker	PLA	PLA PolyLite LW		Grey	#A2AAAD
+Polymaker	PLA	PLA PolyLite LW		Wood	#D2A273
+Polymaker	PLA	PLA PolyLite LW		Bright Orange	#FA8423
+Polymaker	PLA	PLA PolyLite LW		Bright Yellow	#FAD61B
+Polymaker	PLA	PLA PolyLite LW		Bright Green	#D0ED03
+Polymaker	PLA	PLA PolyLite LW		Bright Red	#E81313
+Polymaker	PETG	PETG PolyLite		Black	#101820
+Polymaker	PETG	PETG PolyLite		White	#FFFFFF
+Polymaker	PETG	PETG PolyLite		Grey	#91999F
+Polymaker	PETG	PETG PolyLite		Blue	#004B87
+Polymaker	PETG	PETG PolyLite		Red	#DE4343
+Polymaker	PETG	PETG PolyLite		Green	#37AD68
+Polymaker	PETG	PETG PolyLite		Yellow	#FFC845
+Polymaker	PETG	PETG PolyLite		Orange	#FF671F
+Polymaker	PETG	PETG PolyLite		Purple	#6E3FA3
+Polymaker	PETG	PETG PolyLite		Dark Blue	#13294B
+Polymaker	PETG	PETG PolyLite		Dark Green	#3D441E
+Polymaker	PETG	PETG PolyLite		Silver	#75787B
+Polymaker	PETG	PETG PolyLite		Gold	#CC8A00
+Polymaker	PETG	PETG PolyLite		Magenta	#C6007E
+Polymaker	PETG	PETG PolyLite		Pink	#F59BBB
+Polymaker	PETG	PETG PolyLite		Lime	#C4D600
+Polymaker	PETG	PETG PolyLite		Electric Blue	#0076CF
+Polymaker	PETG	PETG PolyLite		Dark Grey	#6C6D71
+Polymaker	PETG	PETG PolyLite		Dark Purple	#292036
+Polymaker	PETG	PETG PolyLite		Clear	#F4FAFC
+Polymaker	PLA	PLA Panchroma Regular		Black	#080A0D
+Polymaker	PLA	PLA Panchroma Regular		White	#E2DEDB
+Polymaker	PLA	PLA Panchroma Regular		Steel Grey	#616469
+Polymaker	PLA	PLA Panchroma Regular		Grey	#8C9099
+Polymaker	PLA	PLA Panchroma Regular		Purple	#6C47B2
+Polymaker	PLA	PLA Panchroma Regular		Red	#E72F1D
+Polymaker	PLA	PLA Panchroma Regular		Brown	#55331A
+Polymaker	PLA	PLA Panchroma Regular		Orange	#F67405
+Polymaker	PLA	PLA Panchroma Regular		Yellow	#F3B400
+Polymaker	PLA	PLA Panchroma Regular		Green	#06924D
+Polymaker	PLA	PLA Panchroma Regular		Polymaker Teal	#4CC0C7
+Polymaker	PLA	PLA Panchroma Regular		Blue	#003776
+Polymaker	PLA	PLA Panchroma Regular		Cold White	#EAECF5
+Polymaker	PLA	PLA Panchroma Regular		Magenta	#F2306E
+Polymaker	PLA	PLA Panchroma Regular		Pink	#EE9BB5
+Polymaker	PLA	PLA Panchroma Regular		Wine Red	#E0191E
+Polymaker	PLA	PLA Panchroma Regular		Cream	#E5C8A2
+Polymaker	PLA	PLA Panchroma Regular		Beige	#C6AD74
+Polymaker	PLA	PLA Panchroma Regular		Lemon Yellow	#F1D335
+Polymaker	PLA	PLA Panchroma Regular		Natural	#E8E6D0
+Polymaker	PLA	PLA Panchroma Regular		Olive Green	#857C00
+Polymaker	PLA	PLA Panchroma Regular		Lime Green	#DEDE00
+Polymaker	PLA	PLA Panchroma Regular		Jungle Green	#446B20
+Polymaker	PLA	PLA Panchroma Regular		Aqua Blue	#39B9DB
+Polymaker	PLA	PLA Panchroma Regular		Stone Blue	#40719A
+Polymaker	PLA	PLA Panchroma Regular		Azure Blue	#0066D9
+Polymaker	PLA	PLA Panchroma Regular		Dark Blue	#041B3D
+Polymaker	PLA	PLA Panchroma Regular		Olive Brown	#A79565
+Polymaker	PLA	PLA Panchroma Regular		Dark Grey Green	#4C5F46
+Polymaker	PLA	PLA Panchroma Dual		Chameleon (Teal-Yellow)	#61BCC3,#F3C432
+Polymaker	PLA	PLA Panchroma Dual		Shadow Black (White-Black)	#F4EFEB,#2F2E30
+Polymaker	PLA	PLA Panchroma Dual		Shadow Red (Black-Red)	#2F2E30,#ED2F2E
+Polymaker	PLA	PLA Panchroma Dual		Shadow Orange (Orange-Black)	#F88B17,#2F2E30
+Polymaker	PLA	PLA Panchroma Dual		Foggy Orange (Grey-Orange)	#8A8C94,#F88B17
+Polymaker	PLA	PLA Panchroma Dual		Foggy Purple (Grey-Purple)	#8A8C94,#9572BF
+Polymaker	PLA	PLA Panchroma Dual		Glacier Blue (Ice-Blue)	#A4D0DF,#0163A6
+Polymaker	PLA	PLA Panchroma Dual		Flamingo (Pink-Red)	#EAADBD,#ED2F2E
+Polymaker	PLA	PLA Panchroma Dual		Sunrise (Red-Yellow)	#ED2F2E,#F3C432
+Polymaker	PLA	PLA Panchroma Dual		Camouflage (Dark Green-Brown)	#5F6244,#795A4D
+Polymaker	PLA	PLA Panchroma Dual		Mixed Berries (Red-Dark Blue)	#BF312E,#2E4462
+Polymaker	PLA	PLA PolyLite Pro		Black	#0C0E0C
+Polymaker	PLA	PLA PolyLite Pro		White	#E6E1DE
+Polymaker	PLA	PLA PolyLite Pro		Cold White	#EAECF5
+Polymaker	PLA	PLA PolyLite Pro		Orange	#EC6A01
+Polymaker	PLA	PLA PolyLite Pro		Army Beige	#AA6F3E
+Polymaker	PLA	PLA PolyLite Pro		Yellow	#F7B300
+Polymaker	PLA	PLA PolyLite Pro		Light Yellow	#F3D561
+Polymaker	PLA	PLA PolyLite Pro		Army Green	#665A28
+Polymaker	PLA	PLA PolyLite Pro		Light Green	#BBD39B
+Polymaker	PLA	PLA PolyLite Pro		Green	#178D4A
+Polymaker	PLA	PLA PolyLite Pro		Polymaker Teal	#2FA5AE
+Polymaker	PLA	PLA PolyLite Pro		Blue-Green	#00272F
+Polymaker	PLA	PLA PolyLite Pro		Light Blue	#72AECB
+Polymaker	PLA	PLA PolyLite Pro		Blue	#00307E
+Polymaker	PLA	PLA PolyLite Pro		Grey	#73767D
+Polymaker	PLA	PLA PolyLite Pro		Purple	#6843B1
+Polymaker	PLA	PLA PolyLite Pro		Dark Purple	#292036
+Polymaker	PLA	PLA PolyLite Pro		Magenta	#E42363
+Polymaker	PLA	PLA PolyLite Pro		Pink	#ED92B0
+Polymaker	PLA	PLA PolyLite Pro		Light Red	#CC4C4B
+Polymaker	PLA	PLA PolyLite Pro		Red	#E62216
+Polymaker	PLA	PLA PolyLite Pro		Brown	#4F2E1E
+Polymaker	PLA	PLA PolyLite		Black	#08090D
+Polymaker	PLA	PLA PolyLite		Steel Grey	#616469
+Polymaker	PLA	PLA PolyLite		Grey	#8C9099
+Polymaker	PLA	PLA PolyLite		Purple	#6C47B2
+Polymaker	PLA	PLA PolyLite		Magenta	#F2306E
+Polymaker	PLA	PLA PolyLite		Pink	#F2306E
+Polymaker	PLA	PLA PolyLite		Wine Red	#E0191E
+Polymaker	PLA	PLA PolyLite		Red	#E72F1D
+Polymaker	PLA	PLA PolyLite		Brown	#55331A
+Polymaker	PLA	PLA PolyLite		White	#E2DEDB
+Polymaker	PLA	PLA PolyLite		Orange	#F67405
+Polymaker	PLA	PLA PolyLite		Cream	#E5C8A2
+Polymaker	PLA	PLA PolyLite		Beige	#C6AD74
+Polymaker	PLA	PLA PolyLite		Yellow	#F3B400
+Polymaker	PLA	PLA PolyLite		Lemon Yellow	#F1D335
+Polymaker	PLA	PLA PolyLite		Natural	#E8E6D0
+Polymaker	PLA	PLA PolyLite		Olive Green	#857C00
+Polymaker	PLA	PLA PolyLite		Lime Green	#DEDE00
+Polymaker	PLA	PLA PolyLite		Jungle Green	#446B20
+Polymaker	PLA	PLA PolyLite		Green	#06924D
+Polymaker	PLA	PLA PolyLite		Polymaker Teal	#4CC0C7
+Polymaker	PLA	PLA PolyLite		Aqua Blue	#39B9DB
+Polymaker	PLA	PLA PolyLite		Stone Blue	#40719A
+Polymaker	PLA	PLA PolyLite		Azure Blue	#0066D9
+Polymaker	PLA	PLA PolyLite		Blue	#003776
+Polymaker	PLA	PLA PolyLite		Dark Blue	#041B3D
+Polymaker	PETG	PETG PolyMax		Black	#101820
+Polymaker	PETG	PETG PolyMax		White	#FFFFFF
+Polymaker	PLA	PLA PolyMax		Black	#101820
+Polymaker	PLA	PLA PolyMax		White	#FFFFFF
+Polymaker	PLA	PLA PolyMax		Grey	#91999F
+Polymaker	PLA	PLA PolyMax		Blue	#006EB6
+Polymaker	PLA	PLA PolyMax		Red	#DE4343
+Polymaker	PLA	PLA PolyMax		Green	#00A95C
+Polymaker	PLA	PLA PolyMax		Yellow	#FFE800
+Polymaker	PLA	PLA PolyMax		Orange	#FF9940
+Polymaker	PLA	PLA PolyMax		Polymaker Teal	#00B4BC
+Polymaker	PLA	PLA PolyMax		Purple	#7758B3
+Polymaker	PLA	PLA PolyMax		Pink	#FD4BAB
+Polymaker	PLA	PLA PolySonic		Black	#080A0D
+Polymaker	PLA	PLA PolySonic		White	#E2DEDB
+Polymaker	PLA	PLA PolySonic		Grey	#8C9099
+Polymaker	PLA	PLA PolySonic		Red	#E72F1D
+Polymaker	PLA	PLA PolySonic		Blue	#003776
+Polymaker	PLA	PLA PolySonic		Yellow	#F4C032
+Polymaker	PLA	PLA PolySonic		Green	#2D9E59
+Polymaker	PLA	PLA PolySonic		Orange	#F97429
+Polymaker	PLA	PLA PolySonic		Polymaker Teal	#50DAE4
+Polymaker	PLA	PLA PolySonic		Purple	#6C5BB1
+Polymaker	PLA	PLA PolySonic Pro		Black	#080A0D
+Polymaker	PLA	PLA PolySonic Pro		White	#E2DEDB
+Polymaker	PLA	PLA PolySonic Pro		Red	#E20010
+Polymaker	PLA	PLA PolySonic Pro		Blue	#003287
+Polymaker	PLA	PLA PolySonic Pro		Grey	#959FA1
+Polymaker	PLA	PLA PolySonic Pro		Yellow	#F4C032
+Polymaker	PLA	PLA PolySonic Pro		Orange	#F97429
+Polymaker	PLA	PLA PolySonic Pro		Purple	#6C5BB1
+Polymaker	PLA	PLA PolySonic Pro		Polymaker Teal	#50DAE4
+Polymaker	PLA	PLA PolySonic Pro		Green	#2D9E59
+Polymaker	PLA	PLA PolyWood		Wood	#D2A273
+Polymaker	PLA	PLA Panchroma Luminous		Orange	#EC7626
+Polymaker	PLA	PLA Panchroma Luminous		Yellow	#CCC93C
+Polymaker	PLA	PLA Panchroma Luminous		Pink	#F48079
+Polymaker	PLA	PLA Panchroma Luminous		Green	#75DF69
+Polymaker	PLA	PLA Panchroma Luminous		Blue	#419EC2
+Polymaker	PLA	PLA Panchroma Matte		Arctic Teal	#61BCC3
+Polymaker	PLA	PLA Panchroma Matte		Army Beige	#DBBAA5
+Polymaker	PLA	PLA Panchroma Matte		Army Blue	#2E4462
+Polymaker	PLA	PLA Panchroma Matte		Army Brown	#795A4D
+Polymaker	PLA	PLA Panchroma Matte		Army Dark Green	#5F6244
+Polymaker	PLA	PLA Panchroma Matte		Army Light Green	#AB8C02
+Polymaker	PLA	PLA Panchroma Matte		Army Purple	#36364A
+Polymaker	PLA	PLA Panchroma Matte		Army Red	#BF312E
+Polymaker	PLA	PLA Panchroma Matte		Ash Grey	#485155
+Polymaker	PLA	PLA Panchroma Matte		Charcoal Black	#2F2E30
+Polymaker	PLA	PLA Panchroma Matte		Cotton White	#F4EFEB
+Polymaker	PLA	PLA Panchroma Matte		Earth Brown	#7C594A
+Polymaker	PLA	PLA Panchroma Matte		Electric Indigo	#6858A9
+Polymaker	PLA	PLA Panchroma Matte		Electric Magenta	#F05B8F
+Polymaker	PLA	PLA Panchroma Matte		Emerald Green	#22624F
+Polymaker	PLA	PLA Panchroma Matte		Forest Green	#60AD70
+Polymaker	PLA	PLA Panchroma Matte		Fossil Grey	#8A8C94
+Polymaker	PLA	PLA Panchroma Matte		Grass Green	#32BC46
+Polymaker	PLA	PLA Panchroma Matte		Lavender Purple	#9572BF
+Polymaker	PLA	PLA Panchroma Matte		Lava Red	#ED2F2E
+Polymaker	PLA	PLA Panchroma Matte		Lime Green	#D7D602
+Polymaker	PLA	PLA Panchroma Matte		Lotus Pink	#DD76C0
+Polymaker	PLA	PLA Panchroma Matte		Muted Blue	#5F778E
+Polymaker	PLA	PLA Panchroma Matte		Muted Green	#777E71
+Polymaker	PLA	PLA Panchroma Matte		Muted Mauve	#A36D82
+Polymaker	PLA	PLA Panchroma Matte		Muted Moss	#92864F
+Polymaker	PLA	PLA Panchroma Matte		Muted Purple	#7C5C78
+Polymaker	PLA	PLA Panchroma Matte		Muted Red	#D84B2E
+Polymaker	PLA	PLA Panchroma Matte		Muted Teal	#5D989E
+Polymaker	PLA	PLA Panchroma Matte		Muted Terracotta	#C06443
+Polymaker	PLA	PLA Panchroma Matte		Muted White	#BBADA4
+Polymaker	PLA	PLA Panchroma Matte		Pastel Banana	#F7D475
+Polymaker	PLA	PLA Panchroma Matte		Pastel Beige	#E4D0B0
+Polymaker	PLA	PLA Panchroma Matte		Pastel Candy	#F0D6D9
+Polymaker	PLA	PLA Panchroma Matte		Pastel Coral	#F09A7E
+Polymaker	PLA	PLA Panchroma Matte		Pastel Ice	#A4D0DF
+Polymaker	PLA	PLA Panchroma Matte		Pastel Mint	#D2DEBB
+Polymaker	PLA	PLA Panchroma Matte		Pastel Peach	#F6BF8B
+Polymaker	PLA	PLA Panchroma Matte		Pastel Peanut	#BF9573
+Polymaker	PLA	PLA Panchroma Matte		Pastel Periwinkle	#ADB4E6
+Polymaker	PLA	PLA Panchroma Matte		Pastel Watermelon	#EE474B
+Polymaker	PLA	PLA Panchroma Matte		Raspberry Blue	#5472D0
+Polymaker	PLA	PLA Panchroma Matte		Sakura Pink	#EAADBD
+Polymaker	PLA	PLA Panchroma Matte		Sapphire Blue	#0163A6
+Polymaker	PLA	PLA Panchroma Matte		Savannah Yellow	#F3C432
+Polymaker	PLA	PLA Panchroma Matte		Seafoam Green	#7DD4BE
+Polymaker	PLA	PLA Panchroma Matte		Sky Blue	#1AC5FC
+Polymaker	PLA	PLA Panchroma Matte		Sunrise Orange	#F88B17
+Polymaker	PLA	PLA Panchroma Matte		Sunshine Yellow	#F9DA07
+Polymaker	PLA	PLA Panchroma Matte		Wine Burgundy	#753E4C
+Polymaker	PLA	PLA Panchroma Matte		Wood Brown	#AB7449
+Polymaker	PLA	PLA Panchroma Marble		White	#CFCCD6
+Polymaker	PLA	PLA Panchroma Marble		Slate Grey	#91C2CC
+Polymaker	PLA	PLA Panchroma Marble		Brick	#CF6646
+Polymaker	PLA	PLA Panchroma Marble		Limestone	#BFBFB3
+Polymaker	PLA	PLA Panchroma Marble		Sandstone	#C6C781
+Polymaker	PLA	PLA Panchroma Starlight		Neptune	#113148
+Polymaker	PLA	PLA Panchroma Starlight		Mercury	#33322D
+Polymaker	PLA	PLA Panchroma Starlight		Jupiter	#774718
+Polymaker	PLA	PLA Panchroma Starlight		Comet	#1F312A
+Polymaker	PLA	PLA Panchroma Starlight		Meteor	#2F3117
+Polymaker	PLA	PLA Panchroma Starlight		Aurora	#314530
+Polymaker	PLA	PLA Panchroma Starlight		Nebula	#462F32
+Polymaker	PLA	PLA Panchroma Starlight		Twilight	#1E3445
+Polymaker	PLA	PLA Panchroma Starlight		Mars	#962E31
+Polymaker	PLA	PLA Panchroma Starlight		Midnight	#475A64
+Polymaker	PLA	PLA Panchroma Starlight		Pulsar	#5C7BC1
+Polymaker	PLA	PLA Panchroma Celestial		Blue	#6ADCF7
+Polymaker	PLA	PLA Panchroma Celestial		Green	#6FE2D2
+Polymaker	PLA	PLA Panchroma Celestial		Purple	#9678C8
+Polymaker	PLA	PLA Panchroma Celestial		White	#DCDAD0
+Polymaker	PLA	PLA Panchroma Celestial		Light Yellow	#D7CE89
+Polymaker	PLA	PLA Panchroma Celestial		Light Pink	#C3ADB8
+Polymaker	PLA	PLA Panchroma Celestial		Yellow	#F4C76A
+Polymaker	PLA	PLA Panchroma Silk		Black	#363538
+Polymaker	PLA	PLA Panchroma Silk		Purple	#786BB0
+Polymaker	PLA	PLA Panchroma Silk		Magenta	#AA538E
+Polymaker	PLA	PLA Panchroma Silk		Rose	#CF6076
+Polymaker	PLA	PLA Panchroma Silk		Red	#C1443F
+Polymaker	PLA	PLA Panchroma Silk		Rose Gold	#CBB0B1
+Polymaker	PLA	PLA Panchroma Silk		Quartz Pink	#DBBBBB
+Polymaker	PLA	PLA Panchroma Silk		Bronze	#AF6B4C
+Polymaker	PLA	PLA Panchroma Silk		Orange	#EB6232
+Polymaker	PLA	PLA Panchroma Silk		White	#DFE4E4
+Polymaker	PLA	PLA Panchroma Silk		Gold	#C49449
+Polymaker	PLA	PLA Panchroma Silk		Yellow	#EEC810
+Polymaker	PLA	PLA Panchroma Silk		Lime	#C4CF4C
+Polymaker	PLA	PLA Panchroma Silk		Green	#55B687
+Polymaker	PLA	PLA Panchroma Silk		Teal	#66C2B6
+Polymaker	PLA	PLA Panchroma Silk		Light Blue	#4CC1CB
+Polymaker	PLA	PLA Panchroma Silk		Blue	#4999C9
+Polymaker	PLA	PLA Panchroma Silk		Chrome	#85898B
+Polymaker	PLA	PLA Panchroma Silk		Silver	#BCC2C8
+Polymaker	PLA	PLA Panchroma Silk		Brass	#968162
+Polymaker	PLA	PLA Panchroma Silk		Peridot Green	#7F865B
+Polymaker	PLA	PLA Panchroma Silk		Periwinkle	#768EC7
+Polymaker	PLA	PLA Panchroma Silk		Dark Blue	#23599A
+Polymaker	PLA	PLA Panchroma Silk		Gunmetal Grey	#676B6A
+Prusament	PETG	PETG		Matte Black	#303635
+Prusament	PETG	PETG		Anthracite Grey	#3F4646
+Prusament	PETG	PETG		Prusa Galaxy Black	#494546
+Prusament	PETG	PETG		Urban Grey	#95908C
+Prusament	PETG	PETG		Chalky Blue	#6F9AA9
+Prusament	PETG	PETG		Jungle Green	#007248
+Prusament	PETG	PETG		Neon Green Transparent	#A6EC5E
+Prusament	PETG	PETG		Ocean Blue	#1A4C54
+Prusament	PETG	PETG		Pistachio Green	#93A682
+Prusament	PETG	PETG		Terracotta Light	#B87F69
+Prusament	PETG	PETG		Yellow Gold	#9A8523
+Prusament	PETG	PETG		Jet Black	#292B2B
+Prusament	PETG	PETG		Prusa Orange	#EB5403
+Prusament	PETG	PETG		Signal White	#E5E0E1
+Prusament	PETG	PETG		Lipstick Red	#BB2E32
+Prusament	PETG	PETG		Mango Yellow	#F2B706
+Prusament	PETG	PETG		Ultramarine Blue Transparent	#2B3B60
+Prusament	PETG	PETG		Clear	#E4E7E3
+Prusament	PETG	PETG		Carmine Red Transparent	#B5422F
+Prusament	PETG	PETG		Prusa Orange Transparent	#F17230
+Prusament	PETG	PETG		Prusa Pro Green	#00FA9A
+Prusament	PETG	PETG		Shimmering Violet	#1D1991
+Prusament	PETG	PETG		Sky Blue	#346CE3
+Prusament	PETG	PETG		Recycled	#0D210C
+Prusament	PETG	PETG		Recycled Black	#000000
+Prusament	PETG	PETG		Tungsten 75	#545251
+Prusament	ASA	ASA		Natural	#D6D6CB
+Prusament	ASA	ASA		Lipstick Red	#D03036
+Prusament	ASA	ASA		Signal White	#E3DFD7
+Prusament	ASA	ASA		Prusa Orange	#F55927
+Prusament	ASA	ASA		Jet Black	#292824
+Prusament	ASA	ASA		Prusa Galaxy Black	#3E413E
+Prusament	ASA	ASA		Sapphire Blue	#3B4467
+Prusament	ASA	ASA		Olive Green	#617512
+Prusament	ASA	ASA		Prusa Pro Green	#00FA9A
+Prusament	PLA	PLA		Prusa Galaxy Black	#3D3E3C
+Prusament	PLA	PLA		Galaxy Silver	#999A9F
+Prusament	PLA	PLA		Lipstick Red	#D03036
+Prusament	PLA	PLA		Azure Blue	#0682AC
+Prusament	PLA	PLA		Pearl Mouse	#A49D8D
+Prusament	PLA	PLA		Vanilla White	#D9D4C4
+Prusament	PLA	PLA		Gentlemans Grey	#354046
+Prusament	PLA	PLA		Army Green	#5E6344
+Prusament	PLA	PLA		Galaxy Purple	#0F0939
+Prusament	PLA	PLA		Jet Black	#24292A
+Prusament	PLA	PLA		Opal Green	#075B49
+Prusament	PLA	PLA		Prusa Orange	#FE6E31
+Prusament	PLA	PLA		Pineapple Yellow	#EFD006
+Prusament	PLA	PLA		Gravity Grey	#9FA4A7
+Prusament	PLA	PLA		Simply Green	#70A640
+Prusament	PLA	PLA		Marble Grey	#B0B4B4
+Prusament	PLA	PLA		Galaxy Green	#426639
+Prusament	PLA	PLA		Pristine White	#E6EAED
+Prusament	PLA	PLA		Natural	#DFDFD3
+Prusament	PLA	PLA		Galaxy Red	#DE0D0D
+Prusament	PLA	PLA		Anthracite Grey	#3F4647
+Prusament	PLA	PLA		Blood Red	#990303
+Prusament	PLA	PLA		Chalky Blue	#6F9AAA
+Prusament	PLA	PLA		Noctua Beige	#E7CEB4
+Prusament	PLA	PLA		Noctua Brown	#653525
+Prusament	PLA	PLA		Pistachio Green	#93A683
+Prusament	PLA	PLA		Prusa Pro Green	#00C389
+Prusament	PLA	PLA		Premium Mystic Brown	#482E31
+Prusament	PLA	PLA		Premium Mystic Green	#555845
+Prusament	PLA	PLA		Recycled	#0D210C
+Prusament	PLA	PLA Blend		Lime Green	#A7B852
+Prusament	PLA	PLA Blend		Ms. Pink	#E34A93
+Prusament	PLA	PLA Blend		My Silverness	#AEB8C0
+Prusament	PLA	PLA Blend		Oh My Gold	#CE9F2D
+Prusament	PLA	PLA Blend		Pearl White	#D0D7D6
+Prusament	PLA	PLA Blend		Royal Blue	#04518E
+Prusament	PLA	PLA Blend		Viva La Bronze	#B38E3E
+Prusament	PLA	PLA rPLA		Risotto Pigment	#CCC9BF
+Prusament	PLA	PLA rPLA		Algae Pigment	#674B41
+Prusament	PLA	PLA rPLA		Wine Pigment	#5E493F
+Prusament	PLA	PLA rPLA		Corn Pigment	#B37B46
+QIDI	ASA	ASA		Black	#000000
+QIDI	ASA	ASA		White	#FFFFFF
+QIDI	ASA	ASA		Red	#C51223
+QIDI	ASA	ASA		Gray	#BEBFC2
+QIDI	ASA	ASA		Blue	#0F55C6
+QIDI	ASA	ASA		Green	#7FC61B
+QIDI	ASA	ASA		Yellow	#F4DB67
+QIDI	ASA	ASA		Brown	#593729
+QIDI	PETG	PETG Tough		Black	#000000
+QIDI	PETG	PETG Tough		White	#FFFFFF
+QIDI	PETG	PETG Tough		Red	#DF0000
+QIDI	PETG	PETG Tough		Orange	#EE8F00
+QIDI	PETG	PETG Tough		Blue	#0094EB
+QIDI	PETG	PETG Tough		Green	#2A9D4A
+QIDI	PETG	PETG Tough		Yellow	#F4D875
+QIDI	ABS	ABS Metal Rapido		Champagne Gold	#C9C6A5
+QIDI	ABS	ABS Metal Rapido		Midnight Green	#40746D
+QIDI	ABS	ABS Metal Rapido		Silver	#ADADAD
+QIDI	ABS	ABS Odorless Rapido		Black	#000000
+QIDI	ABS	ABS Odorless Rapido		Blue	#3140B3
+QIDI	ABS	ABS Odorless Rapido		Gray	#B6B6B6
+QIDI	ABS	ABS Odorless Rapido		Green	#6AC72F
+QIDI	ABS	ABS Odorless Rapido		Purple	#663197
+QIDI	ABS	ABS Odorless Rapido		Red	#E92828
+QIDI	ABS	ABS Odorless Rapido		Silver	#B9BCC1
+QIDI	ABS	ABS Odorless Rapido		White	#FFFFFF
+QIDI	ABS	ABS Odorless Rapido		Yellow	#FFEC2D
+QIDI	ABS	ABS Rapido		Black	#000000
+QIDI	ABS	ABS Rapido		Blue	#00358E
+QIDI	ABS	ABS Rapido		Gray	#A0A0A0
+QIDI	ABS	ABS Rapido		Green	#098C3E
+QIDI	ABS	ABS Rapido		Red	#8E0422
+QIDI	ABS	ABS Rapido		White	#FFFFFF
+QIDI	ABS	ABS Rapido		Yellow	#FCE300
+QIDI	ASA	ASA Aero		Black	#000000
+QIDI	ASA	ASA Aero		Natural	#E5E9E3
+QIDI	PETG	PETG Basic		Black	#000000
+QIDI	PETG	PETG Basic		Cyan	#00AEEF
+QIDI	PETG	PETG Basic		Green	#1F4E3A
+QIDI	PETG	PETG Basic		Klein Blue	#0065BD
+QIDI	PETG	PETG Basic		Light Gray	#D1D3D4
+QIDI	PETG	PETG Basic		Red	#D3100C
+QIDI	PETG	PETG Basic		Skin	#E3BC9A
+QIDI	PETG	PETG Basic		White	#F2F0EB
+QIDI	PETG	PETG Basic		Yellow	#F6D155
+QIDI	PETG	PETG Rapido		Black	#0E0E0F
+QIDI	PETG	PETG Rapido		Blue	#00187F
+QIDI	PETG	PETG Rapido		Copper	#604629
+QIDI	PETG	PETG Rapido		Grass Green	#7CCE51
+QIDI	PETG	PETG Rapido		Gray	#A0A0A0
+QIDI	PETG	PETG Rapido		Red	#AF0009
+QIDI	PETG	PETG Rapido		White	#FFFFFF
+QIDI	PETG	PETG Rapido		Yellow	#FCE300
+QIDI	PETG	PETG Translucent		Black	#333333
+QIDI	PETG	PETG Translucent		Blue	#3399FF
+QIDI	PETG	PETG Translucent		Clear	#E0E0E0
+QIDI	PETG	PETG Translucent		Red	#FF4D4D
+QIDI	PETG	PETG Translucent		Yellow	#FFFF33
+QIDI	PLA	PLA Basic		Black	#000000
+QIDI	PLA	PLA Basic		Blue	#0074BC
+QIDI	PLA	PLA Basic		Brown	#6D3F2B
+QIDI	PLA	PLA Basic		Dark Green	#1F4E3A
+QIDI	PLA	PLA Basic		Gray	#888B8D
+QIDI	PLA	PLA Basic		Red	#D3100C
+QIDI	PLA	PLA Basic		Skin	#E3BC9A
+QIDI	PLA	PLA Basic		Sky Blue	#9BCBEB
+QIDI	PLA	PLA Basic		White	#F2F0EB
+QIDI	PLA	PLA Basic		Yellow	#F8C711
+QIDI	PLA	PLA Matte Basic		Coconut White	#FFFFFF
+QIDI	PLA	PLA Matte Basic		Latte Brown	#8C6952
+QIDI	PLA	PLA Matte Basic		Malt Green	#9AD24B
+QIDI	PLA	PLA Matte Basic		Milky Green	#D8E9DB
+QIDI	PLA	PLA Matte Basic		Mint Blue	#9CD4EB
+QIDI	PLA	PLA Matte Basic		Peach Pink	#F5D3D6
+QIDI	PLA	PLA Matte Basic		Sesame Black	#000000
+QIDI	PLA	PLA Matte Basic		Watermelon Red	#F45D6D
+QIDI	PLA	PLA Matte Rapido		Ash Gray	#313335
+QIDI	PLA	PLA Matte Rapido		Black	#212322
+QIDI	PLA	PLA Matte Rapido		Kraft	#C6AA76
+QIDI	PLA	PLA Matte Rapido		Malt Clay	#876E59
+QIDI	PLA	PLA Matte Rapido		Navy Blue	#353E47
+QIDI	PLA	PLA Matte Rapido		Olive Green	#555B43
+QIDI	PLA	PLA Matte Rapido		Tech Gray	#C1C1C1
+QIDI	PLA	PLA Matte Rapido		Warm Gray	#B7ADA5
+QIDI	PLA	PLA Matte Rapido		White	#FFFFFF
+QIDI	PLA	PLA Metal Rapido		Blue	#4A6992
+QIDI	PLA	PLA Metal Rapido		Coffee Gold	#876249
+QIDI	PLA	PLA Metal Rapido		Midnight Green	#46756A
+QIDI	PLA	PLA Metal Rapido		Silver	#DDDDDD
+QIDI	PLA	PLA Rapido		Black	#212322
+QIDI	PLA	PLA Rapido		Blue	#00358E
+QIDI	PLA	PLA Rapido		Gray	#A3A3A0
+QIDI	PLA	PLA Rapido		Green	#009F4D
+QIDI	PLA	PLA Rapido		Orange	#FF6A13
+QIDI	PLA	PLA Rapido		Pink	#FF5869
+QIDI	PLA	PLA Rapido		Purple	#AD3DA0
+QIDI	PLA	PLA Rapido		Red	#C1101D
+QIDI	PLA	PLA Rapido		White	#FFFFFF
+QIDI	PLA	PLA Rapido		Yellow	#FCE300
+QIDI	PLA	PLA Silk Rapido		Bronze	#BEB09E
+QIDI	PLA	PLA Silk Rapido		Green	#BDF2E0
+QIDI	PLA	PLA Silk Rapido		Rose Red	#D6A2A1
+QIDI	PLA	PLA Silk Rapido		Skin	#F2DCC2
+QIDI	PLA	PLA Wood		Cedar Brown	#A67F6B
+QIDI	PLA	PLA Wood		Yellow	#B7916C
+Siddament	ABS	ABS		Black	#0E0E10
+Siddament	ABS	ABS		Fossil Grey	#6F727E
+Siddament	ABS	ABS		Ash Grey	#454343
+Siddament	ABS	ABS		Silver	#A7A7A7
+Siddament	ABS	ABS		White	#F1F0EA
+Siddament	ABS	ABS		Army Blue	#062B4D
+Siddament	ABS	ABS		Blue	#00387B
+Siddament	ABS	ABS		Muted Blue	#4E6A84
+Siddament	ABS	ABS		Arctic Teal	#5D928A
+Siddament	ABS	ABS		Purple	#694482
+Siddament	ABS	ABS		Muted Purple	#7C5577
+Siddament	ABS	ABS		Pink	#D99CA4
+Siddament	ABS	ABS		Sakura Pink	#E0A8BB
+Siddament	ABS	ABS		Lava Red	#DE1619
+Siddament	ABS	ABS		Red	#CF0000
+Siddament	ABS	ABS		Pastel Watermelon	#E93A3F
+Siddament	ABS	ABS		Orange	#FF4D06
+Siddament	ABS	ABS		Sunrise Orange	#F78E0E
+Siddament	ABS	ABS		Pastel Peanut	#C29572
+Siddament	ABS	ABS		Muted White	#AFA198
+Siddament	ABS	ABS		Army Green	#515234
+Siddament	ABS	ABS		Green	#61993B
+Siddament	ABS	ABS		Mint Green	#BEC9A5
+Siddament	ABS	ABS		Lime Green	#D0E740
+Siddament	ABS	ABS		Savannah Yellow	#F0BE02
+Siddament	ABS	ABS		Yellow	#FFFF00
+Siddament	ABS	ABS		Earth Brown	#623E2A
+Siddament	PETG	PETG		White	#FFFFFF
+Siddament	PETG	PETG		Transparent	#FFFFFF
+Siddament	PETG	PETG		Red	#BF3922
+Siddament	PETG	PETG		Orange (Bright)	#FF2A00
+Siddament	PETG	PETG		Green	#529B26
+Siddament	PETG	PETG		Pink	#D99CA4
+Siddament	PETG	PETG		Silver	#A7A7A7
+Siddament	PETG	PETG		Vivid Cyan	#00FFFF
+Siddament	PETG	PETG		Bright Purple	#D200FF
+Siddament	PETG	PETG		Fluro Lavender	#CC99FF
+Siddament	PETG	PETG		Bright Turquoise	#40E0D0
+Siddament	PETG	PETG		Ultra Violet	#9400D3
+Siddament	PETG	PETG		Translucent Dark Blue	#193153
+Siddament	PETG	PETG		Translucent Dark Green	#81B36D
+Siddament	PETG	PETG		Black	#0E0E10
+Siddament	PETG	PETG		Grey	#C5C7C4
+Siddament	PETG	PETG		Blue	#00378B
+Siddament	PETG	PETG		Purple	#694482
+Siddament	PETG	PETG		Yellow	#FFFF00
+Siddament	PETG	PETG		Neon Yellow	#DFFF00
+Siddament	PETG	PETG		Electric Green	#515234
+Siddament	PETG	PETG		Aquatic Blue	#00CFFF
+Siddament	PETG	PETG		Hot Pink	#FF007F
+Siddament	PETG	PETG		Fluro Red	#FF2200
+Siddament	PETG	PETG		Bright Magenta	#FF00CC
+Siddament	PETG	PETG		Translucent Black	#1C1C1C
+Siddament	PETG	PETG		Translucent Storm Grey	#A1A1A0
+Siddament	PETG	PETG		Translucent Purple	#193153
+Siddament	PETG	PETG		Translucent Blood Red	#861A22
+Siddament	PETG	PETG		Translucent Orange	#FF2A00
+Siddament	PETG	PETG		Translucent Yellow	#FFFF00
+Siddament	PETG	PETG		Earth Brown	#623E2A
+Siddament	PETG	PETG		Wood	#9A7F42
+Siddament	PETG	PETG		Nebula	#791CFD
+Siddament	PETG	PETG		Burnt Titanium	#152532
+Siddament	PETG	PETG		Marble	#A1A9B2
+Siddament	PETG	PETG V2		Black	#000000
+Siddament	PETG	PETG V2		Grey	#808080
+Siddament	PETG	PETG V2		Pure White	#FFFFFF
+Siddament	PETG	PETG V2		Azure Blue	#0037FF
+Siddament	PETG	PETG V2		Pastel Blue	#D6EAFF
+Siddament	PETG	PETG V2		Purple	#9500FF
+Siddament	PETG	PETG V2		Light Purple	#CA80FF
+Siddament	PETG	PETG V2		Pastel Purple	#F4E6FF
+Siddament	PETG	PETG V2		Pink	#FF00F2
+Siddament	PETG	PETG V2		Red	#FC0000
+Siddament	PETG	PETG V2		Light Red	#FE9999
+Siddament	PETG	PETG V2		Pastel Red	#FFECEC
+Siddament	PETG	PETG V2		Orange	#FF4D06
+Siddament	PETG	PETG V2		Light Orange	#FFA683
+Siddament	PETG	PETG V2		Pastel Orange	#FFE4DA
+Siddament	PETG	PETG V2		Yellow	#FFF200
+Siddament	PETG	PETG V2		Light Yellow	#FFFA99
+Siddament	PETG	PETG V2		Pastel Yellow	#FFFA99
+Siddament	PETG	PETG V2		Light Green	#A1FF99
+Siddament	PETG	PETG V2		Pastel Green	#ECFFEB
+Siddament	PETG	PETG V2		Brown	#674230
+Siddament	PETG	PETG V2		Light Brown	#876857
+Siddament	PETG	PETG V2		Fluro Red	#FF2200
+Siddament	PETG	PETG V2		Burnt Grey	#4B4F54
+Siddament	PETG	PETG V2		Light Grey	#CCCCCC
+Siddament	PETG	PETG V2		Off White	#F5F5F5
+Siddament	PETG	PETG V2		Blue	#0037FF
+Siddament	PETG	PETG V2		Light Pink	#F6A2D6
+Siddament	PETG	PETG V2		Pastel Pink	#FCE3F3
+Siddament	PETG	PETG V2		Electric Green	#DFFF00
+Siddament	PETG	PETG V2		Peanut	#BF9474
+Siddament	PETG	PETG V2		Tool Blue	#007577
+Siddament	PETG	PETG V2		Tool Red	#C8102E
+Siddament	PETG	PETG V2		Tool Green	#CCDA46
+Siddament	PETG	PETG V2		Neon Yellow	#DFFF00
+Siddament	PETG	PETG V2		Aquatic Blue	#00CFFF
+Siddament	PETG	PETG V2		Hot Pink	#FF007F
+Siddament	PETG	PETG V2		Translucent Black	#1C1C1C
+Siddament	PETG	PETG V2		Translucent Yellow	#FFFF00
+Siddament	PETG	PETG V2		Translucent Green	#81B36D
+Siddament	PETG	PETG V2		Translucent Blood Red	#861A22
+Siddament	PETG	PETG V2		Translucent Dark Blue	#193153
+Siddament	PETG	PETG V2		Translucent Storm Grey	#A1A1A0
+Siddament	PETG	PETG V2		Translucent Purple	#193153
+Siddament	PETG	PETG V2		Translucent Orange	#FF4B11
+Siddament	PETG	PETG Matte		White	#F1F0EA
+Siddament	PETG	PETG Matte		Black	#0E0E10
+Siddament	PETG	PETG Matte		Grey	#A1A1A0
+Siddament	PETG	PETG Matte		Blue	#00387B
+Siddament	PETG	PETG Matte		Purple	#694482
+Siddament	PETG	PETG Matte		Pink	#D99CA4
+Siddament	PETG	PETG Matte		Red	#B84A1B
+Siddament	PETG	PETG Matte		Orange	#FF2A00
+Siddament	PETG	PETG Matte		Yellow	#FFFF00
+Siddament	PETG	PETG Matte		Green	#81B36D
+Siddament	PETG	PETG Matte V2		Forest	#1B4332
+Siddament	PETG	PETG Matte V2		Burgundy	#5A1A2C
+Siddament	PETG	PETG Matte V2		Oxblood	#6E1414
+Siddament	PETG	PETG Matte V2		Plum	#3C1F3A
+Siddament	PETG	PETG Matte V2		Chocolate	#3A2618
+Siddament	PETG	PETG Matte V2		Emerald	#1F8A70
+Siddament	PETG	PETG Matte V2		Khaki	#5E5B3A
+Siddament	PETG	PETG Matte V2		Terracotta	#A8442A
+Siddament	PETG	PETG Matte V2		Rust	#8B3A1B
+Siddament	PETG	PETG Matte V2		Tan	#A9763F
+Siddament	PETG	PETG Matte V2		Slate	#51606E
+Siddament	PETG	PETG Matte V2		Cream	#FBF3C4
+Siddament	PETG	PETG Matte V2		Blush	#F3C4CE
+Siddament	PETG	PETG Matte V2		Coral	#FF6F5E
+Siddament	PETG	PETG Matte V2		Skin	#E7B89A
+Siddament	PETG	PETG Matte V2		Cement	#8A8780
+Siddament	PETG	PETG Matte V2		Sage	#9CA487
+Siddament	PETG	PETG Matte V2		Mocha	#4B3621
+Siddament	PETG	PETG Matte V2		Pocket Green	#8BAC0F
+Siddament	PETG	PETG Matte V2		Cartridge Red	#C7382E
+Siddament	PETG	PETG Matte V2		Toaster Grey	#BDB7A8
+Siddament	PETG	PETG Matte V2		Super Violet	#5B4B9E
+Siddament	PETG	PETG Matte V2		Cosmic Grape	#6B3FA0
+Siddament	PETG	PETG Matte V2		Mega Blue	#1E63C8
+Siddament	PETG	PETG Matte V2		Swirl Orange	#F26B21
+Siddament	PETG	PETG Matte V2		Boot Green	#0E7A3A
+Siddament	PETG	PETG Matte V2		Disc Grey	#CFC9B8
+Siddament	PETG	PETG Matte V2		Frost Cyan	#9FD8E8
+Siddament	PETG	PETG Matte V2		Sleeper Beige	#DDD3B8
+Siddament	PETG	PETG Matte V2		Shi Green	#6CBB3C
+Siddament	PETG	PETG Matte V2		Navy	#14213D
+Siddament	PETG	PETG Matte V2		Petrol	#0C3B3C
+Siddament	PETG	PETG Matte V2		Tool Blue	#007577
+Siddament	PETG	PETG Matte V2		Tool Red	#C8102E
+Siddament	PETG	PETG Matte V2		Tool Green	#CCDA46
+Siddament	PETG	PETG Matte V2		DeWhat Yellow	#F2A900
+Siddament	PETG	PETG Matte V2		Black	#0E0E10
+Siddament	PETG	PETG Matte V2		White	#F1F0EA
+Siddament	PETG	PETG Matte V2		Grey	#A1A1A0
+Siddament	PETG	PETG Matte V2		Burnt Grey	#4B4F54
+Siddament	PETG	PETG HS Metallic		Gold	#7B5B42
+Siddament	PETG	PETG HS Metallic		Purple	#39022B
+Siddament	PETG	PETG HS Metallic		Red	#88393F
+Siddament	PETG	PETG HS Metallic		Blue	#4276A2
+Siddament	PETG	PETG HS Metallic		Bright Gold	#FFE369
+Siddament	PETG	PETG HS Metallic		Green	#346235
+Siddament	PETG	PETG HS Metallic		Grey	#4D4D4B
+Siddament	PETG	PETG HS Metallic		Silver	#CBCACD
+Snapmaker	PLA	PLA Silk Dual-Color		Sunset Ember	#D9A63A,#CC434F
+Snapmaker	PLA	PLA Silk Dual-Color		Aurora Gold	#D9A63A,#9675CD
+Snapmaker	PLA	PLA Silk Dual-Color		Solar Alloy	#D9A63A,#C4C7D9
+Snapmaker	PLA	PLA Silk Dual-Color		Mint Lemonade	#ECED17,#44ADE5
+Snapmaker	PLA	PLA Silk Dual-Color		Sea Glass	#44ADE5,#18CCAF
+Snapmaker	PLA	PLA Silk Dual-Color		Ice Lake	#C4C7D9,#44ADE5
+Snapmaker	PLA	PLA Silk Dual-Color		City Billboard	#CBF914,#D623AA
+Snapmaker	PETG	PETG HF		Black	#16171B
+Snapmaker	PETG	PETG HF		White	#F4F9FF
+Snapmaker	PETG	PETG HF		Light Gray	#ACB8C5
+Snapmaker	PETG	PETG HF		Red	#FF1523
+Snapmaker	PETG	PETG HF		Orange	#FB7E1B
+Snapmaker	PETG	PETG HF		Cobalt Blue	#0049B8
+Snapmaker	PETG	PETG HF		Silver Gray	#7C818E
+Snapmaker	PETG	PETG HF		Violet	#493AB2
+Snapmaker	PETG	PETG HF		Deep Purple	#473378
+Snapmaker	PETG	PETG HF		Cocoa Brown	#6B504C
+Snapmaker	PLA	PLA Silk		Gold	#F6CE1B
+Snapmaker	PLA	PLA Silk		Silver	#BCC2C8
+Snapmaker	PLA	PLA Silk		Copper	#AF6B4C
+Snapmaker	PLA	PLA Silk		Garnet Red	#C1443F
+Snapmaker	PLA	PLA Silk		Pearl Pink	#EFC2CA
+Snapmaker	PLA	PLA Silk		Sapphire Blue	#768EC7
+Snapmaker	PLA	PLA SnapSpeed		Pink	#FFC0CB
+Snapmaker	PLA	PLA SnapSpeed		Cream	#FFF5E0
+Snapmaker	PLA	PLA SnapSpeed		Cool White	#D9DFE5
+Snapmaker	PLA	PLA SnapSpeed		Magenta	#F24574
+Snapmaker	PLA	PLA SnapSpeed		Bright Yellow	#F8F81C
+Snapmaker	PLA	PLA SnapSpeed		Olive Green	#AFC33C
+Snapmaker	PLA	PLA SnapSpeed		Blue Gray	#94B7C9
+Snapmaker	PLA	PLA SnapSpeed		Warm Beige	#C19E86
+Snapmaker	PLA	PLA SnapSpeed		Cocoa Brown	#674B47
+Snapmaker	PLA	PLA SnapSpeed		Pearl White	#E2DEDB
+Snapmaker	PLA	PLA SnapSpeed		Grey	#8C9099
+Snapmaker	PLA	PLA SnapSpeed		Green	#2D9E59
+Snapmaker	PLA	PLA SnapSpeed		Blue	#003776
+Snapmaker	PLA	PLA SnapSpeed		Orange	#F97429
+Snapmaker	PLA	PLA SnapSpeed		Yellow	#F4C032
+Snapmaker	PLA	PLA SnapSpeed		Purple	#6C5BB1
+Snapmaker	PLA	PLA SnapSpeed		Brown	#6F4C2F
+Snapmaker	PLA	PLA SnapSpeed		Black	#080A0D
+Snapmaker	PLA	PLA SnapSpeed		Sky Blue	#5EBDDB
+Snapmaker	PLA	PLA SnapSpeed		Red	#E72F1D
+Snapmaker	PLA	PLA Matte		Butter Cream	#FEE5A5
+Snapmaker	PLA	PLA Matte		Latte Brown	#D3B7A7
+Snapmaker	PLA	PLA Matte		Lavender Purple	#AE96D4
+Snapmaker	PLA	PLA Matte		Mocha Brown	#775C50
+Snapmaker	PLA	PLA Matte		Lime Green	#D4E458
+Snapmaker	PLA	PLA Matte		Olive Green	#68724D
+Snapmaker	PLA	PLA Matte		Steel Blue	#2E4462
+Snapmaker	PLA	PLA Matte		Sky Blue	#56B7E6
+Snapmaker	PLA	PLA Matte		Terracotta Red	#D84B2E
+Snapmaker	PLA	PLA Matte		Periwinkle	#ADB4E6
+Snapmaker	PLA	PLA Matte		Watermelon Red	#FC6371
+Snapmaker	PLA	PLA Matte		Violet Purple	#6600CC
+Snapmaker	PLA	PLA Matte		Celestial Blue	#8BD5EE
+Snapmaker	PLA	PLA Matte		Sakura Pink	#F3D6E5
+Snapmaker	PLA	PLA Matte		Ivory White	#FFFFFF
+Snapmaker	PLA	PLA Matte		Sunburst Yellow	#F0BE02
+Snapmaker	PLA	PLA Matte		Carbon Black	#000000
+Snapmaker	PLA	PLA Matte		Lava Orange	#F78E0E
+Snapmaker	PLA	PLA Matte		Pine Green	#519F61
+Snapmaker	PLA	PLA Matte		Engine Red	#DE1619
+Snapmaker	PLA	PLA Matte		Moss Mist	#BEC9A5
+Snapmaker	PLA	PLA Matte		Ash Grey	#485155
+Snapmaker	PLA	PLA Matte		Marine Blue	#0078BF
+Snapmaker	PLA	PLA		Black	#000000
+Snapmaker	PLA	PLA		White	#FFFFFF
+Snapmaker	PETG	PETG		Red	#E60000
+Snapmaker	PETG	PETG		Blue	#0066FF
+Snapmaker	ABS	ABS		Black	#000000
+Snapmaker	ABS	ABS		White	#FFFFFF
+Snapmaker	ABS	ABS		Yellow	#FFB81C
+Snapmaker	ABS	ABS		Red	#DE4343
+Snapmaker	ABS	ABS		Green	#3A913F
+Snapmaker	ABS	ABS		Orange	#FF6A13
+Snapmaker	ABS	ABS		Purple	#6E3FA3
+Snapmaker	ABS	ABS		Light Blue	#5BC2E7
+Snapmaker	ABS	ABS		Navy Blue	#002677
+Snapmaker	ABS	ABS		Dark Gray	#54585A
+Snapmaker	PLA	PLA Glow-in-the-dark		Green	#3CB371
+Snapmaker	PLA	PLA Wood		Oak	#C0A086
+Snapmaker	PLA	PLA Wood		Maple	#F2C6A2
+Snapmaker	PLA	PLA Wood		Walnut	#775C50
+Snapmaker	PLA	PLA Wood		Rosewood	#AE7575
+Snapmaker	PETG	PETG Translucent		Translucent Teal	#3DD1CE
+Snapmaker	PETG	PETG Translucent		Translucent Blue	#338CC4
+Snapmaker	PETG	PETG Translucent		Translucent Gray	#7F8896
+Snapmaker	PETG	PETG Translucent		Translucent Green	#537A37
+Snapmaker	PETG	PETG Translucent		Translucent Brown	#92713F
+Snapmaker	PETG	PETG Translucent		Translucent Orange	#FB8D02
+Snapmaker	PETG	PETG Translucent		Translucent Pink	#E68FBD
+Snapmaker	PETG	PETG Translucent		Translucent Purple	#D480EF
+Snapmaker	ASA	ASA		Yellow	#FFE800
+Snapmaker	ASA	ASA		Red	#AF231C
+Snapmaker	ASA	ASA		Dark Gray	#53565A
+Snapmaker	ASA	ASA		Black	#161618
+Snapmaker	ASA	ASA		White	#FFFFFF
+SUNLU	PLA	PLA+		Transparent Green	#16BA36
+SUNLU	PLA	PLA+		Black	#000000
+SUNLU	PLA	PLA+		White	#FFFFFF
+SUNLU	PLA	PLA+		Sky Blue	#69E2FF
+SUNLU	PLA	PLA+		Sakura Pink	#F6C7B3
+SUNLU	PLA	PLA+		Red	#BC2726
+SUNLU	PLA	PLA+		Blue (Klein Blue)	#1729AB
+SUNLU	PLA	PLA+		Orange	#F25602
+SUNLU	PLA	PLA+		Green	#1DAA27
+SUNLU	PLA	PLA+		Yellow	#FFF13F
+SUNLU	PLA	PLA+		Purple	#685BC7
+SUNLU	PLA	PLA+		Grey	#75787B
+SUNLU	PLA	PLA+		Mint Green	#0CCEB4
+SUNLU	PLA	PLA+		Blue Grey	#3E53D5
+SUNLU	PLA	PLA+		Beige	#F0E0D6
+SUNLU	PLA	PLA+		Cherry Red	#E63034
+SUNLU	PLA	PLA+		Chocolate	#563835
+SUNLU	PLA	PLA+		Cyan	#00A3E0
+SUNLU	PLA	PLA+		Fuchsia	#B63ED4
+SUNLU	PLA	PLA+		Gold	#EFA537
+SUNLU	PLA	PLA+		Grass Green	#328169
+SUNLU	PLA	PLA+		Lemon Yellow	#E6E55F
+SUNLU	PLA	PLA+		Light Gold	#FADD47
+SUNLU	PLA	PLA+		Pink	#FFABD3
+SUNLU	PLA	PLA+		Silver	#9299A9
+SUNLU	PLA	PLA+		Sunny Orange	#FC743A
+SUNLU	PLA	PLA+		Midnight	#28334A
+SUNLU	PLA	PLA+		Coffee Brown	#362111
+SUNLU	ABS	ABS		Black	#000000
+SUNLU	ABS	ABS		White	#FFFFFF
+SUNLU	ABS	ABS		Red	#BC2726
+SUNLU	ABS	ABS		Blue (Klein Blue)	#1729AB
+SUNLU	ABS	ABS		Grey	#75787B
+SUNLU	ABS	ABS		Green	#1DAA27
+SUNLU	ASA	ASA		Black	#000000
+SUNLU	ASA	ASA		Natural	#F4F2EB
+SUNLU	ASA	ASA		White	#FFFFFF
+SUNLU	ASA	ASA		Grey	#75787B
+SUNLU	ASA	ASA		Red	#BC2726
+SUNLU	ASA	ASA		Blue (Klein Blue)	#1729AB
+SUNLU	ASA	ASA		Yellow	#FFF13F
+SUNLU	ASA	ASA		Green	#1DAA27
+SUNLU	ASA	ASA		Lavender Purple	#685BC7
+SUNLU	ASA	ASA		Mocha Mousse	#A47B67
+SUNLU	ASA	ASA		Sunny Orange	#ED7334
+SUNLU	PLA	PLA		White (Glow Green)	#DCEABE
+SUNLU	PLA	PLA		White (Glow Blue)	#F1F4ED
+SUNLU	PLA	PLA		Yellow (Glow Yellow)	#FFFF00
+SUNLU	PLA	PLA		Red (Glow Orange)	#FF0000
+SUNLU	PLA	PLA		Black	#2B2B2D
+SUNLU	PLA	PLA		White	#C7CDD7
+SUNLU	PLA	PLA		Grey	#636767
+SUNLU	PLA	PLA		Red	#AC3638
+SUNLU	PLA	PLA		Sunny Orange	#D8631E
+SUNLU	PLA	PLA High Speed		Red	#BC2726
+SUNLU	PLA	PLA High Speed		White	#FFFFFF
+SUNLU	PLA	PLA High Speed		Black	#000000
+SUNLU	PLA	PLA High Speed		Yellow	#FFF13F
+SUNLU	PLA	PLA High Speed		Green	#1DAA27
+SUNLU	PLA	PLA High Speed		Grey	#75787B
+SUNLU	PLA	PLA High Speed		Pink	#FF89C0
+SUNLU	PLA	PLA High Speed		Sunny Orange	#ED7334
+SUNLU	PLA	PLA High Speed		Olive Green	#5A6D3D
+SUNLU	PLA	PLA High Speed		Sky Blue	#4CCBFE
+SUNLU	PLA	PLA High Speed		Coral Pink	#FF8674
+SUNLU	PLA	PLA High Speed		Jelly Green	#72DBD4
+SUNLU	PLA	PLA High Speed		Klein Blue	#1729AB
+SUNLU	PLA	PLA High Speed		Lavender Purple	#685BC7
+SUNLU	PLA	PLA High Speed		Mocha Mousse	#A47B67
+SUNLU	PLA	PLA High Speed Matte		Cherry Red	#FD404B
+SUNLU	PLA	PLA High Speed Matte		White	#FFFFF9
+SUNLU	PLA	PLA High Speed Matte		Grey	#63666A
+SUNLU	PLA	PLA High Speed Matte		Black	#1F2123
+SUNLU	PLA	PLA High Speed Matte		Sunny Orange	#FF8C54
+SUNLU	PLA	PLA High Speed Matte		Lemon Yellow	#F2F0A1
+SUNLU	PLA	PLA High Speed Matte		Olive Green	#5A6D3D
+SUNLU	PLA	PLA High Speed Matte		Mint Green	#00C7B1
+SUNLU	PLA	PLA High Speed Matte		Sky Blue	#AEEAFF
+SUNLU	PLA	PLA High Speed Matte		Sakura Pink	#FFE0E8
+SUNLU	PLA	PLA High Speed Matte		Chocolate	#906557
+SUNLU	PLA	PLA Matte		Grey	#75787B
+SUNLU	PLA	PLA Matte		White	#FFFFFF
+SUNLU	PLA	PLA Matte		Black	#000000
+SUNLU	PLA	PLA Matte		Red	#BC2726
+SUNLU	PLA	PLA Matte		Yellow	#FFF13F
+SUNLU	PLA	PLA Matte		Green	#1DAA27
+SUNLU	PLA	PLA Matte		Pink	#E684B4
+SUNLU	PLA	PLA Matte		Bone White	#EEE7D4
+SUNLU	PLA	PLA Matte		Oak	#C2B29A
+SUNLU	PLA	PLA Matte		Clay	#978F81
+SUNLU	PLA	PLA Matte		Sunny Orange	#ED7334
+SUNLU	PLA	PLA Matte		Sprout Green	#DDF650
+SUNLU	PLA	PLA Matte		Olive Green	#5A6D3D
+SUNLU	PLA	PLA Matte		Ocean Blue	#A6D4E8
+SUNLU	PLA	PLA Matte		Klein Blue	#1729AB
+SUNLU	PLA	PLA Matte		Lavender Purple	#685BC7
+SUNLU	PLA	PLA+ Silk		Light Gold	#F1BE48
+SUNLU	PLA	PLA+ Silk		White	#FFFFF9
+SUNLU	PLA	PLA+ Silk		Grey	#7F95A5
+SUNLU	PLA	PLA+ Silk		Black	#1D1C1B
+SUNLU	PLA	PLA+ Silk		Red	#E13E52
+SUNLU	PLA	PLA+ Silk		Orange	#FF7F32
+SUNLU	PLA	PLA+ Silk		Yellow	#F7DE02
+SUNLU	PLA	PLA+ Silk		Green	#04C7B1
+SUNLU	PLA	PLA+ Silk		Blue	#00AAEA
+SUNLU	PLA	PLA+ Silk		Pink	#FFC2D8
+SUNLU	PLA	PLA+ Silk		Silver	#91A2C0
+SUNLU	PLA	PLA+ Silk		Brass	#FFAE11
+SUNLU	PLA	PLA+ Silk		Red Copper	#A45E49
+SUNLU	PLA	PLA+ Silk		Bronze	#779E7C
+SUNLU	PLA	PLA+ Silk		Candy Dandy	#FB637E
+SUNLU	PLA	PLA+ Silk		Black Jade	#3D493E
+SUNLU	PLA	PLA+ Silk 2.0		Violet	#753BBD
+SUNLU	PLA	PLA+ Silk 2.0		Black	#000000
+SUNLU	PLA	PLA+ Silk 2.0		Copper Red	#A55F49
+SUNLU	PLA	PLA+ Silk 2.0		Silver	#919CAC
+SUNLU	PLA	PLA+ Silk 2.0		Titanium Steel	#8C8B89
+SUNLU	PLA	PLA+ Silk 2.0		Light Gilded Gold	#AC906A
+SUNLU	PLA	PLA+ Silk 2.0		Gold	#F1BE48
+SUNLU	PLA	PLA+ Silk 2.0		Metallic Green	#679A6F
+SUNLU	PLA	PLA+ Silk 2.0		Glossy Lake Cyan	#009CA6
+SUNLU	PLA	PLA+ Silk 2.0		Shiny Blue	#0072CE
+SUNLU	PLA	PLA+ Silk 2.0		Vivid Rose	#E31C79
+SUNLU	PLA	PLA+ Silk 2.0		Luxury Bright Red	#D6001C
+SUNLU	PLA	PLA+ Silk 2.0		Satin Glow Orange	#FF6720
+SUNLU	PLA	PLA+ Silk 2.0		Soft Satin Pink	#F8B5C4
+SUNLU	PLA	PLA+ Silk 2.0		Streamer Blue	#A7C6ED
+SUNLU	PLA	PLA+ Silk 2.0		White	#FFFFFF
+SUNLU	PLA	PLA Lite		Grey	#63666A
+SUNLU	PLA	PLA Lite		Black	#1F2123
+SUNLU	PLA	PLA Lite		Cherry Red	#FD404B
+SUNLU	PLA	PLA Lite		Sunny Orange	#FF8C54
+SUNLU	PLA	PLA Lite		Lemon Yellow	#F2F0A1
+SUNLU	PLA	PLA Lite		Olive Green	#5A6D3D
+SUNLU	PLA	PLA Lite		Mint Green	#00C7B1
+SUNLU	PLA	PLA Lite		Sky Blue	#AEEAFF
+SUNLU	PLA	PLA Lite		Sakura Pink	#FFE0E8
+SUNLU	PLA	PLA Lite		Chocolate	#906557
+SUNLU	PLA	PLA Lite		White	#FFFFF9
+SUNLU	PLA	PLA Transparent		Mist Black	#000000
+SUNLU	PLA	PLA Transparent		Strawberry Jam	#F87272
+SUNLU	PLA	PLA Transparent		Orange Juice	#FFC867
+SUNLU	PLA	PLA Transparent		Mint Ice	#7ECDB6
+SUNLU	PLA	PLA Transparent		Ocean Haze	#75AABE
+SUNLU	PLA	PLA Transparent		Grape Jelly	#C5B5E4
+SUNLU	PLA	PLA Anti-string		Olive Green	#5A6D3D
+SUNLU	PLA	PLA Anti-string		Light Blue	#AEEAFF
+SUNLU	PLA	PLA Anti-string		Black	#1F2123
+SUNLU	PLA	PLA Anti-string		Grey	#63666A
+SUNLU	PLA	PLA Anti-string		Cream White	#EEE7D4
+SUNLU	PLA	PLA Lightweight		White	#FFFFFF
+SUNLU	PETG	PETG		Black	#000000
+SUNLU	PETG	PETG		White	#FFFFFF
+SUNLU	PETG	PETG		Red	#BC2726
+SUNLU	PETG	PETG		Blue (Klein Blue)	#1729AB
+SUNLU	PETG	PETG		Orange	#F25602
+SUNLU	PETG	PETG		Green	#1DAA27
+SUNLU	PETG	PETG		Yellow	#FFF13F
+SUNLU	PETG	PETG		Purple	#685BC7
+SUNLU	PETG	PETG		Grey	#75787B
+SUNLU	PETG	PETG		Transparent	#C4C2C8
+SUNLU	PETG	PETG		Transparent Yellow	#E2CC5B
+SUNLU	PETG	PETG		Transparent Red	#FF4747
+SUNLU	PETG	PETG		Transparent Purple	#8E8AF8
+SUNLU	PETG	PETG		Transparent Orange	#FDB958
+SUNLU	PETG	PETG		Transparent Green	#44F867
+SUNLU	PETG	PETG		Transparent Blue	#3A87FE
+SUNLU	PETG	PETG		Chocolate	#793D00
+SUNLU	PETG	PETG		Roasted Chestnut	#3C3027
+SUNLU	PETG	PETG High Speed Matte		Yellow	#FBFB49
+SUNLU	PETG	PETG High Speed Matte		Pink	#FCA2D3
+SUNLU	PETG	PETG High Speed Matte		Sky Blue	#5DC0F0
+SUNLU	PETG	PETG High Speed Matte		Grey	#838589
+SUNLU	PETG	PETG High Speed Matte		Blue	#3A39BB
+SUNLU	PETG	PETG High Speed Matte		Green	#2EC835
+SUNLU	PETG	PETG High Speed Matte		White	#EEEEEE
+SUNLU	PETG	PETG High Speed Matte		Black	#151616
+SUNLU	PETG	PETG High Speed Matte		Olive Green	#64794B
+SUNLU	PETG	PETG High Speed Matte		Orange	#F55F35
+SUNLU	PETG	PETG High Speed Matte		Red	#C72C2F
+SUNLU	PETG	PETG 2.0		White	#EFF0F1
+SUNLU	PETG	PETG 2.0		Black	#000000
+SUNLU	PETG	PETG 2.0		Grey	#75787B
+SUNLU	PETG	PETG 2.0		Red	#CD001A
+SUNLU	PETG	PETG 2.0		Blue (Klein Blue)	#1729AB
+SUNLU	PETG	PETG 2.0		Green	#1DAA27
+SUNLU	PETG	PETG 2.0		Bone White	#EEE7D4
+SUNLU	PETG	PETG 2.0		Coffee Brown	#362111
+SUNLU	PETG	PETG 2.0		Vivid Yellow	#F1C400
+SUNLU	PETG	PETG 2.0		Cyan	#00A3E0
+SUNLU	PETG	PETG 2.0		Lavender Purple	#685BC7
+SUNLU	PETG	PETG 2.0		Magenta	#D9027D
+SUNLU	PETG	PETG 2.0		Beige	#F3DFD5
+SUNLU	PETG	PETG 2.0		Oak	#C2B29A
+SUNLU	PETG	PETG 2.0		Olive Green	#5A6D3D
+SUNLU	PETG	PETG 2.0		Sunny Orange	#FF6A14
+SUNLU	PETG	PETG 2.0		Yellow	#FEDD00
+SUNLU	PETG	PETG 2.0		Peach Pink	#FF9A8D
+SUNLU	PLA	PLA High Speed Marble		Chestnut Brown	#E1E0DE
+SUNLU	PLA	PLA High Speed Marble		Brick Red	#8F4938
+SUNLU	PLA	PLA High Speed Marble		Oreo	#DDDFE3
+SUNLU	PLA	PLA High Speed Marble		Shadow Storm	#D8D7D8
+SUNLU	PLA	PLA High Speed Marble		Ashen	#838383
+SUNLU	PLA	PLA High Speed Marble		Forest Green	#C3D3D0
+SUNLU	PLA	PLA+ 2.0		Black	#000000
+SUNLU	PLA	PLA+ 2.0		White	#FFFFFF
+SUNLU	PLA	PLA+ 2.0		Grey	#75787B
+SUNLU	PLA	PLA+ 2.0		Red	#BC2726
+SUNLU	PLA	PLA+ 2.0		Blue (Klein Blue)	#1729AB
+SUNLU	PLA	PLA+ 2.0		Yellow	#FFF13F
+SUNLU	PLA	PLA+ 2.0		Vivid Yellow	#EAC642
+SUNLU	PLA	PLA+ 2.0		Green	#1DAA27
+SUNLU	PLA	PLA+ 2.0		Cyan	#00A3E0
+SUNLU	PLA	PLA+ 2.0		Beige	#F0E0D6
+SUNLU	PLA	PLA+ 2.0		Ceramic White	#F4F9FF
+SUNLU	PLA	PLA+ 2.0		Bone White	#EEE7D4
+SUNLU	PLA	PLA+ 2.0		Oak	#C2B29A
+SUNLU	PLA	PLA+ 2.0		Coffee Brown	#362111
+SUNLU	PLA	PLA+ 2.0		Magenta	#C52E79
+SUNLU	PLA	PLA+ 2.0		Olive Green	#5A6D3D
+SUNLU	PLA	PLA+ 2.0		Sunny Orange	#ED7334
+SUNLU	PLA	PLA+ 2.0		Midnight	#28334A
+SUNLU	PLA	PLA+ 2.0		Lavender Purple	#685BC7
+SUNLU	PLA	PLA Meta		Black	#000000
+SUNLU	PLA	PLA Meta		White	#FFFFFF
+SUNLU	PLA	PLA Meta		Grey	#75787B
+SUNLU	PLA	PLA Meta		Cherry Red	#ED374D
+SUNLU	PLA	PLA Meta		Sky Blue	#0AB4E5
+SUNLU	PLA	PLA Meta		Lemon Yellow	#FBF9AF
+SUNLU	PLA	PLA Meta		Mint Green	#03CCB5
+SUNLU	PLA	PLA Meta		Sakura Pink	#FDD4DE
+SUNLU	PLA	PLA Meta		Chocolate	#895A4E
+SUNLU	PLA	PLA Meta		Taro Purple	#AF98DF
+SUNLU	PLA	PLA Meta		Cream White	#EEE7D4
+SUNLU	PLA	PLA Meta		Apple Green	#A9EAA7
+SUNLU	PLA	PLA Meta		Ice Blue	#9FECF7
+SUNLU	PLA	PLA Meta		Olive Green	#5A6D3D
+SUNLU	PLA	PLA Meta		Sunny Orange	#FC8B4C

@@ -145,7 +145,7 @@ Replaces `colorsPanel`, the brush bar of `v3tools` and the "Selected" card's col
 - **One rule: the Paint tool shows Colors** in the right panel (C1). Picking a stack in the rail, "Stack settings" or the background menu's "Stack settings" goes back to Select, and the panel then shows what was asked for. There is no "Paint is on in the view · Show the colors" strip any more. While painting, "Stack settings" is not shown pressed.
 - **Brush bar** under the stack, in the view (C3): "Brush", one swatch button per filament (its name in `title` and `aria-label`; the brush in use is wider and says its name, without its Bambu line), a dashed "+" that opens the catalogue; on the right "A click paints" and "Whole stack" / "This module only". A click in the view paints the clicked part's role, for the whole stack or only that module (UX audit C2; writes the unit's `cfg.colors`, as `v3owner` decides). A double-click still opens a drawer, to paint its box.
 - **Colors panel** (C5): "Colors", the stack's name, one line of help ("Pick a brush under the view, then click a part there or a line here…"), "Start from" (USSA render, Two-tone, One color). Then the roles of `R.ROLES` in foldable groups (`ROLE_GROUPS`: Outside open at first, Inside, Mechanics, Other), each header with the group's colours as swatches and "N part types"; inside, "Paint these N <brush>" and one line per role (a click paints it with the brush). Then "Modules with their own color" (open, with its count), each with "Back to the stack color". Then "Your filaments", folded ("N in use · add, remove"): one card per palette colour, which is also the brush, with how many part types and modules use it; a small cross removes it with press and hold (parts go back to their role's colour, per-module colours using it are dropped, the last filament cannot be removed), and "Add a filament". TPU is fixed, for the tires.
-- **The catalogue opens in the right panel**, in place of Colors (C4): "‹ Colors" to go back, "Add a filament", the Bambu catalogue (`bambu-colors.tsv`: search, line filters, swatches by shade), the colour picked with its line and code, "Add it and paint with it" (a colour already in your filaments: "Paint with it"), "Your own color…". Nothing opens under the view any more.
+- **The catalogue opens in the right panel**, in place of Colors (C4): "‹ Colors" to go back, "Add a filament", the filament catalogue (`filaments.tsv`, twelve brands, `docs/filaments.md`: brand list, search, material and line filters, swatches by shade), the colour picked with its line and code, "Add it and paint with it" (a colour already in your filaments: "Paint with it"), "Your own color…". Nothing opens under the view any more.
 - Every stroke, part type, group, preset, filament removed and "Back to the stack color" says what it did, with "Undo" (C5, C6).
 - The filament's cross shows its press-and-hold progress as the stack cross does, a ring that fills (Dols, 2026-11-14: with a mouse the red fill didn't show over its red hover).
 - Slot numbers are not shown here. `trayUse` and `buildProject` keep assigning them for the export.
@@ -428,7 +428,8 @@ menu first (the 3D view, a plate card) is left alone. What each menu holds:
   section: Fold or Unfold it, Fold every section, Unfold every section. While painting: a part type: Paint them
   <filament> for each filament (the one in use ticked), Another filament…; a group's "Paint these": the same for the
   group; a filament: Paint with it, Add a filament…, Remove it from your filaments (held); a module's own colour: Back
-  to the stack color; elsewhere: Start from (the three presets), Add a filament…, Back to Select.
+  to the stack color; elsewhere: Start from (the three presets), Add a filament…, Back to Select. A swatch of the
+  filament catalogue (issue #121): Pick this color, Show only <brand> <line>.
 - **Print**: a plate: its menu (issue #93), also on the selected plate's buttons. A filament's pill or heading: Show
   only these plates, Show every plate, Tick these N plates, Untick them. A stack in the rail: Leave it out of the plates
   / Put it in the plates, Print only this one, Print everything, Show it in Design. Already printed: Show the list /
@@ -484,7 +485,7 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   `3d/simplifying-hide` (its ×), `3d/resolution=superlow` / `=low` / `=medium` / `=high` / `=native` (the window's setting), `3d/look=ink` / `=plain` / `=halftone` (the Look buttons under the
   view), `3d/look-in-use/<look>` (the look of a visit's Design step, once per visit).
 - `paint/…`: a click in 3D, brush, "A click paints", add a filament, part type or group painted, module exception,
-  the presets ("Start from"), the filament picker (opened, scope, Bambu colour, line filter, tray colour, "Use it"),
+  the presets ("Start from"), the filament picker (opened, scope, brand, catalogue colour with its brand, material and line filters, tray colour, "Use it"),
   the Selected card's buttons.
 - `menu/<item>`: any menu item used (level, levels, stack, File menus, the right-click menus), digits as N; an item
   whose label holds a name (a filament, a stack) counts under a fixed word (`menu/brush`, `menu/paint-part-type`…).
@@ -499,7 +500,9 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
 - `file/…`: menu, save, save as, open, opened (or opened an older file), export STL / GLB, share link or code copied,
   "Open a share link or code…", a shared design opened (`file/opened-share`). The code itself is never sent: it is
   after the `#`, which the visit count leaves out.
-- `folder/…`: the Vault folder open during the visit, "later" on the start screen, the header button.
+- `folder/…`: the Vault folder open during the visit, "later" on the start screen, the header button, the folder
+  window closed with no folder (a cancel or a folder the browser refused: `folder/no-folder`), a folder with no STL
+  (`folder/no-stl`).
 - `print/…`: stacks to print, filter, plate select / tick / previous-next, tick all, mark (un)printed, the downloads
   (Bambu project, plate files, STL folders), choose a folder, already printed (opened, add, stepper), plate options
   (`print/<option>=<value>`), print settings by part (`print/part-settings/<setting>`), a plate's menu opened (`print/plate-menu`, its items as `menu/…`), copy the part list, reset all progress; `printer/<id>` once Print is shown.
