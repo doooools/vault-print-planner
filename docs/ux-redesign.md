@@ -328,7 +328,10 @@ familier"): the same three columns, classes and sizes (`.design`, `.drail`, `.dc
   drawer's front is put together off its place, laid face down with its back up (key lock from behind, key cap,
   springs), and brought onto the box when it is bolted; the case's lid gets its hinge tops beside the case, then is
   lowered onto it; the stationary handle is bolted to the top backbone behind the stack before that backbone goes on.
-  Directions from the PDFs: key lock from behind the front, geared rails through their slots in the box's sides (the
+  The drawer being built has its lock open (Dols, 2026-12-01: "quand on met la façade elle doit être en position
+  ouverte, les geared rails aussi"): the key turned and the geared rails drawn in from the first step until it has
+  slid into its module; then the key turns back and the rails go out (`asmUnlocked`: the drawer's `u.t` with every
+  opening step before the slide done). Directions from the PDFs: key lock from behind the front, geared rails through their slots in the box's sides (the
   top one first), runner slides from the front, label from the side, latch from below, the first backbone between the
   base and the first module (Modifications 10/15), the inside (baseplate, dividers) at the end of each drawer or case,
   the drawer opening for it and closing after. A drawer (or case) the step's parts aren't in says "This drawer has
