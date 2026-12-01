@@ -114,7 +114,13 @@ drawer), each three parts (manual "Drawer Assembly" 4/8 to 8/8):
 - the **runner guide** (`x<d> Runner Guide`) is the C-shaped channel the slide runs in, and runs itself in the module's
   side recess;
 - the **runner stopper** (`Runner Stopper`, group `module`), pushed through the module's side wall once the box is in
-  (manual 8/8 step 11), sits in a slot of the guide's outer wall.
+  (manual 8/8 step 11), sits in a slot of the guide's outer wall. It is a snap-in plug, 8.2 mm long: a countersunk
+  stadium head (17.9 × 7.7 mm, 0.8 mm deep) and a split body (16.5 × 6.4 mm, its two prongs flaring to 7.1 mm at the
+  tip). It goes in from outside, its axis across the wall: the head in the countersink of the module's side hole
+  (16.7 × 6.3 mm, the long way along the depth), 0.16 mm inside the wall's face, the body through the 3 mm wall and
+  its prongs in the guide's slot, centred on the hole. The first recipes laid it flat (axis up, head down, 0.29 mm
+  behind the hole), which Dols saw on 2026-12-01: `fix_stoppers.py` stood the 380 stoppers of the JSON up, and the
+  recipes place them so since (`[0, -90, 0]` on the right of the CAD frame, `[0, 90, 0]` on the left).
 
 Opening, the box and its slides move alone first, the guides staying (the slide runs more easily in the guide than
 the guide in the module): until each slide's back tab meets the lip at the guide's open front. The slide then drags
@@ -126,8 +132,9 @@ they are and moves them only when a slide drags them (they stay within [x − sl
 
 `measure_runners.py` measures it on horizontal sections (y = const, every 0.5 mm through the runners) of the parts
 as placed: a part's section is moved along +z until it overlaps the other's by 0.05 mm² more than as placed (sections
-that already overlap by more than 0.5 mm² as placed are left out: the stopper's rounded foot on the guide's slot
-floor). The smallest over both sides and every level is the stop. It writes:
+that already overlap by more than 0.5 mm² as placed are left out: none since the stoppers stand, it was the flat
+stopper's head on the guide). The smallest over both sides and every level is the stop: the guide's slot ends
+square on the stopper's body, within 0.2 mm across its width. It writes:
 
 - `motion.runners = {"slide": s1, "guide": s2}` (mm) on every drawer: the box goes out s1 + s2;
 - `{"guide": k}` on each runner guide part, k its level (0 the module's bottom one), and on an L² or XL²
@@ -136,15 +143,15 @@ floor). The smallest over both sides and every level is the stop. It writes:
 
 | depth | slide in the guide | guide to the stopper | the box goes out | module depth |
 |---|---|---|---|---|
-| 3 | 65.9 (XL 66.2) | 82.9 (XL 83.0) | 148.9 (XL 149.2) | 143.6 |
-| 4 | 87.9 (XL 87.2) | 102.9 (XL 104.0) | 190.8 (XL 191.2) | 185.6 |
-| 5 | 108.9 (XL 108.2) | 123.9 (XL 125.0) | 232.8 (XL 233.2) | 227.6 |
-| 6 | 129.9 (XL 129.2) | 144.9 (XL 145.9) | 274.8 (XL 275.2) | 269.6 |
-| 7 | 150.9 (XL 150.2) | 165.9 (XL 166.9) | 316.8 (XL 317.2) | 311.6 |
+| 3 | 65.9 (XL 66.2) | 84.6 (XL 84.7) | 150.6 (XL 150.9) | 143.6 |
+| 4 | 87.9 (XL 87.2) | 105.6 (XL 105.7) | 193.6 (XL 192.9) | 185.6 |
+| 5 | 108.9 (XL 108.2) | 126.6 (XL 126.7) | 235.6 (XL 234.9) | 227.6 |
+| 6 | 129.9 (XL 129.2) | 147.6 (XL 147.6) | 277.6 (XL 276.9) | 269.6 |
+| 7 | 150.9 (XL 150.2) | 168.6 (XL 168.6) | 319.6 (XL 318.9) | 311.6 |
 
 (1F drawers, S and XL runner files; every drawer unit's own figures are in the JSON, within 0.1 mm of these for the
-same files.) The box comes out about its module's depth plus 5 mm: a full-extension slide, the slide's stage
-44 % of it. The figures depend on the depth only: S, M, L, L² and XL² take the same `x<d>` files, XL its own, within
+same files; measured again on 2026-12-01 with the stoppers standing, 1.7 to 2.8 mm more for the guide than with them
+flat.) The box comes out about its module's depth plus 7 mm: a full-extension slide, the slide's stage 44 % of it. The figures depend on the depth only: S, M, L, L² and XL² take the same `x<d>` files, XL its own, within
 1 mm. Checked with `kinematics.py check` both ways (`--closing`): the runners add no overlap on the way.
 
 What it is (measured with sections of the user's files, `kinematics.py`, and the manual):
@@ -613,7 +620,7 @@ MESHOPT=/tmp/mo/node_modules/meshoptimizer/meshopt_simplifier.js node tools/mesh
 
 ## How it is measured
 
-The files are exported in print orientation (some at 45° to fit the bed) and scattered around one big CAD scene. Some parts are already in their assembled place relative to each other: the box, the baseplate, the stopper and the latch (X/Y). The rest is found by measurement in Blender:
+The files are exported in print orientation (some at 45° to fit the bed) and scattered around one big CAD scene. Some parts are already in their assembled place relative to each other: the box, the baseplate and the latch (X/Y) (the stopper only looked so: it lies flat there, README "Runners"). The rest is found by measurement in Blender:
 
 | Script | What it does |
 |---|---|
@@ -698,7 +705,7 @@ Do not commit the decimated STLs, the `.blend` files or the renders: they are US
 - Two latches at x = centre ± 82.3. Facade caps go in every counterbore. The label goes in the slot (starts at centre + 115.19).
 - There is only one baseplate file, sitting in the 1F box. It keeps the same offset in the 2F and 4F boxes.
 - Roofs are printed on edge at 45° like the 1F module, and their underside is the same as a module's (same latch frames).
-- S3 differs: one latch, two facade bolt holes, the stopper 44.85 mm behind the front.
+- S3 differs: one latch, two facade bolt holes, the stopper 44.56 mm behind the front.
 
 ## Rules for every family (from `make_recipes.py`)
 
