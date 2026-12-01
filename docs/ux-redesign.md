@@ -130,42 +130,73 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
   3D view takes the parts at the level shown.
 - **Share links and codes** (Dols, 2026-11-23, issue #84): the File menu's "Copy a share link", "Copy the share code" (greyed with nothing to share) and "Open a share link or code…" (asks for it with `prompt()`). The link is the page's address with `#d=<code>`; the code holds the stacks, loose parts, colors, Print's plate options and stacks left out, the print settings by part and the label look, compressed (one stack ≈ 800 characters). Never the printer (whoever opens it keeps theirs), nor what is printed, bought or assembled. Copied: a long toast with its length and what it holds. Opened (the link loaded, pasted in the address bar, or the code pasted): it replaces the project, asked first when there is one ("To keep yours, cancel and save it first"), then "Opened the shared design"; the address loses its `#d=…`; the File menu says "Not saved to a file yet". A code cut short: "This share link or code is cut short or damaged: ask for it again, or copy all of it".
 - **The stack in 3D, to a file** (Dols, 2026-11-15: renders in Blender): "Export as STL" and "Export as GLB, with colors", at the end of the stack's right-click menu and of the File menu (there "Export the stack as …"). What the view shows, as it stands: drawers and cases open or closed, levels spread or not, the roof hidden or not, the bolts and casters; never the shadow or the outlines. The parts are the ones the view draws, at the level of detail it shows (Super low: 0.15 mm). STL: one solid, in mm, Z up, the floor at 0 and the footprint centred, no colour nor label. GLB: one object per part named after its file, grouped by level (and roof, base, column), one material per colour named after the filament ("Orange #e8742f", "Bolts, grey (zinc-plated or stainless)"), the labels as textured planes, in metres. Both greyed until the parts are in, with the reason as the tooltip ("Choose your Vault folder first: until then the view shows boxes, not the parts", "Wait until every part is in the view"): boxes are never exported. Made in the browser and downloaded; the toast: "Saved Test stack.glb to your downloads (4.1 MB). USSA's parts: for your own renders, not to share." The GLB's `asset.copyright` and the STL's header say the same.
-- **All stacks** (Dols, 2026-12-01: "avoir côte à côte dans le viewport plusieurs stacks, avec un mode déplacement de
-  stack"): a toggle in the view's toolbar, before Rotate, shown once the project has two stacks with levels (key S, the
-  stack menu's and the toolbar menu's "All stacks", ticked while on). On, the project's other stacks stand in the view
-  beside the one picked, each at its place on the floor; a stack with no place yet stands in a row to the right of the
-  others, 20 mm apart, fronts in line. The stack picked stays the view's own: every tool, the panel, Spread levels,
-  opening drawers work on it as before, and its footprint is framed on the floor in the stack's blue. The others are
-  drawn still (closed, never spread; Hide roof hides theirs too), in their own colours, from the same parts (a file is
-  read and simplified once for all of them). With Select, the pointer over another stack outlines it and names it
-  ("Click to show this stack · right-click for actions"); a click shows it, as its card in the rail would, and the
-  camera stays where it is over the floor (nothing moves on screen but the selection). While on, the view is the
-  floor's: the stack picked stands at its place too, so moving any stack never moves the camera.
-  - **In the view** (Dols, 2026-12-01: "que l'on puisse choisir lesquels on affiche ou non"): a row of pills under the
-    toolbar, one per stack with levels, in the rail's order: dark = in the view, plain = left out; the stack picked in
-    the stack's blue, always in it (`aria-disabled`). A click shows a stack or leaves it out (`t.apart`, the project's:
-    saved, in the design file, undoable). Its right-click: Show it in the view / Leave it out of the view, Work on this
-    stack, then Show every stack, Only the stack picked, All stacks off (S). Paint never paints another
-  stack: a click on one shows it. Off by default; this browser's setting (localStorage `stacksTogether`), not the
-  project's, and only in Design (Assemble shows the stack alone).
-  - **Move** (a third tool after Select and Paint, shown while All stacks is on; key M, Esc back to Select): a gizmo
-    (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo") stands on the floor at the
-    middle of the stack picked, or of the stack last clicked with Move: two arrows (red along the width, blue along the
-    depth) and a green square slide the stack, a green ring turns it a quarter at a time about its middle (three.js's
-    TransformControls, loaded with the view). A stack can also be dragged by itself. Either way it snaps against the
-    sides of the stacks nearby and in line with their fronts, backs or middles within 40 mm, and never goes into
-    another (pushed out the shorter way); Shift held places it freely. The camera never moves. The hint bar says "Click
-    a stack to put the gizmo on it · its arrows slide it, its ring turns it a quarter · or drag the stack itself: it
-    snaps against the others, Shift places it freely".
-  - The places are the project's: each stack's `at` (the middle of its footprint in mm, and quarter turns), saved with
+- **Stacks side by side** (Dols, 2026-12-01: "avoir côte à côte dans le viewport plusieurs stacks, avec un mode
+  déplacement de stack", then "je veux juste faire un MAJ click ou ctrl click sur un ou plusieurs stack dans le panneau
+  de gauche pour les afficher": the toolbar's toggle, its key S and the row of pills under the toolbar went). In the
+  rail, Ctrl/Cmd + click on another stack shows it in the 3D view beside the one picked, or takes it out; Shift +
+  click shows the stacks from the one picked to it (Ctrl/Cmd + Shift adds them); a plain click picks a stack and shows
+  it alone, as before. The stacks shown beside it have a dashed blue border in the rail (the picked one keeps its blue
+  fill); their title says what a Ctrl/Cmd + click does. Part of the selection (`dsel.w`): kept over a reload and in
+  the design file, not an Undo step. Only in Design (Assemble shows the stack alone). Each stands at its place on the
+  floor; a stack with no place yet stands in a row to the right of the others, 20 mm apart, fronts in line. The stack
+  picked stays the one every tool, the panel, Spread levels and opening drawers work on, and its footprint is framed
+  on the floor in the stack's blue. The others are drawn still (closed, never spread; Hide roof hides theirs too), in
+  their own colours, from the same parts (a file is read and simplified once for all of them). With Select, the
+  pointer over another stack outlines it and names it ("Click to show this stack · right-click for actions"); a click
+  makes it the one picked (the others stay beside it), and the camera stays where it is over the floor. The view is
+  then the floor's, so moving any stack never moves the camera. Paint never paints another stack.
+  - **The gizmo** (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo"): shown on the
+    floor at the middle of the stack picked as soon as other stacks are beside it (with Select and Move, not while
+    painting): two arrows (red along the width, blue along the depth) and a green square slide the stack, the green
+    arrow lifts it (Dols, 2026-12-01: "le guizmo doit marcher en Z aussi", Z up as in Blender; the two upright squares
+    slide and lift at once), a green ring turns it a quarter at a time about its middle (three.js's TransformControls, loaded with the view). A press on it
+    never selects what is under it. It snaps against the sides of the stacks nearby and in line with their fronts,
+    backs or middles within 40 mm, and never goes into another (pushed out the shorter way); Shift held places it
+    freely. Lifted, it snaps onto the top of a stack nearby, level with another's bottom or back on the floor within
+    40 mm, and never goes into a stack or under the floor (pushed up or down, the shorter way); a stack lifted above
+    another slides over it, and its shadow stays on the floor. The camera never moves.
+  - **Move** (a third tool after Select and Paint, shown while other stacks are beside the one picked; key M, Esc back
+    to Select): a click on a stack puts the gizmo on it, and a stack can be dragged by itself, snapped the same way.
+  - The places are the project's: each stack's `at` (the middle of its footprint in mm, quarter turns, and its height
+    when lifted), saved with
     the stacks, in the design file and the share links, undone by Ctrl/Cmd + Z. The first move gives every stack shown
     its place as it stands, so the row doesn't close up behind it. A duplicated or pasted stack takes the next place in
     the row.
-  - Menus: another stack's right-click: Show this stack, Fit every stack in the view (Shift + F), Turn it a quarter, to
-    the left / to the right (about its middle, pushed out of the others), Put every stack back in a row (with "Undo"),
-    Leave it out of this view. The stack picked's menu (right-click the background) adds the toggle, Fit every stack,
-    the two turns and Put every stack back in a row. A stack card's menu in the rail has "In the 3D view with the
-    others" (ticked), which brings a stack left out back.
+  - Menus: another stack's right-click in the view: Show this stack, Fit every stack in the view (Shift + F), Turn it a
+    quarter, to the left / to the right (about its middle, pushed out of the others), Set it down on the floor (a stack
+    lifted, pushed out of the others there), Put every stack back in a row
+    (with "Undo"), Take it out of the view. The stack picked's menu (right-click the background) adds Fit every stack,
+    the two turns, Set it down on the floor and Put every stack back in a row. A stack card's menu in the rail has "In the 3D view beside
+    <stack picked>" (ticked while shown, Ctrl/Cmd + click).
+- **Objects for scale** (Dols, 2026-12-01: "des assets for scale… une chaise, une table, un établi, un mur, un bureau, un
+  meuble TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les sur des sites ou dans
+  des banques open source"; the rival configurators' audit, idea 10). Real objects beside the stack, to judge its size:
+  Chair, Table, Workbench, Wall, Desk, TV stand, Steel shelves, Banana. Each is a free model downloaded from an open bank
+  (Poly Haven, CC0, at their real size; Kenney's Furniture Kit, CC0, for the wall; Poly Pizza's "Workbench" by sirkitree,
+  CC BY 3.0, the only one that must be credited), simplified to 12 to 2,000 triangles, its colours taken from its own
+  textures (`tools/scale_objects.mjs` → `src/scale-objects.json`, 130 KB for the eight, decoded only when first put in
+  the view). Credits: About, "Objects for scale"; each object's menu names its model, author and licence.
+  - Added from the stack's right-click menu (the view's background, the rail's stack card, the stack's card):
+    "Add an object for scale…" opens a second menu with the eight (their size as the tooltip) and, when there are any,
+    "Remove the N objects for scale" (held, Undo). No button on the toolbar (Dols wants it sober).
+  - Where it goes: on the floor to the right of the stack, 15 cm away, fronts in line, past those already there; the
+    wall behind the stack; the banana on its top. It is selected and the gizmo goes on it; the camera does not move
+    ("Fit the stack in the view", F, now frames the objects too). A toast: "Chair added beside <stack>: its gizmo places
+    it".
+  - Placed with the stacks' gizmo (the same, never a second one): a click on an object puts the gizmo on it (Select or
+    Move, the stack alone or beside others), a click anywhere else takes it back off. The arrows and the square slide it,
+    snapped within 40 mm against the stack's sides, front and back, the stacks beside it and the other objects (Shift:
+    freely); it never goes into a stack (it may go under a desk or a table: objects don't push each other); the green
+    arrow lifts it onto a top (a banana on a table, on the stack); the ring turns it a quarter. With Move, an object can
+    be dragged by itself. Hover: its outline thickens and the label says "Chair · 64 × 63 × 88 cm" and what a click does.
+  - A right-click on one: Turn it a quarter, to the left / to the right, Set it down on the floor (lifted only), Add an
+    object for scale…, Remove the <object> (held, Undo). The menu's head names its model, author, bank and licence.
+  - Kept by the stack (`t.props`: the object, the middle of its footprint in the stack's own frame, its height above the
+    floor, quarter turns), so it moves and turns with the stack when stacks stand side by side, is saved with the
+    project, the design file and share links, and every change is one Undo step. A duplicated or pasted stack doesn't
+    take them. Only in Design (Assemble shows the stack alone); never in the STL / GLB export, nor in Print or Hardware.
+  - Drawn in their own colours in all three looks (outlined in Ink like the parts, dotted in Halftone); the stacks shown
+    beside the one picked show theirs too, still (a click on one shows that stack).
 - The "Paint" tool button carries the stack's filaments as small swatches (up to four, then "+N"; the names in its `title`), so the toolbar says where colours are set (UX audit C7, 2026-11-14).
 - Right: the inspector.
   - Both panels are cut into foldable sections (UX audit A7, 2026-11-14): each header gives the section's name and, on the right, what is set in a few words ("Drawer · 1F", "Empty · key lock · geared rails", "nothing on the back", "18 parts · ≈ 570 g"). A section stays open or folded as the user left it, for the page's life.
@@ -464,8 +495,8 @@ The pass of thread "Unifier l'interface de tout le planner" set these rules for 
   Y undo and redo. In Design: ↑ ↓ the level above or below (from Stack settings, ↓ picks the top level and ↑ the
   bottom one), Esc back to Stack settings (or from Paint back to Select), Shift + ↑ ↓ the stack above or below in the
   rail, Alt (Option on a Mac) + ↑ ↓ move the level, D a copy of the level above it, Shift + D below it, A a level on top, Delete (or
-  Backspace) removes the level, one press with "Undo" like the menu's "Remove level"; S All stacks on or off, M the Move tool
-  (with All stacks), Shift + F fits every stack in the view (Dols, 2026-12-01); Ctrl/Cmd + C copies the selected
+  Backspace) removes the level, one press with "Undo" like the menu's "Remove level"; M the Move tool
+  (with stacks side by side), Shift + F fits every stack in the view (Dols, 2026-12-01); Ctrl/Cmd + C copies the selected
   level, or the stack when its settings are shown, and Ctrl/Cmd + V pastes a level above the selected level (on top
   from Stack settings) or a stack right after the selected one in the rail, named "… copy" (Dols, 2026-11-14; the copy
   is taken when copied and kept for the page's life, in this page only; a level pasted into a stack of another
@@ -516,7 +547,9 @@ menu first (the 3D view, a plate card) is left alone. What each menu holds:
   The view's list of units: that level's menu (it gets selected). The panel: the level's menu (with Select the level
   below / above first), the levels' menu with several selected, the stack's menu on Stack settings; on a drawer tab:
   Set up this drawer, Same settings in every drawer; on a divider plan: its None / Every other / All / Clear; on a front's label: Add an icon… (or Change the icon…, Hide the icons), Take the icon off, Clear this label (held); on one of your own icons: Put it on the label, Remove it from the project (held); on Number them / Paste a list: their buttons; on a
-  section: Fold or Unfold it, Fold every section, Unfold every section. While painting: a part type: Paint them
+  section: Fold or Unfold it, Fold every section, Unfold every section. The 3D view's stack menu also has Add an object for scale… (a second
+  menu: the eight objects, then Remove the objects for scale, held); an object for scale in the view: Turn it a quarter,
+  to the left / to the right, Set it down on the floor, Add an object for scale…, Remove the <object> (held). While painting: a part type: Paint them
   <filament> for each filament (the one in use ticked), Another filament…; a group's "Paint these": the same for the
   group; a filament: Paint with it, Add a filament…, Remove it from your filaments (held); a module's own colour: Back
   to the stack color; elsewhere: Start from (the three presets), Add a filament…, Back to Select. A swatch of the
@@ -577,11 +610,14 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   not loaded, `3d/simplifying` (the window opened by itself), `3d/why-simplified` (its button under the view),
   `3d/simplifying-hide` (its ×), `3d/resolution=superlow` / `=low` / `=medium` / `=high` / `=native` (the window's setting), `3d/look=ink` / `=plain` / `=halftone` (the Look buttons under the
   view), `3d/look-in-use/<look>` (the look of a visit's Design step, once per visit).
-  All stacks (Dols, 2026-12-01): `3d/all-stacks` (the toolbar's button), `3d/tool=move`, `3d/move-stack` (a stack
-  dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a click on another stack), `3d/leave-stack-out`,
-  `3d/stack-with-others` (the rail menu's tick), `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-turn` (the
-  gizmo let go after a change), `3d/stack-in-view`, `3d/stack-out-of-view` (the pills), `3d/stacks-all-in-view`,
-  `3d/stacks-only-this` (their menu).
+  Stacks side by side (Dols, 2026-12-01): `3d/stack-with-ctrl-click`, `3d/stacks-with-shift-click` (the rail),
+  `3d/tool=move`, `3d/move-stack` (a stack dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a
+  click on another stack), `3d/leave-stack-out`, `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-lift`,
+  `3d/gizmo-turn` (the gizmo let go after a change), `3d/set-stack-down`.
+  Objects for scale (Dols, 2026-12-01): `3d/scale-add=<chair|table|workbench|wall|desk|tvstand|shelves|banana>`,
+  `3d/scale-pick` (a click puts the gizmo on one), `3d/scale-gizmo-move`, `3d/scale-gizmo-lift`, `3d/scale-gizmo-turn`,
+  `3d/scale-drag` (Move), `3d/scale-turn`, `3d/scale-set-down`, `3d/scale-remove`, `3d/scale-remove-all` (the menus),
+  `3d/right-click-scale-object`, `3d/scale-not-decoded` (an error: the browser couldn't unpack one).
 - `paint/…`: a click in 3D, brush, "A click paints", add a filament, part type or group painted, module exception,
   the presets ("Start from"), the filament picker (opened, scope, brand, catalogue colour with its brand, material and line filters, tray colour, "Use it"),
   the Selected card's buttons.
