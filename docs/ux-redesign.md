@@ -499,7 +499,9 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
 - `file/…`: menu, save, save as, open, opened (or opened an older file), export STL / GLB, share link or code copied,
   "Open a share link or code…", a shared design opened (`file/opened-share`). The code itself is never sent: it is
   after the `#`, which the visit count leaves out.
-- `folder/…`: the Vault folder open during the visit, "later" on the start screen, the header button.
+- `folder/…`: the Vault folder open during the visit, "later" on the start screen, the header button, the folder
+  window closed with no folder (a cancel or a folder the browser refused: `folder/no-folder`), a folder with no STL
+  (`folder/no-stl`).
 - `print/…`: stacks to print, filter, plate select / tick / previous-next, tick all, mark (un)printed, the downloads
   (Bambu project, plate files, STL folders), choose a folder, already printed (opened, add, stepper), plate options
   (`print/<option>=<value>`), print settings by part (`print/part-settings/<setting>`), a plate's menu opened (`print/plate-menu`, its items as `menu/…`), copy the part list, reset all progress; `printer/<id>` once Print is shown.

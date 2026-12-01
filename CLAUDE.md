@@ -559,6 +559,11 @@ part the planner lists is placed now but a few (springs, L² accessories…): `t
   HTML into the page (PR #50). A unit's or stack's string survives only as a plain word (`SAFE_STR`: letters, digits,
   `.,:#+-/()²` and spaces), keys likewise; names are free text, escaped where shown. A new saved field that needs other
   characters needs its own rule there, or it is dropped on the next load.
+- Chrome and Edge refuse some folders in `showDirectoryPicker` (Downloads, Documents, Desktop, home, a drive's root:
+  "contains system files") and the promise then rejects with AbortError, like a cancel (issue #120). `pickerRefused`
+  gives that AbortError a `hint` (`PICK_HINT`) that `openFolder` shows in the start screen / folder dialog (else a
+  toast), Print's download bar and `v3dPick` too; a SecurityError (lost click) gets its own message. A folder with no
+  STL is refused (`noStl`) in both pickers and never remembered.
 - Claude desktop's built-in browser can't hand a folder to a page (`showDirectoryPicker` aborts at once and the
   folder upload field reports a cancel). Test with real files in Chrome or Firefox.
 - The biggest STL are ~215 MB (L7 Module 2F, 4.3M triangles). Simplifying several at once in one tab ran it out of
