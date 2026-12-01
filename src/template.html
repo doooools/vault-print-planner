@@ -2631,19 +2631,24 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 
 
   // "Later: plan without the files" holds for the visit (this tab, reloads included): no folder popup until a folder is chosen
-  let folderHeroSkipped = (() => { try { return sessionStorage.getItem('vpp.folderLater') === '1'; } catch (e) { return false; } })(), folderHeroError = '';
+  let folderHeroSkipped = (() => { try { return sessionStorage.getItem('vpp.folderLater') === '1'; } catch (e) { return false; } })(), folderHeroError = '', folderHeroHint = false;
   function skipFolder(on) {
     if (on) use('folder/later');
     folderHeroSkipped = on;
     try { if (on) sessionStorage.setItem('vpp.folderLater', '1'); else sessionStorage.removeItem('vpp.folderLater'); } catch (e) {}
   }
   async function openFolder(fresh) {
-    folderHeroError = '';
+    folderHeroError = ''; folderHeroHint = false;
     try {
       vaultFolder = await pickVaultFolder(fresh); rememberedFolder = ''; meshMemo.clear(); skipFolder(false);
       toast(`${vaultFolder.name}: ${plural(vaultFolder.files.size, 'part file')} found`);
-    } catch (e) { if (e.name !== 'AbortError') folderHeroError = e.message || String(e); }
+    } catch (e) {
+      if (e.name !== 'AbortError') folderHeroError = e.message || String(e);
+      else if (e.hint) { folderHeroError = e.hint; folderHeroHint = true; }
+    }
     renderAll();
+    // Shown in the start screen and the folder dialog; from anywhere else (the header's button, a menu), in a toast
+    if (folderHeroError && !$('startFolder') && !$('relink').open) toast(folderHeroError, { long: true });
   }
 
 
@@ -3721,7 +3726,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       ${canPickFolder ? `<section class="panel srow ${done ? '' : 'now'}"><span class="snum ${done ? 'ok' : ''}" aria-hidden="true">${done ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : '2'}</span>
         <div class="stext"><h2>Your Vault folder</h2><p>Choose the unzipped <code>${esc(SRC_DEFAULT)}</code> folder you downloaded from USSA. The configurator reads the part files in it to show your stacks in 3D, in your colors, and to make your print files. Nothing is uploaded.</p>
           ${vaultFolder ? '' : buyVault()}
-          ${folderHeroError ? `<p class="fstat bad">${ICON_BAD}<span>${esc(folderHeroError)}</span></p>` : ''}</div>
+          ${folderHeroError ? `<p class="fstat${folderHeroHint ? '' : ' bad'}" role="status">${ICON_BAD}<span>${esc(folderHeroError)}</span></p>` : ''}</div>
         <div class="sacts">${vaultFolder ? `<span class="fstat ok">${ICON_OK}<span><b>${esc(vaultFolder.name)}</b>: ${plural(vaultFolder.files.size, 'file')}</span></span>`
           : `<button type="button" class="btn primary big" id="startFolder">${rememberedFolder ? `Open ${esc(rememberedFolder)}` : 'Choose your Vault folder…'}</button>${folderHeroSkipped ? '' : '<button type="button" class="linkbtn" id="startLater">Later: plan without the files</button>'}`}</div></section>` : ''}
       <section class="panel srow col"><div class="srow-h"><span class="snum" aria-hidden="true">${canPickFolder ? 3 : 2}</span>
@@ -5672,6 +5677,20 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     r.onsuccess = () => { const tx = r.result.transaction('kv', mode), q = fn(tx.objectStore('kv')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); };
     r.onerror = () => rej(r.error);
   });
+  // No folder came back from the folder window. Chrome and Edge refuse some folders outright, with their own message
+  // ("Can't open this folder: it contains system files"): Downloads, Documents, Desktop, the user's own folder, a
+  // drive's root… and the window then answers like a cancel (AbortError). Started in Downloads, a click on "Select
+  // folder" without going into the Vault folder lands there (issue #120). A cancel and a refusal can't be told apart,
+  // so the page says what to do in a line (e.hint), never as an error; a SecurityError is a lost click.
+  const PICK_HINT = `No folder was opened. If your browser said it can\u2019t open that folder because it contains system files (Downloads, Documents, Desktop\u2026), go into it and choose the Vault folder itself: the unzipped ${SRC_DEFAULT} folder.`;
+  function pickerRefused(e) {
+    if (e && e.name === 'SecurityError') return new Error('Your browser needs a fresh click to open its folder window: press the button again.');
+    if (!e || e.name !== 'AbortError') return e;
+    use('folder/no-folder');
+    const a = new DOMException(e.message || 'cancelled', 'AbortError'); a.hint = PICK_HINT;
+    return a;
+  }
+  const noStl = name => `No part files (.stl) in \u201c${name}\u201d. Choose the unzipped ${SRC_DEFAULT} folder you downloaded from USSA: a .zip has to be extracted first.`;
   async function pickVaultFolder(fresh) {
     if ('showDirectoryPicker' in window) {
       let h = null;
@@ -5680,9 +5699,11 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       let files = null;
       if (h) try { files = await filesFromHandle(h); } catch (e) { if (e.name !== 'NotFoundError') throw e; h = null; } // moved or deleted since
       if (!h) {
-        h = await window.showDirectoryPicker({ id: 'vault', mode: 'read', startIn: 'downloads' });
-        try { await idb('readwrite', s => s.put(h, 'folder')); } catch (e) { /* remembering it is only a convenience */ }
+        try { h = await window.showDirectoryPicker({ id: 'vault', mode: 'read', startIn: 'downloads' }); }
+        catch (e) { throw pickerRefused(e); }
         files = await filesFromHandle(h);
+        if (!files.size) { use('folder/no-stl'); throw new Error(noStl(h.name)); }
+        try { await idb('readwrite', s => s.put(h, 'folder')); } catch (e) { /* remembering it is only a convenience */ }
       }
       folderLink = '';
       return { name: h.name, files, handle: h };
@@ -5695,7 +5716,8 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
         for (const f of inp.files) if (/\.stl$/i.test(f.name)) files.set(f.webkitRelativePath.split('/').slice(1).join('/'), f);
         const name = (inp.files[0].webkitRelativePath || '').split('/')[0];
         if (files.size) { folderLink = ''; store.set('folderName', name); }
-        files.size ? res({ name, files }) : rej(new Error('No STL files in that folder.'));
+        if (!files.size) use('folder/no-stl');
+        files.size ? res({ name, files }) : rej(new Error(noStl(name)));
       };
       inp.oncancel = () => rej(new DOMException('cancelled', 'AbortError'));
       inp.click();
@@ -5766,7 +5788,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const relinkTry = async fresh => {
     await openFolder(fresh);
     if (vaultFolder) { relinkClose(); return; }
-    if (folderHeroError) { const e = $('relinkErr'); e.hidden = false; e.innerHTML = `${ICON_BAD}<span>${esc(folderHeroError)}</span>`; }
+    if (folderHeroError) { const e = $('relinkErr'); e.hidden = false; e.classList.toggle('bad', !folderHeroHint); e.innerHTML = `${ICON_BAD}<span>${esc(folderHeroError)}</span>`; }
   };
   $('relinkGo').onclick = () => relinkTry(folderLink === 'gone' || folderLink === 'none');
   $('relinkOther').onclick = () => relinkTry(true);
@@ -8023,7 +8045,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       vaultFolder = await pickVaultFolder(false); rememberedFolder = '';
       meshMemo.clear();
       if (v3) loadParts(v3);
-    } catch (e) { if (e.name !== 'AbortError') v3status(e.message || String(e)); }
+    } catch (e) { if (e.name !== 'AbortError' || e.hint) v3status(e.hint || e.message || String(e)); }
   };
   const xmlEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // A small mesh's vertices and triangles as 3MF XML (the rest of <mesh>; the big ones are written in chunks)
@@ -8323,7 +8345,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       progress(1, folders || plateFiles ? `Saved ${name} (${(blob.size / 1e6).toFixed(0)} MB) to your downloads.${plateFiles ? ' Unzip it and open each plate in your slicer.' : ''}` : `Saved ${name} (${(blob.size / 1e6).toFixed(0)} MB) to your downloads. Open it in Bambu Studio.`);
     } catch (e) {
-      if (e.name === 'AbortError') { box.hidden = true; return; }
+      if (e.name === 'AbortError') { if (e.hint) progress(0, e.hint); else box.hidden = true; return; }
       vaultFolder = null; rememberedFolder = '';
       progress(0, e.message || String(e));
     } finally { btns.forEach(b => { b.disabled = false; }); }
