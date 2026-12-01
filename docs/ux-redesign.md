@@ -265,7 +265,25 @@ A step of its own, fed by the same data as `hwTable` for the whole build.
   in the view, Rotate. ← → previous and next step. Drawers and lids are shut while Assemble shows them, and back as
   Design had them after. The camera never moves by itself (Rotate and Fit, asked for, as in Design). The step shown
   per section is kept in this browser (`asmAt`), not in the design file. A stack picker above the view when the
-  build has several. Directions and motions are drawn to show the step, not measured from USSA's manual.
+  build has several.
+- **One at a time, as USSA's PDFs do it** (Dols, 2026-12-01, on the first version: "Ne fais pas tous à la fois mais
+  seulement un seul à la fois", the geared rails through the box's slots, re-read the PDFs; the order and method of
+  the Claude Doc "Assemble en 3D : ordre et méthode proposés" approved with "tu peux lancer", and "pour les ressorts,
+  j'aimerais qu'on les voit se précontraindre"). Drawers and cases are built one at a time: the one the counter names
+  ("Drawer 2 of 3"), bottom up, left before right, each drawer of a module holding several in turn; those already
+  built stand in place, the others aren't there yet, and "Drawer done, next one" moves the view to the next (to its
+  stack when it is in another). Between their own sections and the step that stacks them the units are out of the
+  way: the base is built alone, then the first module comes down on it, then the others one at a time. In a step,
+  the parts come in one after the other (left then right, bottom up; at most about 4 s in all), bolts last, each
+  turning along its axis; the springs are pressed, pushed into the back of the front, then let go onto the key. The
+  drawer's front is put together off its place, laid face down with its back up (key lock from behind, key cap,
+  springs), and brought onto the box when it is bolted; the case's lid gets its hinge tops beside the case, then is
+  lowered onto it; the stationary handle is bolted to the top backbone behind the stack before that backbone goes on.
+  Directions from the PDFs: key lock from behind the front, geared rails through their slots in the box's sides (the
+  top one first), runner slides from the front, label from the side, latch from below, the first backbone between the
+  base and the first module (Modifications 10/15), the inside (baseplate, dividers) at the end of each drawer or case,
+  the drawer opening for it and closing after. A drawer (or case) the step's parts aren't in says "This drawer has
+  none: nothing to do here." USSA has no step-by-step for cases: their order stays inferred.
 
 ## The look: the workshop sheet again (Dols, 2026-11-29, issue #117)
 
