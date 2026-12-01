@@ -130,6 +130,33 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
   3D view takes the parts at the level shown.
 - **Share links and codes** (Dols, 2026-11-23, issue #84): the File menu's "Copy a share link", "Copy the share code" (greyed with nothing to share) and "Open a share link or code…" (asks for it with `prompt()`). The link is the page's address with `#d=<code>`; the code holds the stacks, loose parts, colors, Print's plate options and stacks left out, the print settings by part and the label look, compressed (one stack ≈ 800 characters). Never the printer (whoever opens it keeps theirs), nor what is printed, bought or assembled. Copied: a long toast with its length and what it holds. Opened (the link loaded, pasted in the address bar, or the code pasted): it replaces the project, asked first when there is one ("To keep yours, cancel and save it first"), then "Opened the shared design"; the address loses its `#d=…`; the File menu says "Not saved to a file yet". A code cut short: "This share link or code is cut short or damaged: ask for it again, or copy all of it".
 - **The stack in 3D, to a file** (Dols, 2026-11-15: renders in Blender): "Export as STL" and "Export as GLB, with colors", at the end of the stack's right-click menu and of the File menu (there "Export the stack as …"). What the view shows, as it stands: drawers and cases open or closed, levels spread or not, the roof hidden or not, the bolts and casters; never the shadow or the outlines. The parts are the ones the view draws, at the level of detail it shows (Super low: 0.15 mm). STL: one solid, in mm, Z up, the floor at 0 and the footprint centred, no colour nor label. GLB: one object per part named after its file, grouped by level (and roof, base, column), one material per colour named after the filament ("Orange #e8742f", "Bolts, grey (zinc-plated or stainless)"), the labels as textured planes, in metres. Both greyed until the parts are in, with the reason as the tooltip ("Choose your Vault folder first: until then the view shows boxes, not the parts", "Wait until every part is in the view"): boxes are never exported. Made in the browser and downloaded; the toast: "Saved Test stack.glb to your downloads (4.1 MB). USSA's parts: for your own renders, not to share." The GLB's `asset.copyright` and the STL's header say the same.
+- **All stacks** (Dols, 2026-12-01: "avoir côte à côte dans le viewport plusieurs stacks, avec un mode déplacement de
+  stack"): a toggle in the view's toolbar, before Rotate, shown once the project has two stacks with levels (key S, the
+  stack menu's and the toolbar menu's "All stacks", ticked while on). On, the project's other stacks stand in the view
+  beside the one picked, each at its place on the floor; a stack with no place yet stands in a row to the right of the
+  others, 20 mm apart, fronts in line. The stack picked stays the view's own: every tool, the panel, Spread levels,
+  opening drawers work on it as before, and its footprint is framed on the floor in the stack's blue. The others are
+  drawn still (closed, never spread; Hide roof hides theirs too), in their own colours, from the same parts (a file is
+  read and simplified once for all of them). With Select, the pointer over another stack outlines it and names it
+  ("Click to show this stack · right-click for actions"); a click shows it, as its card in the rail would, and the
+  camera stays where it is over the floor (nothing moves on screen but the selection). Paint never paints another
+  stack: a click on one shows it. Off by default; this browser's setting (localStorage `stacksTogether`), not the
+  project's, and only in Design (Assemble shows the stack alone).
+  - **Move** (a third tool after Select and Paint, shown while All stacks is on; key M, Esc back to Select): drag a stack
+    on the floor. It snaps against the sides of the stacks nearby and in line with their fronts, backs or middles
+    within 40 mm, and never goes into another (pushed out the shorter way); Shift + drag places it freely. The camera
+    never moves: dragging the stack picked moves it in the view like any other. A press without a drag does nothing. The
+    hint bar says "Drag a stack to move it: it snaps against the others · Shift+drag places it freely · right-click it
+    to turn it a quarter".
+  - The places are the project's: each stack's `at` (the middle of its footprint in mm, and quarter turns), saved with
+    the stacks, in the design file and the share links, undone by Ctrl/Cmd + Z. The first move gives every stack shown
+    its place as it stands, so the row doesn't close up behind it. A duplicated or pasted stack takes the next place in
+    the row.
+  - Menus: another stack's right-click: Show this stack, Fit every stack in the view (Shift + F), Turn it a quarter, to
+    the left / to the right (about its middle, pushed out of the others), Put every stack back in a row (with "Undo"),
+    Leave it out of this view. The stack picked's menu (right-click the background) adds the toggle, Fit every stack,
+    the two turns and Put every stack back in a row. A stack card's menu in the rail has "In the 3D view with the
+    others" (ticked), which brings a stack left out back.
 - The "Paint" tool button carries the stack's filaments as small swatches (up to four, then "+N"; the names in its `title`), so the toolbar says where colours are set (UX audit C7, 2026-11-14).
 - Right: the inspector.
   - Both panels are cut into foldable sections (UX audit A7, 2026-11-14): each header gives the section's name and, on the right, what is set in a few words ("Drawer · 1F", "Empty · key lock · geared rails", "nothing on the back", "18 parts · ≈ 570 g"). A section stays open or folded as the user left it, for the page's life.
@@ -398,7 +425,8 @@ The pass of thread "Unifier l'interface de tout le planner" set these rules for 
   Y undo and redo. In Design: ↑ ↓ the level above or below (from Stack settings, ↓ picks the top level and ↑ the
   bottom one), Esc back to Stack settings (or from Paint back to Select), Shift + ↑ ↓ the stack above or below in the
   rail, Alt (Option on a Mac) + ↑ ↓ move the level, D a copy of the level above it, Shift + D below it, A a level on top, Delete (or
-  Backspace) removes the level, one press with "Undo" like the menu's "Remove level"; Ctrl/Cmd + C copies the selected
+  Backspace) removes the level, one press with "Undo" like the menu's "Remove level"; S All stacks on or off, M the Move tool
+  (with All stacks), Shift + F fits every stack in the view (Dols, 2026-12-01); Ctrl/Cmd + C copies the selected
   level, or the stack when its settings are shown, and Ctrl/Cmd + V pastes a level above the selected level (on top
   from Stack settings) or a stack right after the selected one in the rail, named "… copy" (Dols, 2026-11-14; the copy
   is taken when copied and kept for the page's life, in this page only; a level pasted into a stack of another
@@ -510,6 +538,9 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   not loaded, `3d/simplifying` (the window opened by itself), `3d/why-simplified` (its button under the view),
   `3d/simplifying-hide` (its ×), `3d/resolution=superlow` / `=low` / `=medium` / `=high` / `=native` (the window's setting), `3d/look=ink` / `=plain` / `=halftone` (the Look buttons under the
   view), `3d/look-in-use/<look>` (the look of a visit's Design step, once per visit).
+  All stacks (Dols, 2026-12-01): `3d/all-stacks` (the toolbar's button), `3d/tool=move`, `3d/move-stack` (a stack
+  dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a click on another stack), `3d/leave-stack-out`,
+  `3d/stack-with-others` (the rail menu's tick), `3d/right-click-other-stack`.
 - `paint/…`: a click in 3D, brush, "A click paints", add a filament, part type or group painted, module exception,
   the presets ("Start from"), the filament picker (opened, scope, brand, catalogue colour with its brand, material and line filters, tray colour, "Use it"),
   the Selected card's buttons.

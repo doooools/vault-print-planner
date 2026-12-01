@@ -603,6 +603,25 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   put back by `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`, called by `v3sync` and `open3d`).
   `asmTools` replaces the toolbar and brush bar (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← →
   (`keyAssemble`). A case under a unit (`u.lift`) gets no lid motion. Not drawn: springs and what the 3D lacks.
+- All stacks in the 3D view (Dols, 2026-12-01, "avoir côte à côte dans le viewport plusieurs stacks, avec un mode
+  déplacement de stack"; section "several stacks in the view" after `v3ui` in `src/template.html`): the toolbar's
+  "All stacks" (`data-v3all`, key S, `setTogether`, `v3ui.together` in localStorage `stacksTogether`, Design only, shown
+  by `floorTogether()`) draws the other stacks (not `t.apart`) with the one picked. Places: `t.at = {x, z, r}` (the
+  footprint's middle in mm, view axes; r quarter turns counterclockwise from above), kept by `plainTowers`, so in the
+  design file and undo; none yet: a row to the right (`floorPlan`, `V3_ROW_GAP`); `floorMatrix` = the stack frame on
+  the floor; dupStack / paste drop `at`. `v3sync` adds the others to `mode.key` / `mode.cfgs` (`mode.together`),
+  places left out (`v.place` on the repaint path). `open3d`: the stack picked stays at the origin (`v.wm` its floor
+  matrix); `build` / `extrasOf` / `ground` (refactored from the unit loop) make each other stack in `v.others[]` (`root`
+  with `userData.other`, matrix inv(wm)·floor, `placeStill`, `sh` its hard shadow turned to the view's light); their
+  units and meshes carry `st` (their stack: `mat` / `colorFor(role, cfg, st)`, `paintsWith` skips them); `loadParts`
+  fills them too; `exportItems` leaves them out; `v.stackMark` frames the picked stack's footprint in `--stack`.
+  `hitAt` returns `other`: hover `hoverStack`, click `v3pickStack`, right-click `floorMenu`. The camera keeps its place
+  over the floor: `v3keep` stores `w` (wm), `open3d` converts; `v.place` moves the camera with the stack picked when it
+  moves. Move tool (`v.tool` 'move', key M): a capture-phase pointerdown on the canvas box (OrbitControls never sees
+  it), `floorAt` (floor plane, to world), `floorSnap` (sides, fronts, middles within `V3_SNAP` 40 mm, Shift free, then
+  pushed out), `floorFreeze` (every stack shown gets its place at the first move), saved on release. `floorTurn`,
+  `floorLineUp` (undoAs), `floorItems` (in `stackMenu`), `v.aimAll` (Shift + F). Rules: `docs/ux-redesign.md`
+  "All stacks". Tested in Chromium with boxes only (no Vault files in the cloud).
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
