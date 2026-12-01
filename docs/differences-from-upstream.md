@@ -128,6 +128,7 @@ The fork counts exactly what the build needs, where the original added 10% and s
 
 - Plates grouped by chosen colour, one filament per colour in the project (see Colours).
 - A plate of labels weighs "< 5 g" instead of "≈ 0 g".
+- Print hours, in all, left, per plate and per filament: USSA's own times (Bambu Lab H2S, basic settings, from its Vault page) where USSA gives one, else estimated from the part's size (`src/print-times.tsv`, [`tools/print_times.py`](../tools/print_times.py)).
 - Fixed: the heavyweight roof's handle no longer drops out of the list when the roof is swapped for a grid roof (too wide for the printer, on an H2S for example).
 
 ## Site, bug reports and what stayed the same

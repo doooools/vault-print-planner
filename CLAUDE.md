@@ -543,6 +543,16 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   the STL folders download keeps USSA's bytes. A file of another size is read as it is, so both downloads work.
   New parts of that delivery ("Box … Upd", handles in parts…) aren't offered yet. README "Later deliveries".
 
+- Print hours (Dols, 2026-12-01, the rival configurators audit's idea 3): `src/print-times.tsv` (path, seconds, grams,
+  `u` USSA / `e` estimated) made by `tools/print_times.py` from USSA's own print data (`VAULT_PRINT_DATA` on
+  https://www.ussadesign.com/pages/vault, its estimator: Bambu Lab H2S, basic settings, 211 entries) matched to the
+  files (245; L/XL case bodies take their size's one figure for each floor; XL6/XL7 box parts share theirs by volume),
+  the rest (roofs, bases, handles, wheels, dividers, hinges, locks…) fitted on USSA's figures from the page's own gram
+  estimate and the volume (median 17 % off on USSA's files). `build.py` appends `[secs, ussa]` to each `VAULT_FILES`
+  row (`f.secs`, `f.ussa`); `secsOf`, `hoursStr` / `aboutH`, `pl.secs` (`planPlates`), `printProgress` (`s`, `sDone`,
+  `sUssa`). Shown in Print: under the progress bar (`.phours`, left / in all, "Where the hours come from" with USSA's
+  share, counted `print/hours-where-from`), each plate card, group header, the ticked plates' bar, the selected plate
+  and its menu. Grams are unchanged (still `gramsOf`). Rerun the tool if USSA's data changes.
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
