@@ -436,14 +436,6 @@ dialog#v3d::backdrop { background: rgba(10, 12, 12, .45); }
 .v3-tog { border: 1px solid var(--line); border-radius: 11px; background: var(--sheet); color: var(--ink); padding: 7px 12px; font-size: 13px; cursor: pointer; }
 .v3-tog[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 #v3dBrush[hidden] { display: none; }
-/* All stacks: which stacks the view shows, one pill each (dark = shown, the stack picked in the stack's blue) */
-.v3-tools .v3-stacks { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; pointer-events: none; }
-.v3-stacks > * { pointer-events: auto; }
-.v3-stacks .v3-seglbl { padding: 3px 8px; border-radius: 8px; background: var(--sheet); font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.v3-spill { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--muted); padding: 5px 12px; font-size: 13px; cursor: pointer; }
-.v3-spill:hover { border-color: var(--muted); color: var(--ink); }
-.v3-spill[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
-.v3-spill.me, .v3-spill.me:hover { background: var(--stack); border-color: var(--stack); color: var(--stack-ink); cursor: default; font-weight: 650; }
 .v3-brush { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); box-shadow: 0 6px 20px rgba(0, 0, 0, .18); font-size: 13px; }
 /* The brush bar (Paint): "Brush", one swatch per filament (the one in use with its name), "+", then the scope */
 .v3-brushes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
@@ -742,6 +734,8 @@ pre.code { margin: 0; background: var(--sheet-2); border-radius: 8px; padding: 1
 /* The stack being designed is in the stack colour, like the inspector while it shows that stack's settings (.istack):
    blue rail card + blue panel = the whole stack is being edited; a neutral panel = one level */
 .dstack[aria-pressed=true] { border-color: var(--stack); background: var(--stack-soft); }
+/* A stack shown in 3D beside the one picked (Ctrl/Cmd or Shift + click): the stack's blue, dashed */
+.dstack.with { border-color: var(--stack); border-style: dashed; }
 .dstack[aria-pressed=true] .dbadge { background: var(--stack); color: var(--stack-ink); }
 /* the stack needs attention: a dot on its letter badge */
 .dstack .dot { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; background: var(--warn); box-shadow: 0 0 0 2px var(--sheet); }
@@ -1592,10 +1586,9 @@ button.asn:hover { color: var(--ink); }
         stack: { ...STACK_DEFAULT, ...plainData(isObj(t.stack) ? t.stack : {}) } };
       if (isObj(t.roles)) x.roles = plainRoles(t.roles);
       if (isObj(t.fp) && ['S', 'M', 'L', 'XL'].includes(t.fp.w) && R.DEPTHS.includes(t.fp.d)) x.fp = { w: t.fp.w, d: t.fp.d };
-      // its place on the floor with the other stacks (3D view, "All stacks"): middle of its footprint in mm, quarter turns
+      // its place on the floor with the other stacks (3D view, stacks shown side by side): middle of its footprint in mm, quarter turns
       const fin = n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 1e6;
       if (isObj(t.at) && fin(t.at.x) && fin(t.at.z)) x.at = { x: Math.round(t.at.x * 10) / 10, z: Math.round(t.at.z * 10) / 10, r: Number.isInteger(t.at.r) ? ((t.at.r % 4) + 4) % 4 : 0 };
-      if (t.apart === true) x.apart = true; // left out of the view with the other stacks
       if (x.id != null) ids.add(x.id);
       out.push(x);
     }
@@ -2659,7 +2652,7 @@ button.asn:hover { color: var(--ink); }
     ['[data-lpastego]', 'label/paste-a-list'], ['[data-lclear]', 'label/clear-all'],
     // the 3D view
     ['[data-v3tool]', useVal('3d/tool', 'data-v3tool')], ['[data-v3tog="explode"]', '3d/spread-levels'], ['[data-v3tog="hideRoof"]', '3d/hide-roof'],
-    ['[data-v3spin]', '3d/rotate'], ['[data-v3all]', '3d/all-stacks'], ['[data-v3help]', '3d/help'], ['[data-v3fin]', useVal('3d/bolts', 'data-v3fin')], ['[data-v3hwc]', useVal('3d/selected-bolts', 'data-v3hwc')],
+    ['[data-v3spin]', '3d/rotate'], ['[data-v3help]', '3d/help'], ['[data-v3fin]', useVal('3d/bolts', 'data-v3fin')], ['[data-v3hwc]', useVal('3d/selected-bolts', 'data-v3hwc')],
     ['[data-v3pick]', '3d/units-list'], ['[data-v3tipok]', '3d/tip-ok'],
     ['#v3dSimpBtn', '3d/why-simplified'], ['[data-v3simpx]', '3d/simplifying-hide'], ['[data-v3res]', useVal('3d/resolution', 'data-v3res')], ['[data-v3look]', useVal('3d/look', 'data-v3look')],
     // Paint and the filament picker
@@ -3074,7 +3067,9 @@ button.asn:hover { color: var(--ink); }
   let dsel = store.get('dsel', null);   // { t: stack id, l: level index or null for the stack's settings, u: module in the level } or { t: 'loose' }
   { const d = isObj(dsel) ? plainData(dsel) : null; // what plainTowers does for the stacks (a drawer id: d)
     dsel = !d || !(Number.isInteger(d.t) || d.t === 'loose') ? null : d.t === 'loose' ? { t: 'loose' }
-      : { t: d.t, l: Number.isInteger(d.l) && d.l >= 0 ? d.l : null, u: Number.isInteger(d.u) && d.u >= 0 ? d.u : 0, ...(typeof d.d === 'string' && SAFE_ID.test(d.d) ? { d: d.d } : {}) };
+      : { t: d.t, l: Number.isInteger(d.l) && d.l >= 0 ? d.l : null, u: Number.isInteger(d.u) && d.u >= 0 ? d.u : 0, ...(typeof d.d === 'string' && SAFE_ID.test(d.d) ? { d: d.d } : {}),
+        // the stacks shown beside it in 3D (Ctrl/Cmd or Shift + click in the rail)
+        ...(Array.isArray(d.w) && d.w.some(Number.isInteger) ? { w: d.w.filter(Number.isInteger).slice(0, 200) } : {}) };
     if (d) store.set('dsel', dsel); }
   const saveSel = () => { store.set('dsel', dsel); undoNote(); };
   const curTower = () => dsel && towers.find(t => t.id === dsel.t);
@@ -3324,8 +3319,7 @@ button.asn:hover { color: var(--ink); }
       { icon: 'dup', label: 'Copy stack', key: MOD + '+C', fn: () => copySel(t, null) },
       { icon: 'paste', label: clip && clip.kind === 'level' ? 'Paste the level on top' : 'Paste the stack after this one', key: MOD + '+V', dis: !clip, tip: clip ? '' : 'Copy a level or a stack first', fn: () => pasteClip(t, null) },
       { icon: 'chev', label: 'Stack settings', key: 'Esc', fn: () => { leavePaint(); dsel.l = null; delete dsel.m; saveSel(); renderInspector(); v3mark(); markLevels(); } },
-      ...(floorTogether() && view === 'build' ? [{ sep: true, label: 'All stacks', key: 'S', on: !!v3ui.together, fn: () => setTogether(!v3ui.together) }] : []),
-      ...floorItems(t).map((x, k) => (k ? x : { ...x, sep: false })),
+      ...floorItems(t),
       ...exportItemsMenu(true, false)] };
   }
   // Several levels at once (s: their indices, bottom to top): moved up or down one step each, copied above the top one
@@ -3444,7 +3438,7 @@ button.asn:hover { color: var(--ink); }
       { icon: 'dup', label: 'Copy stack', key: shown ? MOD + '+C' : '', fn: () => copySel(t, null) },
       { icon: 'paste', label: clip && clip.kind === 'level' ? 'Paste the level on top' : 'Paste the stack after this one', dis: !clip, tip: clip ? '' : 'Copy a level or a stack first', fn: () => pasteClip(t, null) },
       ...(shown ? exportItemsMenu(true, false) : []),
-      ...(floorTogether() ? [{ sep: true, label: 'In the 3D view with the others', on: !t.apart, tip: 'With All stacks on, in the 3D view', fn: () => { use('3d/stack-with-others'); if (t.apart) delete t.apart; else t.apart = true; save(); renderAll(); } }] : []),
+      ...(t !== curTower() && view === 'build' ? [{ sep: true, label: 'In the 3D view beside ' + curTower().name, key: MOD + '+click', on: shownWith(curTower()).includes(t), fn: () => showWith(t, 'toggle') }] : []),
       { sep: true, icon: 'del', label: 'Remove stack', hold: true, fn: () => removeStack(t) }] };
   }
   // The rail's empty space, "New stack", "Start from a template…": what makes a stack
@@ -3477,7 +3471,7 @@ button.asn:hover { color: var(--ink); }
     const t = curTower();
     return { head: '3D view', sub: t ? t.name : 'Stack', items: ctxJoin(
       [...tog('[data-v3tool="turn"]', 'Select', 'Esc'), ...tog('[data-v3tool="paint"]', 'Paint', 'P'), ...tog('[data-v3tool="move"]', 'Move stacks', 'M')],
-      [...tog('[data-v3all]', 'All stacks', 'S'), ...tog('[data-v3spin]', 'Rotate', 'R'), ...tog('[data-v3tog="explode"]', 'Spread levels', 'E'), ...tog('[data-v3tog="hideRoof"]', 'Hide roof', 'H')],
+      [...tog('[data-v3spin]', 'Rotate', 'R'), ...tog('[data-v3tog="explode"]', 'Spread levels', 'E'), ...tog('[data-v3tog="hideRoof"]', 'Hide roof', 'H')],
       HW_FINISHES.flatMap(([id, , n]) => tog(`[data-v3fin="${id}"]`, `${n} bolts`)),
       v3 ? lookItems() : [],
       [{ icon: 'fit', label: 'Fit the stack in the view', key: 'F', dis: !v3, fn: () => { if (v3) v3.aim(null); } },
@@ -3559,17 +3553,6 @@ button.asn:hover { color: var(--ink); }
   ctxRule('loose-part', '#view-build .xitem', looseItemMenu);
   ctxRule('loose-parts', '#view-build .dcenter.loose', looseMenu);
   ctxRule('3d-brush', '#v3dBrush.v3-brush', brushMenu);
-  // All stacks: the row of stacks in the view, and each one's pill
-  ctxRule('3d-stacks', '#v3dTools .v3-stacks', (el, ev) => {
-    const b = ev && ev.target.closest && ev.target.closest('[data-v3show]'), s = b && towers.find(x => String(x.id) === b.dataset.v3show), t = curTower();
-    const one = s && s !== t ? [
-      { icon: 'chev', label: s.apart ? 'Show it in the view' : 'Leave it out of the view', fn: () => stackShown(s, !!s.apart) },
-      { icon: 'chev', label: 'Work on this stack', fn: () => v3pickStack(s) }] : [];
-    return { head: s ? 'Stack' : 'Stacks in the view', sub: s ? s.name : 'All stacks', items: [...one,
-      { sep: !!one.length, icon: 'chev', label: 'Show every stack', dis: !towers.some(x => x !== t && x.apart), fn: () => stacksShownAll(false) },
-      { icon: 'chev', label: 'Only the stack picked', dis: !towers.some(x => x !== t && x.levels.length && !x.apart), fn: () => stacksShownAll(true) },
-      { sep: true, icon: 'chev', label: 'All stacks off', key: 'S', fn: () => setTogether(false) }] };
-  });
   ctxRule('3d-toolbar', '#v3dTools, #v3dBrush', viewMenu);
   ctxRule('3d-look', '#v3dLook', lookMenu);
   ctxRule('3d-unit', '#v3dList li[data-v3u]', li => {
@@ -3842,7 +3825,7 @@ button.asn:hover { color: var(--ink); }
     const ds = whole && isObj(d.sel) ? plainData(d.sel) : null; // the selection saved, if its stack and level are still there
     if (ds && ds.t === 'loose' && extras.length) dsel = { t: 'loose' };
     else if (ds) { const t = towers.find(x => x.id === ds.t);
-      if (t) dsel = { t: t.id, l: Number.isInteger(ds.l) && ds.l >= 0 && ds.l < t.levels.length ? ds.l : null, u: Number.isInteger(ds.u) && ds.u >= 0 ? ds.u : 0, ...(typeof ds.d === 'string' && SAFE_ID.test(ds.d) ? { d: ds.d } : {}) }; }
+      if (t) dsel = { t: t.id, l: Number.isInteger(ds.l) && ds.l >= 0 && ds.l < t.levels.length ? ds.l : null, u: Number.isInteger(ds.u) && ds.u >= 0 ? ds.u : 0, ...(typeof ds.d === 'string' && SAFE_ID.test(ds.d) ? { d: ds.d } : {}), ...(Array.isArray(ds.w) && ds.w.some(Number.isInteger) ? { w: ds.w.filter(Number.isInteger) } : {}) }; }
     saveSel(); save(); saveExtras(); view = whole && VIEWS.includes(d.view) ? d.view : 'build'; renderAll(); undoReset();
     if (share) { designMark = null; store.set('designMark', null); setDesignName(null); use('file/opened-share'); toast('Opened the shared design'); return true; }
     markFile(name); use(whole ? 'file/opened' : 'file/opened-old-version'); toast(`Opened ${name}`);
@@ -3967,7 +3950,8 @@ button.asn:hover { color: var(--ink); }
     if (t) multiSel(t); // drops a stale multiple selection
     const info = towers.map(x => ({ t: x, a: analyzeTower(x) }));
     const rail = info.map(({ t: x, a }) => { const fp = fpOf(x), bad = stackAlerts(x, a).some(m => m.k !== 'info');
-      return `<div class="dstackw"><button type="button" class="dstack" data-stack="${esc(x.id)}" aria-pressed="${!!t && x.id === t.id}"><span class="dbadge" aria-hidden="true">${esc(fp.w)}${bad ? '<i class="dot"></i>' : ''}</span><span class="dst"><b>${esc(x.name)}</b><small>${fpCode(fp)} · ${plural(x.levels.length, 'level')}</small></span>${bad ? '<span class="vh">Needs attention</span>' : ''}</button>
+      const beside = t && shownWith(t).includes(x);
+      return `<div class="dstackw"><button type="button" class="dstack${beside ? ' with' : ''}" data-stack="${esc(x.id)}" aria-pressed="${!!t && x.id === t.id}"${beside ? ` title="In the 3D view beside ${esc(t.name)} (${MOD}+click to take it out)"` : t && x !== t && x.levels.length ? ` title="${MOD}+click or Shift+click: show it beside ${esc(t.name)} in 3D"` : ''}><span class="dbadge" aria-hidden="true">${esc(fp.w)}${bad ? '<i class="dot"></i>' : ''}</span><span class="dst"><b>${esc(x.name)}</b><small>${fpCode(fp)} · ${plural(x.levels.length, 'level')}</small></span>${bad ? '<span class="vh">Needs attention</span>' : ''}</button>
         <button type="button" class="dsdel" data-sdel="${esc(x.id)}" aria-label="Remove ${esc(x.name)}: press and hold" title="Press and hold to remove"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`; }).join('');
     const nx = extras.reduce((a, e) => a + e.qty, 0);
     const loose = dsel.t === 'loose';
@@ -3983,7 +3967,13 @@ button.asn:hover { color: var(--ink); }
     <dialog id="tplDlg" aria-labelledby="tplTitle"><button type="button" class="vclose" data-tpl-close aria-label="Close">&times;</button><h2 id="tplTitle">Start from a template</h2><p class="pnote">A ready-made stack, added as a new stack. Change anything in it afterwards.</p>
       <div class="tpls">${PRESETS.map((p, i) => ({ p, i })).filter(({ p }) => presetFits(p)).map(({ p, i }) => tplCard(p, i)).join('')}</div></dialog>`;
     const V = $('view-build');
-    V.querySelectorAll('[data-stack]').forEach(b => b.onclick = () => { const x = towers.find(y => y.id === +b.dataset.stack); dsel = { t: x.id, l: null, u: 0 }; saveSel(); leavePaint(); renderAll(); });
+    // a click picks a stack and shows it alone; Ctrl/Cmd + click, Shift + click show others beside it in 3D (showWith)
+    V.querySelectorAll('[data-stack]').forEach(b => b.onclick = ev => {
+      const x = towers.find(y => y.id === +b.dataset.stack), add = ev.ctrlKey || ev.metaKey;
+      if ((add || ev.shiftKey) && t && x !== t) { showWith(x, ev.shiftKey ? (add ? 'addRange' : 'range') : 'toggle'); return; }
+      if (add || ev.shiftKey) return; // the stack picked: it is always in the view
+      dsel = { t: x.id, l: null, u: 0 }; saveSel(); leavePaint(); renderAll();
+    });
     V.querySelectorAll('[data-sdel]').forEach(holdToDelete);
     V.querySelector('[data-loose]').onclick = () => { dsel = { t: 'loose' }; saveSel(); renderAll(); };
     $('dNew').onclick = () => { newStack(); renderAll(); };
@@ -7353,23 +7343,23 @@ button.asn:hover { color: var(--ink); }
   const v3ui = { tool: null, pscope: 'project', brush: null, explode: false, hideRoof: false, dir: null, spin: false };
   // ---------- several stacks in the view (Dols, 2026-12-01: "avoir côte à côte dans le viewport plusieurs stacks, avec
   // un mode déplacement de stack") ----------
-  // "All stacks" (the toolbar's button, key S) draws the project's other stacks with the one shown, each at its place on
-  // the floor: t.at = { x, z: the middle of its footprint, mm, the view's axes (x right, z towards the viewer); r:
+  // Ctrl/Cmd + click or Shift + click on other stacks in Design's rail (Dols, 2026-12-01: "je veux juste faire un MAJ
+  // click ou ctrl click sur un ou plusieurs stack dans le panneau de gauche pour les afficher") draws them in the view
+  // with the one picked (dsel.w: their ids, part of the selection; a plain click on a stack shows it alone), each at
+  // its place on the floor: t.at = { x, z: the middle of its footprint, mm, the view's axes (x right, z towards the viewer); r:
   // quarter turns, counterclockwise seen from above }. A stack with no place yet stands in a row to the right of the
   // others, fronts in line (V3_ROW_GAP apart). The stack shown is the one every tool works on (open3d's stage, at its
   // place: the view is then the floor's); the others are drawn around it, still, and a click on one shows it. The Move
   // tool's gizmo (or a drag) moves a stack on the floor: it snaps against the others' sides and in line with their
   // fronts and backs (V3_SNAP), never goes into one; Shift places it freely; the gizmo's ring or the menu turns it a
-  // quarter. The pills under the toolbar (stacksRow) or "Leave it out of this view" (t.apart) keep a stack away.
-  // Whether the others are drawn is this browser's setting (localStorage stacksTogether); the places are the
-  // project's (towers, its design file), and undoable.
+  // quarter.
+  // The places are the project's (towers, its design file), and undoable.
   const V3_ROW_GAP = 20, V3_SNAP = 40;
-  v3ui.together = !!store.get('stacksTogether', false);
   const fpSize = t => ({ w: Math.max(...t.levels.map(levelWidth)), d: Math.max(...t.levels.map(lv => unitExt(lv[0])[1])) });
   const floorItem = (t, at) => { const f = fpSize(t), r = at.r || 0; return { t, x: at.x, z: at.z, r, w: f.w, d: f.d, hx: (r % 2 ? f.d : f.w) / 2, hz: (r % 2 ? f.w : f.d) / 2 }; };
   // The stacks shown with t (t too, even left out), each at its place
   function floorPlan(t) {
-    const list = towers.filter(s => s.levels.length && (s === t || !s.apart)), out = new Map();
+    const list = towers.filter(s => s === t ? s.levels.length : shownWith(t).includes(s)), out = new Map();
     let edge = -Infinity;
     for (const s of list) if (s.at) { const p = floorItem(s, s.at); out.set(s, p); edge = Math.max(edge, p.x + p.hx); }
     for (const s of list) if (!s.at) {
@@ -7378,7 +7368,23 @@ button.asn:hover { color: var(--ink); }
     }
     return list.map(s => out.get(s));
   }
-  const floorTogether = () => towers.filter(s => s.levels.length).length > 1;
+  // The stacks shown beside t (Ctrl/Cmd or Shift + click in the rail), in the rail's order
+  const shownWith = t => { const w = t && dsel && dsel.t === t.id && Array.isArray(dsel.w) ? dsel.w : []; return towers.filter(s => s !== t && s.levels.length && w.includes(s.id)); };
+  // A click with a key on a stack in the rail: 'toggle' (Ctrl/Cmd) it beside the one picked or out, 'range' (Shift) the
+  // stacks from the one picked to it, 'addRange' (Ctrl/Cmd + Shift) those added
+  function showWith(s, how) {
+    const t = curTower(); if (!t || s === t) return;
+    let w = shownWith(t).map(x => x.id);
+    if (how === 'toggle') w = w.includes(s.id) ? w.filter(id => id !== s.id) : [...w, s.id];
+    else {
+      const a = towers.indexOf(t), b = towers.indexOf(s), r = towers.slice(Math.min(a, b), Math.max(a, b) + 1).filter(x => x !== t).map(x => x.id);
+      w = how === 'addRange' ? [...new Set([...w, ...r])] : r;
+    }
+    use(how === 'toggle' ? '3d/stack-with-ctrl-click' : '3d/stacks-with-shift-click');
+    dsel.w = w; if (!w.length) delete dsel.w;
+    if (!w.length && v3 && v3.tool === 'move') v3.tool = 'turn';
+    saveSel(); renderAll();
+  }
   // A stack's frame (its front's middle at the floor, where the view draws it) on the floor
   const floorMatrix = (T, p) => new T.Matrix4().makeTranslation(p.x, 0, p.z).multiply(new T.Matrix4().makeRotationY(p.r * Math.PI / 2)).multiply(new T.Matrix4().makeTranslation(0, 0, p.d / 2));
   // A stack moved to (p.x, p.z): against the sides of the others nearby and in line with their fronts, backs or middles
@@ -7427,14 +7433,14 @@ button.asn:hover { color: var(--ink); }
     towers.forEach(s => { delete s.at; });
     save(); floorRedraw();
   }
-  function setTogether(on) {
-    v3ui.together = !!on; store.set('stacksTogether', v3ui.together);
-    if (!on && v3 && v3.tool === 'move') v3.tool = 'turn';
-    renderAll();
+  // Another stack drawn in the view: the one picked in its turn, the others still beside it
+  function v3pickStack(s) {
+    use('3d/show-other-stack');
+    const t = curTower(), w = t ? [t.id, ...shownWith(t).map(x => x.id)].filter(id => id !== s.id) : [];
+    dsel = { t: s.id, l: null, u: 0 }; if (w.length) dsel.w = w;
+    saveSel(); leavePaint(); renderAll();
   }
-  // Another stack drawn in the view: shown in its turn, as a click on it in the rail would
-  function v3pickStack(s) { use('3d/show-other-stack'); dsel = { t: s.id, l: null, u: 0 }; saveSel(); leavePaint(); renderAll(); }
-  // What the menus add while All stacks is on (the stack shown's, the view's), and another stack's own menu
+  // What the menus add while other stacks are shown (the stack shown's, the view's), and another stack's own menu
   function floorItems(s) {
     if (!v3 || !v3.together) return [];
     return [
@@ -7447,7 +7453,7 @@ button.asn:hover { color: var(--ink); }
     return { head: 'Another stack', sub: s.name, items: [
       { icon: 'chev', label: 'Show this stack', fn: () => v3pickStack(s) },
       ...floorItems(s),
-      { sep: true, icon: 'del', label: 'Leave it out of this view', fn: () => { use('3d/leave-stack-out'); s.apart = true; save(); renderAll(); } }] };
+      { sep: true, icon: 'del', label: 'Take it out of the view', key: MOD + '+click', fn: () => { use('3d/leave-stack-out'); showWith(s, 'toggle'); } }] };
   }
   // The view's look (Dols, 2026-11-24: "choisir entre le shader actuel, le shader de base et un autre dans la vibe
   // fanzine"): Plain (the shading of the page's own look, the default since that look came back, Dols 2026-11-29, issue
@@ -7490,7 +7496,7 @@ button.asn:hover { color: var(--ink); }
     const renderer = v3gl;
     if (renderer.domElement.parentNode !== box) box.replaceChildren(renderer.domElement);
     const scene = new T.Scene(), css = getComputedStyle(document.documentElement);
-    // The stack shown, in a group of its own: where it stands on the floor with All stacks (v.place: the view is then
+    // The stack shown, in a group of its own: where it stands on the floor with stacks side by side (v.place: the view is then
     // the floor's, every stack at its place), else at the origin (the view is the stack's own)
     const stage = new T.Group(); stage.matrixAutoUpdate = false; scene.add(stage);
     // The look ("encre", docs/ux-redesign.md "The look"): flat colours in two tones, lit or in shade, the shade hatched
@@ -7527,7 +7533,7 @@ button.asn:hover { color: var(--ink); }
     shx.fillStyle = shg; shx.fillRect(0, 0, 128, 128);
     const softShadow = new T.Mesh(new T.PlaneGeometry(lay.width * 1.35 + 40, lay.depth * 1.35 + 40), new T.MeshBasicMaterial({ map: new T.CanvasTexture(shc), transparent: true, depthWrite: false }));
     softShadow.rotation.x = -Math.PI / 2; softShadow.position.set(0, 0, -lay.depth / 2); softShadow.renderOrder = -1; softShadow.userData.own = true; stage.add(softShadow);
-    // Another stack's (All stacks): the same two under it, never clicked. The hard one is pushed back and to the right
+    // Another stack's (stacks side by side): the same two under it, never clicked. The hard one is pushed back and to the right
     // as the view sees it, whichever way the stack is turned (v.place)
     const shadows = [shadow], softs = [softShadow];
     const ground = (sl, parent) => {
@@ -7693,7 +7699,7 @@ button.asn:hover { color: var(--ink); }
     controls.maxPolarAngle = Math.PI * 0.55;
     // Materials by colour; a highlighted copy for what a click would paint
     const hiCol = tokCol(css, '--vp-select', '#d9622b').c;
-    // st: the stack of a part drawn with another stack than the one shown (All stacks), whose colours it takes
+    // st: the stack of a part drawn with another stack than the one shown (stacks side by side), whose colours it takes
     const mats = new Map(), mat = (role, cfg, hi, st) => {
       const hw = role === 'hardware', hex = hw ? hwColor() : role === 'caster' ? '#2a2c2e' : colorHex(colorFor(role, cfg, st || undefined)), k = (hw ? 'hw' : '') + hex + (hi ? '*' : '');
       // Highlighted (what a click would paint): tinted halfway to the selection's yellow (lit from within a little in Plain)
@@ -7709,7 +7715,7 @@ button.asn:hover { color: var(--ink); }
       tool: v3ui.tool === 'paint' ? 'paint' : v3ui.tool === 'move' && mode.together ? 'move' : 'turn', pscope: v3ui.pscope, brush: v3ui.brush, sel: null, hot: null, explode: v3ui.explode, hideRoof: v3ui.hideRoof, hwGeo: new Map(),
       together: !!mode.together, others: [], wm: new T.Matrix4(), stage };
     // Where the stack stands on the floor (t.at, or its place in the row): the camera's frame, kept by v3keep, is the
-    // floor's with All stacks and the stack's own without, and goes from one to the other through it
+    // floor's with stacks side by side and the stack's own without, and goes from one to the other through it
     v.home = (p => p ? floorMatrix(T, p) : new T.Matrix4())(floorPlan(t).find(p => p.t === t));
     // A bolt's shape, made once per size for this model
     v.hwGeom = spec => {
@@ -7812,7 +7818,7 @@ button.asn:hover { color: var(--ink); }
     const hasBase = lay.extra.length > 0 || lay.units.some(u => u.stack && !u.column), spreadOf = u => v.explode ? (u.level + (hasBase ? 1 : 0)) * V3_SPREAD : 0;
     v.aim = dir => {
       const top = Math.max(lay.height, ...v.units.filter(u => u.g.visible).map(u => u.y + u.h + spreadOf(u)));
-      // in the stack's frame, wherever it stands on the floor (All stacks): its middle, and the direction from its front
+      // in the stack's frame, wherever it stands on the floor (stacks side by side): its middle, and the direction from its front
       const at = new T.Vector3(0, top / 2, -lay.depth / 2).applyMatrix4(v.wm), turn = new T.Matrix4().extractRotation(v.wm);
       frame(at, Math.hypot(lay.width, top, lay.depth) / 2, dir && new T.Vector3(...dir).applyMatrix4(turn).toArray());
     };
@@ -7822,7 +7828,7 @@ button.asn:hover { color: var(--ink); }
       camera.position.copy(target).add(d.normalize().multiplyScalar(radius * 1.08 / Math.sin(half * Math.PI / 180)));
       controls.target.copy(target); controls.update(); render();
     };
-    // Every stack shown (All stacks): "Fit every stack in the view", only when asked (Shift + F, the menus)
+    // Every stack shown (stacks side by side): "Fit every stack in the view", only when asked (Shift + F, the menus)
     v.aimAll = () => {
       if (!v.others.length) { v.aim(null); return; }
       const b = new T.Box3(); scene.updateMatrixWorld(true);
@@ -7835,11 +7841,11 @@ button.asn:hover { color: var(--ink); }
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
       if (!v.framed) {
         v.framed = true;
-        // with All stacks, another stack shown keeps the view too: the camera stays where it was over the floor
+        // with stacks side by side, another stack shown keeps the view too: the camera stays where it was over the floor
         const kp = v3ui.keep, k = kp && (kp.tower === t.id || (v.together && kp.w)) && kp.cam;
         if (k) {
           camera.position.fromArray(k.at); controls.target.fromArray(k.target);
-          // the camera's frame then (the floor's with All stacks, else the stack's, kp.w on the floor) and now
+          // the camera's frame then (the floor's with stacks side by side, else the stack's, kp.w on the floor) and now
           if (kp.w && !!kp.floor !== v.together) {
             const m = kp.floor ? v.home.clone().invert() : new T.Matrix4().fromArray(kp.w);
             camera.position.applyMatrix4(m); controls.target.applyMatrix4(m);
@@ -7945,7 +7951,7 @@ button.asn:hover { color: var(--ink); }
     };
     v.units.forEach(placeUnit);
     v.placeUnit = placeUnit; // Assemble's levels coming down (asmRun)
-    // The other stacks (All stacks, mode.together): each in a group of its own at its place on the floor, drawn in the
+    // The other stacks (side by side, mode.together): each in a group of its own at its place on the floor, drawn in the
     // frame of the stack shown (the view's: it stays at the origin and every tool works on it as before). Built like
     // it, but still: closed, never spread; Hide roof hides theirs too. A click on one shows it (v3pickStack).
     const placeStill = u => {
@@ -8044,7 +8050,7 @@ button.asn:hover { color: var(--ink); }
     const paintsWith = mesh => {
       const { role, cfg } = mesh.userData;
       if (!ROLE_BY_ID.has(role)) return null;
-      return v.pscope === 'unit' && cfg ? o => o.userData.role === role && o.userData.cfg === cfg : o => o.userData.role === role && !o.userData.st; // never another stack's (All stacks)
+      return v.pscope === 'unit' && cfg ? o => o.userData.role === role && o.userData.cfg === cfg : o => o.userData.role === role && !o.userData.st; // never another stack's (side by side)
     };
     const setHot = f => { if (v.hot === f || (!v.hot && !f)) return; v.hot = f; v.recolor(); };
     let down = null, hoverQueued = false, hotKey = '';
@@ -8138,10 +8144,10 @@ button.asn:hover { color: var(--ink); }
     };
     v.canOpen = canOpen; v.toggle = toggle;
     el.addEventListener('pointerdown', ev => {
-      down = { x: ev.clientX, y: ev.clientY, t: performance.now(), b: ev.button }; hoverOff();
+      down = { x: ev.clientX, y: ev.clientY, t: performance.now(), b: ev.button, gz: !!(v.gzAt && v.gzAt(ev)) }; hoverOff();
       if (v3ui.help) { v3ui.help = false; v3tools(); }
     }, sig);
-    // The Move tool (All stacks): a stack pressed is dragged on the floor, the camera's controls never see the press (this
+    // The Move tool (stacks side by side): a stack pressed is dragged on the floor, the camera's controls never see the press (this
     // listener is the canvas box's, in the capture phase, and stops it). Snapped against the others (floorSnap) unless
     // Shift is held; let go, its place is kept in the project (t.at: every stack shown gets its place the first time,
     // so that the row doesn't close up behind it). An undo puts it back.
@@ -8179,8 +8185,8 @@ button.asn:hover { color: var(--ink); }
     };
     el.addEventListener('pointerup', dragEnd, sig);
     el.addEventListener('pointercancel', dragEnd, sig);
-    // The gizmo (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo"), with the Move
-    // tool, on the stack shown or the one last clicked: its two arrows and its square slide the stack on the floor
+    // The gizmo (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo"), whenever other
+    // stacks are shown beside the one picked (Select: on it; Move: on the one last clicked): its two arrows and its square slide the stack on the floor
     // (snapped as a drag is, Shift: freely), its ring turns it a quarter at a time about its middle. Two of three.js's
     // TransformControls on one point (pivot) at the middle of the stack's footprint: the arrows' first, the ring's only
     // when the arrows' aren't under the pointer. The camera's controls stop while one is dragged.
@@ -8191,13 +8197,14 @@ button.asn:hover { color: var(--ink); }
     scene.add(gzT.getHelper(), gzR.getHelper());
     let gz = null, shiftNow = false;
     el.addEventListener('pointermove', ev => { shiftNow = ev.shiftKey; }, sig);
-    const gzStack = () => (v.together && v.others.find(o => o.t.id === v3ui.gz) || { t }).t;
+    const gzStack = () => (v.together && v.tool === 'move' && v.others.find(o => o.t.id === v3ui.gz) || { t }).t; // Select: the stack picked
     v.gzPlace = plan => {
       const p = (plan || floorPlan(t)).find(q => q.t === gzStack()); if (!p) return;
       pivot.position.set(p.x, 0, p.z); pivot.rotation.set(0, p.r * Math.PI / 2, 0); pivot.updateMatrixWorld();
     };
     v.gzSync = () => {
-      if (v.together && v.tool === 'move' && !v.asm) { v.gzPlace(); gzT.attach(pivot); gzR.attach(pivot); }
+      // with stacks side by side, always there (Select and Move; not while painting) so that it is found at once
+      if (v.together && v.tool !== 'paint' && !v.asm) { v.gzPlace(); gzT.attach(pivot); gzR.attach(pivot); }
       else { gzT.detach(); gzR.detach(); }
       render();
     };
@@ -8245,13 +8252,14 @@ button.asn:hover { color: var(--ink); }
     el.addEventListener('contextmenu', ev => ev.preventDefault(), sig);
     el.addEventListener('pointerup', ev => {
       const d = down; down = null;
+      if (d && d.gz) return; // a press on the gizmo: never a click on what is under it
       if (!d || ev.button !== d.b || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 5) return;
       if (ev.button === 2) { rightAt(ev); return; }
       if (ev.button !== 0 || performance.now() - d.t > 500) return;
       const h = hitAt(ev);
       if (v.asm) { asmClickAt(v, h); return; } // in Assemble a part shows the step it comes in at
       if (v.tool === 'move') return; // a press without a drag: nothing
-      if (h && h.other) { v3pickStack(h.other); return; } // another stack (All stacks): shown in its turn
+      if (h && h.other) { v3pickStack(h.other); return; } // another stack (side by side): shown in its turn
       if (v.tool === 'drawers') { toggleAt(h); return; }
       // With Select, Ctrl/Cmd + click adds the level to the selection or takes it out, Shift + click selects the levels
       // from the last one clicked to it (Dols, 2026-11-14: they no longer open drawers, a double-click or O does)
@@ -8340,7 +8348,6 @@ button.asn:hover { color: var(--ink); }
     const paintLbl = `Paint<span class="v3-pdots" aria-hidden="true">${shown.map(p => `<span class="dot2" style="background:${p.hex}"></span>`).join('')}${fil.length > shown.length ? `<small>+${fil.length - shown.length}</small>` : ''}</span>`;
     $('v3dTools').innerHTML = `<div class="v3-seg" role="group" aria-label="Tool"><button type="button" data-v3tool="turn" aria-pressed="${v.tool === 'turn'}" title="Select (Esc from Paint)">Select</button><button type="button" data-v3tool="paint" aria-pressed="${v.tool === 'paint'}" aria-keyshortcuts="P" title="Paint (P): ${esc(fil.map(p => p.name).join(', '))}" aria-label="Paint, ${plural(fil.length, 'filament')} on this stack">${paintLbl}</button>${v.together ? `<button type="button" data-v3tool="move" aria-pressed="${v.tool === 'move'}" aria-keyshortcuts="M" title="Move stacks (M): drag a stack on the floor">Move</button>` : ''}</div>
       <div class="v3-right">
-        ${floorTogether() && view === 'build' ? `<button type="button" class="v3-tog" data-v3all aria-pressed="${!!v3ui.together}" aria-keyshortcuts="S" title="All stacks: show the project's other stacks beside this one (S)">All stacks</button>` : ''}
         <button type="button" class="v3-tog" data-v3spin aria-pressed="${!!v3ui.spin}" aria-keyshortcuts="R" title="Rotate: the stack turns slowly until you press it again (R)">Rotate</button>
         ${v.units.length > 1 ? `<button type="button" class="v3-tog" data-v3tog="explode" aria-pressed="${v.explode}" aria-keyshortcuts="E" title="Spread levels (E)">Spread levels</button>` : ''}
         ${roof ? `<button type="button" class="v3-tog" data-v3tog="hideRoof" aria-pressed="${v.hideRoof}" aria-keyshortcuts="H" title="Hide roof (H)">Hide roof</button>` : ''}
@@ -8351,8 +8358,7 @@ button.asn:hover { color: var(--ink); }
           <p><b>Double-click</b> a drawer or a case to open or close it.</p>
           <p><kbd>${MOD}</kbd> + <b>click</b> a level to add it to the selection or take it out, <kbd>Shift</kbd> + <b>click</b> to select the levels in between: the panel then sets them all at once.</p>
           <p><b>Right-click</b> the background to fit the stack in the view, add a level on top or open the stack’s settings.</p>
-          <p><kbd>?</kbd> lists the keyboard shortcuts: <kbd>↑</kbd> <kbd>↓</kbd> pick a level, <kbd>O</kbd> opens its drawer, <kbd>F</kbd> fits the stack in the view.</p></div>` : ''}</div>
-      ${v.together ? stacksRow(v) : ''}`;
+          <p><kbd>?</kbd> lists the keyboard shortcuts: <kbd>↑</kbd> <kbd>↓</kbd> pick a level, <kbd>O</kbd> opens its drawer, <kbd>F</kbd> fits the stack in the view.</p></div>` : ''}</div>`;
     const B = $('v3dBrush');
     if (v.tool === 'paint') {
       B.hidden = false; B.className = 'v3-brush';
@@ -8369,19 +8375,13 @@ button.asn:hover { color: var(--ink); }
       const tip = !store.get('openTip', false) && v.units.some(u => u.travel || u.movers || u.lid);
       B.hidden = false; B.className = 'v3-hintbar' + (tip ? ' tip' : '');
       B.innerHTML = tip ? '<span><b>Open a drawer:</b> double-click it, or select its level and press <kbd>O</kbd>. Cases open the same way.</span><button type="button" class="btn" data-v3tipok>Got it</button>'
-        : `<b>Click</b> a level to set it up \u00b7 <b>${MOD}+click</b> for several \u00b7 <b>right-click</b> for actions \u00b7 <b>double-click</b> opens a drawer${v.others.length ? ' \u00b7 <b>click</b> another stack to show it' : ''}`;
+        : `<b>Click</b> a level to set it up \u00b7 <b>${MOD}+click</b> for several \u00b7 <b>right-click</b> for actions \u00b7 <b>double-click</b> opens a drawer${v.others.length ? ' \u00b7 <b>click</b> another stack to work on it \u00b7 the <b>gizmo</b> places the stack: arrows slide it, ring turns it' : ''}`;
     }
     const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
     on('[data-v3tool]', b => { v.tool = b.dataset.v3tool; fpAdding = false; v.hot = null; v.hoverOff(); v.recolor(); v3tools(); v3side(); });
     on('[data-v3help]', () => { v3ui.help = !v3ui.help; v3tools(); const b = $('v3dTools').querySelector('[data-v3help]'); if (b) b.focus({ preventScroll: true }); });
     on('[data-v3tipok]', () => { store.set('openTip', true); v3tools(); });
     on('[data-v3spin]', () => { v3ui.spin = !v3ui.spin; v.spin(); v3tools(); });
-    on('[data-v3all]', () => setTogether(!v3ui.together));
-    on('[data-v3show]', b => {
-      const s = towers.find(x => String(x.id) === b.dataset.v3show); if (!s || s === v.t) return;
-      stackShown(s, !!s.apart);
-      const n = document.querySelector(`[data-v3show="${s.id}"]`); if (n) n.focus({ preventScroll: true });
-    });
     on('[data-v3tog]', b => { v[b.dataset.v3tog] = !v[b.dataset.v3tog]; v.arrange(); v3tools(); v3side(); });
     on('[data-v3scope]', b => { v.pscope = b.dataset.v3scope; v3tools(); });
     on('[data-v3brush]', b => { setBrush(b.dataset.v3brush); const n = $('v3dBrush').querySelector(`[data-v3brush="${CSS.escape(b.dataset.v3brush)}"]`); if (n) n.focus({ preventScroll: true }); });
@@ -8389,26 +8389,6 @@ button.asn:hover { color: var(--ink); }
     on('[data-v3fin]', b => { setHwFinish(b.dataset.v3fin); v.recolor(); v3tools(); v3side(); });
     if (v.gzSync) v.gzSync(); // the gizmo, with the Move tool
     v3lookDraw();
-  }
-  // All stacks: the stacks in the view, one pill each, a click shows it or leaves it out (t.apart, the project's: in its
-  // design file, undoable). The stack picked is always in it.
-  function stacksRow(v) {
-    const all = towers.filter(s => s.levels.length);
-    return `<div class="v3-stacks" role="group" aria-label="Stacks in the view"><span class="v3-seglbl" aria-hidden="true">In the view</span>${all.map(s => s === v.t
-      ? `<button type="button" class="v3-spill me" data-v3show="${s.id}" aria-pressed="true" aria-disabled="true" title="${esc(s.name)}: the stack you are working on, always in the view">${esc(s.name)}</button>`
-      : `<button type="button" class="v3-spill" data-v3show="${s.id}" aria-pressed="${!s.apart}" title="${esc(s.name)}: ${s.apart ? 'show it beside this one' : 'leave it out of the view'}">${esc(s.name)}</button>`).join('')}</div>`;
-  }
-  function stackShown(s, on) {
-    if (!s || s === curTower() || !s.apart === on) return;
-    use(on ? '3d/stack-in-view' : '3d/stack-out-of-view');
-    if (on) delete s.apart; else s.apart = true;
-    save(); renderAll();
-  }
-  function stacksShownAll(only) {
-    const t = curTower(); if (!t) return;
-    use(only ? '3d/stacks-only-this' : '3d/stacks-all-in-view');
-    towers.forEach(s => { if (s === t) return; if (only) s.apart = true; else delete s.apart; });
-    save(); renderAll();
   }
   // The side column: what is selected, then the units top to bottom, then the project's colours
   function v3side() { v3sel(); v3list(); v3colors(); v3picked(); }
@@ -8559,7 +8539,7 @@ button.asn:hover { color: var(--ink); }
   }
   async function loadParts(v) {
     v.folder = vaultFolder;
-    // the other stacks shown with it too (All stacks): the same files, read once (partMesh keeps them)
+    // the other stacks shown with it too (stacks side by side): the same files, read once (partMesh keeps them)
     const todo = [...v.units, ...v.others.flatMap(o => o.units)].filter(u => u.place && u.place.parts.length), token = v.token = {};
     if (!todo.length) { v3status('No unit in this stack has measured placements yet, so they stay boxes.'); return; }
     const { T } = v, live = () => v3 === v && v.token === token;
@@ -8681,7 +8661,7 @@ button.asn:hover { color: var(--ink); }
     const shown = o => { for (; o; o = o.parent) if (!o.visible || o.userData.other) return false; return true; }; // the stack shown, not the others with it
     const unitOf = o => { for (; o; o = o.parent) { const u = v.units.find(x => x.g === o); if (u) return u; } return null; };
     v.scene.updateMatrixWorld(true);
-    const m4 = new T.Matrix4().makeTranslation(0, 0, dz).multiply(v.stage.matrixWorld.clone().invert()); // off the floor (All stacks): its own frame
+    const m4 = new T.Matrix4().makeTranslation(0, 0, dz).multiply(v.stage.matrixWorld.clone().invert()); // off the floor (side by side): its own frame
     v.scene.traverse(o => {
       if (!o.isMesh || !shown(o) || !o.geometry.attributes.position) return;
       const label = !!o.userData.labelText;
@@ -8925,7 +8905,7 @@ button.asn:hover { color: var(--ink); }
   function v3keep(v) {
     const old = v3ui.keep && v3ui.keep.tower === v.t.id ? v3ui.keep : null, slots = v3slots(v.units);
     const cam = v.framed ? { at: v.camera.position.toArray(), target: v.controls.target.toArray() } : old && old.cam;
-    // with All stacks, where the stack shown stood on the floor: the next model (another stack, or this one moved)
+    // with stacks side by side, where the stack shown stood on the floor: the next model (another stack, or this one moved)
     // puts the camera back over the same place (open3d)
     const w = v.framed ? v.home.toArray() : old && old.w, floor = v.framed ? v.together : old && old.floor;
     // the direction it looks from, in the stack's frame (v.aim turns it with the stack)
@@ -8957,8 +8937,9 @@ button.asn:hover { color: var(--ink); }
     }
     if (!tw || !tw.levels.length) return;
     const mode = { label: tw.name, cfgs: tw.levels.flat(), key: `${tw.id}|${noColors(tw.levels)}|${JSON.stringify(tw.stack)}` };
-    // All stacks (Design only): the others shown with it are part of the model, their places are not (v.place)
-    if (v3ui.together && view === 'build' && !big && floorTogether()) {
+    // Other stacks shown beside it (Design only, Ctrl/Cmd or Shift + click in the rail): part of the model, their places
+    // are not (v.place)
+    if (view === 'build' && !big && shownWith(tw).length) {
       const os = floorPlan(tw).map(p => p.t).filter(s => s !== tw);
       if (os.length) { mode.together = true; mode.key += '|with|' + os.map(s => `${s.id}|${noColors(s.levels)}|${JSON.stringify(s.stack)}`).join('|'); mode.cfgs = mode.cfgs.concat(os.flatMap(s => s.levels.flat())); }
     }
@@ -10225,8 +10206,8 @@ button.asn:hover { color: var(--ink); }
       [['Shift + click'], 'Select the levels from the last one clicked to this one'],
       [['O'], 'Open or close the level’s drawer or case'], [['P'], 'Paint on or off'],
       [['F'], 'Fit the stack in the view'], [['E'], 'Spread levels'], [['H'], 'Hide roof'],
-      [['S'], 'All stacks: the project’s other stacks beside this one, on or off'], [['M'], 'Move stacks on the floor (with All stacks), on or off'],
-      [['Shift + F'], 'Fit every stack in the view (with All stacks)'],
+      [['M'], 'Move stacks on the floor (with other stacks shown), on or off'],
+      [['Shift + F'], 'Fit every stack in the view (with other stacks shown)'],
       [['R'], 'Rotate: the stack turns slowly, on or off'], [['L'], 'Next look: Ink, Plain, Halftone']]],
     ['Assemble', [
       [['← →'], 'Previous step, next step in the 3D view']]],
@@ -10277,8 +10258,7 @@ button.asn:hover { color: var(--ink); }
       case 'e': return press('[data-v3tog="explode"]');
       case 'h': return press('[data-v3tog="hideRoof"]');
       case 'r': return press('[data-v3spin]');
-      case 's': if (!v || !floorTogether()) return false; setTogether(!v3ui.together); toast(v3ui.together ? 'All stacks: the other stacks are shown beside this one' : 'This stack alone'); return true;
-      case 'm': if (!v || !v.together) { if (v) toast('Turn on All stacks first (S): Move moves the stacks on the floor'); return !!v; } return press(`[data-v3tool="${v.tool === 'move' ? 'turn' : 'move'}"]`);
+      case 'm': if (!v || !v.together) { if (v) toast(`${MOD}+click or Shift+click other stacks in the list first: Move moves the stacks on the floor`); return !!v; } return press(`[data-v3tool="${v.tool === 'move' ? 'turn' : 'move'}"]`);
       case 'l': { if (!v) return false; const k = V3_LOOKS.findIndex(l => l[0] === v3look), n = V3_LOOKS[(k + 1) % V3_LOOKS.length]; setLook(n[0]); toast(`Look: ${n[1]}`); return true; }
     }
     return false;

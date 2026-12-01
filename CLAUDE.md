@@ -617,34 +617,35 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`). `asmTools` replaces the toolbar and brush bar
   (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← → (`keyAssemble`). Not drawn: what the 3D lacks
   (the wheel axle, bearings, collars, the backbone and handle bolts).
-- All stacks in the 3D view (Dols, 2026-12-01, "avoir côte à côte dans le viewport plusieurs stacks, avec un mode
-  déplacement de stack"; section "several stacks in the view" after `v3ui` in `src/template.html`): the toolbar's
-  "All stacks" (`data-v3all`, key S, `setTogether`, `v3ui.together` in localStorage `stacksTogether`, Design only, shown
-  by `floorTogether()`) draws the other stacks (not `t.apart`) with the one picked. Places: `t.at = {x, z, r}` (the
+- Stacks side by side in the 3D view (Dols, 2026-12-01, "avoir côte à côte dans le viewport plusieurs stacks, avec un
+  mode déplacement de stack"; section "several stacks in the view" after `v3ui` in `src/template.html`): Ctrl/Cmd + click
+  or Shift + click on stacks in Design's rail (Dols, 2026-12-01: "je veux juste faire un MAJ click ou ctrl click…": the
+  toolbar's "All stacks" toggle, key S, the pills and `t.apart` went) shows them beside the one picked:
+  `showWith(s, 'toggle' | 'range' | 'addRange')` writes `dsel.w` (their ids, kept by the load's sanitizer and
+  `loadProject`), `shownWith(t)` reads it, `.dstack.with` marks them (dashed blue); a plain click drops it;
+  `v3pickStack` keeps it. Design only. Places: `t.at = {x, z, r}` (the
   footprint's middle in mm, view axes; r quarter turns counterclockwise from above), kept by `plainTowers`, so in the
   design file and undo; none yet: a row to the right (`floorPlan`, `V3_ROW_GAP`); `floorMatrix` = the stack frame on
   the floor; dupStack / paste drop `at`. `v3sync` adds the others to `mode.key` / `mode.cfgs` (`mode.together`),
-  places left out (`v.place` on the repaint path). `open3d`: the stack picked stays at the origin (`v.wm` its floor
-  matrix); `build` / `extrasOf` / `ground` (refactored from the unit loop) make each other stack in `v.others[]` (`root`
-  with `userData.other`, matrix inv(wm)·floor, `placeStill`, `sh` its hard shadow turned to the view's light); their
+  places left out (`v.place` on the repaint path). `open3d`: the stack picked in `stage` at its place (see below); `build` / `extrasOf` / `ground` (refactored from the unit loop) make each other stack in `v.others[]` (`root`
+  with `userData.other`, matrix = its floor matrix, `placeStill`, `sh` its hard shadow turned to the view's light); their
   units and meshes carry `st` (their stack: `mat` / `colorFor(role, cfg, st)`, `paintsWith` skips them); `loadParts`
   fills them too; `exportItems` leaves them out; `v.stackMark` frames the picked stack's footprint in `--stack`.
   `hitAt` returns `other`: hover `hoverStack`, click `v3pickStack`, right-click `floorMenu`. The camera keeps its place
-  over the floor: `v3keep` stores `w` (wm), `open3d` converts; `v.place` moves the camera with the stack picked when it
-  moves. Move tool (`v.tool` 'move', key M): a capture-phase pointerdown on the canvas box (OrbitControls never sees
+  over the floor (see below). Move tool (`v.tool` 'move', key M): a capture-phase pointerdown on the canvas box (OrbitControls never sees
   it), `floorAt` (floor plane, to world), `floorSnap` (sides, fronts, middles within `V3_SNAP` 40 mm, Shift free, then
   pushed out), `floorFreeze` (every stack shown gets its place at the first move), saved on release. `floorTurn`,
   `floorLineUp` (undoAs), `floorItems` (in `stackMenu`), `v.aimAll` (Shift + F). Rules: `docs/ux-redesign.md`
-  "All stacks". Tested in Chromium with boxes only (no Vault files in the cloud).
+  "Stacks side by side". Tested in Chromium with boxes only (no Vault files in the cloud).
   Second pass (Dols, 2026-12-01: "choisir lesquels on affiche ou non… les disposer… à l'aide d'un guizmo"): the stack
-  picked lives in `stage` (a group, `v.stage`), whose matrix is `v.wm` (its floor matrix with All stacks, identity
-  without): with All stacks the scene is the floor's, so `v.place` never moves the camera; `v.home` (its floor matrix
+  picked lives in `stage` (a group, `v.stage`), whose matrix is `v.wm` (its floor matrix with stacks side by side, identity
+  without): then the scene is the floor's, so `v.place` never moves the camera; `v.home` (its floor matrix
   either way) and `v3ui.keep.w` / `.floor` convert the kept camera between the two frames; `v.aim` turns its target
-  and direction with `v.wm`, `exportItems` takes `stage` off, `v3unitBox`'s fallback is placed with `v.wm`. Pills
-  `stacksRow` (`data-v3show`, `stackShown`, `stacksShownAll`, right-click rule '3d-stacks') set `t.apart`. Gizmo:
+  and direction with `v.wm`, `exportItems` takes `stage` off, `v3unitBox`'s fallback is placed with `v.wm`. Gizmo
+  (always there with stacks side by side, but while painting; a press on it is never a click, `down.gz`):
   `loadThree` also loads TransformControls; two of them (`v.gizmo`: arrows + square, `gzT`; ring snapped to quarter
   turns, `gzR`) on `pivot`, `v.gzSync` (from `v3tools`), `v.gzPlace`, `v.gzOn` (a press without a drag on a stack with
-  Move), `v.gzAt` (the body drag leaves the gizmo's presses alone), `gzMove` (floorFreeze, floorSnap, Shift free),
+  Move; with Select it is on the stack picked), `v.gzAt` (the body drag leaves the gizmo's presses alone), `gzMove` (floorFreeze, floorSnap, Shift free),
   `v3ui.gz` the stack it is on; `close3d` disposes them (they listen on the shared canvas).
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
