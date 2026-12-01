@@ -98,6 +98,7 @@ Other visible changes:
 | L² / XL² accessories | One set per L² module, none for XL² | One set (1st + 2nd) per F, for L² and XL² |
 | Universal handle lock | Not offered | An option for M, L and XL stacks with the pull-out handle: two small locks, one per rod, instead of the one-piece lock (up to 419 mm) |
 | Module connectors | Not offered | A "Module connectors" option: a small bar at each joint between drawer modules, at the back corners; a 2F one spans a 1F module. Skipped where a backbone, lock or wall plate covers the holes |
+| Labels | The Label part listed, "add your own text with the slicer's text tool" | Each front's text, on two lines, with one of 33 icons, drawn on the label in 3D and raised on it in the Bambu project and the plate files; the fronts numbered or filled from a pasted list; a warning when a text gets smaller letters |
 | Backbones | Ticked per unit | A column on the back of the stack, from the base to the module under the top one, in 2F pieces (1F for the remainder, XL in 1F); a pegboard extends it |
 
 The universal case fronts are not offered: the maintainer decided against them.

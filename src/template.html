@@ -287,6 +287,28 @@ dialog#keys { width: min(540px, calc(100vw - 32px)); }
 .tfield:hover { border-color: var(--muted); }
 .tfield:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tfield::placeholder { color: var(--muted); opacity: .8; }
+/* A front's label: its icon's button, its two lines, the icons, the "too long" line; Number and Paste a list */
+.lrow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.llines { display: grid; gap: 6px; }
+.licon { border: 1px dashed var(--line); background: var(--sheet); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); padding: 4px; }
+.licon.on { border-style: solid; color: var(--ink); }
+.licon:hover, .licon[aria-expanded="true"] { border-color: var(--ink); color: var(--ink); }
+.licon small { font-size: 10.5px; font-weight: 600; }
+.licon b { font-size: 18px; line-height: 1; }
+.licons { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 4px; background: var(--sheet-2); padding: 4px; border-radius: 9px; }
+.licons button { height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.licons button:hover { background: var(--sheet); }
+.licons button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.licons .lnone { grid-column: span 2; font-size: 12px; font-weight: 600; }
+.lwarn { margin: 0; font-size: 12.5px; padding: 6px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); }
+.lwarn[hidden] { display: none; }
+.ltools { display: grid; gap: 14px; }
+.lsub { border: 1px solid var(--line); border-radius: 9px; padding: 0 12px; }
+.lsub > summary { cursor: pointer; padding: 10px 0; font-size: 13px; font-weight: 600; }
+.lsub[open] { padding-bottom: 12px; }
+.lnum { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 8px; }
+.lnum label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+textarea.tfield { resize: vertical; font-family: inherit; line-height: 1.45; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--sheet-2); padding: 4px; border-radius: 9px; }
 .seg button { border: 0; background: transparent; border-radius: 6px; padding: 8px 6px; font-weight: 600; line-height: 1.15; }
 .seg button small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
@@ -1271,8 +1293,9 @@ button.asn:hover { color: var(--ink); }
   <p id="aboutCount"></p>
   <h3>Where the numbers come from</h3>
   <p id="aboutNotes"></p>
-  <h3>Fonts</h3>
+  <h3>Fonts and icons</h3>
   <p>Archivo and IBM Plex Mono (SIL Open Font License 1.1), carried inside this page: it loads no font from elsewhere. Their licences are in the <a href="https://github.com/doooools/vault-print-planner/tree/main/src/fonts" target="_blank" rel="noopener">source</a>.</p>
+  <p>The labels' icons are <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>'s (ISC licence, © Lucide Icons and Contributors; a few drawn first for Feather, MIT licence, © Cole Bemis), their strokes thickened so they print. Their <a href="https://github.com/doooools/vault-print-planner/blob/main/src/label-icons-LICENSE.txt" target="_blank" rel="noopener">licence</a>.</p>
 </div></dialog>
 <dialog id="keys" aria-labelledby="keysTitle"><button type="button" class="vclose" id="keysClose" aria-label="Close">&times;</button><h2 id="keysTitle">Keyboard shortcuts</h2><p class="pnote">Not while you type in a field. Press <kbd>?</kbd> to open or close this list.</p><div class="keyslist" id="keysList"></div></dialog>
 <dialog id="report" aria-labelledby="reportTitle"><button type="button" class="vclose" id="reportClose" aria-label="Close">&times;</button><h2 id="reportTitle">Report a bug or an idea</h2>
@@ -1523,7 +1546,10 @@ button.asn:hover { color: var(--ink); }
     for (const [k, x] of Object.entries(v)) { if (!SAFE_KEY.test(k) || NO_KEY.has(k)) continue; const y = plainData(x, depth + 1); if (y !== undefined) out[k] = y; }
     return out;
   }
-  const LABEL_MAX = 24; // a front's label (section "labels")
+  const LABEL_MAX = 24; // a line of a front's label (section "labels"), which has two at most
+  const LABEL_ICONS = window.LABEL_ICONS || [], ICON_BY = new Map(LABEL_ICONS.map(x => [x[0], x])), ICON_BOX = [-1.2, 26.4]; // the outlines' box: from, size
+  const labelLines = s => (s ? String(s).split('\n').slice(0, 2) : []);
+  const labelTidy = s => labelLines(s).map(x => x.slice(0, LABEL_MAX).trim()).filter(Boolean).join('\n');
   const freeText = (v, max = 80) => typeof v === 'string' || typeof v === 'number' ? String(v).slice(0, max) : '';
   const SAFE_ID = /^[\w-]{1,40}$/, HEX = /^#[0-9a-f]{6}$/i;
   function plainUnit(u) {
@@ -1539,8 +1565,15 @@ button.asn:hover { color: var(--ink); }
     delete k.labels;
     if (isObj(u.labels)) {
       const L = {};
-      for (const [id, x] of Object.entries(u.labels)) { const s = freeText(x, LABEL_MAX).trim(); if (s && SAFE_KEY.test(id) && !NO_KEY.has(id)) L[id] = s; }
+      for (const [id, x] of Object.entries(u.labels)) { const s = labelTidy(freeText(x, 2 * LABEL_MAX + 1)); if (s && SAFE_KEY.test(id) && !NO_KEY.has(id)) L[id] = s; }
       if (Object.keys(L).length) k.labels = L;
+    }
+    // its icon: one of LABEL_ICONS by id
+    delete k.labelIcons;
+    if (isObj(u.labelIcons)) {
+      const I = {};
+      for (const [id, x] of Object.entries(u.labelIcons)) if (typeof x === 'string' && ICON_BY.has(x) && SAFE_KEY.test(id) && !NO_KEY.has(id)) I[id] = x;
+      if (Object.keys(I).length) k.labelIcons = I;
     }
     return clean(k);
   }
@@ -2607,6 +2640,8 @@ button.asn:hover { color: var(--ink); }
     ['[data-fpw]', useVal('stack/width', 'data-fpw')], ['[data-fpd]', useVal('stack/depth', 'data-fpd')], ['[data-roof]', useVal('stack/roof', 'data-roof')],
     ['[data-sbool]', useKv('stack', 'data-sbool')], ['[data-hlock]', useVal('stack/handle-lock', 'data-hlock')],
     ['[data-mseg]', useKv('levels', 'data-mseg')], ['[data-labset]', useKv('label', 'data-labset')],
+    ['[data-licon], [data-micon]', 'label/icon-button'], ['[data-lnumdir]', useVal('label/number-from', 'data-lnumdir')], ['[data-lnum]', 'label/number'],
+    ['[data-lpastego]', 'label/paste-a-list'], ['[data-lclear]', 'label/clear-all'],
     // the 3D view
     ['[data-v3tool]', useVal('3d/tool', 'data-v3tool')], ['[data-v3tog="explode"]', '3d/spread-levels'], ['[data-v3tog="hideRoof"]', '3d/hide-roof'],
     ['[data-v3spin]', '3d/rotate'], ['[data-v3help]', '3d/help'], ['[data-v3fin]', useVal('3d/bolts', 'data-v3fin')], ['[data-v3hwc]', useVal('3d/selected-bolts', 'data-v3hwc')],
@@ -3523,6 +3558,17 @@ button.asn:hover { color: var(--ink); }
     { label: 'Pick this color', fn: () => b.click() },
     { label: `Show only ${c.brand} ${c.line}`, u: 'show-only-this-line', fn: () => { const f = b.closest('.fp'); if (f) f.dispatchEvent(new CustomEvent('fp-line', { detail: i })); } }] }; });
   ctxRule('own-color', '#dInsp .pown', r => ({ head: 'Its own color', sub: (r.querySelector('b') || {}).textContent || 'Module', items: ctxMirror(r.querySelectorAll('button')) }));
+  // A front's label in the level panel (its icon, clearing it), the one of several levels, and Number / Paste a list
+  ctxRule('label', '#dInsp .lfront', fr => {
+    const ib = fr.querySelector('[data-licon], [data-micon]'), t = curTower(); if (!ib || !t) return null;
+    const lv = dsel.l != null && t.levels[dsel.l], u = lv && fr.dataset.lfront != null ? lv[Math.min(dsel.u || 0, lv.length - 1)] : null, id = fr.dataset.lfront;
+    const redo = () => { save(); renderInspector(); if (v3 && v3.relabel) v3.relabel(); };
+    return { head: 'Label', sub: u ? labelSay(u, id) || 'Blank' : 'On every front selected', items: [
+      { icon: 'plus', label: ib.getAttribute('aria-expanded') === 'true' ? 'Hide the icons' : ib.classList.contains('on') ? 'Change the icon\u2026' : 'Add an icon\u2026', fn: () => ib.click() },
+      ...(u ? [{ icon: 'del', label: 'Take the icon off', dis: !iconOf(u, id), fn: () => { undoAs('Icon taken off the label'); setLabelIcon(u, id, ''); redo(); } },
+        { sep: true, icon: 'del', label: 'Clear this label', hold: true, dis: !labelSpec(u, id), fn: () => { undoAs('Label cleared'); setLabel(u, id, ''); setLabelIcon(u, id, ''); redo(); } }] : [])] };
+  });
+  ctxRule('label-tools', '#dInsp [data-ltools]', T => ({ head: 'Labels', sub: 'Many fronts at once', items: ctxMirror(T.querySelectorAll('[data-lnum], [data-lpastego], [data-lclear]')) }));
   ctxRule('panel', '#dInsp', (box, ev) => {
     const t = curTower(); if (!t) return null;
     if (painting()) return fpAdding ? { head: 'Add a filament', sub: 'Catalogue', items: [{ icon: 'chev', label: 'Back to the colors', fn: closeCatalog }] } : colorsMenu();
@@ -3997,7 +4043,7 @@ button.asn:hover { color: var(--ink); }
   // while it shows the same level, so the option just changed stays under the pointer
   let inspKeep = null;
   const inspSel = () => dsel ? `${dsel.t}|${dsel.l}|${dsel.u}|${dsel.m ? dsel.m.s.join() : ''}|${painting() && (fpAdding ? 'cat' : 'paint')}` : ''; // no selection: a stack was just removed
-  const inspDetails = b => [...b.querySelectorAll('details')].map(d => { const sm = d.querySelector('summary'); return [sm && sm.firstChild ? sm.firstChild.textContent.trim() : '', d]; });
+  const inspDetails = b => [...b.querySelectorAll('details')].map(d => { const sm = d.querySelector('summary'); return [d.dataset.fold || (sm && sm.firstChild ? sm.firstChild.textContent.trim() : ''), d]; });
   // The panel's foldable sections: the name, what is set in a few words, and the settings. Open or folded as the user
   // left them, per section, for the page's life (else as `open` says); inspSave / inspRestore keep them over a redraw.
   const foldOpen = new Map();
@@ -4091,9 +4137,8 @@ button.asn:hover { color: var(--ink); }
     if (dv !== u && dsel.d !== dv.dr.id) { dsel.d = dv.dr.id; saveSel(); }
     // The fronts' labels, in a section of their own, folded at first (Dols, 2026-11-15): one field per front
     const fronts = u.type === 'drawer' && dids.length > 1 ? dids : [null];
-    const labelBody = fronts.map(dr => { const id = dr ? dr.id : '0', fid = dr ? 'ulabel-' + id : 'ulabel';
-      return `<div class="field"><label class="lbl" for="${fid}">${dr ? esc(drawerName(u, dr)) + ' <span class="hint">drawer front</span>' : `Text <span class="hint">${u.type === 'case' ? 'on the case front' : 'on the drawer front'}</span>`}</label>
-      <input type="text" class="tfield" id="${fid}" data-ulabel="${id}" value="${esc(labelOf(u, id))}" maxlength="${LABEL_MAX}" placeholder="e.g. M6 bolts" autocomplete="off" spellcheck="false"></div>`; }).join('') + labelLook();
+    const labelBody = fronts.map(dr => labelEditor(u, dr ? dr.id : '0', dr ? esc(drawerName(u, dr)) + ' <span class="hint">drawer front</span>' : `Text <span class="hint">${u.type === 'case' ? 'on the case front' : 'on the drawer front'}</span>`)).join('')
+      + (fronts.length > 1 ? labelTools(fronts.map(dr => ({ u, id: dr.id })), 'these drawers', 'l-ltools') : '') + labelLook();
     if (u.type === 'drawer') {
       const lay = R.drawersOf(u), layOpts = layoutsReady(u) ? R.LAYOUTS[u.h] || [] : [];
       if (layOpts.length > 1) o += `<div class="field"><div class="lbl">Drawers in this module <span class="hint">${lay.map(x => x + 'F').join(' + ')}${lay.length > 1 ? ', top to bottom' : ''}</span></div>
@@ -4209,20 +4254,11 @@ button.asn:hover { color: var(--ink); }
     }; }
     // The label: drawn in the view as it is typed, saved (one undo step) when the field is left or Enter pressed
     box.querySelectorAll('[data-labset]').forEach(b => b.onclick = () => { labelSet(b); renderInspector(); if (v3 && v3.relabel) v3.relabel(); });
-    box.querySelectorAll('[data-ulabel]').forEach(lf => {
-      const id = lf.dataset.ulabel, was = labelOf(u, id);
-      const show = () => {
-        if (v3 && v3.relabel) v3.relabel();
-        const tb = box.querySelector(`.dtabs [data-dpick="${id}"] small`); if (tb) tb.innerHTML = dtabSub(u, R.drawerIds(u).find(d => d.id === id));
-        const sm = box.querySelector('[data-fold="l-label"] .fsum'); if (sm) sm.innerHTML = labelSum(u, fronts);
-      };
-      lf.oninput = () => { setLabel(u, id, lf.value); show(); };
-      lf.onchange = () => { setLabel(u, id, lf.value.trim()); show(); if (labelOf(u, id) !== was) save(); };
-      lf.onkeydown = e => {
-        if (e.key === 'Enter') { e.preventDefault(); lf.blur(); }
-        else if (e.key === 'Escape') { e.preventDefault(); lf.value = was; setLabel(u, id, was); show(); lf.blur(); }
-      };
+    bindLabelEditors(box, u, id => {
+      const tb = box.querySelector(`.dtabs [data-dpick="${id}"] small`); if (tb) tb.innerHTML = dtabSub(u, R.drawerIds(u).find(d => d.id === id));
+      const sm = box.querySelector('[data-fold="l-label"] .fsum'); if (sm) sm.innerHTML = labelSum(u, fronts);
     });
+    bindLabelTools(box, fronts.map(dr => ({ u, id: dr ? dr.id : '0' })), 'these drawers');
     box.querySelectorAll('[data-cfloor]').forEach(b => b.onclick = () => { const f = b.dataset.cfloor; set({ caseEmpty: f === 'empty', caseBaseplate: f === 'plate' }); });
     box.querySelectorAll('[data-ubool]').forEach(b => b.onclick = () => { const [key, val] = b.dataset.ubool.split('='); set({ [key]: val === '1' }); });
     box.querySelectorAll('[data-ustep]').forEach(b => b.onclick = () => {
@@ -4306,12 +4342,15 @@ button.asn:hover { color: var(--ink); }
     const backSum = [word(same(us.map(u => !!u.wallMount)), x => x ? 'wall mount' : '', 'some wall mounts'), us.every(u => u.h <= 2) ? word(same(us.map(u => u.pegboard || 'none')), x => ({ ikea: 'IKEA pegboard', ussa: 'USSA pegboard' })[x] || '', 'some pegboards') : ''].filter(Boolean).join(' \u00b7 ') || 'nothing on the back';
     // Labels (Dols, 2026-11-15): one text for every front of the levels selected (each drawer of a module holding
     // several, each module of a pair); shown when they all read the same, else the field is empty and says "Mixed"
-    const fronts = us.flatMap(u => (u.type === 'drawer' && R.drawerIds(u).length > 1 ? R.drawerIds(u).map(d => d.id) : ['0']).map(id => ({ u, id })));
-    const texts = fronts.map(f => labelOf(f.u, f.id)), lab = same(texts), named = texts.filter(Boolean).length;
-    const mLabSum = lab === MIX ? `${named} of ${fronts.length} named, mixed` : lab ? esc(quoted(lab)) : 'None';
-    const mLabBody = `<div class="field"><label class="lbl" for="mlabel">Text <span class="hint">on all ${fronts.length} fronts</span>${lab === MIX ? ' <span class="mixed">Mixed</span>' : ''}</label>
-      <input type="text" class="tfield" id="mlabel" data-mlabel value="${lab === MIX ? '' : esc(lab)}" maxlength="${LABEL_MAX}" placeholder="${lab === MIX ? 'Mixed: type to give them all one text' : 'e.g. M6 bolts'}" autocomplete="off" spellcheck="false"></div>
-      ${fronts.length > us.length ? '<p class="pnote" style="margin:0">A module holding several drawers gets the text on each of them. To name them apart, set them up one level at a time.</p>' : ''}${labelLook()}`;
+    // Two lines and an icon (2026-12-01), each "Mixed" on its own; Number and Paste a list name them apart, in reading order
+    const fronts = frontsOf(lvs), lineOf = (f, k) => (labelLines(labelOf(f.u, f.id))[k] || '').trim();
+    const labs = [0, 1].map(k => same(fronts.map(f => lineOf(f, k)))), ics = same(fronts.map(f => iconOf(f.u, f.id)));
+    const named = fronts.filter(f => labelSpec(f.u, f.id)).length, mOpen = !!iconOpen && iconOpen.m === t.id;
+    const mLabSum = !named ? 'None' : labs.includes(MIX) || ics === MIX || named < fronts.length ? `${named} of ${fronts.length} named${labs.includes(MIX) || ics === MIX ? ', mixed' : ''}` : esc(labelSay(fronts[0].u, fronts[0].id));
+    const mLabBody = `<div class="field lfront" data-mfront><label class="lbl" for="mlabel">Text <span class="hint">on all ${fronts.length} fronts</span>${labs.includes(MIX) || ics === MIX ? ' <span class="mixed">Mixed</span>' : ''}</label>
+      <div class="lrow">${iconBtn(ics === MIX ? '' : ics, 'data-micon', mOpen, ics === MIX)}<div class="llines">${[0, 1].map(k => `<input type="text" class="tfield"${k ? '' : ' id="mlabel"'} data-mlabel="${k}" value="${labs[k] === MIX ? '' : esc(labs[k])}" maxlength="${LABEL_MAX}" placeholder="${labs[k] === MIX ? (k ? 'Mixed second lines: type to give them one' : 'Mixed: type to give them all one text') : k ? 'Second line, if you want one' : 'e.g. M6 bolts'}" aria-label="${k ? 'Second line' : 'First line'}" autocomplete="off" spellcheck="false">`).join('')}</div></div>
+      ${mOpen ? iconGrid(ics === MIX ? null : ics, 'data-mpick') : ''}</div>
+      ${fronts.length > us.length ? '<p class="pnote" style="margin:0">A module holding several drawers gets the text on each of them: Number or Paste a list below name them apart.</p>' : ''}${labelTools(fronts, levelsName(s).toLowerCase(), 'm-ltools')}${labelLook()}`;
     // what they make, all together
     let prints = 0, g = 0;
     s.forEach(i => L[i].forEach(u => { const k = clean(u); if (i !== top) k.roof = 'none'; const x = summary(computeUnit(k).lines); prints += x.prints; g += x.g; }));
@@ -4353,29 +4392,43 @@ button.asn:hover { color: var(--ink); }
     // The text: drawn on every front as it is typed, saved (one undo step, named) when the field is left or Enter pressed;
     // Esc puts each front's own text back
     box.querySelectorAll('[data-labset]').forEach(b => b.onclick = () => { labelSet(b); renderInspector(); if (v3 && v3.relabel) v3.relabel(); });
-    { const lf = box.querySelector('[data-mlabel]'); if (lf) {
-      const was = fronts.map(f => labelOf(f.u, f.id)), all = x => { fronts.forEach(f => setLabel(f.u, f.id, x)); if (v3 && v3.relabel) v3.relabel(); };
-      const back = () => { fronts.forEach((f, k) => setLabel(f.u, f.id, was[k])); if (v3 && v3.relabel) v3.relabel(); };
+    box.querySelectorAll('[data-mlabel]').forEach(lf => {
+      const k = +lf.dataset.mlabel, lab = labs[k], where = levelsName(s).toLowerCase(), redraw = () => { if (v3 && v3.relabel) v3.relabel(); };
+      const was = fronts.map(f => labelOf(f.u, f.id)), all = x => { fronts.forEach(f => setLabelLine(f.u, f.id, k, x)); redraw(); };
+      const back = () => { fronts.forEach((f, j) => setLabel(f.u, f.id, was[j])); redraw(); };
       lf.oninput = () => all(lf.value);
       // on leaving the field (not on "change": typed then wiped out, a mixed field reads as it began but its fronts don't)
       lf.onblur = () => {
         const x = lf.value.trim();
-        if (lf.value === '' && lab === MIX && fronts.every((f, k) => labelOf(f.u, f.id) === was[k])) return;
-        all(x);
-        if (fronts.every((f, k) => labelOf(f.u, f.id) === was[k])) return;
-        undoAs(x ? `Label ${quoted(x)} on ${plural(fronts.length, 'front')}, ${levelsName(s).toLowerCase()}` : `Labels cleared, ${levelsName(s).toLowerCase()}`);
-        fronts.forEach((f, k) => { was[k] = labelOf(f.u, f.id); });
+        if (lf.value === '' && lab === MIX && fronts.every((f, j) => labelOf(f.u, f.id) === was[j])) return;
+        all(x); fronts.forEach(f => setLabel(f.u, f.id, labelTrim(labelOf(f.u, f.id))));
+        if (fronts.every((f, j) => labelOf(f.u, f.id) === was[j])) return;
+        undoAs(x ? `Label ${quoted(x)} on ${plural(fronts.length, 'front')}, ${where}` : `${k ? 'Second lines' : 'Labels'} cleared, ${where}`);
+        fronts.forEach((f, j) => { was[j] = labelOf(f.u, f.id); });
         save();
         // the panel isn't drawn again (a click elsewhere goes through): its summary and "Mixed" follow
-        const sm = box.querySelector('[data-fold="m-label"] .fsum'); if (sm) sm.innerHTML = x ? esc(quoted(x)) : 'None';
-        const mx = lf.parentNode.querySelector('.mixed'); if (mx) mx.remove();
-        lf.placeholder = 'e.g. M6 bolts';
+        labs[k] = x;
+        const sm = box.querySelector('[data-fold="m-label"] .fsum'), nm = fronts.filter(f => labelSpec(f.u, f.id)).length, mixed = labs.includes(MIX) || ics === MIX;
+        if (sm) sm.innerHTML = !nm ? 'None' : mixed || nm < fronts.length ? `${nm} of ${fronts.length} named${mixed ? ', mixed' : ''}` : esc(labelSay(fronts[0].u, fronts[0].id));
+        const mx = box.querySelector('[data-mfront] .mixed'); if (mx && !mixed) mx.remove();
+        lf.placeholder = k ? 'Second line, if you want one' : 'e.g. M6 bolts';
       };
       lf.onkeydown = e => {
-        if (e.key === 'Enter') { e.preventDefault(); lf.blur(); }
-        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); back(); lf.value = fronts.every((f, k) => !k || was[k] === was[0]) ? was[0] : ''; lf.blur(); }
+        if (e.key === 'Enter') { e.preventDefault(); const nx = box.querySelector('[data-mlabel="1"]'); if (!k && nx) nx.focus(); else lf.blur(); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); back(); lf.value = lab === MIX ? '' : lab; lf.blur(); }
       };
-    } }
+    });
+    { const ib = box.querySelector('[data-micon]'); if (ib) ib.onclick = () => { iconOpen = mOpen ? null : { m: t.id }; renderInspector(); const g = $('dInsp').querySelector('[data-mpick][aria-pressed="true"]') || $('dInsp').querySelector('[data-micon]'); if (g) g.focus({ preventScroll: true }); }; }
+    box.querySelectorAll('[data-mpick]').forEach(b => b.onclick = () => {
+      const ic = b.dataset.ic; iconOpen = null;
+      if (fronts.some(f => iconOf(f.u, f.id) !== ic)) {
+        undoAs(ic ? `${ICON_BY.get(ic)[1]} icon on ${plural(fronts.length, 'front')}, ${levelsName(s).toLowerCase()}` : `Icons taken off, ${levelsName(s).toLowerCase()}`);
+        fronts.forEach(f => setLabelIcon(f.u, f.id, ic)); save();
+      }
+      renderInspector(); if (v3 && v3.relabel) v3.relabel();
+      const n = $('dInsp').querySelector('[data-micon]'); if (n) n.focus({ preventScroll: true });
+    });
+    bindLabelTools(box, fronts, levelsName(s).toLowerCase());
     box.querySelectorAll('[data-mone]').forEach(b => b.onclick = () => { setLevels(t, [+b.dataset.mone], +b.dataset.mone); gpend = null; saveSel(); renderInspector(); v3mark(); markLevels(); });
     const mb = box.querySelector('[data-lmenu]');
     mb.onclick = e => { if (menuFrom(mb)) menuClose(); else menuOpen({ ...levelsMenu(t, s), opener: mb, keys: e.detail === 0 }); };
@@ -4631,7 +4684,7 @@ button.asn:hover { color: var(--ink); }
     return cap ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   }
   // A drawer tab's second line: its label, else its size and inside
-  const dtabSub = (u, dr) => labelOf(u, dr.id) ? esc(quoted(labelOf(u, dr.id))) : `${dr.side ? dr.w + ' \u00b7 ' : ''}${dr.h}F \u00b7 ${insideWord(u.inside[dr.id])}`;
+  const dtabSub = (u, dr) => labelSay(u, dr.id) ? esc(labelSay(u, dr.id)) : `${dr.side ? dr.w + ' \u00b7 ' : ''}${dr.h}F \u00b7 ${insideWord(u.inside[dr.id])}`;
   // ---------- labels ----------
   // Each drawer and case front takes a Label part (rules.js: “Label”, “Case label”). Its text is the user's,
   // kept per front in cfg.labels: by the drawer's id (R.drawerIds: '0' in a module holding one drawer, '1', 'left0'…),
@@ -4639,8 +4692,51 @@ button.asn:hover { color: var(--ink); }
   // Free text: escaped wherever it goes into HTML; plainUnit keeps it apart from the plain words.
   const labelId = dv => dv && dv.dr ? dv.dr.id : '0';
   const labelOf = (u, id) => u && u.labels && typeof u.labels[id] === 'string' ? u.labels[id] : '';
-  const labelsOf = u => !u.labels ? [] : (u.type === 'drawer' && R.drawerIds(u).length ? R.drawerIds(u).map(d => d.id) : ['0']).map(id => labelOf(u, id)).filter(Boolean);
   const quoted = s => '\u201c' + s + '\u201d';
+  // Two lines and an icon (Dols, 2026-12-01, from the rival configurators' audit): cfg.labels[id] holds both lines,
+  // "line 1\nline 2" (LABEL_MAX characters each), cfg.labelIcons[id] the icon's id (LABEL_ICONS: Lucide's icons,
+  // thickened and filled by tools/label_icons.py, [id, name, outlines on a 24-unit grid]). labelSpec: what a front
+  // carries ({ lines, icon }), null for a blank one. A front's ids: labelFronts.
+  const iconOf = (u, id) => u && u.labelIcons && ICON_BY.has(u.labelIcons[id]) ? u.labelIcons[id] : '';
+  function labelSpec(u, id) { const lines = labelLines(labelOf(u, id)).map(x => x.trim()).filter(Boolean), icon = iconOf(u, id); return lines.length || icon ? { lines, icon } : null; }
+  const labelFronts = u => u.type === 'drawer' && R.drawerIds(u).length ? R.drawerIds(u).map(d => d.id) : ['0'];
+  // A front's label in one line of plain text, for tips, tabs and summaries: “M6 / 20 mm”, or “Screws icon”
+  const labelSay = (u, id) => { const sp = labelSpec(u, id); return !sp ? '' : sp.lines.length ? quoted(sp.lines.join(' / ')) : ICON_BY.get(sp.icon)[1] + ' icon'; };
+  const labelsOf = u => labelFronts(u).map(id => labelSay(u, id)).filter(Boolean);
+  // An icon as inline SVG (the picker, the field's button)
+  const iconSvg = (id, px = 20) => { const x = ICON_BY.get(id); return x ? `<svg width="${px}" height="${px}" viewBox="${ICON_BOX[0]} ${ICON_BOX[0]} ${ICON_BOX[1]} ${ICON_BOX[1]}" aria-hidden="true"><path d="${x[2]}" fill="currentColor" fill-rule="evenodd"/></svg>` : ''; };
+  // The label's flat face, mm: the drawers' Label (also on 2F/4F case fronts), a 1F case's Label for Sustainers
+  // (measured on the files, as labelSolid does on the plate)
+  const LABEL_FACE = { L: [44.7, 19.2], S: [37.7, 19.9] };
+  const faceOf = u => LABEL_FACE[u && u.type === 'case' && u.h === 1 ? 'S' : 'L'];
+  // Where the icon and the lines go on a face `len` long and `wid` across (mm, from its middle): capitals `cap` tall
+  // (the Letter height, less on a narrow face or for two lines, less again when the longest line is too long: fit < 1),
+  // the icon a square of S on the left of the text, all of it centred in 80 % of the length. width(line): the line's
+  // width for capitals 1 mm tall. Lines' middles at ys (y up), the text's middle at tx, the icon's left edge at ix.
+  function labelLayout(sp, len, wid, letter, width) {
+    const n = sp.lines.length, want = Math.min(letter, n > 1 ? wid * 0.32 : wid * 0.6);
+    const S = !sp.icon ? 0 : n ? Math.min(wid * 0.75, want * (n > 1 ? 2.2 : 1.6)) : Math.min(wid * 0.75, letter * 2.4);
+    const gap = S && n ? S * 0.2 : 0, room = Math.max(1, len * 0.8 - S - gap), w1 = n ? Math.max(...sp.lines.map(width)) : 0;
+    const fit = w1 * want > room ? room / (w1 * want) : 1, cap = want * fit, tw = w1 * cap, x0 = -(S + gap + tw) / 2, pitch = cap * 1.5;
+    return { cap, want, fit, S, ix: x0, tx: x0 + S + gap + tw / 2, ys: n > 1 ? [pitch / 2, -pitch / 2] : [0] };
+  }
+  // A line's width for capitals 1 mm tall, measured on a canvas in the label's font (the page's until it is in)
+  let labelMeasure = null;
+  function labelWidth(fam) {
+    if (!labelMeasure) labelMeasure = document.createElement('canvas').getContext('2d');
+    const x = labelMeasure; x.font = `700 100px ${fam}`;
+    const capR = (x.measureText('H').actualBoundingBoxAscent || 72) / 100;
+    return t => x.measureText(t).width / (100 * capR);
+  }
+  const labelFam = () => labelFace() || getComputedStyle(document.body).fontFamily || 'sans-serif';
+  // What a too long label gets (Dols, 2026-12-01: VAULTaway's "too long" warning): '' when its letters keep their height
+  function labelWarn(u, id) {
+    const sp = labelSpec(u, id); if (!sp || !sp.lines.length) return '';
+    const f = faceOf(u), L = labelLayout(sp, f[0], f[1], labelLetter, labelWidth(labelFam()));
+    if (L.fit > 0.95) return '';
+    const mm = x => (Math.round(x * 10) / 10).toLocaleString('en') + ' mm';
+    return `Too long for ${mm(L.want)} letters: they come out about ${mm(L.cap)} tall${L.cap < 3 ? `, hard to read and to print. Shorten it${sp.lines.length < 2 ? ', or split it over the two lines' : ''}${sp.icon ? ', or take the icon off' : ''}` : ''}.`;
+  }
   // The text's look, the same on every label: font, letter height, and how far Print's exports raise it
   function labelLook() {
     const seg = (key, vals, cur, rec, word) => vals.map(v => `<button type="button" data-labset="${key}=${v}" aria-pressed="${cur === v}" aria-label="${v ? v + ' mm' : 'None'}">${v || 'None'}${v === rec ? '<small>recommended</small>' : !v ? `<small>${word}</small>` : ''}</button>`).join('');
@@ -4659,15 +4755,128 @@ button.asn:hover { color: var(--ink); }
   }
   // The Label section's summary (HTML, escaped): the text of a single front, else how many fronts have one
   const labelSum = (u, fronts) => {
-    if (fronts.length === 1) return labelOf(u, '0') ? esc(quoted(labelOf(u, '0'))) : 'None';
-    const n = fronts.filter(dr => labelOf(u, dr.id)).length;
+    if (fronts.length === 1) return labelSay(u, '0') ? esc(labelSay(u, '0')) : 'None';
+    const n = fronts.filter(dr => labelSpec(u, dr.id)).length;
     return n ? `${n} of ${fronts.length} named` : 'None';
   };
+  // A front's text (both lines, "a\nb"), as typed: each line LABEL_MAX at most, kept as it is (labelTidy on leaving)
   function setLabel(u, id, text) {
     use('label/text');
-    const L = { ...(u.labels || {}) }, s = String(text).slice(0, LABEL_MAX);
+    const L = { ...(u.labels || {}) }, s = labelLines(text).map(x => x.slice(0, LABEL_MAX)).join('\n').replace(/\n$/, '');
     if (s.trim()) L[id] = s; else delete L[id];
     if (Object.keys(L).length) u.labels = L; else delete u.labels;
+  }
+  // One of its two lines (k 0 or 1)
+  function setLabelLine(u, id, k, text) {
+    const l = labelLines(labelOf(u, id)); while (l.length < 2) l.push('');
+    l[k] = String(text).replace(/\n/g, ' ');
+    if (k === 1 && l[1].trim()) use('label/second-line');
+    setLabel(u, id, l[1] ? l.join('\n') : l[0]);
+  }
+  function setLabelIcon(u, id, icon) {
+    const I = { ...(u.labelIcons || {}) };
+    if (ICON_BY.has(icon)) { I[id] = icon; use('label/icon=' + icon); } else delete I[id];
+    if (Object.keys(I).length) u.labelIcons = I; else delete u.labelIcons;
+  }
+  // Each line trimmed where it stands (a first line left blank keeps the second one second while it is typed)
+  const labelTrim = s => labelLines(s).map(x => x.trim()).join('\n').replace(/\n$/, '');
+  // ---------- a front's label, in the level panel ----------
+  // Its two lines and its icon: the icon's button opens the icons under the fields (iconOpen: the front whose icons
+  // are open, for the page's life), "None" first. Under them, labelWarn's line when the text is too long.
+  let iconOpen = null;
+  const iconIsOpen = (u, id) => !!iconOpen && iconOpen.u === u && iconOpen.id === id;
+  function iconGrid(cur, attr) {
+    return `<div class="licons" role="group" aria-label="Icon on the label"><button type="button" class="lnone" ${attr} data-ic="" aria-pressed="${cur === ''}" title="No icon">None</button>${LABEL_ICONS.map(([k, name]) =>
+      `<button type="button" ${attr} data-ic="${k}" aria-pressed="${cur === k}" title="${esc(name)}" aria-label="${esc(name)}">${iconSvg(k, 20)}</button>`).join('')}</div>`;
+  }
+  const iconBtn = (ic, attr, open, mixed) => `<button type="button" class="licon${ic ? ' on' : ''}" ${attr} aria-expanded="${open}" aria-label="${mixed ? 'Icons: mixed. Choose one for all' : ic ? `Icon: ${esc(ICON_BY.get(ic)[1])}. Change it` : 'Add an icon'}" title="${ic ? 'Change the icon' : 'Add an icon'}">${ic ? iconSvg(ic, 24) : mixed ? '<b>?</b>' : icon('plus')}<small>${ic || mixed ? 'Icon' : 'Add icon'}</small></button>`;
+  function labelEditor(u, id, title) {
+    const l = labelLines(labelOf(u, id)), ic = iconOf(u, id), open = iconIsOpen(u, id), warn = labelWarn(u, id), fid = 'ulabel-' + id;
+    return `<div class="field lfront" data-lfront="${esc(id)}"><label class="lbl" for="${fid}">${title}</label>
+      <div class="lrow">${iconBtn(ic, `data-licon="${esc(id)}"`, open)}
+        <div class="llines"><input type="text" class="tfield" id="${fid}" data-ulabel="${esc(id)}" data-line="0" value="${esc(l[0] || '')}" maxlength="${LABEL_MAX}" placeholder="e.g. M6 bolts" aria-label="First line" autocomplete="off" spellcheck="false">
+        <input type="text" class="tfield" data-ulabel="${esc(id)}" data-line="1" value="${esc(l[1] || '')}" maxlength="${LABEL_MAX}" placeholder="Second line, if you want one" aria-label="Second line" autocomplete="off" spellcheck="false"></div></div>
+      ${open ? iconGrid(ic, `data-lpick="${esc(id)}"`) : ''}
+      <p class="lwarn" role="status" data-lwarn="${esc(id)}"${warn ? '' : ' hidden'}>${esc(warn)}</p></div>`;
+  }
+  // Typed: drawn in the view at once, saved (one undo step) when a field is left; Enter goes to the second line, then
+  // out; Esc puts the label back as it was. after(id): the panel's own lines that say the label (tab, summary).
+  function bindLabelEditors(box, u, after) {
+    const redraw = () => { if (v3 && v3.relabel) v3.relabel(); };
+    box.querySelectorAll('.lfront[data-lfront]').forEach(fr => {
+      const id = fr.dataset.lfront, warn = fr.querySelector('[data-lwarn]'), ins = [...fr.querySelectorAll('[data-ulabel]')];
+      let was = labelOf(u, id);
+      const show = () => { redraw(); after(id); const w = labelWarn(u, id); warn.textContent = w; warn.hidden = !w; if (w) use('label/too-long'); };
+      ins.forEach(lf => {
+        const k = +lf.dataset.line;
+        lf.oninput = () => { setLabelLine(u, id, k, lf.value); show(); };
+        lf.onchange = () => { setLabel(u, id, labelTrim(labelOf(u, id))); show(); if (labelOf(u, id) !== was) { was = labelOf(u, id); save(); } };
+        lf.onkeydown = e => {
+          if (e.key === 'Enter') { e.preventDefault(); if (k === 0) ins[1].focus(); else lf.blur(); }
+          else if (e.key === 'Escape') { e.preventDefault(); const l = labelLines(was); ins.forEach((x, j) => { x.value = l[j] || ''; }); setLabel(u, id, was); show(); lf.blur(); }
+        };
+      });
+      const ib = fr.querySelector('[data-licon]');
+      if (ib) ib.onclick = () => { iconOpen = iconIsOpen(u, id) ? null : { u, id }; renderInspector(); const g = $('dInsp').querySelector(`[data-lpick="${CSS.escape(id)}"][aria-pressed="true"]`) || $('dInsp').querySelector(`[data-licon="${CSS.escape(id)}"]`); if (g) g.focus({ preventScroll: true }); };
+      fr.querySelectorAll('[data-lpick]').forEach(b => b.onclick = () => {
+        const ic = b.dataset.ic; iconOpen = null;
+        if (ic !== iconOf(u, id)) { if (!ic) undoAs('Icon taken off the label'); setLabelIcon(u, id, ic); save(); }
+        renderInspector(); redraw();
+        const n = $('dInsp').querySelector(`[data-licon="${CSS.escape(id)}"]`); if (n) n.focus({ preventScroll: true });
+      });
+    });
+  }
+  // ---------- many fronts at once: Number, Paste a list (Dols, 2026-12-01, from VAULTaway) ----------
+  // The fronts of a stack or of levels, in reading order: top level first, left module first, each module's drawers top
+  // to bottom (R.drawerIds), as {u, id}. Number writes "<prefix><n>" as each front's first line (its second line and its
+  // icon stay); a pasted list gives each front a line of it, a | or a tab starting its second line, a blank line a
+  // blank label; extra lines are left over, fronts past the list keep theirs.
+  const frontsOf = lvs => [...lvs].reverse().flatMap(lv => lv.flatMap(u => labelFronts(u).map(id => ({ u, id }))));
+  let labelNum = { prefix: '', start: 1, up: false }; // Number's settings, for the page's life
+  const pasteRows = txt => { const r = String(txt || '').replace(/\r/g, '').split('\n'); while (r.length && !r[r.length - 1].trim()) r.pop(); return r.map(x => x.split(/\t|\s*\|\s*/).slice(0, 2).map(y => y.slice(0, LABEL_MAX).trim())); };
+  // sub: in a level's panel, folded under one line (the fold's id), so the fields stay first
+  function labelTools(fronts, what, sub) {
+    const n = fronts.length, named = fronts.filter(f => labelSpec(f.u, f.id)).length;
+    if (sub) return `<details class="lsub" data-fold="${sub}"${foldOpen.get(sub) ? ' open' : ''}><summary>Number them, paste a list</summary>${labelTools(fronts, what)}</details>`;
+    return `<div class="ltools" data-ltools>
+      <div class="field"><div class="lbl">Number them <span class="hint">${what}, top to bottom</span></div>
+        <div class="lnum"><label>Before the number<input type="text" class="tfield" data-lnumpre value="${esc(labelNum.prefix)}" maxlength="8" placeholder="e.g. A" autocomplete="off" spellcheck="false"></label>
+          <label>From<input type="number" class="tfield" data-lnumstart value="${labelNum.start}" min="0" max="999" step="1"></label></div>
+        <div class="seg" role="group" aria-label="Number from"><button type="button" data-lnumdir="down" aria-pressed="${!labelNum.up}">From the top</button><button type="button" data-lnumdir="up" aria-pressed="${labelNum.up}">From the bottom</button></div>
+        <button type="button" class="btn" data-lnum>Number the ${plural(n, 'front')}</button>
+        <p class="pnote" style="margin:0">The number goes on each front’s first line; second lines and icons stay.</p></div>
+      <div class="field"><label class="lbl" for="lpaste">Paste a list <span class="hint">one front per line, top to bottom</span></label>
+        <textarea class="tfield" id="lpaste" data-lpaste rows="4" placeholder="M3 bolts&#10;M4 | 20 mm&#10;Washers" spellcheck="false"></textarea>
+        <p class="pnote" style="margin:0" data-lpastenote>A | or a tab (cells pasted from a spreadsheet) starts the second line.</p>
+        <button type="button" class="btn" data-lpastego disabled>Write it on the fronts</button></div>
+      ${named ? `<button type="button" class="btn" data-lclear>Clear the ${plural(named, 'label')}</button>` : ''}</div>`;
+  }
+  function bindLabelTools(box, fronts, what) {
+    const T = box.querySelector('[data-ltools]'); if (!T) return;
+    const done = () => { save(); renderInspector(); if (v3 && v3.relabel) v3.relabel(); };
+    const pre = T.querySelector('[data-lnumpre]'), st = T.querySelector('[data-lnumstart]');
+    pre.oninput = () => { labelNum.prefix = pre.value.slice(0, 8); };
+    st.oninput = () => { const x = Math.round(+st.value); if (Number.isFinite(x)) labelNum.start = Math.max(0, Math.min(999, x)); };
+    T.querySelectorAll('[data-lnumdir]').forEach(b => b.onclick = () => { labelNum.up = b.dataset.lnumdir === 'up'; T.querySelectorAll('[data-lnumdir]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    T.querySelector('[data-lnum]').onclick = () => {
+      undoAs(`Fronts numbered, ${what}`);
+      (labelNum.up ? [...fronts].reverse() : fronts).forEach((f, k) => setLabelLine(f.u, f.id, 0, labelNum.prefix.trim() + (labelNum.start + k)));
+      done();
+    };
+    const ta = T.querySelector('[data-lpaste]'), go = T.querySelector('[data-lpastego]'), note = T.querySelector('[data-lpastenote]');
+    ta.oninput = () => {
+      const r = pasteRows(ta.value), n = fronts.length; go.disabled = !r.length;
+      go.textContent = r.length ? `Write ${Math.min(r.length, n) === 1 ? 'it' : 'them'} on ${r.length >= n ? `the ${plural(n, 'front')}` : `the first ${plural(r.length, 'front')} of ${n}`}` : 'Write it on the fronts';
+      note.textContent = r.length > n ? `${plural(r.length - n, 'line')} more than there are fronts: left out.` : 'A | or a tab (cells pasted from a spreadsheet) starts the second line.';
+    };
+    go.onclick = () => {
+      const r = pasteRows(ta.value); if (!r.length) return;
+      undoAs(`List written on ${plural(Math.min(r.length, fronts.length), 'front')}, ${what}`);
+      fronts.slice(0, r.length).forEach((f, k) => setLabel(f.u, f.id, r[k].filter(Boolean).length ? r[k].join('\n') : ''));
+      done();
+    };
+    const cl = T.querySelector('[data-lclear]');
+    if (cl) holdButton(cl, () => { undoAs(`Labels cleared, ${what}`); fronts.forEach(f => { setLabel(f.u, f.id, ''); setLabelIcon(f.u, f.id, ''); }); done(); }, 'Hold the button down to clear the labels');
   }
   // Placing a divider takes two clicks on a box's plan: where it starts, then where it ends. `gpend` is the first one
   // ({u, fam, i, j}: the hole, column i, row j) until the second; the plan then shows the holes it can end on.
@@ -4814,6 +5023,7 @@ button.asn:hover { color: var(--ink); }
     const off = (key, a2, b2, cur, need, hint) => `<div class="field${need ? ' off' : ''}">${lbl(key[1], hint, need)}<div class="seg">${sbool(key[0], a2, b2, need ? false : cur, !!need)}</div></div>`;
     const gridOk = roofs.some(r => r.v === 'grid'), rname = (roofs.find(r => r.v === roof) || {}).label || roof;
     const casters = s.base && !s.wheels && s.casters, foot = s.base && s.wheels && s.feet, pull = s.pullHandle;
+    const fronts = frontsOf(L); // the drawer and case fronts, top to bottom (their labels)
     box.classList.add('istack');
     // "Stack settings" no longer toggles: the top level is a button away, for the keyboard too
     box.innerHTML = `<div class="ihead"><div class="ipos"><span class="v3-sec">Stack settings</span>
@@ -4839,6 +5049,8 @@ button.asn:hover { color: var(--ink); }
           ${off(['stationaryHandle', 'Stationary handle'], { label: 'None' }, { label: 'Handle' }, s.stationaryHandle, '', 'adds the backbone column')}
           <div class="field">${lbl('Module connectors')}<div class="seg">${sbool('connectors', { label: 'None' }, { label: 'Connectors', sub: 'over the back joints' }, s.connectors)}</div>
             <p class="pnote" style="margin:0">Screwed over each joint between two drawer modules at the back corners, where no backbone, handle lock or wall plate is.</p></div>`)}
+        ${fronts.length ? fold('s-labels', 'Labels', (n => n ? `${n} of ${plural(fronts.length, 'front')} named` : 'None')(fronts.filter(f => labelSpec(f.u, f.id)).length), false,
+          `<p class="pnote" style="margin:0">Each front’s text and icon are set with its level. Here, all ${fronts.length} at once:</p>${labelTools(fronts, 'the stack')}${labelLook()}`) : ''}
       </div>`;
     bindFolds(box);
     { const b = box.querySelector('[data-ltop]'); if (b) b.onclick = () => {
@@ -4862,6 +5074,8 @@ button.asn:hover { color: var(--ink); }
     });
     box.querySelectorAll('[data-hlock]').forEach(b => b.onclick = () => { t.stack = { ...s, handleLock: b.dataset.hlock }; save(); renderAll(); });
     box.querySelector('[data-tdup]').onclick = () => dupStack(t);
+    bindLabelTools(box, fronts, 'the stack');
+    box.querySelectorAll('[data-labset]').forEach(b => b.onclick = () => { labelSet(b); renderInspector(); if (v3 && v3.relabel) v3.relabel(); });
     holdButton(box.querySelector('[data-tdel]'), () => removeStack(t), 'Hold the button down to remove the stack');
   }
   // The 3D view tells the inspector which level was clicked; the inspector's level is outlined in the view
@@ -5597,7 +5811,7 @@ button.asn:hover { color: var(--ink); }
     for (const t of list) for (const lv of t.levels) for (const u of lv) {
       const k = (u.type === 'case' && u.h === 1 ? 'S' : 'L') + '|' + colorFor('label', u, t), tc = colorFor('labelText', u, t);
       if (!q.has(k)) q.set(k, []);
-      (u.type === 'drawer' ? R.drawerIds(u).map(d => d.id) : ['0']).forEach(id => { const s = labelOf(u, id).trim(); q.get(k).push(s ? { s, color: tc, hex: colorHex(tc) } : null); });
+      labelFronts(u).forEach(id => { const sp = labelSpec(u, id); q.get(k).push(sp ? { s: sp.lines.join('\n'), ...(sp.icon ? { icon: sp.icon } : {}), color: tc, hex: colorHex(tc) } : null); });
     }
     for (const pl of plates) for (const it of pl.items) {
       const l = it.p.l; if (!isLabel(l) || isExtra(l)) continue;
@@ -5631,22 +5845,27 @@ button.asn:hover { color: var(--ink); }
     }
     return null;
   }
-  // A text as a closed solid: capitals `capH` mm tall (smaller if wider than maxW), centred on 0,0 (the capitals' middle),
-  // from z = 0 up `relief` mm, turned `angle` radians. Glyph outlines (holes found by containment) extruded by three.js,
-  // corners welded so each letter is a closed mesh.
-  function textSolid(T, font, text, capH, maxW, relief, angle) {
-    const upm = font.unitsPerEm, cap = (font.tables.os2 && font.tables.os2.sCapHeight) || upm * 0.7;
-    let size = capH * upm / cap, path = font.getPath(text, 0, 0, size), bb = path.getBoundingBox();
-    if (bb.x2 - bb.x1 > maxW) { size *= maxW / (bb.x2 - bb.x1); path = font.getPath(text, 0, 0, size); bb = path.getBoundingBox(); }
-    const cx = (bb.x1 + bb.x2) / 2, cy = cap * size / upm / 2, P = (x, y) => [x - cx, -y - cy];
-    const sp = new T.ShapePath();
-    for (const c of path.commands) {
-      if (c.type === 'M') sp.moveTo(...P(c.x, c.y));
-      else if (c.type === 'L') sp.lineTo(...P(c.x, c.y));
-      else if (c.type === 'Q') sp.quadraticCurveTo(...P(c.x1, c.y1), ...P(c.x, c.y));
-      else if (c.type === 'C') sp.bezierCurveTo(...P(c.x1, c.y1), ...P(c.x2, c.y2), ...P(c.x, c.y));
+  // A label's text and icon as a closed solid (sp: labelSpec's, text "a\nb" as labelAssign keeps it), laid out by
+  // labelLayout on a face `len` × `wid` mm centred on 0,0, from z = 0 up `relief` mm, turned `angle` radians. Glyph
+  // outlines and the icon's (holes found by containment) extruded by three.js, corners welded so each piece is closed.
+  function textSolid(T, font, sp, len, wid, letter, relief, angle) {
+    const upm = font.unitsPerEm, capU = (font.tables.os2 && font.tables.os2.sCapHeight) || upm * 0.7;
+    const width = t => { const bb = font.getPath(t, 0, 0, upm / capU).getBoundingBox(); return bb.x2 - bb.x1; };
+    const L = labelLayout(sp, len, wid, letter, width), shp = new T.ShapePath(), size = L.cap * upm / capU;
+    sp.lines.forEach((t, i) => {
+      const path = font.getPath(t, 0, 0, size), bb = path.getBoundingBox(), cx = (bb.x1 + bb.x2) / 2, P = (x, y) => [x - cx + L.tx, -y - L.cap / 2 + L.ys[i]];
+      for (const c of path.commands) {
+        if (c.type === 'M') shp.moveTo(...P(c.x, c.y));
+        else if (c.type === 'L') shp.lineTo(...P(c.x, c.y));
+        else if (c.type === 'Q') shp.quadraticCurveTo(...P(c.x1, c.y1), ...P(c.x, c.y));
+        else if (c.type === 'C') shp.bezierCurveTo(...P(c.x1, c.y1), ...P(c.x2, c.y2), ...P(c.x, c.y));
+      }
+    });
+    if (sp.icon) { // the icon's outlines ("M x yLx y…Z", y down, ICON_BOX), a square of L.S on the text's left
+      const q = L.S / ICON_BOX[1], P = (x, y) => [L.ix + (x - ICON_BOX[0]) * q, L.S / 2 - (y - ICON_BOX[0]) * q];
+      for (const ring of ICON_BY.get(sp.icon)[2].split('Z').filter(Boolean)) ring.slice(1).split('L').forEach((pt, j) => { const [x, y] = pt.split(' ').map(Number); j ? shp.lineTo(...P(x, y)) : shp.moveTo(...P(x, y)); });
     }
-    const g = new T.ExtrudeGeometry(sp.toShapes(), { depth: relief, bevelEnabled: false, curveSegments: 6 });
+    const g = new T.ExtrudeGeometry(shp.toShapes(), { depth: relief, bevelEnabled: false, curveSegments: 6 });
     const pos = g.attributes.position.array, co = Math.cos(angle), si = Math.sin(angle), seen = new Map(), pts = [], idx = [], tris = [];
     for (let i = 0; i < pos.length / 3; i++) {
       const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], k = Math.round(x * 1e4) + ',' + Math.round(y * 1e4) + ',' + Math.round(z * 1e4);
@@ -5656,19 +5875,20 @@ button.asn:hover { color: var(--ink); }
     }
     g.dispose();
     for (let t = 0; t < idx.length; t += 3) if (idx[t] !== idx[t + 1] && idx[t + 1] !== idx[t + 2] && idx[t] !== idx[t + 2]) tris.push(idx[t], idx[t + 1], idx[t + 2]);
-    return { pts: Float64Array.from(pts), tris: Uint32Array.from(tris), capH: cap * size / upm };
+    return { pts: Float64Array.from(pts), tris: Uint32Array.from(tris), capH: L.cap };
   }
   // A label's text in the placed label's frame (readStl: turned by its spin, from 0,0): centred on its flat top face, the
-  // face that shows on the front (measured: 44.7 × 19.2 mm on the drawers' Label, 37.7 × 19.9 on the Sustainers'), at
-  // most 80 % of its length and 60 % of its width, standing on it. The placements turn the file half a turn on the front
-  // (x and y reversed), so the text is turned half a turn too: upside down on the plate, upright on the drawer.
+  // face that shows on the front (measured: 44.7 × 19.2 mm on the drawers' Label, 37.7 × 19.9 on the Sustainers'),
+  // standing on it. The placements turn the file half a turn on the front (x and y reversed), so the text is turned half
+  // a turn too: upside down on the plate, upright on the drawer. text: labelAssign's { s, icon }.
   function labelSolid(kit, m, text, spin, letter, relief) {
     let zt = -Infinity; for (let i = 2; i < m.pts.length; i += 3) zt = Math.max(zt, m.pts[i]);
     const mn = [Infinity, Infinity], mx = [-Infinity, -Infinity];
     for (let i = 0; i < m.pts.length; i += 3) if (m.pts[i + 2] > zt - 0.005) for (let k = 0; k < 2; k++) { mn[k] = Math.min(mn[k], m.pts[i + k]); mx[k] = Math.max(mx[k], m.pts[i + k]); }
     const ang = Math.PI - (spin || 0) * Math.PI / 180, along = Math.abs(Math.cos(ang)) >= Math.abs(Math.sin(ang));
     const fw = mx[0] - mn[0], fh = mx[1] - mn[1], len = along ? fw : fh, wid = along ? fh : fw;
-    const s = textSolid(kit.T, kit.font, text, Math.min(letter, wid * 0.6), len * 0.8, relief, ang);
+    const sp = { lines: labelLines(text.s).filter(Boolean), icon: ICON_BY.has(text.icon) ? text.icon : '' };
+    const s = textSolid(kit.T, kit.font, sp, len, wid, letter, relief, ang);
     const cx = (mn[0] + mx[0]) / 2, cy = (mn[1] + mx[1]) / 2;
     for (let i = 0; i < s.pts.length; i += 3) { s.pts[i] += cx; s.pts[i + 1] += cy; s.pts[i + 2] += zt; }
     return s;
@@ -7261,10 +7481,10 @@ button.asn:hover { color: var(--ink); }
     v.labelParts = [];
     v.relabel = (draw = true) => {
       for (const e of v.labelParts) {
-        const text = labelOf(e.u.cfg, e.id).trim(), ink = colorHex(colorFor('labelText', e.u.cfg)), fam = text ? labelFace() : null, k = [text, ink, labelLetter, fam].join('\n');
+        const sp = labelSpec(e.u.cfg, e.id), ink = colorHex(colorFor('labelText', e.u.cfg)), fam = sp && sp.lines.length ? labelFace() : null, k = JSON.stringify([sp, ink, labelLetter, fam]);
         if (e.k === k && (!e.text || e.text.parent)) continue;
         e.k = k; labelDrop(e);
-        if (text && e.mesh.parent) { e.text = labelText(T, e.mesh, text, ink, fam); e.mesh.parent.add(e.text); }
+        if (sp && e.mesh.parent) { e.text = labelText(T, e.mesh, sp, ink, fam); e.mesh.parent.add(e.text); }
       }
       if (draw) render();
     };
@@ -7524,7 +7744,7 @@ button.asn:hover { color: var(--ink); }
       if (!selLevels(v.t).includes(i)) us.forEach(u => u.g.traverse(o => { const h = o.userData.hullMesh; if (h && h.material === v.hulls.ink) { h.material = v.hulls.hover; objs.push(h); } }));
       hov = { i, objs, box: all };
       const labs = lv.flatMap(labelsOf);
-      tip.innerHTML = `<b>Level ${i + 1} \u00b7 ${esc(levelTitle(lv))}</b>${labs.length ? `<span>${esc(labs.map(quoted).join(' \u00b7 '))}</span>` : ''}<span>Click to set it up \u00b7 ${MOD}+click to select several \u00b7 right-click for actions</span>`;
+      tip.innerHTML = `<b>Level ${i + 1} \u00b7 ${esc(levelTitle(lv))}</b>${labs.length ? `<span>${esc(labs.join(' \u00b7 '))}</span>` : ''}<span>Click to set it up \u00b7 ${MOD}+click to select several \u00b7 right-click for actions</span>`;
       tip.hidden = false; placeTip(); render();
     }
     // A right-click (let go where it was pressed): on a level, it selects it as a click would, then opens its menu;
@@ -7811,19 +8031,25 @@ button.asn:hover { color: var(--ink); }
   // A front's label in the view: its text, in the Label text colour, on a canvas laid on the Label part's face towards the viewer (the part's own
   // bounds, placed; the front faces +z), in the part's group, so that it slides out with its drawer. Never picked.
   const LABEL_PART = /\/Label( for Sustainers)?\.stl$/i;
-  function labelText(T, mesh, text, ink, face) {
+  function labelText(T, mesh, sp, ink, face) {
     const g = mesh.geometry; if (!g.boundingBox) g.computeBoundingBox();
     const b = g.boundingBox.clone().applyMatrix4(mesh.matrix), w = b.max.x - b.min.x, h = b.max.y - b.min.y;
-    const W = 512, H = Math.max(64, Math.round(W * h / w)), c = document.createElement('canvas');
+    const W = 768, H = Math.max(96, Math.round(W * h / w)), c = document.createElement('canvas'), k = W / w;
     c.width = W; c.height = H;
     const x = c.getContext('2d'), fam = face || getComputedStyle(document.body).fontFamily || 'sans-serif';
-    // capitals as tall as the Letter height (measured on an H: about 0.72 of the font size), smaller to fit 80 % of the label
+    // laid out as on the printed label (labelLayout, on the face measured on the file): capitals as tall as the Letter
+    // height (measured on an H), the icon on the left, both lines centred
+    const f = LABEL_FACE[/Sustainers/i.test(mesh.userData.file || '') ? 'S' : 'L'], L = labelLayout(sp, f[0], f[1], labelLetter, labelWidth(fam));
     x.font = `700 100px ${fam}`;
     const capR = (x.measureText('H').actualBoundingBoxAscent || 72) / 100;
-    let px = Math.round(Math.min(labelLetter, h * 0.6) / h * H / capR);
-    do x.font = `700 ${px}px ${fam}`; while (x.measureText(text).width > W * 0.8 && --px > 10);
-    x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText(text, W / 2, H / 2 + px * 0.05);
+    x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.font = `700 ${L.cap * k / capR}px ${fam}`;
+    sp.lines.forEach((t, i) => x.fillText(t, W / 2 + L.tx * k, H / 2 - (L.ys[i] - L.cap / 2) * k));
+    if (sp.icon) {
+      const s2 = L.S * k / ICON_BOX[1];
+      x.save(); x.translate(W / 2 + L.ix * k, H / 2 - L.S * k / 2); x.scale(s2, s2); x.translate(-ICON_BOX[0], -ICON_BOX[0]);
+      x.fill(new Path2D(ICON_BY.get(sp.icon)[2]), 'evenodd'); x.restore();
+    }
     const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     m.position.set((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, b.max.z + 0.05);
@@ -8219,7 +8445,7 @@ button.asn:hover { color: var(--ink); }
   // Put the view where it belongs and show the right model: step 1's unit, or the chosen stack of step 2. Called after
   // every page render; a change of colour only repaints, a change of the unit or stack builds the model again.
   // (colours and the fronts' labels left out of the key: they only repaint, v.recolor and v.relabel)
-  const noColors = x => JSON.stringify(x, (k, val) => k === 'colors' || k === 'labels' ? undefined : val);
+  const noColors = x => JSON.stringify(x, (k, val) => k === 'colors' || k === 'labels' || k === 'labelIcons' ? undefined : val);
   function v3sync() {
     const page = $('view-' + view), slot = page && !page.hidden ? page.querySelector('.v3-slot') : null, box = $('v3view'), big = $('v3d').open;
     const tw = curTower();
@@ -8347,10 +8573,10 @@ button.asn:hover { color: var(--ink); }
         // A named label: its text, a second part of the same object (it moves with the label), in the text's filament
         let txt = null;
         if (kit && p.text) {
-          const s = labelSolid(kit, m, p.text.s, p.spin, plan.label.letter, plan.label.relief), tid = id++, tfile = `3D/Objects/object_${tid}.model`;
+          const s = labelSolid(kit, m, p.text, p.spin, plan.label.letter, plan.label.relief), tid = id++, tfile = `3D/Objects/object_${tid}.model`;
           await z.text(tfile, `<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" ${NS}>\n <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n  <object id="${tid}" p:UUID="${uuid(tid, '-81cb-4c03-9d28-80fed5dfa1dc')}" type="model">\n   <mesh>\n    <vertices>\n${meshXml(s)}   </mesh>\n  </object>\n </resources>\n <build/>\n</model>\n`);
           rels.push(` <Relationship Target="/${tfile}" Id="rel-${rels.length + 1}" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n`);
-          txt = { id: tid, file: tfile, name: `Label text: ${p.text.s}`, slot: slotOf.get(p.text.color) || 1 };
+          txt = { id: tid, file: tfile, name: `Label text: ${labelLines(p.text.s).join(' / ') || ICON_BY.get(p.text.icon)[1] + ' icon'}`, slot: slotOf.get(p.text.color) || 1 };
         }
         objs.push(`  <object id="${objId}" p:UUID="${uuid(objId, '-61cb-4c03-9d28-80fed5dfa1dc')}" type="model">\n   <components>\n    <component p:path="/${file}" objectid="${meshId}" p:UUID="${uuid(meshId, '-b206-40ff-9872-83e8017abed1')}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n${txt ? `    <component p:path="/${txt.file}" objectid="${txt.id}" p:UUID="${uuid(txt.id, '-b206-40ff-9872-83e8017abed1')}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n` : ''}   </components>\n  </object>\n`);
         items.push(`  <item objectid="${objId}" p:UUID="${uuid(objId, '-b1ec-4553-aec9-835e5b724bb4')}" transform="${tr}" printable="1"/>\n`);
@@ -8458,7 +8684,7 @@ button.asn:hover { color: var(--ink); }
           if (!cache.has(key)) cache.set(key, await placedMesh(p, await partBytes(folder.files, p.path)));
           const m = cache.get(key), id = k + 1;
           // A named label's text goes in the same object, after the label's triangles: a volume of its own (PrusaSlicer)
-          const tx = kit && p.text ? labelSolid(kit, m, p.text.s, p.spin, plan.label.letter, plan.label.relief) : null, nv = m.pts.length / 3;
+          const tx = kit && p.text ? labelSolid(kit, m, p.text, p.spin, plan.label.letter, plan.label.relief) : null, nv = m.pts.length / 3;
           await put(`  <object id="${id}" type="model">\n   <mesh>\n    <vertices>\n`);
           for (let a = 0; a < m.pts.length; a += 60000) {
             let s = '';
@@ -8500,7 +8726,7 @@ button.asn:hover { color: var(--ink); }
           if (p.pattern) o += om('sparse_infill_pattern', p.pattern);
           if (p.shells) o += om('top_shell_layers', p.shells) + om('bottom_shell_layers', p.shells);
           orca.push(`  <object id="${id}">\n${o}    <part id="${id}" subtype="normal_part">\n      <metadata key="name" value="${xmlEsc(p.name)}"/>\n    </part>\n  </object>\n`);
-          const tn = m.tris.length / 3, tv = tx ? `  <volume firstid="${tn}" lastid="${tn + tx.tris.length / 3 - 1}">\n   <metadata type="volume" key="name" value="${xmlEsc('Label text: ' + p.text.s)}"/>\n   <metadata type="volume" key="volume_type" value="ModelPart"/>\n  </volume>\n` : '';
+          const tn = m.tris.length / 3, tv = tx ? `  <volume firstid="${tn}" lastid="${tn + tx.tris.length / 3 - 1}">\n   <metadata type="volume" key="name" value="${xmlEsc(`Label text: ${labelLines(p.text.s).join(' / ') || ICON_BY.get(p.text.icon)[1] + ' icon'}`)}"/>\n   <metadata type="volume" key="volume_type" value="ModelPart"/>\n  </volume>\n` : '';
           conf.push(` <object id="${id}" instances_count="1">\n${c}  <volume firstid="0" lastid="${tn - 1}">\n   <metadata type="volume" key="name" value="${xmlEsc(p.name)}"/>\n   <metadata type="volume" key="volume_type" value="ModelPart"/>\n  </volume>\n${tv} </object>\n`);
           done++;
         }

@@ -139,6 +139,10 @@ if ft.exists():
         if k not in lines: lines[k] = len(lines)
         cols.append([lines[k], c[3], c[4], c[5]])
     catalog += "window.FILAMENTS=" + json.dumps({"brands": brands, "lines": [list(k) for k in lines], "colors": cols}, ensure_ascii=False, separators=(",", ":")) + ";"
+# The labels' icons (src/label-icons.json, from tools/label_icons.py): Lucide's, thickened and filled, [id, name, path]
+li = here / "label-icons.json"
+if li.exists():
+    catalog += "window.LABEL_ICONS=" + json.dumps(json.loads(li.read_text(encoding="utf-8"))["icons"], ensure_ascii=False, separators=(",", ":")) + ";"
 html = (here / "template.html").read_text(encoding="utf-8")
 if public:
     catalog += "window.VAULT_PUBLIC=true;"
