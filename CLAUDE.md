@@ -197,8 +197,9 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   by code. Eleven other brands (VAULTaway's list): SpoolmanDB (MIT), checked against their Shopify store's
   `/products.json` where there is one (a line mostly found keeps the colours found, else whole and reported). The
   tool refuses to write a list that lost more than a quarter at once. Refreshed every Monday by the project's scheduled
-  task "Filaments du configurateur" (new thread each run) in the cloud environment `vault-print-planner`
-  (env_01JgCJ3nc9CTifSNfARJU4Qv, allows the stores' hosts; the default environment reads GitHub only).
+  task "Filaments du configurateur" (trig_014TYEaBAE5AbjBWHF3oXEF7, Mondays 6:23 Paris, a new thread each run, in the
+  project's cloud environment "Default", whose allowed hosts list the stores since 2026-12-01). Bambu's EU store sends
+  the cloud (US) to us.store.bambulab.com: same pages and codes, the tool says which it read.
   Page: `FIL`, `filAt(i)` (brand, mat, line, code, name, hex, hexes, key), `palKey` (a tray entry's `code` or `ref`),
   `filEntry` (what the tray keeps: Bambu as before; others `ref` brand:line:name, `line` with the brand, `mat`),
   `palMat`, `filBg` (multicolour swatches), `fpBrand` (localStorage `filBrand`). The picker: brand `<select>`, search,

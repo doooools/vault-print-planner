@@ -23,7 +23,7 @@ usage:
 
 It prints what changed against the file it overwrites and what it couldn't confirm: read it before committing.
 """
-import collections, json, re, sys, time, urllib.error, urllib.request
+import collections, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = "Mozilla/5.0 (compatible; 3D Vault Configurator filament list; weekly)"
 CODES = "https://raw.githubusercontent.com/bambulab/BambuStudio/master/resources/profiles/BBL/filament/filaments_color_codes.json"
@@ -109,20 +109,24 @@ def bambu(store_file, problems, notes):
         saved = json.load(open(store_file, encoding="utf-8"))
         pages = {h: [tuple(e.rsplit("|", 1)) for e in v.split(";") if e] for h, v in saved.items()}
     else:
-        pages = {}
+        pages, hosts = {}, set()
         for handle, _, line in BAMBU_LINES:
             try:
                 text, at = get(BAMBU_STORE + handle, where=True)
+                hosts.add(urllib.parse.urlsplit(at).netloc)
                 if at.rstrip("/").split("/")[-1].split("?")[0] != handle:  # sent to another page: not on sale under this name
                     notes.append(f"Bambu Lab {line}: {BAMBU_STORE + handle} leads to {at}, left out")
                     continue
                 pages[handle] = list(dict.fromkeys(BAMBU_VALUE.findall(text)))
             except urllib.error.HTTPError as e:
-                notes.append(f"Bambu Lab {line}: {e.code} on {BAMBU_STORE + handle} (not on the EU store now)")
+                notes.append(f"Bambu Lab {line}: {e.code} on {BAMBU_STORE + handle} (not on sale under this name now)")
             except OSError as e:
                 problems.append(f"Bambu Lab: store unreachable ({e}); the list keeps the colours it had")
                 return None
             time.sleep(1)
+    if not store_file and hosts - {urllib.parse.urlsplit(BAMBU_STORE).netloc}:
+        # Bambu's EU store sends a visitor from elsewhere (a US cloud machine) to its own region's store: same lines
+        notes.append(f"Bambu Lab: read on {', '.join(sorted(hosts))} (the EU store sent this machine there)")
     rows = []
     for handle, mat, line in BAMBU_LINES:
         found = pages.get(handle) or []
