@@ -168,6 +168,35 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
     (with "Undo"), Take it out of the view. The stack picked's menu (right-click the background) adds Fit every stack,
     the two turns, Set it down on the floor and Put every stack back in a row. A stack card's menu in the rail has "In the 3D view beside
     <stack picked>" (ticked while shown, Ctrl/Cmd + click).
+- **Objects for scale** (Dols, 2026-12-01: "des assets for scale… une chaise, une table, un établi, un mur, un bureau, un
+  meuble TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les sur des sites ou dans
+  des banques open source"; the rival configurators' audit, idea 10). Real objects beside the stack, to judge its size:
+  Chair, Table, Workbench, Wall, Desk, TV stand, Steel shelves, Banana. Each is a free model downloaded from an open bank
+  (Poly Haven, CC0, at their real size; Kenney's Furniture Kit, CC0, for the wall; Poly Pizza's "Workbench" by sirkitree,
+  CC BY 3.0, the only one that must be credited), simplified to 12 to 2,000 triangles, its colours taken from its own
+  textures (`tools/scale_objects.mjs` → `src/scale-objects.json`, 130 KB for the eight, decoded only when first put in
+  the view). Credits: About, "Objects for scale"; each object's menu names its model, author and licence.
+  - Added from the stack's right-click menu (the view's background, the rail's stack card, the stack's card):
+    "Add an object for scale…" opens a second menu with the eight (their size as the tooltip) and, when there are any,
+    "Remove the N objects for scale" (held, Undo). No button on the toolbar (Dols wants it sober).
+  - Where it goes: on the floor to the right of the stack, 15 cm away, fronts in line, past those already there; the
+    wall behind the stack; the banana on its top. It is selected and the gizmo goes on it; the camera does not move
+    ("Fit the stack in the view", F, now frames the objects too). A toast: "Chair added beside <stack>: its gizmo places
+    it".
+  - Placed with the stacks' gizmo (the same, never a second one): a click on an object puts the gizmo on it (Select or
+    Move, the stack alone or beside others), a click anywhere else takes it back off. The arrows and the square slide it,
+    snapped within 40 mm against the stack's sides, front and back, the stacks beside it and the other objects (Shift:
+    freely); it never goes into a stack (it may go under a desk or a table: objects don't push each other); the green
+    arrow lifts it onto a top (a banana on a table, on the stack); the ring turns it a quarter. With Move, an object can
+    be dragged by itself. Hover: its outline thickens and the label says "Chair · 64 × 63 × 88 cm" and what a click does.
+  - A right-click on one: Turn it a quarter, to the left / to the right, Set it down on the floor (lifted only), Add an
+    object for scale…, Remove the <object> (held, Undo). The menu's head names its model, author, bank and licence.
+  - Kept by the stack (`t.props`: the object, the middle of its footprint in the stack's own frame, its height above the
+    floor, quarter turns), so it moves and turns with the stack when stacks stand side by side, is saved with the
+    project, the design file and share links, and every change is one Undo step. A duplicated or pasted stack doesn't
+    take them. Only in Design (Assemble shows the stack alone); never in the STL / GLB export, nor in Print or Hardware.
+  - Drawn in their own colours in all three looks (outlined in Ink like the parts, dotted in Halftone); the stacks shown
+    beside the one picked show theirs too, still (a click on one shows that stack).
 - The "Paint" tool button carries the stack's filaments as small swatches (up to four, then "+N"; the names in its `title`), so the toolbar says where colours are set (UX audit C7, 2026-11-14).
 - Right: the inspector.
   - Both panels are cut into foldable sections (UX audit A7, 2026-11-14): each header gives the section's name and, on the right, what is set in a few words ("Drawer · 1F", "Empty · key lock · geared rails", "nothing on the back", "18 parts · ≈ 570 g"). A section stays open or folded as the user left it, for the page's life.
@@ -515,7 +544,9 @@ menu first (the 3D view, a plate card) is left alone. What each menu holds:
   The view's list of units: that level's menu (it gets selected). The panel: the level's menu (with Select the level
   below / above first), the levels' menu with several selected, the stack's menu on Stack settings; on a drawer tab:
   Set up this drawer, Same settings in every drawer; on a divider plan: its None / Every other / All / Clear; on a front's label: Add an icon… (or Change the icon…, Hide the icons), Take the icon off, Clear this label (held); on one of your own icons: Put it on the label, Remove it from the project (held); on Number them / Paste a list: their buttons; on a
-  section: Fold or Unfold it, Fold every section, Unfold every section. While painting: a part type: Paint them
+  section: Fold or Unfold it, Fold every section, Unfold every section. The 3D view's stack menu also has Add an object for scale… (a second
+  menu: the eight objects, then Remove the objects for scale, held); an object for scale in the view: Turn it a quarter,
+  to the left / to the right, Set it down on the floor, Add an object for scale…, Remove the <object> (held). While painting: a part type: Paint them
   <filament> for each filament (the one in use ticked), Another filament…; a group's "Paint these": the same for the
   group; a filament: Paint with it, Add a filament…, Remove it from your filaments (held); a module's own colour: Back
   to the stack color; elsewhere: Start from (the three presets), Add a filament…, Back to Select. A swatch of the
@@ -580,6 +611,10 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   `3d/tool=move`, `3d/move-stack` (a stack dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a
   click on another stack), `3d/leave-stack-out`, `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-lift`,
   `3d/gizmo-turn` (the gizmo let go after a change), `3d/set-stack-down`.
+  Objects for scale (Dols, 2026-12-01): `3d/scale-add=<chair|table|workbench|wall|desk|tvstand|shelves|banana>`,
+  `3d/scale-pick` (a click puts the gizmo on one), `3d/scale-gizmo-move`, `3d/scale-gizmo-lift`, `3d/scale-gizmo-turn`,
+  `3d/scale-drag` (Move), `3d/scale-turn`, `3d/scale-set-down`, `3d/scale-remove`, `3d/scale-remove-all` (the menus),
+  `3d/right-click-scale-object`, `3d/scale-not-decoded` (an error: the browser couldn't unpack one).
 - `paint/…`: a click in 3D, brush, "A click paints", add a filament, part type or group painted, module exception,
   the presets ("Start from"), the filament picker (opened, scope, brand, catalogue colour with its brand, material and line filters, tray colour, "Use it"),
   the Selected card's buttons.

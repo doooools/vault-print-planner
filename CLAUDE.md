@@ -652,6 +652,24 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   (`floorSnap(…, vert)`: tops, bottoms, floor within `V3_SNAP`, out of a stack up or down, never below 0; the sideways
   push only meets stacks at the same height), shadows kept on the floor (`v.place`), `floorDown` ("Set it down on the
   floor", in `floorItems`).
+- Objects for scale (Dols, 2026-12-01: "des assets for scale… une chaise, une table, un établi, un mur, un bureau, un meuble
+  TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les"): section "objects for scale"
+  after `floorMenu` in `src/template.html`; rules in `docs/ux-redesign.md` "Objects for scale". Free models from open banks
+  (Poly Haven CC0 at real size; Kenney Furniture Kit CC0 wall; Poly Pizza "Workbench" by sirkitree, CC BY 3.0, sized so
+  its worktop is 875 mm), made by `tools/scale_objects.mjs` (its header says how to download them again: the downloads
+  are not committed, `tools/check.py` refuses mesh files) into `src/scale-objects.json` (quantized, delta coded,
+  deflate-raw, base64; vertex colours sampled from each model's textures), embedded by `build.py` as
+  `window.SCALE_OBJECTS` (`SCALE_BY_ID`), decoded by `scaleGeometry` (DecompressionStream) the first time one is shown.
+  Credits in About (`#aboutScale`). Kept per stack: `t.props = [{k, x, z, y?, r}]` in the stack's own frame (mm, the
+  middle of its footprint; `scalePlace`), kept by `plainTowers`, dropped by `dupStack` and `pasteClip`; not in the
+  view's key, so `v3sync`'s repaint path calls `v.syncProps()` (Design only). `scaleAdd` (beside, wall behind, banana
+  on top), `scaleRemove` / `scaleClear` (undoAs, held in menus), `scaleTurn`, `scaleDown`, `scaleMenu` (from `stackMenu`,
+  at `menuOpen.at`), `scaleItemMenu`. In `open3d`: `propRoots` (a group in `stage` and in each other's root), meshes
+  with `userData.scale` (no `role`: never painted nor exported; `mat('scale')` = white with `vertexColors`, `inked`
+  outlines them), `hitAt`'s `prop`, `hoverProp`, `v.propSel` (kept over a rebuild in `v3ui.prop`) puts the gizmo on
+  it (`gzProp` in `v.gzPlace` / `gzSync` / the gizmo's handlers), `v.propMove` (`floorSnap` with its new `solid` list:
+  snapped to the stack, the stacks beside it and the other objects, kept out of stacks only), `propKeep` (rounded,
+  saved, counted), the Move tool's drag. `v.aim` frames the objects too. Tested in Chromium with boxes only.
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
