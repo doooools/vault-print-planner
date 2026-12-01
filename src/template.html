@@ -983,6 +983,9 @@ button.prole:hover { background: var(--sheet-2); }
 .bar2 i { display: block; height: 100%; background: var(--accent); }
 /* The two exports side by side: the main one in orange, the STL folders beside it (UX audit D5) */
 .ptop-x { min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.phours { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.phours > .mono { font-size: 13px; color: var(--muted); }
+.phours details[open] { flex-basis: 100%; }
 .ptop-x > .xbtn { flex: 3 1 300px; min-width: 0; }
 .ptop-x > .xbtn.alt { flex: 1 1 180px; }
 .ptop-x > .pnote { margin: 0; }
@@ -1272,7 +1275,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
 (function () {
   const R = window.VaultRules;
   // Row: path, true footprint a, b (smallest rectangle around the part seen from above), height z, volume mm³, export angle, sprite sheet, cell, Bambu says it needs supports
-  const FILES = window.VAULT_FILES.map(r => ({ path: r[0], dims: [r[1], r[2], r[3]], vol: r[4], angle: r[5], sheet: r[6], cell: r[7], needsSupport: !!r[8], supReach: r[9] == null || r[9] < 0 ? null : r[9], ex: r[10] ? [r[10], r[11]] : null }));
+  const FILES = window.VAULT_FILES.map(r => ({ path: r[0], dims: [r[1], r[2], r[3]], vol: r[4], angle: r[5], sheet: r[6], cell: r[7], needsSupport: !!r[8], supReach: r[9] == null || r[9] < 0 ? null : r[9], ex: r[10] ? [r[10], r[11]] : null, secs: r[12] || 0, ussa: !!r[13] }));
   // Named support settings a part's rule asks for (rules.js `supports: '<name>'` instead of `true`), written per object
   // into the Bambu Studio project (and the plate files, for OrcaSlicer; `prusa` for PrusaSlicer). These parts stay on
   // plates with the rest: the project turns their supports on for them alone.
@@ -1300,6 +1303,11 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   // (Kickstarter print-time chart, sliced on an H2S); without it we read about 17% high.
   const gramsOf = f => { const s = Math.min(1, f.vol / (f.dims[0] * f.dims[1] * f.dims[2] || 1)); return f.vol / 1000 * 1.24 * Math.max(0.2, Math.min(0.68, 0.68 - 0.55 * s)) * 0.85; };
   const SPOOL_G = 1000;
+  // Print time of one piece (src/print-times.tsv, tools/print_times.py): USSA's own figure where USSA publishes one
+  // (Bambu Lab H2S, basic settings, the estimator on ussadesign.com/pages/vault: module shells, boxes, fronts, lids,
+  // runners, keys, springs), else estimated from the file's volume and size (about 17 % off on USSA's own files).
+  const secsOf = f => f.secs || 0;
+  const USSA_TIMES = 'https://www.ussadesign.com/pages/vault';
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const fileName = p => p.split('/').pop();
@@ -2338,13 +2346,14 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   // Print progress of some lines: parts and grams, printed and in all, leaving out the parts that no longer fit the
   // printer (they are on no plate). Print's top line and its tab counter.
   function printProgress(lines) {
-    let total = 0, done = 0, g = 0, gDone = 0;
+    let total = 0, done = 0, g = 0, gDone = 0, s = 0, sDone = 0, sUssa = 0;
     lines.forEach(l => {
       if (l.fit.s === 'no' || l.fit.s === 'reorient') return;
-      const n = Math.min(l.total, have(pkey(l))), w = gramsOf(l.file);
+      const n = Math.min(l.total, have(pkey(l))), w = gramsOf(l.file), t = secsOf(l.file);
       total += l.total; done += n; g += l.total * w; gDone += n * w;
+      s += l.total * t; sDone += n * t; if (l.file.ussa) sUssa += l.total * t;
     });
-    return { total, done, g, gDone };
+    return { total, done, g, gDone, s, sDone, sUssa };
   }
   function summary(lines) {
     const prints = lines.reduce((a, l) => a + l.total, 0);
@@ -2372,6 +2381,9 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
   const gramsStr = g => g >= 1000 ? (g / 1000).toFixed(2) + ' kg' : Math.round(g / 10) * 10 + ' g';
   // An estimate: "≈ 120 g", but "< 5 g" for the few grams a plate of labels weighs (it rounded to "≈ 0 g")
   const aboutG = g => g > 0 && g < 5 ? '< 5 g' : '≈ ' + gramsStr(g);
+  // Print hours, as rough as the figures they add up: "≈ 45 min", "≈ 9 h 40" (to 10 min), "≈ 52 h" from 10 hours
+  const hoursStr = s => { const m = Math.round(s / 600) * 10; return s < 3600 ? Math.max(10, m) + ' min' : s < 36000 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : Math.round(s / 3600) + ' h'; };
+  const aboutH = s => '≈\u00a0' + hoursStr(s).replace(/ /g, '\u00a0');
   // Bolt head shapes, from the manual's hardware list: drawn side-on, head at the left
   const headOf = item => /countersunk/.test(item) ? 'countersunk' : /hex bolt/.test(item) ? 'hex' : /button-head/.test(item) ? 'button' : '';
   const HEADS = {
@@ -2582,7 +2594,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     ['#gMake', el => /Bambu/.test(el.textContent) ? 'print/download-bambu-project' : /plate files/.test(el.textContent) ? 'print/download-plate-files' : 'print/choose-folder'],
     ['#gFolders', 'print/download-stl-folders'], ['#gPick', 'print/choose-another-folder'], ['#gShowMissing', 'print/show-missing-parts'],
     ['[data-phave]', 'print/already-printed'], ['[data-hadd]', 'print/already-printed-add'], ['[data-hstep]', 'print/already-printed-stepper'],
-    ['[data-pbool]', useKv('print', 'data-pbool')], ['#copyAll', 'print/copy-part-list'], ['#pFilCopy', 'print/copy-filament-list'], ['#resetPrinted', 'print/reset-all-progress'],
+    ['details.info[data-k=hours] > summary', 'print/hours-where-from'], ['[data-pbool]', useKv('print', 'data-pbool')], ['#copyAll', 'print/copy-part-list'], ['#pFilCopy', 'print/copy-filament-list'], ['#resetPrinted', 'print/reset-all-progress'],
     // Hardware
     ['[data-hwskip]', 'hardware/stacks-in-list'], ['[data-hwjump]', 'hardware/jump-to'], ['[data-hwfin]', useVal('hardware/bolts', 'data-hwfin')],
     ['[data-hw-bought], .hwrow', 'hardware/tick-bought'], ['#hwCopy', 'hardware/copy-list'], ['#hwCsv', 'hardware/export-csv'],
@@ -5024,6 +5036,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       const by = new Map(); pl.items.forEach(it => { const m = by.get(it.p.l.file.path); if (m) m.count++; else by.set(it.p.l.file.path, { l: it.p.l, count: 1 }); });
       pl.lines = [...by.values()];
       pl.grams = pl.items.reduce((a, it) => a + gramsOf(it.p.l.file), 0);
+      pl.secs = pl.items.reduce((a, it) => a + secsOf(it.p.l.file), 0);
       pl.tallest = Math.max(...pl.items.map(it => it.p.l.file.dims[2]));
     });
     return { plates, skipped: [...new Set(skipped)], skippedN: skipped.length, unbraced };
@@ -5214,7 +5227,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const target = picked.length ? picked : plates;   // what the downloads hold
     labelTexts = labelAssign(b.list, plates);
     // Progress counts what goes on the plates: parts that no longer fit the printer are left out of every figure
-    const { total, done, g: gTotal, gDone } = printProgress(b.lines);
+    const { total, done, g: gTotal, gDone, s: sTotal, sDone, sUssa } = printProgress(b.lines);
     const fUse = filamentUse(b.lines);
     const pct = total ? Math.round(done / total * 100) : 0;
     const next = plates[0];
@@ -5224,8 +5237,12 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     if (!['all', 'printed', 'missing'].includes(plateFilter) && !colors.includes(plateFilter)) plateFilter = 'all';
     const sel = allPlates.find(pl => pl.n === selPlate) || next || allPlates[0];
     selPlate = sel ? sel.n : null;
-    const gramsOfPlates = ps => ps.reduce((a, pl) => a + pl.grams, 0);
-    const plMeta = ps => `${plural(ps.length, 'plate')} · ${aboutG(gramsOfPlates(ps))}`;
+    const gramsOfPlates = ps => ps.reduce((a, pl) => a + pl.grams, 0), secsOfPlates = ps => ps.reduce((a, pl) => a + pl.secs, 0);
+    const plMeta = ps => `${plural(ps.length, 'plate')} · ${aboutG(gramsOfPlates(ps))} · ${aboutH(secsOfPlates(ps))}`;
+    // Print hours (Dols, 2026-12-01): what is left and in all, then where the figures come from (USSA's share)
+    const sLeft = Math.max(0, sTotal - sDone), ussaPct = sTotal ? Math.round(sUssa / sTotal * 100) : 0;
+    const hoursLine = !sTotal ? '' : `<div class="phours"><span class="mono">${!sLeft ? `All printed · ${aboutH(sTotal)} of printing in all` : sDone ? `${aboutH(sLeft)} of printing left · ${aboutH(sTotal)} in all` : `${aboutH(sTotal)} of printing`}</span>
+      <details class="info" data-k="hours" ${openInfo.has('hours') ? 'open' : ''}><summary>Where the hours come from</summary><p>${ussaPct}% of these hours are <a href="${USSA_TIMES}" target="_blank" rel="noopener">USSA’s own print times</a>, sliced on a Bambu Lab H2S with its basic settings: module shells, boxes, fronts, lids, runners, keys and springs. The rest (roofs, bases, handles, wheels, dividers, hinges, locks…) is estimated from each part’s size, about a fifth off either way. Plate changes, other printers and other settings change them: take them as a guide.</p></details></div>`;
     // Export: what the button makes on this printer, and what stops it
     const bambu = !!preset().bambu, hasFolder = !!(vaultFolder || rememberedFolder);
     const which = picked.length ? plural(picked.length, 'selected plate') : plates.length === allPlates.length ? plural(plates.length, 'plate') : plural(plates.length, 'plate') + ' left';
@@ -5248,7 +5265,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       const isNext = next && pl.n === next.n, note = plateNote(pl, isNext), on = sel && pl.n === sel.n, tick = plateSel.ns.has(pl.n);
       return `<div class="pcard${pl.done ? ' done' : ''}${on ? ' on' : ''}${tick ? ' picked' : ''}" data-pn="${pl.n}">
         <button type="button" data-pick="${pl.n}" aria-pressed="${on}" title="Show this plate" aria-label="Plate ${pl.n}, show its layout"><span class="pn">Plate ${two(pl.n)}</span>
-          ${plateSvg(pl, true)}<span class="mono pm">${plural(pl.items.length, 'part')} · ${aboutG(pl.grams)}</span><span class="pflag ${pl.done ? 'ok' : isNext ? 'next' : 'flag'}">${esc(note)}</span></button>
+          ${plateSvg(pl, true)}<span class="mono pm">${plural(pl.items.length, 'part')} · ${aboutG(pl.grams)}</span><span class="mono pm">${aboutH(pl.secs)} to print</span><span class="pflag ${pl.done ? 'ok' : isNext ? 'next' : 'flag'}">${esc(note)}</span></button>
         <label class="ptick" title="Tick it for the download"><input type="checkbox" data-tick="${pl.n}" ${tick ? 'checked' : ''} aria-label="Tick plate ${pl.n} for the download"></label></div>`;
     };
     const head = (name, hex, meta, key) => `<div class="pgroup" data-pgk="${esc(key)}"><h2><span class="dot2" style="background:${hex}"></span>${esc(name)}</h2><span class="mono">${meta}</span></div>`;
@@ -5274,7 +5291,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const pickedTodo = picked.filter(pl => !pl.done), pickedDone = picked.filter(pl => pl.done);
     // The bar shows only while a plate is ticked; the card's tick says what it does in its title (UX audit D3, D4)
     const selBar = !picked.length ? ''
-      : `<div class="pselbar on" role="group" aria-label="Plate selection"><span><b>${plural(picked.length, 'plate')} ticked</b> <span class="mono">${esc(picked.map(pl => two(pl.n)).join(', '))} · ${aboutG(gramsOfPlates(picked))}</span> Only ${picked.length === 1 ? 'this one goes' : 'these go'} in the downloads.</span>
+      : `<div class="pselbar on" role="group" aria-label="Plate selection"><span><b>${plural(picked.length, 'plate')} ticked</b> <span class="mono">${esc(picked.map(pl => two(pl.n)).join(', '))} · ${aboutG(gramsOfPlates(picked))} · ${aboutH(secsOfPlates(picked))}</span> Only ${picked.length === 1 ? 'this one goes' : 'these go'} in the downloads.</span>
         ${pickedTodo.length ? `<button type="button" class="btn primary" id="pSelDone">Mark ${pickedTodo.length === 1 ? 'it' : pickedTodo.length === picked.length ? 'them' : pickedTodo.length} as printed</button>` : ''}
         ${pickedDone.length ? `<button type="button" class="btn" id="pSelUndo">Put ${pickedDone.length === 1 && picked.length === 1 ? 'it' : pickedDone.length === picked.length ? 'them' : pickedDone.length + ' printed'} back on the list</button>` : ''}
         ${shown.some(pl => !plateSel.ns.has(pl.n)) ? `<button type="button" class="btn" id="pSelAll">Tick all shown</button>` : ''}
@@ -5283,7 +5300,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     const idx = sel ? allPlates.indexOf(sel) : -1;
     const selFlag = sel ? plateNote(sel, false) : '';
     const detail = !sel ? '' : `<aside class="panel psel" aria-label="Selected plate">
-      <div class="psel-head"><div><span class="v3-sec">Selected plate</span><h2>Plate ${two(sel.n)}</h2><span class="mono">${plural(sel.items.length, 'part')} · ${aboutG(sel.grams)} · ${Math.round(sel.tallest)} mm tall</span></div>
+      <div class="psel-head"><div><span class="v3-sec">Selected plate</span><h2>Plate ${two(sel.n)}</h2><span class="mono">${plural(sel.items.length, 'part')} · ${aboutG(sel.grams)} · ${aboutH(sel.secs)} · ${Math.round(sel.tallest)} mm tall</span></div>
         <div class="pnav"><button type="button" class="iconbtn sq" data-step="-1" aria-label="Previous plate" ${idx > 0 ? '' : 'disabled'}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="iconbtn sq" data-step="1" aria-label="Next plate" ${idx < allPlates.length - 1 ? '' : 'disabled'}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
       <button type="button" class="btn ${sel.done ? '' : 'primary'} big" id="pToggle">${sel.done ? 'Printed. Undo' : 'Mark as printed'}</button>
       <div class="ptags"><span class="ftag"><span class="dot2" style="background:${colorHex(sel.color)}"></span>${esc(colorName(sel.color))}</span>${selFlag && selFlag !== 'Printed' ? `<span class="ftag flag">${esc(selFlag)}</span>` : ''}<button type="button" class="iconbtn sq pmore" data-pmenu="${sel.n}" aria-haspopup="menu" aria-expanded="false" aria-label="Plate ${sel.n}: more" title="More for this plate (or right-click a plate)">${icon('more')}</button></div>
@@ -5316,7 +5333,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       ${none ? `<section class="panel pnone" aria-label="Plates"><p><strong>Nothing picked to print.</strong> Click a stack on the left to print it.</p></section>` : `
       <section class="panel ptop" aria-label="Progress and export">
         <div class="ptop-prog"><div class="ptop-h"><h1>${pct}% printed</h1><div class="mono">${done} of ${total} parts · ${plates.length} of ${plural(allPlates.length, 'plate')} left · ${aboutG(gDone)} of ${gramsStr(gTotal)}</div></div>
-          <div class="bar2" aria-hidden="true"><i style="width:${pct}%"></i></div></div>
+          <div class="bar2" aria-hidden="true"><i style="width:${pct}%"></i></div>${hoursLine}</div>
         <div class="ptop-x">${exportBtn}${canMake && target.length ? `<button type="button" class="xbtn alt" id="gFolders"><b>STL folders (.zip)</b><span class="mono">for any other slicer</span></button>` : ''}</div>
         <div class="gprog" id="gProg" hidden><div class="bar"><i></i></div><span></span></div>
       </section>
@@ -5382,7 +5399,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
       const roles = [...new Set(pl.lines.map(x => x.l.role))], same = allPlates.filter(p => p.color === pl.color && !p.done);
       const dlWhy = !canMake ? 'Open this page on a computer with your Vault download to make the print files' : miss ? 'Some of its parts aren\u2019t in your Vault folder' : '';
       const to = el => { if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-      return { head: `Plate ${two(pl.n)}${pl.done ? ' \u00b7 printed' : ''}`, sub: `${colorName(pl.color).split(' \u00b7 ')[0]} \u00b7 ${plural(pl.items.length, 'part')} \u00b7 ${aboutG(pl.grams)}`, items: [
+      return { head: `Plate ${two(pl.n)}${pl.done ? ' \u00b7 printed' : ''}`, sub: `${colorName(pl.color).split(' \u00b7 ')[0]} \u00b7 ${plural(pl.items.length, 'part')} \u00b7 ${aboutG(pl.grams)} \u00b7 ${aboutH(pl.secs)}`, items: [
         { icon: 'chev', label: 'Show this plate', dis: selPlate === pl.n, fn: () => { selPlate = pl.n; renderPrint(); } },
         { icon: 'check', label: tick ? 'Untick it' : 'Tick it for the download', fn: () => { tick ? plateSel.ns.delete(pl.n) : plateSel.ns.add(pl.n); renderPrint(); } },
         { icon: 'check', label: `Tick the ${same.length} ${colorName(pl.color).split(' \u00b7 ')[0]} plates left`, dis: same.length < 2 || same.every(p => plateSel.ns.has(p.n)), fn: () => { same.forEach(p => plateSel.ns.add(p.n)); renderPrint(); } },
@@ -8992,7 +9009,7 @@ html.nopics .xitem { grid-template-columns: 0 minmax(0, 1fr) auto; }
     if (view !== 'build') v3sync(); // step 1 puts the view back itself
   }
 
-  $('aboutNotes').innerHTML = `Part rules come from the four PDF manuals in the Vault download and USSA\u2019s published component counts; anything worked out beyond them is marked <span class="badge inf">Inferred</span>. Sizes are measured from each STL (${FILES.length} files)${HAS_PREVIEWS ? ' and pictures are rendered from them' : ''}. Filament is a rough figure from part volume at standard settings, calibrated against USSA\u2019s own gram estimates. Progress and stacks are saved in this browser only.${window.VAULT_PUBLIC ? ' Free and open source, provided as is, with no support.' : ''}`;
+  $('aboutNotes').innerHTML = `Part rules come from the four PDF manuals in the Vault download and USSA\u2019s published component counts; anything worked out beyond them is marked <span class="badge inf">Inferred</span>. Sizes are measured from each STL (${FILES.length} files)${HAS_PREVIEWS ? ' and pictures are rendered from them' : ''}. Filament is a rough figure from part volume at standard settings, calibrated against USSA\u2019s own gram estimates. Print hours are <a href="${USSA_TIMES}" target="_blank" rel="noopener">USSA\u2019s own print times</a> (Bambu Lab H2S, basic settings) for the parts USSA gives one for, and estimated from size for the rest. Progress and stacks are saved in this browser only.${window.VAULT_PUBLIC ? ' Free and open source, provided as is, with no support.' : ''}`;
   aboutShop();
   aboutCount();
   // Preprod (CLAUDE.md "Preprod"): the strip above the header names it, the tab's title too; "Copy the live project
