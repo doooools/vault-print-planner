@@ -139,15 +139,24 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
   drawn still (closed, never spread; Hide roof hides theirs too), in their own colours, from the same parts (a file is
   read and simplified once for all of them). With Select, the pointer over another stack outlines it and names it
   ("Click to show this stack · right-click for actions"); a click shows it, as its card in the rail would, and the
-  camera stays where it is over the floor (nothing moves on screen but the selection). Paint never paints another
+  camera stays where it is over the floor (nothing moves on screen but the selection). While on, the view is the
+  floor's: the stack picked stands at its place too, so moving any stack never moves the camera.
+  - **In the view** (Dols, 2026-12-01: "que l'on puisse choisir lesquels on affiche ou non"): a row of pills under the
+    toolbar, one per stack with levels, in the rail's order: dark = in the view, plain = left out; the stack picked in
+    the stack's blue, always in it (`aria-disabled`). A click shows a stack or leaves it out (`t.apart`, the project's:
+    saved, in the design file, undoable). Its right-click: Show it in the view / Leave it out of the view, Work on this
+    stack, then Show every stack, Only the stack picked, All stacks off (S). Paint never paints another
   stack: a click on one shows it. Off by default; this browser's setting (localStorage `stacksTogether`), not the
   project's, and only in Design (Assemble shows the stack alone).
-  - **Move** (a third tool after Select and Paint, shown while All stacks is on; key M, Esc back to Select): drag a stack
-    on the floor. It snaps against the sides of the stacks nearby and in line with their fronts, backs or middles
-    within 40 mm, and never goes into another (pushed out the shorter way); Shift + drag places it freely. The camera
-    never moves: dragging the stack picked moves it in the view like any other. A press without a drag does nothing. The
-    hint bar says "Drag a stack to move it: it snaps against the others · Shift+drag places it freely · right-click it
-    to turn it a quarter".
+  - **Move** (a third tool after Select and Paint, shown while All stacks is on; key M, Esc back to Select): a gizmo
+    (Dols, 2026-12-01: "les disposer différemment dans le viewport à l'aide d'un guizmo") stands on the floor at the
+    middle of the stack picked, or of the stack last clicked with Move: two arrows (red along the width, blue along the
+    depth) and a green square slide the stack, a green ring turns it a quarter at a time about its middle (three.js's
+    TransformControls, loaded with the view). A stack can also be dragged by itself. Either way it snaps against the
+    sides of the stacks nearby and in line with their fronts, backs or middles within 40 mm, and never goes into
+    another (pushed out the shorter way); Shift held places it freely. The camera never moves. The hint bar says "Click
+    a stack to put the gizmo on it · its arrows slide it, its ring turns it a quarter · or drag the stack itself: it
+    snaps against the others, Shift places it freely".
   - The places are the project's: each stack's `at` (the middle of its footprint in mm, and quarter turns), saved with
     the stacks, in the design file and the share links, undone by Ctrl/Cmd + Z. The first move gives every stack shown
     its place as it stands, so the row doesn't close up behind it. A duplicated or pasted stack takes the next place in
@@ -567,7 +576,9 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   view), `3d/look-in-use/<look>` (the look of a visit's Design step, once per visit).
   All stacks (Dols, 2026-12-01): `3d/all-stacks` (the toolbar's button), `3d/tool=move`, `3d/move-stack` (a stack
   dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a click on another stack), `3d/leave-stack-out`,
-  `3d/stack-with-others` (the rail menu's tick), `3d/right-click-other-stack`.
+  `3d/stack-with-others` (the rail menu's tick), `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-turn` (the
+  gizmo let go after a change), `3d/stack-in-view`, `3d/stack-out-of-view` (the pills), `3d/stacks-all-in-view`,
+  `3d/stacks-only-this` (their menu).
 - `paint/…`: a click in 3D, brush, "A click paints", add a filament, part type or group painted, module exception,
   the presets ("Start from"), the filament picker (opened, scope, brand, catalogue colour with its brand, material and line filters, tray colour, "Use it"),
   the Selected card's buttons.

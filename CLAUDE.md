@@ -636,6 +636,16 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   pushed out), `floorFreeze` (every stack shown gets its place at the first move), saved on release. `floorTurn`,
   `floorLineUp` (undoAs), `floorItems` (in `stackMenu`), `v.aimAll` (Shift + F). Rules: `docs/ux-redesign.md`
   "All stacks". Tested in Chromium with boxes only (no Vault files in the cloud).
+  Second pass (Dols, 2026-12-01: "choisir lesquels on affiche ou non… les disposer… à l'aide d'un guizmo"): the stack
+  picked lives in `stage` (a group, `v.stage`), whose matrix is `v.wm` (its floor matrix with All stacks, identity
+  without): with All stacks the scene is the floor's, so `v.place` never moves the camera; `v.home` (its floor matrix
+  either way) and `v3ui.keep.w` / `.floor` convert the kept camera between the two frames; `v.aim` turns its target
+  and direction with `v.wm`, `exportItems` takes `stage` off, `v3unitBox`'s fallback is placed with `v.wm`. Pills
+  `stacksRow` (`data-v3show`, `stackShown`, `stacksShownAll`, right-click rule '3d-stacks') set `t.apart`. Gizmo:
+  `loadThree` also loads TransformControls; two of them (`v.gizmo`: arrows + square, `gzT`; ring snapped to quarter
+  turns, `gzR`) on `pivot`, `v.gzSync` (from `v3tools`), `v.gzPlace`, `v.gzOn` (a press without a drag on a stack with
+  Move), `v.gzAt` (the body drag leaves the gizmo's presses alone), `gzMove` (floorFreeze, floorSnap, Shift free),
+  `v3ui.gz` the stack it is on; `close3d` disposes them (they listen on the shared canvas).
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
