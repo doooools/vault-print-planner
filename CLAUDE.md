@@ -399,6 +399,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   `labelNum`; `pasteRows`: `|` or tab = second line), in Stack settings' "Labels" fold (`s-labels`), a level with
   several drawers and `multiInspector` (folded `l-ltools` / `m-ltools`). Right-click rules 'label', 'label-tools'.
   `labelAssign` carries `{s, icon}`; the Bambu part is named "Label text: a / b" or "<Icon> icon".
+  Your own icons (Dols, 2026-12-01): "Upload SVG…" (`data-lup`, last of `iconGrid`) → `iconUpload(pick)` → `svgOutline`
+  (the SVG as an `<img>` from a blob, no script runs; ink = opacity, or the shade's distance from the background's;
+  marching squares at 240 px, Douglas-Peucker, fitted in `ICON_BOX`, the same "M x yL…Z" rings) → `colorPrefs.icons`
+  `[id 'my<hash>', name, path]` (`plainIcons`: `ICON_PATH`, 30 at most), mirrored in `ICONS_MINE` by `myIconsSync`
+  (after every assignment of `colorPrefs`). `ICON_BY` looks in `ICONS_BUILT` then `ICONS_MINE`; `plainUnit` keeps a
+  `my…` id even before the colours are read. `iconRemove` (right-click rule 'my-icon') takes it off every label.
 
 - Stack size (branch `claude/project-thread-mam5az`, Dols 2026-11-13): the stack header and the template cards give
   the outside size as it stands, drawers closed (`stackSize`): units' `bbox` placed by `stackLayout`, base, wheels,
