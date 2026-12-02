@@ -172,9 +172,10 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
   meuble TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les sur des sites ou dans
   des banques open source"; the rival configurators' audit, idea 10). Real objects beside the stack, to judge its size:
   Chair, Table, Workbench, Wall, Desk, TV stand, Steel shelves, Banana. Each is a free model downloaded from an open bank
-  (Poly Haven, CC0, at their real size; Kenney's Furniture Kit, CC0, for the wall; Poly Pizza's "Workbench" by sirkitree,
-  CC BY 3.0, the only one that must be credited), simplified to 12 to 2,000 triangles, its colours taken from its own
-  textures (`tools/scale_objects.mjs` → `src/scale-objects.json`, 130 KB for the eight, decoded only when first put in
+  (Poly Haven, CC0, at their real size; Kenney, CC0, for the wall (Furniture Kit) and the workbench (Survival Kit), the
+  simplest one could find, stretched to 1500 × 700 × 900 mm; Dols, 2026-12-02: an indoor dining chair rather than the
+  outdoor monobloc, and no CGTrader workbench: its licence forbids shipping the model to the browser), simplified to 12 to 2,000 triangles, its colours taken from its own
+  textures (`tools/scale_objects.mjs` → `src/scale-objects.json`, about 90 KB for the eight, decoded only when first put in
   the view). Credits: About, "Objects for scale"; each object's menu names its model, author and licence.
   - Added from the stack's right-click menu (the view's background, the rail's stack card, the stack's card):
     "Add an object for scale…" opens a second menu with the eight (their size as the tooltip) and, when there are any,

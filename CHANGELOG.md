@@ -10,6 +10,9 @@ This page, 3D Vault Configurator, is a fork of [Romy's Vault Print Planner](http
 - **A new layout** in four steps, Design, Print, Hardware and Assemble, with Undo, design files, a dark theme and store links for where you live.
 Every difference is listed on [GitHub](https://github.com/doooools/vault-print-planner/blob/main/docs/differences-from-upstream.md). Amazon.com links in Hardware are still Romy's affiliate links, so US purchases keep supporting the original project. Romy's own changes are the ones marked "Romy's planner", from 2026-11-10 back.
 
+## 2026-12-02
+- **A plainer workbench and an indoor chair** among the objects for scale: the chair is now a wooden dining chair, and the workbench a simple bench of 150 × 70 × 90 cm. Thanks to Dols for asking.
+
 ## 2026-12-01
 - **Assemble: the front goes on with the lock open:** while a drawer is put together, its key lock is turned to open and its geared rails are drawn in, as they must be when the front is bolted on; once the drawer has slid into its module, the key turns back and the rails go out to lock it. Thanks to Dols for the correction.
 - **Pick the stacks beside yours, and place them with a gizmo:** with "All stacks" on, a row of pills under the 3D view's toolbar lists your stacks: a click shows one beside the stack you are working on or leaves it out. The Move tool (M) puts a gizmo on the floor under a stack (click another to move it there): its arrows and its square slide the stack, its ring turns it a quarter. It still snaps against the others' sides and fronts (Shift places it freely), and the camera stays where you put it.
