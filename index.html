@@ -195,6 +195,7 @@ button { cursor: pointer; }
 /* Preprod (CLAUDE.md "Preprod"): a striped strip above the header, only on the page published under /preprod/ */
 .preprod-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); font-size: 13px; line-height: 1.35; color: var(--ink); background: repeating-linear-gradient(-45deg, var(--warn-soft) 0 14px, var(--sheet) 14px 28px); border-bottom: 2px solid var(--warn); }
 html:not([data-preprod]) .preprod-bar { display: none; }
+html[data-preprod] .preprod-bar[hidden] { display: flex !important; }
 .preprod-bar b { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--warn); }
 .preprod-bar .grow { flex: 1 1 320px; }
 .preprod-bar a, .preprod-bar .linkbtn { color: var(--ink); font-weight: 600; }
@@ -1221,7 +1222,8 @@ button.asn:hover { color: var(--ink); }
 </head>
 <body>
 
-<div class="preprod-bar" role="note" aria-label="Preprod"><b>Preprod</b><span class="grow">A test version, published before the live site. What you do here is kept apart from your project on the live site (copied from it on your first visit) and isn’t counted.</span><button type="button" class="linkbtn" id="preprodCopy" title="Replace what is saved here with the live site’s project, as it is now">Copy the live project again</button><a id="preprodLive" href="../">Open the live site</a></div>
+<!-- hidden: crawlers that read the HTML without its styles (docs/seo.md) must not take the live page for a test version -->
+<div class="preprod-bar" role="note" aria-label="Preprod" hidden><b>Preprod</b><span class="grow">A test version, published before the live site. What you do here is kept apart from your project on the live site (copied from it on your first visit) and isn’t counted.</span><button type="button" class="linkbtn" id="preprodCopy" title="Replace what is saved here with the live site’s project, as it is now">Copy the live project again</button><a id="preprodLive" href="../">Open the live site</a></div>
 
 <header class="appbar">
   <div class="logo"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#222526"/><rect x="11" y="10" width="42" height="13" rx="3" fill="#d4d6d3"/><rect x="11" y="25.5" width="42" height="13" rx="3" fill="#d4d6d3"/><rect x="11" y="41" width="42" height="13" rx="3" fill="#d4d6d3"/><circle cx="32" cy="32" r="3.6" fill="#e8742f"/></svg>
