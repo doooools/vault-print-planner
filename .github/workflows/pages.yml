@@ -53,6 +53,10 @@ jobs:
             echo "No preprod branch: main only"
           fi
           echo "main: $(git rev-parse --short HEAD)"
+          # sitemap.xml (docs/seo.md): the live page alone, dated by main's last commit; none under preprod/ (noindex).
+          # A project site's robots.txt is ignored, so it is submitted in Search Console and Bing Webmaster Tools.
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://doooools.github.io/vault-print-planner/</loc><lastmod>%s</lastmod></url>\n</urlset>\n' \
+            "$(git log -1 --format=%cs HEAD)" > "$RUNNER_TEMP/site/sitemap.xml"
           du -sh "$RUNNER_TEMP/site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
