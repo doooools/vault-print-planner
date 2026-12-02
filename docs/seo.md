@@ -51,16 +51,17 @@ apps that show a preview of a shared link (Discord, Reddit, WhatsApp, X, Faceboo
 
 ## Where it stood on 2026-12-02
 Dols: "J'aimerais que n'importe qui qui cherche un configurateur pour le vault, tombe sur le mien".
-- Web searches for "Vault USSA configurator", "Vault configurator 3D", "Vault by USSA planner" didn't show the live
-  page at all; they showed the repository (with its old About text, "Unofficial planner for USSA's Vault…") and
-  rivals' pages. The page itself was not indexed yet: the SEO head went live with the Search Console tag alone (PR #112);
-  the rest is on `preprod` until the next preprod → main.
+- Google has the page: Search Console says "La page est indexée", last crawled 2026-11-25 (with `main`'s old head: the
+  SEO head is on `preprod` until the next preprod → main), 32 impressions, 5 clicks, average position 3.4 over its
+  first week, all on narrow searches. Broad searches ("Vault USSA configurator", "Vault configurator 3D") showed the
+  repository (with an older About text) and rivals' pages, not the page. Bing Webmaster Tools imported the site from
+  Search Console on 2026-12-02.
+- After the next preprod → main: Search Console › URL inspection › Request indexing, so Google reads the new head.
 - At least sixteen other Vault configurators are on GitHub, several with "vault-configurator" in their address, which
   matches the search word for word (marcelfarres/vault-configurator, 32 stars, and its forks; WangNingkai's
   Vault-Workbench, 42 stars, on vercel.app; vault.yanrui.top; VaultForge; arasoi/VaultConfigurator; VAULTaway;
   lab10ft6…). Ours had 1 star and 1 fork.
-- What moves it most, in order: (1) get the page indexed (Search Console: URL inspection › Request indexing, then
-  Bing Webmaster Tools imported from Search Console); (2) links from where Vault people are (USSA's Discord, Reddit,
+- What moves it most, in order: (1) the new head live and re-crawled (above); (2) links from where Vault people are (USSA's Discord, Reddit,
   MakerWorld / Printables, the video's description, Romy's README) and stars; (3) the repository's About and topics
   (above); (4) a word "configurator" in the address (a custom domain or a renamed repository), which moves the saved
   projects and the picked folder to another origin: Dols's decision, with a way to carry them over.
