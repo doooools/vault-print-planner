@@ -37,17 +37,11 @@ const need = async (p, file) => import(pathToFileURL(path.join(opt.modules, p, f
 // matches (one banana of Poly Haven's five); turn: quarter turns about y (counterclockwise seen from above) to face
 // +z; height: mm, for a model with no real size; tris: how many triangles to keep at most.
 const POLYHAVEN = 'CC0 1.0', PH = id => `https://polyhaven.com/a/${id}`;
+// No chair nor workbench for now (Dols, 2026-12-02, "supprime la chaise et l'établi pour le moment"): a monobloc, a
+// dining chair and two workbenches didn't do. `size` below was for Kenney's square workbench.
 const OBJECTS = [
-  // an indoor chair (Dols, 2026-12-02: the monobloc was an outdoor one)
-  { id: 'chair', label: 'Chair', what: 'Dining chair', file: 'dining_chair_02/dining_chair_02_1k.gltf',
-    src: PH('dining_chair_02'), author: 'James Ray Cock', bank: 'Poly Haven', licence: POLYHAVEN, tris: 1200 },
   { id: 'table', label: 'Table', what: 'Wooden table', file: 'wooden_table_02/wooden_table_02_1k.gltf',
     src: PH('wooden_table_02'), author: 'Serhii Khromov', bank: 'Poly Haven', licence: POLYHAVEN, tris: 2000 },
-  // the simplest one (Dols, 2026-12-02: "il faut juste qu'il soit le plus simple possible"): the bench alone (its paper
-  // and hammer left out), square and with no real size in the model: stretched to a workbench's 1500 × 700 × 900 mm
-  { id: 'workbench', label: 'Workbench', what: 'Plain workbench', file: 'kenney-survival-kit/Models/GLB format/workbench.glb',
-    nodes: /^workbench$/, size: [1500, 700, 900],
-    src: 'https://kenney.nl/assets/survival-kit', author: 'Kenney', bank: 'Kenney', licence: 'CC0 1.0', tris: 2000 },
   { id: 'wall', label: 'Wall', what: 'Wall', file: 'kenney-furniture-kit/Models/GLTF format/wall.glb', height: 2500,
     src: 'https://kenney.nl/assets/furniture-kit', author: 'Kenney', bank: 'Kenney', licence: 'CC0 1.0', tris: 500 },
   { id: 'desk', label: 'Desk', what: 'Metal office desk', file: 'metal_office_desk/metal_office_desk_1k.gltf',
