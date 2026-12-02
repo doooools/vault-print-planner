@@ -676,7 +676,8 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
   holds only the page and `previews/`), JSON-LD `WebApplication`; a `<noscript>` text. No robots.txt (a project site's
-  is ignored) nor sitemap. The card is made by `node tools/social-card/make.js`: a drawing, no render of the parts.
+  is ignored); `sitemap.xml` is written by `pages.yml` at the live site's root only (dated by `main`'s last commit,
+  not committed), submitted in Search Console and Bing. The card is made by `node tools/social-card/make.js`: a drawing, no render of the parts.
   Repo About, social preview and Search Console are Dols's (docs/seo.md "What only Dols can do"); the Search Console
   tag (`google-site-verification`, Dols's property) is in `<head>`: keep it.
 

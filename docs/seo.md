@@ -25,12 +25,19 @@ apps that show a preview of a shared link (Discord, Reddit, WhatsApp, X, Faceboo
 - `google-site-verification` (Dols, 2026-11-24): the Search Console tag of the URL-prefix property. Keep it, or the
   property is no longer verified. Google reads it on the live site only, so it verifies once on `main`.
 
+## The sitemap (Dols, 2026-12-02)
+`pages.yml` writes `sitemap.xml` at the site's root each time it publishes:
+https://doooools.github.io/vault-print-planner/sitemap.xml, the live page alone, its `lastmod` the date of `main`'s
+last commit. It is written by the workflow, not committed, so its date never goes stale; there is none under
+`preprod/` (kept out by its `noindex`). A project site's robots.txt is ignored, so nothing points crawlers to it:
+it is submitted once in Search Console (Sitemaps) and Bing Webmaster Tools (Sitemaps). For a site of one page it adds
+little: Google found the page without it. What it gives is a date that tells the engines the page changed, so they
+come back sooner after a release.
+
 ## What there is not, and why
 - **No robots.txt.** Crawlers read it only at the root of the host (`doooools.github.io/robots.txt`), which belongs
   to a `doooools.github.io` repository, not to this one. A file in this site would be ignored. With none, everything is
   allowed, which is what we want; the preprod is kept out by its `noindex`.
-- **No sitemap.xml.** The site is one page. Search Console's "URL inspection › Request indexing" does the same; a
-  sitemap would also need adding to `SITE` in `pages.yml` (a workflow change, Dols's merge).
 - **No tracking script, no cookie.** Search Console and Bing Webmaster Tools only need a verification tag in `<head>`.
 
 ## What only Dols can do
