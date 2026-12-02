@@ -11,11 +11,12 @@
 //
 // Poly Haven's models: https://api.polyhaven.com/files/<id> → gltf["1k"].gltf: the .gltf, its .bin and its textures
 // (the "include" list), in <downloads>/<id>/. Kenney's Furniture Kit: the zip from https://kenney.nl/assets/furniture-kit,
-// unzipped in <downloads>/kenney-furniture-kit/. Poly Pizza's: the model page's Download (.glb).
+// unzipped in <downloads>/kenney-furniture-kit/; its Survival Kit (https://kenney.nl/assets/survival-kit) in
+// <downloads>/kenney-survival-kit/.
 //
 // The object's frame is the 3D view's: mm, x to the right, y up, z towards the viewer (its front faces +z), the
 // middle of its footprint at the origin, standing on y = 0. Sizes are the bank's own (Poly Haven's models are measured
-// in metres) or, for a model with no real size (Kenney, Poly Pizza), scaled to the height in `height`.
+// in metres) or, for a model with no real size (Kenney), scaled to the height in `height`.
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
@@ -37,13 +38,15 @@ const need = async (p, file) => import(pathToFileURL(path.join(opt.modules, p, f
 // +z; height: mm, for a model with no real size; tris: how many triangles to keep at most.
 const POLYHAVEN = 'CC0 1.0', PH = id => `https://polyhaven.com/a/${id}`;
 const OBJECTS = [
-  { id: 'chair', label: 'Chair', what: 'Plastic monobloc chair', file: 'plastic_monobloc_chair_01/plastic_monobloc_chair_01_1k.gltf',
-    src: PH('plastic_monobloc_chair_01'), author: 'Kuutti Siitonen', bank: 'Poly Haven', licence: POLYHAVEN, tris: 1200 },
+  // an indoor chair (Dols, 2026-12-02: the monobloc was an outdoor one)
+  { id: 'chair', label: 'Chair', what: 'Dining chair', file: 'dining_chair_02/dining_chair_02_1k.gltf',
+    src: PH('dining_chair_02'), author: 'Poly Haven', bank: 'Poly Haven', licence: POLYHAVEN, tris: 1200 },
   { id: 'table', label: 'Table', what: 'Wooden table', file: 'wooden_table_02/wooden_table_02_1k.gltf',
     src: PH('wooden_table_02'), author: 'Serhii Khromov', bank: 'Poly Haven', licence: POLYHAVEN, tris: 2000 },
-  // no real size in the model: sized so that its worktop is 875 mm off the floor (it is at 39 % of its height), turned to face +z
-  { id: 'workbench', label: 'Workbench', what: 'Workbench with a pegboard', file: 'workbench-sirkitree/workbench.glb', height: 2250, turn: -1,
-    src: 'https://poly.pizza/m/24I9X8aeWTR', author: 'sirkitree', bank: 'Poly Pizza', licence: 'CC BY 3.0', tris: 2000 },
+  // the simplest one (Dols, 2026-12-02: "il faut juste qu'il soit le plus simple possible"); no real size in the model:
+  // sized to the height in `height`
+  { id: 'workbench', label: 'Workbench', what: 'Plain workbench', file: 'kenney-survival-kit/Models/GLB format/workbench.glb', height: 900,
+    src: 'https://kenney.nl/assets/survival-kit', author: 'Kenney', bank: 'Kenney', licence: 'CC0 1.0', tris: 2000 },
   { id: 'wall', label: 'Wall', what: 'Wall', file: 'kenney-furniture-kit/Models/GLTF format/wall.glb', height: 2500,
     src: 'https://kenney.nl/assets/furniture-kit', author: 'Kenney', bank: 'Kenney', licence: 'CC0 1.0', tris: 500 },
   { id: 'desk', label: 'Desk', what: 'Metal office desk', file: 'metal_office_desk/metal_office_desk_1k.gltf',
