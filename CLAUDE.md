@@ -656,9 +656,9 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
 - Objects for scale (Dols, 2026-12-01: "des assets for scale… une chaise, une table, un établi, un mur, un bureau, un meuble
   TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les"): section "objects for scale"
   after `floorMenu` in `src/template.html`; rules in `docs/ux-redesign.md` "Objects for scale". Free models from open banks
-  (Poly Haven CC0 at real size, the chair a dining chair since 2026-12-02; Kenney CC0: Furniture Kit wall, Survival Kit
-  workbench, the bench alone stretched to 1500 × 700 × 900 mm (`size`); Dols, 2026-12-02: "le plus simple possible"; a
-  CGTrader model was refused: its Royalty Free licence forbids end users reaching the model), made by `tools/scale_objects.mjs` (its header says how to download them again: the downloads
+  (Poly Haven CC0 at real size; Kenney Furniture Kit CC0 wall; no chair nor workbench for now: Dols, 2026-12-02,
+  "supprime la chaise et l'établi pour le moment", after a monobloc, a dining chair and two workbenches; a CGTrader
+  model was refused: its Royalty Free licence forbids end users reaching the model), made by `tools/scale_objects.mjs` (its header says how to download them again: the downloads
   are not committed, `tools/check.py` refuses mesh files) into `src/scale-objects.json` (quantized, delta coded,
   deflate-raw, base64; vertex colours sampled from each model's textures), embedded by `build.py` as
   `window.SCALE_OBJECTS` (`SCALE_BY_ID`), decoded by `scaleGeometry` (DecompressionStream) the first time one is shown.

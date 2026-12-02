@@ -171,25 +171,25 @@ Shown when there is no stack. Three rows: printer, Vault folder (same text and "
 - **Objects for scale** (Dols, 2026-12-01: "des assets for scale… une chaise, une table, un établi, un mur, un bureau, un
   meuble TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les sur des sites ou dans
   des banques open source"; the rival configurators' audit, idea 10). Real objects beside the stack, to judge its size:
-  Chair, Table, Workbench, Wall, Desk, TV stand, Steel shelves, Banana. Each is a free model downloaded from an open bank
-  (Poly Haven, CC0, at their real size; Kenney, CC0, for the wall (Furniture Kit) and the workbench (Survival Kit), the
-  simplest one could find, stretched to 1500 × 700 × 900 mm; Dols, 2026-12-02: an indoor dining chair rather than the
-  outdoor monobloc, and no CGTrader workbench: its licence forbids shipping the model to the browser), simplified to 12 to 2,000 triangles, its colours taken from its own
-  textures (`tools/scale_objects.mjs` → `src/scale-objects.json`, about 90 KB for the eight, decoded only when first put in
+  Table, Wall, Desk, TV stand, Steel shelves, Banana (no chair nor workbench for now: Dols, 2026-12-02, after an outdoor
+  monobloc, a dining chair and two workbenches that didn't do; a CGTrader workbench was refused, its licence forbids
+  shipping the model to the browser). Each is a free model downloaded from an open bank
+  (Poly Haven, CC0, at their real size; Kenney's Furniture Kit, CC0, for the wall), simplified to 12 to 2,000 triangles, its colours taken from its own
+  textures (`tools/scale_objects.mjs` → `src/scale-objects.json`, about 67 KB for the six, decoded only when first put in
   the view). Credits: About, "Objects for scale"; each object's menu names its model, author and licence.
   - Added from the stack's right-click menu (the view's background, the rail's stack card, the stack's card):
-    "Add an object for scale…" opens a second menu with the eight (their size as the tooltip) and, when there are any,
+    "Add an object for scale…" opens a second menu with the six (their size as the tooltip) and, when there are any,
     "Remove the N objects for scale" (held, Undo). No button on the toolbar (Dols wants it sober).
   - Where it goes: on the floor to the right of the stack, 15 cm away, fronts in line, past those already there; the
     wall behind the stack; the banana on its top. It is selected and the gizmo goes on it; the camera does not move
-    ("Fit the stack in the view", F, now frames the objects too). A toast: "Chair added beside <stack>: its gizmo places
+    ("Fit the stack in the view", F, now frames the objects too). A toast: "Table added beside <stack>: its gizmo places
     it".
   - Placed with the stacks' gizmo (the same, never a second one): a click on an object puts the gizmo on it (Select or
     Move, the stack alone or beside others), a click anywhere else takes it back off. The arrows and the square slide it,
     snapped within 40 mm against the stack's sides, front and back, the stacks beside it and the other objects (Shift:
     freely); it never goes into a stack (it may go under a desk or a table: objects don't push each other); the green
     arrow lifts it onto a top (a banana on a table, on the stack); the ring turns it a quarter. With Move, an object can
-    be dragged by itself. Hover: its outline thickens and the label says "Chair · 64 × 63 × 88 cm" and what a click does.
+    be dragged by itself. Hover: its outline thickens and the label says "Table · 113 × 71 × 80 cm" and what a click does.
   - A right-click on one: Turn it a quarter, to the left / to the right, Set it down on the floor (lifted only), Add an
     object for scale…, Remove the <object> (held, Undo). The menu's head names its model, author, bank and licence.
   - Kept by the stack (`t.props`: the object, the middle of its footprint in the stack's own frame, its height above the
@@ -615,7 +615,7 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   `3d/tool=move`, `3d/move-stack` (a stack dragged), `3d/turn-stack`, `3d/line-up-stacks`, `3d/show-other-stack` (a
   click on another stack), `3d/leave-stack-out`, `3d/right-click-other-stack`, `3d/gizmo-move`, `3d/gizmo-lift`,
   `3d/gizmo-turn` (the gizmo let go after a change), `3d/set-stack-down`.
-  Objects for scale (Dols, 2026-12-01): `3d/scale-add=<chair|table|workbench|wall|desk|tvstand|shelves|banana>`,
+  Objects for scale (Dols, 2026-12-01): `3d/scale-add=<table|wall|desk|tvstand|shelves|banana>`,
   `3d/scale-pick` (a click puts the gizmo on one), `3d/scale-gizmo-move`, `3d/scale-gizmo-lift`, `3d/scale-gizmo-turn`,
   `3d/scale-drag` (Move), `3d/scale-turn`, `3d/scale-set-down`, `3d/scale-remove`, `3d/scale-remove-all` (the menus),
   `3d/right-click-scale-object`, `3d/scale-not-decoded` (an error: the browser couldn't unpack one).
