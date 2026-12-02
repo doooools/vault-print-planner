@@ -16,7 +16,7 @@
 //
 // The object's frame is the 3D view's: mm, x to the right, y up, z towards the viewer (its front faces +z), the
 // middle of its footprint at the origin, standing on y = 0. Sizes are the bank's own (Poly Haven's models are measured
-// in metres) or, for a model with no real size (Kenney), scaled to the height in `height`.
+// in metres) or, for a model with no real size (Kenney), scaled to the height in `height` or stretched to `size`.
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
@@ -40,12 +40,13 @@ const POLYHAVEN = 'CC0 1.0', PH = id => `https://polyhaven.com/a/${id}`;
 const OBJECTS = [
   // an indoor chair (Dols, 2026-12-02: the monobloc was an outdoor one)
   { id: 'chair', label: 'Chair', what: 'Dining chair', file: 'dining_chair_02/dining_chair_02_1k.gltf',
-    src: PH('dining_chair_02'), author: 'Poly Haven', bank: 'Poly Haven', licence: POLYHAVEN, tris: 1200 },
+    src: PH('dining_chair_02'), author: 'James Ray Cock', bank: 'Poly Haven', licence: POLYHAVEN, tris: 1200 },
   { id: 'table', label: 'Table', what: 'Wooden table', file: 'wooden_table_02/wooden_table_02_1k.gltf',
     src: PH('wooden_table_02'), author: 'Serhii Khromov', bank: 'Poly Haven', licence: POLYHAVEN, tris: 2000 },
-  // the simplest one (Dols, 2026-12-02: "il faut juste qu'il soit le plus simple possible"); no real size in the model:
-  // sized to the height in `height`
-  { id: 'workbench', label: 'Workbench', what: 'Plain workbench', file: 'kenney-survival-kit/Models/GLB format/workbench.glb', height: 900,
+  // the simplest one (Dols, 2026-12-02: "il faut juste qu'il soit le plus simple possible"): the bench alone (its paper
+  // and hammer left out), square and with no real size in the model: stretched to a workbench's 1500 × 700 × 900 mm
+  { id: 'workbench', label: 'Workbench', what: 'Plain workbench', file: 'kenney-survival-kit/Models/GLB format/workbench.glb',
+    nodes: /^workbench$/, size: [1500, 700, 900],
     src: 'https://kenney.nl/assets/survival-kit', author: 'Kenney', bank: 'Kenney', licence: 'CC0 1.0', tris: 2000 },
   { id: 'wall', label: 'Wall', what: 'Wall', file: 'kenney-furniture-kit/Models/GLTF format/wall.glb', height: 2500,
     src: 'https://kenney.nl/assets/furniture-kit', author: 'Kenney', bank: 'Kenney', licence: 'CC0 1.0', tris: 500 },
@@ -134,8 +135,13 @@ async function make(o) {
   const box = (pts) => { const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < pts.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], pts[i + k]); hi[k] = Math.max(hi[k], pts[i + k]); } return [lo, hi]; };
   let [lo, hi] = box(P);
   const s = o.height ? o.height / (hi[1] - lo[1]) : 1000;
+  // `size` [w, d, h] mm stretches a model with no real size to a real one (Kenney's square workbench)
+  const k = o.size ? [o.size[0] / (hi[0] - lo[0]), o.size[2] / (hi[1] - lo[1]), o.size[1] / (hi[2] - lo[2])] : [s, s, s];
   const cx = (lo[0] + hi[0]) / 2, cz = (lo[2] + hi[2]) / 2;
-  for (let i = 0; i < P.length; i += 3) { P[i] = (P[i] - cx) * s; P[i + 1] = (P[i + 1] - lo[1]) * s; P[i + 2] = (P[i + 2] - cz) * s; }
+  for (let i = 0; i < P.length; i += 3) {
+    P[i] = (P[i] - cx) * k[0]; P[i + 1] = (P[i + 1] - lo[1]) * k[1]; P[i + 2] = (P[i + 2] - cz) * k[2];
+    if (o.size) { const n = [N[i] / k[0], N[i + 1] / k[1], N[i + 2] / k[2]], l = Math.hypot(...n) || 1; N[i] = n[0] / l; N[i + 1] = n[1] / l; N[i + 2] = n[2] / l; }
+  }
   // Corners welded where the file writes the same place, normal and colour (texture seams split them), then simplified
   // keeping the shading and the colours
   const key = new Map(), remap = [], V = [];
