@@ -19,7 +19,9 @@ apps that show a preview of a shared link (Discord, Reddit, WhatsApp, X, Faceboo
   are none to give, and a made-up one breaks Google's rules.
 - `<noscript>`: what the configurator does, for a browser without JavaScript and for the crawlers that don't run it.
   Invisible otherwise: no notice on screen (Dols removed the footer on purpose).
-- The preprod keeps its robots `noindex` (head script, `VPP_PRE`).
+- The preprod keeps its robots `noindex` (head script, `VPP_PRE`). Its striped strip is `hidden` in the HTML and shown
+  by the CSS on the preprod only, so a crawler that reads the HTML without its styles never takes the live page for a
+  test version (2026-12-02).
 - `google-site-verification` (Dols, 2026-11-24): the Search Console tag of the URL-prefix property. Keep it, or the
   property is no longer verified. Google reads it on the live site only, so it verifies once on `main`.
 
@@ -36,7 +38,7 @@ apps that show a preview of a shared link (Discord, Reddit, WhatsApp, X, Faceboo
    - Description: `3D configurator for Vault by USSA: design your stacks in 3D and in your colors, get the exact STL files and print them plate by plate. Free, in the browser.`
    - Website: `https://doooools.github.io/vault-print-planner/`
    - Topics: `vault`, `ussa`, `3d-printing`, `configurator`, `stl`, `bambu-studio`, `modular-storage`, `threejs`,
-     `gridfinity`, `storage-system`.
+     `gridfinity`, `storage-system`, `vault-configurator`, `ussa-vault`.
 2. **Repository's social preview** (Settings › General › Social preview › Edit): upload `docs/images/social.png`.
    A link to the repository then shows the same card.
 3. **Google Search Console** (https://search.google.com/search-console): add a "URL prefix" property for
@@ -46,6 +48,22 @@ apps that show a preview of a shared link (Discord, Reddit, WhatsApp, X, Faceboo
    from Search Console (also used by DuckDuckGo and ChatGPT search).
 4. **Links to the page** are what makes it rank: the README, the YouTube video's description, a post on the Vault
    communities (USSA's Discord, r/3Dprinting, r/BambuLab), the Printables / MakerWorld pages of one's own prints.
+
+## Where it stood on 2026-12-02
+Dols: "J'aimerais que n'importe qui qui cherche un configurateur pour le vault, tombe sur le mien".
+- Web searches for "Vault USSA configurator", "Vault configurator 3D", "Vault by USSA planner" didn't show the live
+  page at all; they showed the repository (with its old About text, "Unofficial planner for USSA's Vault…") and
+  rivals' pages. The page itself was not indexed yet: the SEO head went live with the Search Console tag alone (PR #112);
+  the rest is on `preprod` until the next preprod → main.
+- At least sixteen other Vault configurators are on GitHub, several with "vault-configurator" in their address, which
+  matches the search word for word (marcelfarres/vault-configurator, 32 stars, and its forks; WangNingkai's
+  Vault-Workbench, 42 stars, on vercel.app; vault.yanrui.top; VaultForge; arasoi/VaultConfigurator; VAULTaway;
+  lab10ft6…). Ours had 1 star and 1 fork.
+- What moves it most, in order: (1) get the page indexed (Search Console: URL inspection › Request indexing, then
+  Bing Webmaster Tools imported from Search Console); (2) links from where Vault people are (USSA's Discord, Reddit,
+  MakerWorld / Printables, the video's description, Romy's README) and stars; (3) the repository's About and topics
+  (above); (4) a word "configurator" in the address (a custom domain or a renamed repository), which moves the saved
+  projects and the picked folder to another origin: Dols's decision, with a way to carry them over.
 
 ## Checking it
 - Preview of a shared link: https://www.opengraph.xyz/url/https%3A%2F%2Fdoooools.github.io%2Fvault-print-planner%2F

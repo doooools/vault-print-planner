@@ -1,6 +1,6 @@
-# 3D Vault Configurator, Dols fork
+# 3D Vault Configurator for Vault by USSA
 
-An unofficial, fan-made configurator for [Vault by USSA](https://www.ussadesign.com/products/vault), the 3D-printable modular storage system. This is a fork of [Romy Macasieb's Vault Print Planner](https://github.com/rmacasieb/vault-print-planner) ([vault.romy.io](https://vault.romy.io)), named 3D Vault Configurator since 2026-11-23, that adds a 3D view of your stacks, colours, several drawers per module and a redesigned page. Everything it changes is listed in **[Differences from the original planner](docs/differences-from-upstream.md)**.
+A free, unofficial, fan-made 3D configurator for [Vault by USSA](https://www.ussadesign.com/products/vault), the 3D-printable modular storage system. This is a fork of [Romy Macasieb's Vault Print Planner](https://github.com/rmacasieb/vault-print-planner) ([vault.romy.io](https://vault.romy.io)), named 3D Vault Configurator since 2026-11-23, that adds a 3D view of your stacks, colours, several drawers per module and a redesigned page. Everything it changes is listed in **[Differences from the original planner](docs/differences-from-upstream.md)**.
 
 Open it at **https://doooools.github.io/vault-print-planner/** (nothing to install).
 
