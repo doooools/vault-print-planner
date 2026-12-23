@@ -669,6 +669,7 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   `assemble/show-step-in-3d` (a row or its number), `assemble/3d-click-part`, `assemble/3d-right-click`, and
   `right-click/assemble/3d-steps` (the strip's menu).
 - `link/…`: What's new, Report (bug, idea), Shortcuts, About, the steps' "Go to …" buttons; `kofi` as before.
+- `news/…`: the "New since your last visit" window: `news/shown` when it opens by itself, `news/read-one` (a change unfolded), `news/got-it`, `news/every-change` (What's new opened from it).
 - What the visit comes with: `theme/dark` or `light` (`-system` when not chosen), `lang/<language>`,
   `window/<width range>` (the page's breakpoints: under 860, 860–1239, 1240–1599, 1600 up), `device/touch`,
   `device/no-folder-window` (a browser without the folder window).

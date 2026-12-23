@@ -213,12 +213,12 @@ header.appbar .tabs { flex: 1 1 auto; }
 .vmenu .mnote.ok { color: var(--ok); }
 .newsbtn { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .newsbtn:hover { color: var(--ink); }
-dialog#news, dialog#about, dialog#relink, dialog#report, dialog#keys { border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); padding: 20px 22px; width: min(620px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow-y: auto; overscroll-behavior: contain; position: fixed; }
-dialog#news::backdrop, dialog#about::backdrop, dialog#relink::backdrop, dialog#report::backdrop, dialog#keys::backdrop { background: rgba(10, 12, 12, .45); }
+dialog#news, dialog#fresh, dialog#about, dialog#relink, dialog#report, dialog#keys { border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); padding: 20px 22px; width: min(620px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow-y: auto; overscroll-behavior: contain; position: fixed; }
+dialog#news::backdrop, dialog#fresh::backdrop, dialog#about::backdrop, dialog#relink::backdrop, dialog#report::backdrop, dialog#keys::backdrop { background: rgba(10, 12, 12, .45); }
 dialog#relink { width: min(480px, calc(100vw - 32px)); }
 #relink p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 #relink .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
-dialog#news h2, dialog#about h2, dialog#relink h2, dialog#report h2, dialog#keys h2 { margin: 0 32px 4px 0; font-family: var(--f-display); font-stretch: 112%; font-size: 20px; }
+dialog#news h2, dialog#fresh h2, dialog#about h2, dialog#relink h2, dialog#report h2, dialog#keys h2 { margin: 0 32px 4px 0; font-family: var(--f-display); font-stretch: 112%; font-size: 20px; }
 /* Keyboard shortcuts ("?", the header's Shortcuts link): groups of keys and what they do */
 dialog#keys { width: min(540px, calc(100vw - 32px)); }
 #keys .keyslist h3 { margin: 16px 0 4px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
@@ -241,6 +241,20 @@ dialog#keys { width: min(540px, calc(100vw - 32px)); }
 .changes a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 /* About (the link under the page's name): the notices that were the page's footer, Dols 2026-11-15 */
 .changes .linkbtn { display: inline; margin: 0; padding: 0; font: inherit; color: var(--ink); }
+/* New since your last visit (newsMaybe): What's new's lines this browser hasn't seen, each folded to its bold lead */
+dialog#fresh { width: min(560px, calc(100vw - 32px)); }
+#fresh .lede { margin: 4px 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+#fresh details { border-top: 1px solid var(--line); }
+#fresh details:last-of-type { border-bottom: 1px solid var(--line); }
+#fresh summary { display: flex; gap: 10px; align-items: baseline; padding: 10px 2px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; line-height: 1.4; }
+#fresh summary::-webkit-details-marker { display: none; }
+#fresh summary::before { content: '+'; flex: none; width: 12px; font-family: var(--f-mono); color: var(--muted); }
+#fresh details[open] summary::before { content: '\2212'; }
+#fresh summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+#fresh details p { margin: 0 0 12px 22px; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+#fresh details p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+#fresh .more { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+#fresh .acts { position: sticky; bottom: -20px; display: flex; flex-wrap: wrap; gap: 10px; margin: 8px -22px -20px; padding: 14px 22px 18px; background: var(--sheet); }
 /* About this fork: the credit to Romy's planner, first and framed */
 #news .changes .about { margin-top: 14px; padding: 2px 16px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet-2); }
 #news .changes .about h3 { color: var(--ink); }
@@ -1295,6 +1309,8 @@ button.asn:hover { color: var(--ink); }
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="news" aria-labelledby="newsTitle"><button type="button" class="vclose" id="newsClose" aria-label="Close">&times;</button><h2 id="newsTitle">What’s new</h2><div class="changes"><!--CHANGELOG--></div></dialog>
+<dialog id="fresh" aria-labelledby="freshTitle"><button type="button" class="vclose" id="freshClose" aria-label="Close">&times;</button><h2 id="freshTitle">New since your last visit</h2><p class="lede" id="freshLede"></p><div id="freshList"></div>
+  <div class="acts"><button type="button" class="btn primary" id="freshOk" autofocus>Got it</button><button type="button" class="btn" id="freshAll">See every change</button></div></dialog>
 <dialog id="about" aria-labelledby="aboutTitle"><button type="button" class="vclose" id="aboutClose" aria-label="Close">&times;</button><h2 id="aboutTitle">About this page</h2><div class="changes">
   <h3>Not affiliated with USSA</h3>
   <p>An unofficial, fan-made configurator. <a href="https://www.ussadesign.com/products/vault" target="_blank" rel="noopener">Vault</a>, its designs and its files belong to USSA; you need your own copy of the files to print anything.</p>
@@ -1748,6 +1764,9 @@ button.asn:hover { color: var(--ink); }
   let stepsDone = store.get('steps', {});
   let view = store.get('view', 'build');
   if (view === 'unit') view = 'build'; // designing a unit and building stacks are one step now
+  // Has this browser used the configurator before? (read before anything is saved) A first visit sees no "New since
+  // your last visit": newsMaybe marks every change seen instead
+  const newsBack = store.get('towers', null) != null || store.get('build', null) != null;
   let towers = store.get('towers', null);
   if (towers) { towers = plainTowers(towers); store.set('towers', towers); }
   let seq = store.get('seq', 1);
@@ -2423,8 +2442,42 @@ button.asn:hover { color: var(--ink); }
   $('viewerClose').onclick = () => $('viewer').close ? $('viewer').close() : $('viewer').removeAttribute('open');
   $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) $('viewerClose').click(); });
   // What's new: the link under the page's name opens the changelog (CHANGELOG.md, with the fork's credit to Romy first); close with ×, Esc or a click outside
-  $('newsBtn').onclick = () => $('news').showModal();
+  $('newsBtn').onclick = () => { newsSeen(); $('news').showModal(); };
   $('newsClose').onclick = () => $('news').close();
+  // New since your last visit (Dols, 2026-12-23): once per browser for each new change. Every line of What's new's dated
+  // sections has an id (data-n, made by build.py from its bold lead); localStorage newsSeen keeps those this browser
+  // was shown. At load (after the first render and a share link), a browser that used the page before and has unseen
+  // lines gets them in #fresh, each folded to its lead; a first visit marks them all seen and shows nothing. Shown =
+  // seen, however it is closed; opening What's new marks them seen too. A browser that used the page before this
+  // window existed (no newsSeen) is shown the two newest dates. Waits for an open dialog (a template, the folder) to close.
+  const NEWS_MAX = 20;
+  const newsLines = () => [...$('news').querySelectorAll('li[data-n]')];
+  const newsSeen = () => { const had = store.get('newsSeen', null); store.set('newsSeen', [...new Set([...(Array.isArray(had) ? had : []), ...newsLines().map(li => li.dataset.n)])]); };
+  function newsMaybe() {
+    const had = store.get('newsSeen', null);
+    if (!newsBack && !Array.isArray(had)) { newsSeen(); return; }
+    let lines = newsLines();
+    if (Array.isArray(had)) { const s = new Set(had); lines = lines.filter(li => !s.has(li.dataset.n)); }
+    else { const days = [...new Set(lines.map(li => li.closest('section')))].slice(0, 2); lines = lines.filter(li => days.includes(li.closest('section'))); }
+    if (!lines.length) return;
+    if (document.querySelector('dialog[open]')) { setTimeout(newsMaybe, 1500); return; }
+    newsSeen();
+    const date = li => (li.closest('section').querySelector('h3') || {}).textContent || '';
+    const when = d => { const t = Date.parse(d.slice(0, 10) + 'T12:00:00'); return isNaN(t) ? d : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+    const n = lines.length;
+    $('freshLede').textContent = n === 1 ? 'One change since you last came. Click it to read it.' : `${n} changes since you last came, newest first. Click one to read it.`;
+    $('freshList').innerHTML = lines.slice(0, NEWS_MAX).map(li => {
+      const c = li.cloneNode(true), b = c.querySelector('b');
+      const lead = b ? b.textContent.replace(/[:\s]+$/, '') : c.textContent.split(/[.:]/)[0];
+      if (b && b === c.firstChild) { b.remove(); const t = c.firstChild; if (t && t.nodeType === 3) t.textContent = t.textContent.replace(/^\s*(\S)/, (m, ch) => ch.toUpperCase()); }
+      return `<details><summary>${esc(lead)}</summary><p>${c.innerHTML.trim()}<br><span class="more">${esc(when(date(li)))}</span></p></details>`;
+    }).join('') + (n > NEWS_MAX ? `<p class="more">And ${n - NEWS_MAX} more in What\u2019s new.</p>` : '');
+    $('fresh').showModal();
+    use('news/shown');
+  }
+  $('freshOk').onclick = $('freshClose').onclick = () => $('fresh').close();
+  $('freshAll').onclick = () => { $('fresh').close(); $('news').showModal(); };
+  $('fresh').addEventListener('click', e => { const r = $('fresh').getBoundingClientRect(); if (e.target === $('fresh') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('fresh').close(); });
   // About (under the page's name): not affiliated with USSA, the store links' disclosure, the visit count and its opt-out,
   // where the numbers come from. They were the page's footer until Dols found it in the way (2026-11-15).
   $('aboutBtn').onclick = () => $('about').showModal();
@@ -2699,7 +2752,7 @@ button.asn:hover { color: var(--ink); }
   const USES = [
     ['a[data-buy]', null], // a store link: countBuy's event
     // header
-    ['#newsBtn', 'link/whats-new'], ['#reportBtn', 'link/report'], ['#reportBug', 'link/report-a-bug'], ['#reportIdea', 'link/suggest-an-idea'],
+    ['#newsBtn', 'link/whats-new'], ['#freshOk', 'news/got-it'], ['#freshAll', 'news/every-change'], ['#fresh summary', 'news/read-one'], ['#reportBtn', 'link/report'], ['#reportBug', 'link/report-a-bug'], ['#reportIdea', 'link/suggest-an-idea'],
     ['#keysBtn', 'link/shortcuts'], ['#aboutBtn', 'link/about'], ['#fileBtn', 'file/menu'], ['#folderBtn', 'folder/header-button'],
     ['#printerBtn', 'printer/header-button'], ['[data-themeset]', useVal('theme/set', 'data-themeset')],
     // Design: start, rail, stack card, level panel
@@ -10842,6 +10895,7 @@ button.asn:hover { color: var(--ink); }
   renderAll();
   undoReset(); // what the page opened with is where undo stops
   shareFromAddress(); // opened from a share link
+  newsMaybe(); // what changed since this browser's last visit, once
 })();
 </script>
 </body>

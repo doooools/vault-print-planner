@@ -686,6 +686,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   it (`gzProp` in `v.gzPlace` / `gzSync` / the gizmo's handlers), `v.propMove` (`floorSnap` with its new `solid` list:
   snapped to the stack, the stacks beside it and the other objects, kept out of stacks only), `propKeep` (rounded,
   saved, counted), the Move tool's drag. `v.aim` frames the objects too. Tested in Chromium with boxes only.
+- New since your last visit (Dols, 2026-12-23): `build.py` gives every line of CHANGELOG.md's dated sections an id
+  (`data-n`, sha1 of its bold lead, the date first when two share one). `newsMaybe` (after the first render and
+  `shareFromAddress`) shows `#fresh` with the lines not in localStorage `newsSeen`, folded to their lead (`NEWS_MAX` 20),
+  waiting for any open dialog; shown = seen (`newsSeen()`, also on What's new). A first visit (`newsBack`: no `towers` /
+  `build` stored) marks all seen silently; a returning browser with no `newsSeen` gets the two newest dates. A change's
+  bold lead is its id: rewording a lead shows that change again. Counted `news/…`.
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site

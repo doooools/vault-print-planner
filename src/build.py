@@ -159,8 +159,8 @@ if public:
 # "## " starts a section, "- " is a line of its list, any other line a paragraph (a section's or, before the first
 # section, the introduction). The section "About this fork" is the fork's credit to Romy's planner: it gets a frame.
 def changelog_html():
-    import html as h
-    intro, days, cur = [], [], None
+    import html as h, hashlib
+    intro, days, cur, seen = [], [], None, set()
     # the public repo keeps the changelog at its root, the author's tree in src/public/
     log = here / "public" / "CHANGELOG.md"
     log = log if log.exists() else here.parent / "CHANGELOG.md"
@@ -176,7 +176,16 @@ def changelog_html():
         elif line.startswith("- "):
             if cur is None: continue
             if not cur[1] or not cur[1][-1].startswith("<ul>"): cur[1].append("<ul></ul>")
-            cur[1][-1] = cur[1][-1][:-5] + f"<li>{inline(line[2:])}</li></ul>"
+            # a dated section's line gets an id, from its bold lead (else its text) and, when two share it, its date:
+            # the page's "New since your last visit" window shows the lines this browser hasn't seen (newsIds)
+            n = ""
+            if re.match(r"\d{4}-\d{2}-\d{2}", cur[0]):
+                m = re.match(r"\*\*(.+?)\*\*", line[2:])
+                lead = (m.group(1) if m else line[2:]).strip().rstrip(":").strip()
+                key = lead if lead not in seen else cur[0][:10] + " " + lead
+                seen.add(lead)
+                n = f' data-n="{hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]}"'
+            cur[1][-1] = cur[1][-1][:-5] + f"<li{n}>{inline(line[2:])}</li></ul>"
         else:
             (cur[1] if cur else intro).append(f"<p>{inline(line)}</p>")
     def day(d):
