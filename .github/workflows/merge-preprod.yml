@@ -10,8 +10,8 @@
 #   - whose last commit is the one the check passed on,
 #   - that changes no file in .github/workflows/ (GitHub doesn't let GITHUB_TOKEN merge those: Dols does),
 #   - whose merge with preprod as it is now passes tools/check.py again here.
-# It merges with a merge commit, then starts "Publish the site" by hand: a merge made with GITHUB_TOKEN starts no other
-# workflow, so the push to preprod would publish nothing on its own.
+# It merges with a merge commit, deletes the pull request's claude/* branch, then starts "Publish the site" by hand: a
+# merge made with GITHUB_TOKEN starts no other workflow, so the push to preprod would publish nothing on its own.
 #
 # It starts from workflow_run, which reads this file from the default branch (main) only: a change to it works once
 # it is on main. Anything it leaves alone says why in the run's log (Actions > Merge into preprod).
@@ -115,6 +115,14 @@ jobs:
           fi
           gh pr merge "$NUMBER" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA"
           echo "Merged #$NUMBER into preprod."
+          # Its branch has no use left (Dols, 2026-12-23: 90 merged branches had piled up). Only a thread's own
+          # claude/* branch, never main or preprod. Not the repository's "Automatically delete head branches": that
+          # one would also delete preprod when it goes live into main. A thread that pushes to it again recreates it.
+          if [[ "$HEAD_BRANCH" == claude/* ]]; then
+            gh api -X DELETE "repos/$REPO/git/refs/heads/$HEAD_BRANCH" > /dev/null \
+              && echo "Deleted the branch $HEAD_BRANCH." \
+              || echo "::warning::Couldn't delete the branch $HEAD_BRANCH."
+          fi
 
       - name: Publish the site
         if: steps.pr.outputs.number != ''

@@ -102,7 +102,9 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   goes into `preprod`, comes from a branch of this repository (never a fork), was opened by an account in `TRUSTED`
   (`doooools`: Claude's threads open theirs with it), isn't a draft, its last commit is the one checked, it changes no
   file in `.github/workflows/` (`GITHUB_TOKEN` may not merge those: Dols does), and its merge with `preprod` as it is
-  now passes `tools/check.py` again. Then it starts "Publish the site" itself (a merge made with `GITHUB_TOKEN` starts
+  now passes `tools/check.py` again. It then deletes the pull request's `claude/*` branch (Dols, 2026-12-23: 90 merged
+  branches had piled up; not the repository's "Automatically delete head branches", which would delete `preprod` when
+  it goes into `main`), and starts "Publish the site" itself (a merge made with `GITHUB_TOKEN` starts
   no other workflow). What it leaves alone says why in its run's log. It never touches a pull request into `main`.
   A thread opens its pull request into `preprod` and doesn't merge it: open it as a draft to keep it out until it is
   ready. A conflict (another pull request merged first): merge `origin/preprod` into the branch, rebuild `index.html`
