@@ -278,13 +278,13 @@ dialog#fresh { width: min(560px, calc(100vw - 32px)); }
 .seg.theme button:not([aria-pressed=true]):hover { color: var(--ink); }
 #folderBtn .ok { display: none; }
 #folderBtn.on svg { stroke: var(--ok); } #folderBtn.on .ok { display: inline; }
-.printer.pop { position: absolute; z-index: 30; top: calc(100% - 4px); right: max(20px, env(safe-area-inset-right, 0px)); width: min(580px, calc(100vw - 32px)); box-shadow: 0 10px 30px rgba(0, 0, 0, .18); padding: 12px 14px; }
+.printer.pop { position: absolute; z-index: 30; top: calc(100% - 4px); right: max(20px, env(safe-area-inset-right, 0px)); width: min(660px, calc(100vw - 32px)); box-shadow: 0 10px 30px rgba(0, 0, 0, .18); padding: 12px 14px; }
 .printer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; }
 .printer select { background: transparent; border: 0; font-weight: 600; padding: 2px 0; }
 .printer .vol { color: var(--muted); }
 .printer input[type=number] { width: 7ch; min-width: 0; background: var(--sheet-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-variant-numeric: tabular-nums; text-align: right; -moz-appearance: textfield; appearance: textfield; }
 .printer input[type=number]::-webkit-inner-spin-button, .printer input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-/* Several printers (Dols, 2026-12-23): one row each, then "Add a printer" */
+/* Several printers (Dols, 2026-12-23): one row per model with how many, then "Add another model" */
 .printer.pop { display: block; }
 .prrows { display: grid; gap: 0; }
 .prrow { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 8px 0; }
@@ -292,6 +292,13 @@ dialog#fresh { width: min(560px, calc(100vw - 32px)); }
 .prrow select { flex: 0 1 auto; min-width: 0; max-width: 260px; text-overflow: ellipsis; }
 .prnum { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--sheet); font-size: 12px; font-weight: 700; flex: none; }
 .prnum + label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.prcount { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.prcount button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet); line-height: 1; padding: 0; }
+.prcount button:disabled { opacity: .35; cursor: default; }
+.prcount input { width: 3.2em; text-align: center; font-weight: 700; background: var(--sheet-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 2px; -moz-appearance: textfield; }
+.prcount input::-webkit-inner-spin-button, .prcount input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.prx { color: var(--muted); font-weight: 700; margin: 0 -2px; }
+.prx + label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .prrow .prdel { margin-left: auto; padding: 4px 10px; font-size: 13px; }
 .prcustom { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .prcustom input[type=search] { width: 22ch; min-width: 0; background: var(--sheet-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin-right: 4px; }
@@ -1671,11 +1678,13 @@ button.asn:hover { color: var(--ink); }
 
   // ---------- printers ----------
   // Several printers (Dols, 2026-12-23): `printers` is every printer the person prints on, one entry per machine
-  // ({ id, v, from? }: two of the same model are two entries), at most PRINTERS_MAX. Design offers what at least one
+  // ({ id, v, from? }: two of the same model are two entries, side by side). Design offers what at least one
   // of them prints (fitAny); Print shares the parts out between them (shareOut, planFleet) and lays each one's out on
   // its own bed. `printer` is the first of them: what a sentence about "your printer" names when there is one.
   // Kept in localStorage `printers`, and the first one in `printer` too (what the page read before, and the tests).
-  const PRINTERS_MAX = 8;
+  // No limit asked for (Dols, 2026-12-23: "pourquoi on se limite à 8"): PRINTERS_MAX only stops a broken or
+  // made-up design file from filling the page with thousands of printers.
+  const PRINTERS_MAX = 99;
   const plainPrinter = p => {
     const pp = isObj(p) && PRINTERS.find(x => x.id === p.id); if (!pp) return null;
     if (pp.id !== 'custom') return { id: pp.id, v: pp.v };
@@ -1685,6 +1694,7 @@ button.asn:hover { color: var(--ink); }
   const plainPrinters = a => Array.isArray(a) ? a.map(plainPrinter).filter(Boolean).slice(0, PRINTERS_MAX) : [];
   let printers = plainPrinters(store.get('printers', null));
   if (!printers.length) printers = [plainPrinter(store.get('printer', null)) || { id: 'p1s', v: PRINTERS[0].v }];
+  { const k = p => p.id === 'custom' ? p.v.join('x') + (p.from || '') : p.id, o = [...new Set(printers.map(k))]; printers = o.flatMap(x => printers.filter(p => k(p) === x)); } // the same side by side
   let printer = printers[0];
   const savePrinters = () => { printer = printers[0]; store.set('printers', printers); store.set('printer', printer); };
   const presetOf = p => PRINTERS.find(x => x.id === p.id) || {};
@@ -1883,7 +1893,9 @@ button.asn:hover { color: var(--ink); }
   const nameOf = p => p.id === 'custom' ? (p.from || 'your printer') : presetOf(p).name;
   const shortOf = p => p.id === 'custom' ? (p.from || 'Custom printer') : presetOf(p).name.replace(/^Bambu Lab /, '').replace(/ \(single nozzle\)$/, '').split(' / ')[0];
   const prLabel = i => { const s = shortOf(printers[i]), same = printers.map((p, j) => j).filter(j => shortOf(printers[j]) === s); return same.length > 1 ? `${s} #${same.indexOf(i) + 1}` : s; };
-  const printerName = () => printers.length === 1 ? nameOf(printer) : printers.map((p, i) => prLabel(i)).join(' + ');
+  // The printers by model: ["3 × H2C", "P1S"]
+  const prSay = (f = shortOf) => prGroups().map(gs => (gs.length > 1 ? gs.length + ' × ' : '') + f(printers[gs[0]]));
+  const printerName = () => printers.length === 1 ? nameOf(printer) : prSay(nameOf).join(' + ');
   // What a part has to fit, in a sentence: "the Bambu Lab P1S", or "any of your 3 printers"
   const fitsWho = () => printers.length === 1 ? 'the ' + nameOf(printer) : `any of your ${printers.length} printers`;
   // A part can go on a printer's plates: lying flat, diagonally or at USSA's angle (not tipped over)
@@ -2870,64 +2882,88 @@ button.asn:hover { color: var(--ink); }
     return `<div class="stepper"><span>${label}</span><div><button type="button" data-step="${id}" data-d="-1" aria-label="Fewer ${label}">\u2212</button><output>${val}</output><button type="button" data-step="${id}" data-d="1" aria-label="More ${label}">+</button></div></div>`;
   }
 
-  // The printers' window (header): one row per printer (model, bed size, a custom one's search and sizes, Remove held),
-  // then "Add a printer". Drawn again after each change; the field that had the focus gets it back.
+  // The printers' window (header): one row per model (how many, model, bed size, a custom one's search and sizes, Remove
+  // held), then "Add another model". Drawn again after each change; the field that had the focus gets it back.
   const BEDS = () => (window.PRINTER_BEDS || []).map(([b, m, w, d, h]) => ({ label: m.toLowerCase().includes(b.toLowerCase().split(' ')[0].slice(0, 4)) ? m : b + ' ' + m, v: [w, d, h] }));
   function printersChanged(msg) { savePrinters(); renderPrinter(); renderAll(); if (msg) toast(msg); }
+  // The window shows one row per model ("3 × Bambu Lab H2C"): `prGroups` gathers the same printers (a custom one: the same
+  // bed too), in the order they first come; `printers` keeps them side by side (`prTidy`), one entry per machine.
+  const prKey = p => p.id === 'custom' ? 'custom:' + p.v.join('x') + ':' + (p.from || '') : p.id;
+  function prGroups() { const m = new Map(); printers.forEach((p, i) => { const k = prKey(p); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return [...m.values()]; }
+  const prTidy = () => { printers = prGroups().flat().map(i => printers[i]); };
+  function printersChanged(msg) { prTidy(); savePrinters(); renderPrinter(); renderAll(); if (msg) toast(msg); }
+  const prCopy = p => ({ ...p, v: [...p.v] });
+  const prCount = (n, p) => n > 1 ? `${n} ${shortOf(p)}` : `the ${shortOf(p)}`;
+  // How many of a model (row g): more copies go after the row's last, fewer come off its end; never under one
+  function setPrCount(g, n) {
+    const gs = prGroups()[g]; if (!gs) return;
+    n = Math.max(1, Math.min(PRINTERS_MAX - printers.length + gs.length, Math.round(n) || 1)); if (n === gs.length) return;
+    const p = printers[gs[0]], last = gs[gs.length - 1];
+    if (n > gs.length) printers.splice(last + 1, 0, ...Array.from({ length: n - gs.length }, () => prCopy(p)));
+    else printers.splice(gs[0] + n, gs.length - n);
+    use('printer/' + (n > gs.length ? 'more' : 'fewer'));
+    printersChanged(`${n} \u00d7 ${shortOf(p)}. Print shares the plates out between your ${printers.length} printers.`);
+  }
+  // Another model: the first one not on the list yet (a second of the same is the row's count)
   function addPrinter() {
     if (printers.length >= PRINTERS_MAX) return;
-    printers.push({ ...printers[printers.length - 1], v: [...printers[printers.length - 1].v] }); // most often a second of the same
-    use('printer/add');
-    printersChanged(`Printer added: ${prLabel(printers.length - 1)}. Print shares the plates out between your ${printers.length} printers.`);
-    const sel = document.querySelector(`#prRows [data-prsel="${printers.length - 1}"]`);
+    const p = PRINTERS.find(x => x.id !== 'custom' && !printers.some(q => q.id === x.id)) || PRINTERS[0];
+    printers.push({ id: p.id, v: p.v }); use('printer/add');
+    printersChanged(`Printer added: ${shortOf(printers[printers.length - 1])}. Pick its model, and set how many you have.`);
+    const g = prGroups().length - 1, sel = document.querySelector(`#prRows [data-prsel="${g}"]`);
     if (sel) { sel.focus(); try { sel.showPicker(); } catch (e) { /* one click away */ } }
   }
   function renderPrinter() {
-    const box = $('prRows'), many = printers.length > 1, act = document.activeElement, focus = act && box.contains(act) ? act.dataset.f : null;
+    const box = $('prRows'), groups = prGroups(), rows = groups.length > 1, act = document.activeElement, focus = act && box.contains(act) ? act.dataset.f : null;
     // Grouped by brand; Bambu Lab first, as before
     const brands = [...new Set(PRINTERS.filter(p => p.brand).map(p => p.brand))];
     const opts = id => { const opt = p => `<option value="${p.id}" ${p.id === id ? 'selected' : ''}>${p.name}</option>`;
       return `<optgroup label="Bambu Lab">${PRINTERS.filter(p => p.bambu).map(opt).join('')}</optgroup>` +
         brands.map(b => `<optgroup label="${b}">${PRINTERS.filter(p => p.brand === b).map(opt).join('')}</optgroup>`).join('') +
         `<optgroup label="Other">${PRINTERS.filter(p => !p.bambu && !p.brand).map(opt).join('')}</optgroup>`; };
-    box.innerHTML = printers.map((p, i) => { const cu = p.id === 'custom', n = i + 1;
+    box.innerHTML = groups.map((gs, i) => { const p = printers[gs[0]], cu = p.id === 'custom', n = i + 1, c = gs.length;
       return `<div class="prrow" data-pr="${i}">
-        ${many ? `<span class="prnum mono" aria-hidden="true">${n}</span>` : ''}<label for="${i ? 'printer' + n : 'printer'}">${many ? 'Printer ' + n : 'Printer'}</label>
+        <span class="prcount" role="group" aria-label="How many ${esc(shortOf(p))}"><button type="button" data-prn="${i}" data-d="-1" aria-label="One ${esc(shortOf(p))} fewer" ${c < 2 ? 'disabled' : ''}>\u2212</button><input type="number" class="mono" data-prc="${i}" data-f="c${i}" min="1" max="${PRINTERS_MAX}" value="${c}" aria-label="How many ${esc(shortOf(p))} you have"><button type="button" data-prn="${i}" data-d="1" aria-label="One more ${esc(shortOf(p))}" ${printers.length >= PRINTERS_MAX ? 'disabled' : ''}>+</button></span>
+        <span class="prx" aria-hidden="true">\u00d7</span><label for="${i ? 'printer' + n : 'printer'}">${rows ? 'Printer ' + n : 'Printer'}</label>
         <select id="${i ? 'printer' + n : 'printer'}" data-prsel="${i}" data-f="s${i}">${opts(p.id)}</select>
         ${cu ? `<span class="prcustom"><input type="search" data-pfind="${i}" data-f="f${i}" list="pfindList" placeholder="Find your printer" autocomplete="off" aria-label="Find printer ${n} to fill in its bed size" value="${esc(p.from || '')}">
           <span class="dims">${[0, 1, 2].map(k => `<input type="number" data-pv="${i},${k}" data-f="v${i}${k}" min="100" max="1000" value="${p.v[k]}" aria-label="${['Bed X', 'Bed Y', 'Height Z'][k]} of printer ${n} (mm)">`).join(' × ')} mm</span></span>`
           : `<span class="vol mono num">${p.v.join(' \u00d7 ')} mm</span>`}
-        ${many ? `<button type="button" class="btn prdel" data-prdel="${i}" aria-label="Remove printer ${n}, ${esc(prLabel(i))}" title="Remove this printer">Remove</button>` : ''}
+        ${rows ? `<button type="button" class="btn prdel" data-prdel="${i}" aria-label="Remove ${esc(prCount(c, p))}" title="${c > 1 ? `Remove these ${c} printers` : 'Remove this printer'}">Remove</button>` : ''}
         ${cu ? `<span class="pfrom">${p.from ? `Bed size from OrcaSlicer\u2019s ${esc(p.from)} profile. Check it against your printer and change it if needed.` : 'We only need your bed size. Type your printer\u2019s name to fill it in, or enter it yourself from your slicer\u2019s printer settings (bed shape) or the spec sheet.'}</span>` : ''}</div>`; }).join('');
     // Not listed: type a printer to fill in its bed size from OrcaSlicer's profiles (src/printer-beds.tsv), or enter it by hand
     const beds = BEDS();
     if (!$('pfindList').children.length) $('pfindList').innerHTML = beds.map(b => `<option value="${esc(b.label)}"></option>`).join('');
+    // A change to a row goes to every printer of it; rows that end up the same model become one
+    const each = (g, f) => { for (const i of groups[g]) printers[i] = f(printers[i]); };
     box.querySelectorAll('[data-prsel]').forEach(sel => sel.onchange = () => {
-      const i = +sel.dataset.prsel, p = PRINTERS.find(p => p.id === sel.value);
-      printers[i] = { id: p.id, v: p.id === 'custom' ? [...printers[i].v] : p.v };
+      const p = PRINTERS.find(p => p.id === sel.value);
+      each(+sel.dataset.prsel, q => ({ id: p.id, v: p.id === 'custom' ? [...q.v] : p.v }));
       printersChanged();
     });
+    box.querySelectorAll('[data-prn]').forEach(b => b.onclick = () => { const g = +b.dataset.prn; setPrCount(g, groups[g].length + +b.dataset.d); });
+    box.querySelectorAll('[data-prc]').forEach(inp => inp.onchange = () => { const g = +inp.dataset.prc; setPrCount(g, +inp.value); if (+inp.value !== groups[g].length) inp.value = groups[g].length; });
     box.querySelectorAll('[data-pfind]').forEach(inp => inp.onchange = () => {
-      const i = +inp.dataset.pfind, b = beds.find(b => b.label.toLowerCase() === inp.value.trim().toLowerCase()); if (!b) return;
-      printers[i] = { id: 'custom', v: b.v, from: b.label };
+      const b = beds.find(b => b.label.toLowerCase() === inp.value.trim().toLowerCase()); if (!b) return;
+      each(+inp.dataset.pfind, () => ({ id: 'custom', v: b.v, from: b.label }));
       printersChanged(`Filled in the ${b.label}\u2019s bed size`);
     });
     box.querySelectorAll('[data-pv]').forEach(inp => inp.onchange = () => {
-      const [i, k] = inp.dataset.pv.split(',').map(Number), v = [...printers[i].v];
-      v[k] = Math.max(100, Math.min(2000, +inp.value || 256)); printers[i] = { id: 'custom', v };
+      const [g, k] = inp.dataset.pv.split(',').map(Number);
+      each(g, q => { const v = [...q.v]; v[k] = Math.max(100, Math.min(2000, +inp.value || 256)); return { id: 'custom', v }; });
       printersChanged();
     });
     box.querySelectorAll('[data-prdel]').forEach(b => holdButton(b, () => {
-      const i = +b.dataset.prdel, was = prLabel(i);
-      printers.splice(i, 1); use('printer/remove');
-      printersChanged(printers.length > 1 ? `${was} removed. Print shares the plates out between the ${printers.length} printers left.` : `${was} removed. Everything prints on the ${shortOf(printer)}.`);
+      const gs = groups[+b.dataset.prdel], was = prCount(gs.length, printers[gs[0]]);
+      printers = printers.filter((p, i) => !gs.includes(i)); use('printer/remove');
+      printersChanged(printers.length > 1 ? `${was[0].toUpperCase() + was.slice(1)} removed. Print shares the plates out between the ${printers.length} printers left.` : `${was[0].toUpperCase() + was.slice(1)} removed. Everything prints on the ${shortOf(printer)}.`);
     }, 'Hold Remove down to take this printer off the list'));
-    $('prAdd').innerHTML = `${icon('plus')} Add a printer`;
+    $('prAdd').innerHTML = `${icon('plus')} Add another model`;
     $('prAdd').disabled = printers.length >= PRINTERS_MAX;
     $('prAdd').onclick = addPrinter;
-    $('prNote').textContent = many ? `Print shares the plates out between these ${printers.length} printers so they finish at about the same time. Design offers every size one of them can print.`
-      : 'More than one printer? Add the others: Print shares the plates out between them.';
-    if (focus) { const el = box.querySelector(`[data-f="${focus}"]`); if (el) el.focus(); }
+    $('prNote').textContent = printers.length > 1 ? `Print shares the plates out between these ${printers.length} printers so they finish at about the same time. Design offers every size one of them can print.`
+      : 'Several of the same? Set how many on the left. Another model? Add it: Print shares the plates out between them.';
+    if (focus) { const el = box.querySelector(`[data-f="${focus}"]`); if (el) { el.focus(); if (el.select && el.type === 'number') el.select(); } }
   }
 
   // ---------- starting points ----------
@@ -3691,7 +3727,8 @@ button.asn:hover { color: var(--ink); }
     { label: 'Light', on: themeNow() === 'light', fn: () => setTheme('light') }, { label: 'Dark', on: themeNow() === 'dark', fn: () => setTheme('dark') }] }));
   ctxRule('printer', '#printerBtn', () => ({ head: printers.length > 1 ? 'Printers' : 'Printer', sub: printerName(), items: [
     { icon: 'gear', label: printers.length > 1 ? 'Change your printers…' : 'Choose another printer…', fn: () => printerPop(true) },
-    { icon: 'plus', label: 'Add a printer', dis: printers.length >= PRINTERS_MAX, tip: 'Print shares the plates out between your printers', fn: () => { printerPop(true); addPrinter(); } },
+    { icon: 'plus', label: `One more ${shortOf(printer)}`, dis: printers.length >= PRINTERS_MAX, tip: 'Print shares the plates out between your printers', fn: () => { printerPop(true); setPrCount(0, prGroups()[0].length + 1); } },
+    { icon: 'plus', label: 'Add another model', dis: printers.length >= PRINTERS_MAX, tip: 'Print shares the plates out between your printers', fn: () => { printerPop(true); addPrinter(); } },
     { icon: 'chev', label: printers.length > 1 ? 'See their plates in Print' : 'See its plates in Print', dis: $('tab-print').disabled, fn: () => { view = 'print'; renderAll(); } }] }));
   ctxRule('folder', '#folderBtn', () => ({ head: 'Vault folder', sub: vaultFolder ? vaultFolder.name : rememberedFolder || 'Not chosen yet', items: [
     ...(rememberedFolder && !vaultFolder ? [{ icon: 'open', label: `Open ${rememberedFolder}`, u: 'open-remembered-folder', fn: () => openFolder(false) }] : []),
@@ -5850,7 +5887,7 @@ button.asn:hover { color: var(--ink); }
           <span class="bar2" role="img" aria-label="${r.left.length ? hoursStr(r.s) + ' of printing left' : 'nothing left'}"><i style="width:${end ? Math.max(2, Math.round(r.s / end * 100)) : 0}%"></i></span></span>
           <span class="fcols">${r.cols.map(k => `<span class="dot2" style="background:${colorHex(k)}" title="${esc(colorName(k))}"></span>`).join('')}</span></li>`).join('')}</ul>
         <details class="info" data-k="fleet" ${openInfo.has('fleet') ? 'open' : ''}><summary>How the parts are shared</summary><p>So that your printers finish together with few filament changes. A part only goes to the printers whose bed takes it the best way (flat rather than diagonally, which prints it alone on its plate): the parts only the bigger one takes go there first. The rest goes filament by filament, the one with the most hours first: a filament stays on one printer until that printer has its share of the hours, then carries on on the printer with the fewest. Plates are numbered printer after printer. Add, remove or change a printer and what is left is shared out again; what you printed stays printed. The hours are USSA’s for an H2S: a slower printer finishes later.</p></details>
-        <div class="actions"><button type="button" class="btn" data-fleet-edit>Change printers\u2026</button>${printers.length < PRINTERS_MAX ? '<button type="button" class="btn" data-fleet-edit="add">Add a printer</button>' : ''}</div></div></section>`;
+        <div class="actions"><button type="button" class="btn" data-fleet-edit>Change printers\u2026</button>${printers.length < PRINTERS_MAX ? '<button type="button" class="btn" data-fleet-edit="add">Add another model</button>' : ''}</div></div></section>`;
   }
   // Print's "Filament" panel: each colour on these plates, its weight and its 1 kg spools, and what is left of it once
   // some is printed (filamentUse). An estimate: supports, brims and purge are not counted.
@@ -6003,13 +6040,13 @@ button.asn:hover { color: var(--ink); }
     // Pieces of these plates taken off by the "Already printed" list
     const nHave = haveLines(b.lines).reduce((a, l) => a + Math.min(onHand[pkey(l)] || 0, l.total), 0);
     const opts = `<section class="panel popts" aria-label="Plate options">
-      <div class="ihead"><span class="v3-sec">Plate options</span><h2>${plural(allPlates.length, 'plate')}</h2><div class="mono">${many ? printers.map((p, i) => `${esc(prLabel(i))} ${p.v[0]} × ${p.v[1]}`).join(' · ') + ' mm' : `${esc(printerShort())} · ${printer.v[0]} × ${printer.v[1]} mm bed`}</div></div>
+      <div class="ihead"><span class="v3-sec">Plate options</span><h2>${plural(allPlates.length, 'plate')}</h2><div class="mono">${many ? prGroups().map(gs => { const p = printers[gs[0]]; return `${gs.length > 1 ? gs.length + ' × ' : ''}${esc(shortOf(p))} ${p.v[0]} × ${p.v[1]}`; }).join(' · ') + ' mm' : `${esc(printerShort())} · ${printer.v[0]} × ${printer.v[1]} mm bed`}</div></div>
       <div class="ibody">
         ${popt('mixSupports', 'Parts with supports', mixSupports ? 'fewer plates' : 'plates of their own', '', pbool('mixSupports', { label: 'Plates of their own' }, { label: 'Fewer plates', sub: 'shared, supports on just for them' }, mixSupports))}
         ${popt('printAids', 'Manual supports', printAids ? 'one per roof' : 'none', 'USSA’s prop for each drawer roof', pbool('printAids', { label: 'None' }, { label: 'One per roof', sub: 'standing against it' }, printAids))}
         ${hasLabels ? popt('labelsApart', 'Labels', labelsApart ? 'own plate' : 'with the rest', `On a plate of their own, they print in one go with their text${labelRelief ? '' : ' (none: Raised text is None)'}. Their text, its font, size and relief: a level\u2019s Label section in Design.`, pbool('labelsApart', { label: 'With the rest' }, { label: 'Own plate' }, labelsApart)) : ''}
         <div class="pfoot"><details class="info" data-k="plates" ${openInfo.has('plates') ? 'open' : ''}><summary>How plates are laid out</summary><p>Plates follow the colors chosen in Design. Plate numbers stay the same when you mark plates printed, so they keep matching your slicer project. Each plate stays under one 1 kg spool, on ${many ? 'its printer’s own bed' : `a ${printer.v[0]} × ${printer.v[1]} mm bed`} with 5 mm edges. ${mixSupports ? 'TPU parts get their own plates. Parts that need supports share plates with the rest: the Bambu Studio project turns supports on for just those parts. If you drag STLs in by hand, turn supports on for those parts yourself.' : 'Parts that need supports or TPU get their own plates, so you never change slicer settings in the middle of a plate.'} Module shells stay with the rest: their supports are light (tree, from the build plate only, critical regions only, 80° threshold) and the Bambu Studio project turns them on for the shells alone. Each shell keeps 15 mm clear beyond its top and bottom walls for them (dashed). Parts with supports keep as much room from their neighbours as Bambu’s supports for them spread. Tall parts printed on an edge get straight supports instead of tree supports. Plates are drawn like the slicer’s top view: front at the bottom, the printer’s no-print corner hatched in red.</p></details>
-        ${many ? '' : `<p class="pnote" style="margin:0">Several printers? <button type="button" class="linkbtn" data-fleet-edit style="display:inline;margin:0;padding:0">Add a printer</button> and the plates are shared out between them.</p>`}
+        ${many ? '' : `<p class="pnote" style="margin:0">Several printers? <button type="button" class="linkbtn" data-fleet-edit style="display:inline;margin:0;padding:0">Say how many you have</button> and the plates are shared out between them.</p>`}
         ${done ? '<button type="button" class="btn" id="resetPrinted">Reset all progress</button>' : ''}</div>
       </div></section>`;
     $('view-print').innerHTML = `<div class="prt">
@@ -6143,7 +6180,7 @@ button.asn:hover { color: var(--ink); }
       ['print/downloads', '.ptop', () => ({ head: 'Downloads', sub: picked.length ? plural(picked.length, 'plate') + ' ticked' : plural(plates.length, 'plate') + ' left', items: ctxJoin(ctxMirror([$('gMake'), ...V.querySelectorAll('[data-make]'), $('gFolders')], () => 'save'), tickItems()) })],
       ['print/printers', '#pFleet', (box, e) => ({ head: 'Printers', sub: plural(printers.length, 'printer'), items: ctxJoin(
         prIn.map(i => ({ icon: 'chev', label: `Show only the ${prLabel(i)}\u2019s plates`, dis: plateFilter === 'pr:' + i, fn: () => { plateFilter = 'pr:' + i; renderPrint(); } })),
-        [{ icon: 'gear', label: 'Change printers\u2026', fn: () => printerPop(true) }, { icon: 'plus', label: 'Add a printer', dis: printers.length >= PRINTERS_MAX, fn: () => { printerPop(true); addPrinter(); } }], ctxFolds(e.target)) })],
+        [{ icon: 'gear', label: 'Change printers\u2026', fn: () => printerPop(true) }, { icon: 'plus', label: 'Add another model', dis: printers.length >= PRINTERS_MAX, fn: () => { printerPop(true); addPrinter(); } }], ctxFolds(e.target)) })],
       ['print/selection', '.pselbar', bar => ({ head: 'Ticked plates', sub: plural(picked.length, 'plate'), items: ctxMirror(bar.querySelectorAll('button'), () => 'check') })],
       ['print/part-settings', '#pParts', (box, e) => ({ head: 'Print settings by part', sub: 'Walls, infill, supports', items: ctxJoin(ctxMirror((e.target.closest('details') || box).querySelectorAll('[data-psreset]')), ctxFolds(e.target)) })],
       ['print/filament-use', '#pFil', () => ({ head: 'Filament', sub: plural(fUse.length, 'color'), items: ctxMirror([$('pFilCopy')], () => 'dup') })],
@@ -6193,7 +6230,7 @@ button.asn:hover { color: var(--ink); }
     if ($('pFilCopy')) $('pFilCopy').onclick = () => copy(filamentText(fUse, b.whole ? 'the whole build' : b.list.map(t => t.name).concat(b.extras ? ['loose parts'] : []).join(', ')), 'Filament list copied');
     if ($('gMake')) $('gMake').onclick = () => hasFolder ? makeDownload(target, false, 'project') : openFolder(false);
     V.querySelectorAll('[data-make]').forEach(b => b.onclick = () => makeDownload(target.filter(pl => pl.pr === +b.dataset.make), false, 'project'));
-    V.querySelectorAll('[data-fleet-edit]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.fleetEdit === 'add' || !many) { printerPop(true); addPrinter(); } else printerPop(true); });
+    V.querySelectorAll('[data-fleet-edit]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.fleetEdit === 'add') { printerPop(true); addPrinter(); } else { printerPop(true); if (!many) { const c = document.querySelector('#prRows [data-prc="0"]'); if (c) { c.focus(); c.select(); } } } });
     if ($('gFolders')) $('gFolders').onclick = () => makeDownload(target, false, 'folders');
     if ($('gPick')) $('gPick').onclick = () => openFolder(true);
     if ($('gShowMissing')) $('gShowMissing').onclick = () => { plateFilter = 'missing'; if (missingPlates[0]) selPlate = missingPlates[0].n; renderPrint(); };
@@ -10673,7 +10710,7 @@ button.asn:hover { color: var(--ink); }
   }
   // Header: the printer (opens the picker under it) and the Vault folder (file count once it is open)
   // Several printers: "P1S + H2S", "P1S + 2 more", and how many in place of the bed size
-  const printerShort = () => printers.length === 1 ? shortOf(printer) : printers.length === 2 ? `${prLabel(0)} + ${prLabel(1)}` : `${prLabel(0)} + ${printers.length - 1} more`;
+  const printerShort = () => { const s = prSay(); return s.length < 3 ? s.join(' + ') : `${s[0]} + ${s.length - 1} more`; };
   function renderHeader() {
     $('printerName').textContent = printerShort();
     $('printerBed').textContent = printers.length === 1 ? printer.v.join(' × ') : plural(printers.length, 'printer');
