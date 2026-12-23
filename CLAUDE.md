@@ -239,7 +239,7 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   2 to 4 are disabled while there is nothing to make; counters: none on Design, Print and Assemble in %, Hardware
   "N to buy"). The header's "File" menu (`fileBtn`, `menuOpen` with a `note`) saves and opens design files on every
   step (`saveDesign`, `openDesign`); `designMark` (localStorage `vpp.designMark`: name, hash of `undoSnap()`, changes
-  since, counted in `undoCommit` / `undoBack` / `undoForth`) says how the file stands. The file (version 4, Dols 2026-11-15) is the whole project: `projectState()` (design + printer, `print`, `labels`, `hardware`, `assemble`) plus `view` and `sel`; `loadProject` rebuilds each part (`counts`, `ids`, `plainPrinter`, `plainPlates`) and saves it here; a file under version 4 restores the design only. A new setting kept in localStorage that belongs to the project goes in both. `designHash` hashes `projectState()`. Save as… (`saveDesign(true)`): the save window (`showSaveFilePicker`, started in the Vault folder, asked again without it if refused); any other failure than a cancel downloads with the reason in a long toast (`toast(m, { long: true })`), never silently; with no save window, `prompt()` for the name, then the download. "What's new" (`newsBtn`) and
+  since, counted in `undoCommit` / `undoBack` / `undoForth`) says how the file stands. The file (version 4, Dols 2026-11-15) is the whole project: `projectState()` (design + printer and `printers`, `print`, `labels`, `hardware`, `assemble`) plus `view` and `sel`; `loadProject` rebuilds each part (`counts`, `ids`, `plainPrinter`, `plainPlates`) and saves it here; a file under version 4 restores the design only. A new setting kept in localStorage that belongs to the project goes in both. `designHash` hashes `projectState()`. Save as… (`saveDesign(true)`): the save window (`showSaveFilePicker`, started in the Vault folder, asked again without it if refused); any other failure than a cancel downloads with the reason in a long toast (`toast(m, { long: true })`), never silently; with no save window, `prompt()` for the name, then the download. "What's new" (`newsBtn`) and
   "Report a bug or an idea" (`reportBtn`) are small links under the page's name (`.logo .hlinks`, Dols 2026-11-14); the
   fork's credit to Romy is What's new's first section, "About this fork", written in `CHANGELOG.md` (`build.py`
   `changelog_html`: `## ` a section, `- ` a list line, other lines paragraphs; a section named "About…" is framed).
@@ -445,6 +445,20 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   the filter is one line of pills with plate counts; the selection bar shows only while a plate is ticked; the two
   exports sit side by side; Print's and Hardware's rails say "In the plates" / "In the list" / "Left out" (`railState`).
 
+- Several printers (Dols, 2026-12-23, "gérer plusieurs imprimantes… la distribution doit être dynamique"): section
+  "printers" (after `plainExtras`) and "several printers: sharing the parts out" (after `planPlates`) in
+  `src/template.html`. `printers` = one entry per machine (`plainPrinter`, `plainPrinters`, `PRINTERS_MAX` 8),
+  localStorage `printers` plus the first in `printer` (old key, the test battery's `printerTo`); `printer` = `printers[0]`
+  (`savePrinters`); `presetOf(p)`, `nameOf`, `shortOf`, `prLabel(i)` ("P1S #2" for twins), `printerName`, `fitsWho`
+  ("the Bambu Lab P1S" / "any of your 3 printers"). Fit: `fitAny` (best fit over the printers, `pr` = which) for every
+  line (`finish`, `extraLine`), so Design offers what one printer takes; `fitBed` draws a part on its printer's bed.
+  Header window: `renderPrinter` draws one row per printer (`data-prsel`, `data-pfind`, `data-pv`, `data-prdel` held;
+  the first select keeps `id="printer"`), `addPrinter`, `printersChanged`. Print: `stablePlates` → `planFleet` (one
+  printer: `planPlates` exactly as before) → `shareOut` (strategy in its comment and in `docs/ux-redesign.md` "Several
+  printers") → `planPlates(lines, {}, printers[i])` per printer; plates carry `pr` / `prn` and are numbered printer after
+  printer. `plateSvg`, `planFor`, `exportName`, `plateFolder` read the plate's printer; `makeDownload` makes one file per
+  printer (`[data-make]` buttons). `fleetPanel` (`#pFleet`), pills `pr:<i>`, `.prgroup` headings. Design files hold
+  `printers` (and `printer`); share codes hold neither. Tested in Chromium with templates, no Vault files.
 - Print: Already printed (Dols, 2026-11-14, branch `claude/project-thread-e6g0mi`). The rail's "Already printed" button
   (`printHave`) shows `havePanel` in place of the sheet: the parts on these plates (`haveLines`: the picked stacks'
   lines that fit), "Add" / "All N", and the list with steppers capped by `haveRoom`. Counts in localStorage `vpp.onHand`

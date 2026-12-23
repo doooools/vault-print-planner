@@ -91,7 +91,7 @@ Counts that follow:
 ## Screens
 
 ### Header (all screens)
-Logo and name, the four steps (Design, Print, Hardware, Assemble), then "File", the Light / Dark buttons, the printer (name and bed size, opens the printer picker with the custom bed fields of `renderPrinter`), the Vault folder (file count when connected, "Choose…" when not) and "Support me" (Ko-fi; the cup alone from 1240 to 1599 px). The folder is asked for here and in the first launch only: remove `renderFolderHero`, `unitFolderBar` and step 2's folder row.
+Logo and name, the four steps (Design, Print, Hardware, Assemble), then "File", the Light / Dark buttons, the printer (name and bed size, opens the printer picker with the custom bed fields of `renderPrinter`; with several printers "P1S + H2S" and "2 printers", see "Several printers" under Print), the Vault folder (file count when connected, "Choose…" when not) and "Support me" (Ko-fi; the cup alone from 1240 to 1599 px). The folder is asked for here and in the first launch only: remove `renderFolderHero`, `unitFolderBar` and step 2's folder row.
 One row from 1420 px, so at 1440 (UX audit A10, 2026-11-14); below, the buttons go on a second row. Under the name, small links: "What's new" and "Report a bug or an idea" (Dols, 2026-11-14: back at the top after session 8 had put them in the footer), "Shortcuts", and "About" (Dols, 2026-11-15). They are not file actions, so they stay out of "File", and as a second line under the name they take no width of their own on the row (12 px, no wider than the name). The fork's credit to Romy's planner is the first section of What's new, "About this fork" (framed): who made the original, its link and its MIT licence, what the fork adds, and that Amazon.com links stay Romy's affiliate links. The page has no footer any more (Dols, 2026-11-15: "toute la partie du bas est gênante"): its four notices are in the "About" window, opened by the last link under the name, in this order: Not affiliated with USSA, Store links (who earns from which Amazon store, naming Romy's original planner), Visit count (what GoatCounter gets, and "Don't count this browser"), Where the numbers come from. Hardware keeps its own one-line disclosure under the store picker, where the affiliate links are. The page's source starts with the upstream MIT notice.
 - **File** (UX audit A9, session 8): a menu on every step, the same `role="menu"` list as the 3D view's. Its head: "Design file", the file's name (the last one saved or opened, "Not saved to a file yet" before), and how it stands: "Kept in this browser. The file has every change." / "… The file is 3 changes behind." Then Save (where it goes on the right: "in the Vault folder", "to downloads"), Save as…, Open…. The file is the whole project (Dols, 2026-11-15): the design, the printer, Print's options, stacks left out and progress, the label look, Hardware's ticks and stacks left out, Assemble's steps, the step and selection shown; opening it puts all of that back (a file saved before only the design, progress here kept). The person's own settings stay out: theme, store, Vault folder, visit count. The head's "The file has every change" compares all of it, progress included. Save as… opens the browser's save window (Chrome, Edge), started in the Vault folder; a browser without one gets a name prompt, then the download. A save window that won't open, or a file that can't be written, never ends in a silent download: the toast says why ("Saved X to your downloads: the browser didn't open its save window (…)"). Under a line, "Export the stack as STL" and "Export the stack as GLB, with colors" (the 3D export, below). Design's rail no longer has a "Design file" group; the first launch keeps "Open a saved design…".
 - **Tab counters** (UX audit A10): none on Design; Print in % printed; Hardware "11 to buy" (lines not ticked, following Hardware's rail); Assemble in % assembled.
@@ -226,6 +226,27 @@ Today's "Extra parts" (`extrasPanel`), as an entry of the rail: search among the
 
 ### 2 · Print
 - Top: progress (parts, plates left, grams) of the stacks picked in the rail, and one export button. Parts that no longer fit the printer are on no plate and in none of these figures; the warning about them counts pieces (UX audit D8). On a Bambu printer "Download the Bambu Studio project" (`buildProject`); otherwise "Download the plate files" (`buildPlateFiles`). "STL folders (.zip)" (`buildFolders`) sits beside it, "for any other slicer" under its name (UX audit D5).
+- **Several printers** (Dols, 2026-12-23: "si l'utilisateur en a plusieurs, il peut distribuer ses impressions sur
+  toutes les imprimantes… la distribution doit être dynamique"). The header's printer window is a list: one row per
+  printer (a number, its model, its bed or a custom one's fields, "Remove" held), then "Add a printer" (a copy of the
+  last one, its list dropped down: most people have two of a kind) and a line on what it does; 8 at most. Design offers
+  every size one of them prints, and its sentences say "any of your N printers". Print shares the parts out
+  (`shareOut`): a part goes to the printers that print it the best way (flat over diagonal over USSA's angle); the
+  parts one printer alone takes go to it first; the others filament by filament (the plates' groups), the one with the
+  most hours first, parts fewer printers take before those any takes, longest parts first: a filament stays on its
+  printer while that printer is under its share of the hours (all hours ÷ printers, +2 %), then goes on on the printer
+  with the fewest hours; USSA's manual supports follow the roofs they stand against. Each printer's plates are laid
+  out on its bed (`planPlates(lines, base, printer)`) and numbered printer after printer, so a number names one plate.
+  The sheet groups plates under each printer (a numbered heading with plates left, hours, bed) then by filament; the
+  pills add one per printer before the filaments; a card says its printer only in Printed and Parts not found; the
+  selected plate and its menu name it. The export is one button per printer ("Bambu Studio project for the P1S", or
+  plate files), each its own file; a plate's "Download this plate alone" and the ticked plates make one file per
+  printer, one after the other; STL folders stay one zip (plate folders named with their printer). A "Printers" panel
+  (`fleetPanel`, right column, above Filament): "All done in ≈ 31 h", each printer's plates and hours left as a bar
+  against the longest, its filaments, "How the parts are shared", Change printers… / Add a printer. With one printer
+  nothing changes but a line in Plate options: "Several printers? Add a printer". A change of printers lays out what
+  is left again (`stablePlates`: printed plates fold into the plan's base), so the share is always the current one.
+  Hours are USSA's H2S figures for every printer: a slower one finishes later (said in the panel).
 - Filter pills on one line (All, one per filament, Printed) filter the sheet. Each shows its plate count only; the
   weight and "N left" are in each group's header (UX audit D2). A pill names the colour without its line ("Cobalt
   Blue") unless two colours share that name.
@@ -534,7 +555,7 @@ one holding it are matched against the step's rules (`CTXV[view]`, made by `rend
 menu first (the 3D view, a plate card) is left alone. What each menu holds:
 
 - **Header**: a step tab: the four steps (the one shown ticked, keys 1 to 4). File: the File menu. Light / Dark: the
-  two themes. The printer: Choose another printer…, See its plates in Print. The Vault folder: Open <folder>, Choose
+  two themes. The printer: Choose another printer… (Change your printers… with several), Add a printer, See its plates in Print. The Vault folder: Open <folder>, Choose
   another folder…. The page's name and its links: What's new, Report a bug or an idea, Keyboard shortcuts, About, the
   steps.
 - **Design**: a stack in the rail: Stack settings, Rename…, Add a level on top, Duplicate stack, Copy stack, Paste,
@@ -640,7 +661,7 @@ In the dashboard, events are the paths without a leading "/"; type the prefix in
   (`folder/no-stl`).
 - `print/…`: stacks to print, filter, plate select / tick / previous-next, tick all, mark (un)printed, the downloads
   (Bambu project, plate files, STL folders), choose a folder, already printed (opened, add, stepper), plate options
-  (`print/<option>=<value>`), print settings by part (`print/part-settings/<setting>`), a plate's menu opened (`print/plate-menu`, its items as `menu/…`), "Where the hours come from" opened (`print/hours-where-from`), copy the part list, copy the filament list (`print/copy-filament-list`), reset all progress; `printer/<id>` once Print is shown.
+  (`print/<option>=<value>`), print settings by part (`print/part-settings/<setting>`), a plate's menu opened (`print/plate-menu`, its items as `menu/…`), "Where the hours come from" opened (`print/hours-where-from`), copy the part list, copy the filament list (`print/copy-filament-list`), reset all progress; `printer/<id>` once Print is shown (one per printer), `printer/count=<n>` with several, `printer/add`, `printer/remove`, a printer's own download (`print/download-one-printer`), the Printers panel's buttons (`print/printers-change`, `print/printers-add`) and its "How the parts are shared" (`print/printers-how-shared`).
 - `hardware/…`: stacks in the list, jump to, bolt finish, ticked bought, copy, CSV; `store/<id>` once Hardware is
   shown or a store is picked; `buy/<store>` (each store link opened, as before).
 - `assemble/…`: a step ticked, a unit done; in 3D `assemble/3d=previous` / `=play` / `=next` / `=again` (the strip's

@@ -84,6 +84,7 @@ Other visible changes:
 - **Start screen** "Start your build": printer, Vault folder, templates. Tabs 2 to 4 stay greyed out while there is nothing to make.
 - **Lost folder, said plainly:** when the page can no longer read the folder (a reload, a moved folder, Firefox or Safari not keeping it), a popup offers to reconnect it. Chrome and Edge reconnect on their own when "Allow on every visit" was chosen. "Later" or "Not now" keeps it away for the rest of the visit.
 - **Save and open a design:** "Save" writes the file into your Vault folder (Chrome, Edge), "Save as…" and "Open…" work everywhere; other browsers download the file. The file holds the whole project: stacks, colors, printer, Print's options and progress, hardware bought, assembly steps.
+- **Several printers** (Dols, 2026-12-23): the printer's window holds a list ("Add a printer", up to 8). Design offers what one of them prints; Print shares the parts out between them (same hours for each, few filaments each, each part on the printers that print it flat) and lays each printer's plates on its own bed, with one Bambu Studio project per printer. The original has one printer.
 - **Small comforts:** the inspector keeps its scroll position and open sections when an option changes; a tip shows how to open a drawer until the first try; a stack is deleted by holding its cross.
 - **Linux, macOS, Windows:** file names are compared without regard to case or folder separators, and the files macOS adds (`__MACOSX`, `._name`) are ignored.
 

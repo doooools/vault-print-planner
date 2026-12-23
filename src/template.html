@@ -264,17 +264,27 @@ dialog#keys { width: min(540px, calc(100vw - 32px)); }
 .seg.theme button:not([aria-pressed=true]):hover { color: var(--ink); }
 #folderBtn .ok { display: none; }
 #folderBtn.on svg { stroke: var(--ok); } #folderBtn.on .ok { display: inline; }
-.printer.pop { position: absolute; z-index: 30; top: calc(100% - 4px); right: max(20px, env(safe-area-inset-right, 0px)); width: min(520px, calc(100vw - 32px)); box-shadow: 0 10px 30px rgba(0, 0, 0, .18); padding: 12px 14px; }
+.printer.pop { position: absolute; z-index: 30; top: calc(100% - 4px); right: max(20px, env(safe-area-inset-right, 0px)); width: min(580px, calc(100vw - 32px)); box-shadow: 0 10px 30px rgba(0, 0, 0, .18); padding: 12px 14px; }
 .printer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; }
 .printer select { background: transparent; border: 0; font-weight: 600; padding: 2px 0; }
 .printer .vol { color: var(--muted); }
 .printer input[type=number] { width: 7ch; min-width: 0; background: var(--sheet-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-variant-numeric: tabular-nums; text-align: right; -moz-appearance: textfield; appearance: textfield; }
 .printer input[type=number]::-webkit-inner-spin-button, .printer input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-#customVol { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-#customVol[hidden], .pfrom[hidden] { display: none; }
-#customVol { flex-wrap: wrap; white-space: normal; }
-#pfind { width: 22ch; min-width: 0; background: var(--sheet-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin-right: 4px; }
-#customVol .dims { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* Several printers (Dols, 2026-12-23): one row each, then "Add a printer" */
+.printer.pop { display: block; }
+.prrows { display: grid; gap: 0; }
+.prrow { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 8px 0; }
+.prrow + .prrow { border-top: 1px solid var(--line); }
+.prrow select { flex: 0 1 auto; min-width: 0; max-width: 260px; text-overflow: ellipsis; }
+.prnum { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--sheet); font-size: 12px; font-weight: 700; flex: none; }
+.prnum + label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.prrow .prdel { margin-left: auto; padding: 4px 10px; font-size: 13px; }
+.prcustom { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prcustom input[type=search] { width: 22ch; min-width: 0; background: var(--sheet-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin-right: 4px; }
+.prcustom .dims { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pradd { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 2px; }
+.pradd .btn { display: inline-flex; align-items: center; gap: 6px; }
+.pradd .pnote { flex: 1 1 220px; margin: 0; font-size: 12px; }
 .pfrom { flex-basis: 100%; font-size: 12px; color: var(--muted); }
 
 /* Main grid */
@@ -1068,6 +1078,19 @@ button.prole:hover { background: var(--sheet-2); }
 .pfuse .ibody { gap: 12px; }
 .pfuse .actions { margin: 0; }
 .fuse { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* Print's "Printers" panel and the printer's mark on plates (several printers) */
+.fleet { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fleet li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.fleet .fn { flex: 1 1 auto; display: grid; gap: 3px; line-height: 1.2; min-width: 0; }
+.fleet .fn b { font-size: 13.5px; }
+.fleet .fn small { font-size: 12px; color: var(--muted); }
+.fleet .fcols { display: flex; flex-wrap: wrap; gap: 3px; max-width: 64px; justify-content: flex-end; }
+.pgroup.prgroup { padding-top: 16px; border-top: 2px solid var(--line); margin-top: 6px; }
+.pgroup.prgroup:first-child { border-top: 0; margin-top: 0; padding-top: 10px; }
+.pgroup.prgroup h2 { font-size: 18px; }
+.ftag.prtag { gap: 6px; }
+.ftag .prnum, .pgroup .prnum { width: 20px; height: 20px; font-size: 11px; }
+.pcard .pm.prtag { color: var(--ink); font-weight: 600; }
 .fuse li { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .fuse .fn { flex: 1 1 auto; display: grid; line-height: 1.2; min-width: 0; }
 .fuse .fn b { font-size: 13.5px; overflow-wrap: anywhere; }
@@ -1239,18 +1262,10 @@ button.asn:hover { color: var(--ink); }
     <button type="button" class="hbtn" id="folderBtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="ok" d="M9 13l2 2 4-4"/></svg><b>Vault folder</b><span class="mono" id="folderState"></span></button>
     <a class="hbtn kofi" id="kofi" href="https://ko-fi.com/dols_" target="_blank" rel="noopener" aria-label="Support me on Ko-fi (opens a new tab)" title="Support this fork on Ko-fi"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h13v6.5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 9.5h1.3a2.6 2.6 0 0 1 0 5.2h-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 16.2s-3.2-1.9-3.2-3.9a1.6 1.6 0 0 1 3.2-.5 1.6 1.6 0 0 1 3.2.5c0 2-3.2 3.9-3.2 3.9z" fill="#ff5e5b"/></svg><span>Support me</span></a>
   </div>
-  <div class="printer pop" id="printerBox" hidden role="dialog" aria-label="Printer">
-      <label for="printer">Printer</label>
-      <select id="printer"></select>
-      <span class="vol mono num" id="printerVol"></span>
-      <span id="customVol" hidden>
-        <input type="search" id="pfind" list="pfindList" placeholder="Find your printer" autocomplete="off" aria-label="Find your printer to fill in its bed size">
-        <datalist id="pfindList"></datalist>
-        <span class="dims"><input type="number" id="pvx" min="100" max="1000" aria-label="Bed X (mm)"> ×
-        <input type="number" id="pvy" min="100" max="1000" aria-label="Bed Y (mm)"> ×
-        <input type="number" id="pvz" min="100" max="1000" aria-label="Height Z (mm)"> mm</span>
-      </span>
-      <span class="pfrom" id="pfrom" hidden></span>
+  <div class="printer pop" id="printerBox" hidden role="dialog" aria-label="Printers">
+      <div id="prRows" class="prrows"></div>
+      <datalist id="pfindList"></datalist>
+      <div class="pradd"><button type="button" class="btn" id="prAdd"></button><span class="pnote" id="prNote"></span></div>
   </div>
 </header>
 
@@ -1638,9 +1653,26 @@ button.asn:hover { color: var(--ink); }
   const plainExtras = list => (Array.isArray(list) ? list : []).filter(e => isObj(e) && typeof e.path === 'string' && FILE_BY_PATH.has(e.path))
     .map(e => ({ path: e.path, qty: Math.max(1, Math.min(999, Math.round(+e.qty) || 1)) }));
 
-  let printer = store.get('printer', { id: 'p1s', v: [256, 256, 250] });
-  { const pp = PRINTERS.find(p => p.id === printer.id); if (!pp) printer = { id: 'p1s', v: PRINTERS[0].v }; else if (pp.id !== 'custom') printer = { id: pp.id, v: pp.v }; }
-  const preset = () => PRINTERS.find(p => p.id === printer.id) || {};
+  // ---------- printers ----------
+  // Several printers (Dols, 2026-12-23): `printers` is every printer the person prints on, one entry per machine
+  // ({ id, v, from? }: two of the same model are two entries), at most PRINTERS_MAX. Design offers what at least one
+  // of them prints (fitAny); Print shares the parts out between them (shareOut, planFleet) and lays each one's out on
+  // its own bed. `printer` is the first of them: what a sentence about "your printer" names when there is one.
+  // Kept in localStorage `printers`, and the first one in `printer` too (what the page read before, and the tests).
+  const PRINTERS_MAX = 8;
+  const plainPrinter = p => {
+    const pp = isObj(p) && PRINTERS.find(x => x.id === p.id); if (!pp) return null;
+    if (pp.id !== 'custom') return { id: pp.id, v: pp.v };
+    if (!Array.isArray(p.v) || p.v.length !== 3 || !p.v.every(n => Number.isFinite(n) && n >= 100 && n <= 2000)) return null;
+    return { id: 'custom', v: [...p.v], ...(typeof p.from === 'string' && SAFE_STR.test(p.from) ? { from: p.from } : {}) };
+  };
+  const plainPrinters = a => Array.isArray(a) ? a.map(plainPrinter).filter(Boolean).slice(0, PRINTERS_MAX) : [];
+  let printers = plainPrinters(store.get('printers', null));
+  if (!printers.length) printers = [plainPrinter(store.get('printer', null)) || { id: 'p1s', v: PRINTERS[0].v }];
+  let printer = printers[0];
+  const savePrinters = () => { printer = printers[0]; store.set('printers', printers); store.set('printer', printer); };
+  const presetOf = p => PRINTERS.find(x => x.id === p.id) || {};
+  const preset = () => presetOf(printer);
   // Filament colours: a palette (USSA's three render colours to start with), a colour per part role (R.ROLES), and
   // per-unit choices kept in the unit's own settings (cfg.colors, so they travel with duplicates and edits). A part
   // with no choice keeps its role's default, which is what colorOf has always given it.
@@ -1827,7 +1859,24 @@ button.asn:hover { color: var(--ink); }
   }
   const FIT_TEXT = { ok: 'Fits', diag: 'Fits diagonally', asis: 'Fits at USSA\u2019s angle', reorient: 'Only fits tipped over', no: "Doesn't fit" };
   const FIT_CLASS = { ok: 'fit-ok', diag: 'fit-warn', asis: 'fit-warn', reorient: 'fit-bad', no: 'fit-bad' };
-  const printerName = () => printer.id === 'custom' ? (printer.from || 'your printer') : PRINTERS.find(p => p.id === printer.id).name;
+  // A printer's name in full, and short (the header, Print): "Bambu Lab P1S", "P1S"; two of one model are told apart
+  // by their place in the list ("P1S #1", "P1S #2")
+  const nameOf = p => p.id === 'custom' ? (p.from || 'your printer') : presetOf(p).name;
+  const shortOf = p => p.id === 'custom' ? (p.from || 'Custom printer') : presetOf(p).name.replace(/^Bambu Lab /, '').replace(/ \(single nozzle\)$/, '').split(' / ')[0];
+  const prLabel = i => { const s = shortOf(printers[i]), same = printers.map((p, j) => j).filter(j => shortOf(printers[j]) === s); return same.length > 1 ? `${s} #${same.indexOf(i) + 1}` : s; };
+  const printerName = () => printers.length === 1 ? nameOf(printer) : printers.map((p, i) => prLabel(i)).join(' + ');
+  // What a part has to fit, in a sentence: "the Bambu Lab P1S", or "any of your 3 printers"
+  const fitsWho = () => printers.length === 1 ? 'the ' + nameOf(printer) : `any of your ${printers.length} printers`;
+  // A part can go on a printer's plates: lying flat, diagonally or at USSA's angle (not tipped over)
+  const canPrint = s => s === 'ok' || s === 'diag' || s === 'asis';
+  const FIT_RANK = { ok: 0, diag: 1, asis: 2, reorient: 3, no: 4 };
+  // The best fit among the printers, with the first printer giving it (pr: its place in the list)
+  function fitAny(dims, ex) {
+    let best = null;
+    printers.forEach((p, i) => { const f = fitOf(dims, p.v, ex); if (!best || FIT_RANK[f.s] < FIT_RANK[best.s]) best = { ...f, pr: i }; });
+    return best;
+  }
+  const fitBed = fit => (printers[fit && fit.pr] || printer).v; // the bed a part is drawn on: its printer's
 
   function bedSvg(dims, V, s, big) {
     const S = 34, pad = 2, k = (S - pad * 2) / Math.max(V[0], V[1], dims[0], dims[1]);
@@ -1841,10 +1890,10 @@ button.asn:hover { color: var(--ink); }
   const dimStr = d => d.map(n => Math.round(n)).join(' \u00d7 ') + ' mm';
 
   // ---------- computing part lists ----------
-  // Fit-check each line and choose whole vs split versions (whole when it fits this printer)
+  // Fit-check each line and choose whole vs split versions (whole when one of the printers takes it)
   function finish(r) {
-    const V = printer.v, notes = [];
-    let lines = r.lines.map(l => ({ ...l, fit: fitOf(l.file.dims, V, l.file.ex), total: l.qty }));
+    const notes = [];
+    let lines = r.lines.map(l => ({ ...l, fit: fitAny(l.file.dims, l.file.ex), total: l.qty }));
     for (const wl of lines.filter(l => l.alt === 'split')) {
       const wholeOk = wl.fit.s === 'ok' || wl.fit.s === 'diag' || wl.fit.s === 'asis';
       lines = lines.filter(l => l.group !== wl.group || !l.alt || (wholeOk ? l.alt === 'split' : l.alt === 'whole'));
@@ -1921,7 +1970,7 @@ button.asn:hover { color: var(--ink); }
         const st = paintLines(finish(R.buildStack({ w: fam, d: L[0][0].d, ...s }, resolve)), null);
         parts.push(st);
         if (st.lines.some(l => /^Pull-out handle lock$/.test(l.label) && l.fit && (l.fit.s === 'no' || l.fit.s === 'reorient')))
-          issues.push({ k: 'warn', m: `The ${fam} pull-out handle lock is too big for the ${printerName()}. Pick the universal lock in the stack settings: two small ones, one per rod.` });
+          issues.push({ k: 'warn', m: `The ${fam} pull-out handle lock is too big for ${fitsWho()}. Pick the universal lock in the stack settings: two small ones, one per rod.` });
       }
       if (L[0].some(u => u.h !== 2)) issues.push({ k: 'info', m: 'USSA recommends a 2F unit directly on the base when you use a base, wheels or handles.' });
       if (L.length > 1 && topLv.some(u => u.h !== 2)) issues.push({ k: 'info', m: 'USSA also recommends a 2F unit at the top, just under the roof.' });
@@ -2071,7 +2120,7 @@ button.asn:hover { color: var(--ink); }
     return { group: 'Extra parts', label: niceName(path), file: f, qty, total: qty, key: 'extra:' + path,
       color: m.role ? colorFor(m.role, null, null) : m.color || (/tpu/i.test(path) ? 'tpu' : 'body'), role: m.role, walls: m.walls, infill: m.infill, flex: m.flex,
       supports: m.supports || /turn on supports/i.test(path), tpu: m.tpu || /tpu/i.test(path), aid: m.aid,
-      note: m.label ? m.label.replace(/ \((left|right|S side|M side)\)$/, '') : '', fit: fitOf(f.dims, printer.v, f.ex) };
+      note: m.label ? m.label.replace(/ \((left|right|S side|M side)\)$/, '') : '', fit: fitAny(f.dims, f.ex) };
   }
   const extraLines = () => extras.map(e => extraLine(e.path, e.qty)).filter(Boolean);
   function addExtra(path, n = 1) {
@@ -2357,7 +2406,7 @@ button.asn:hover { color: var(--ink); }
         <div class="mono num">${dimStr(l.file.dims)}</div>
         ${l.note ? `<div class="pnote">${esc(l.note)}</div>` : ''}
         ${l.inferred ? `<div class="pnote"><span class="badge inf">Inferred</span> ${esc(l.inferred)}</div>` : ''}
-        <div class="vbed">${bedSvg(l.file.dims, printer.v, (l.fit || fitOf(l.file.dims, printer.v, l.file.ex)).s, true)}<span>Footprint on your ${printer.v[0]} \u00d7 ${printer.v[1]} mm plate. The thick edge is the front.</span></div>
+        ${(f => `<div class="vbed">${bedSvg(l.file.dims, fitBed(f), f.s, true)}<span>Footprint on ${printers.length > 1 ? `the ${esc(prLabel(f.pr || 0))}\u2019s` : 'your'} ${fitBed(f)[0]} \u00d7 ${fitBed(f)[1]} mm plate. The thick edge is the front.</span></div>`)(l.fit || fitAny(l.file.dims, l.file.ex))}
         <p class="pnote">Shown standing the way the file is exported, which is how it goes on the plate.</p>
         <div class="actions"><button class="btn primary" data-addextra="${esc(l.file.path)}">Print this part on its own</button></div>
       </div>`;
@@ -2383,7 +2432,7 @@ button.asn:hover { color: var(--ink); }
   // Report a bug or an idea (under the page's name): GitHub issue forms (.github/ISSUE_TEMPLATE). The bug form's "context" field is filled in here.
   $('reportBtn').onclick = () => {
     const ctx = [`Page: ${location.href.split(/[?#]/)[0]}`, `Browser: ${navigator.userAgent}`,
-      `Screen: ${innerWidth} × ${innerHeight} (×${devicePixelRatio})`, `Printer: ${printerName()} (${printer.v.join(' × ')} mm)`, `Tab: ${view}`].join('\n');
+      `Screen: ${innerWidth} × ${innerHeight} (×${devicePixelRatio})`, `Printer${printers.length > 1 ? 's' : ''}: ${printers.map(p => `${nameOf(p)} (${p.v.join(' × ')} mm)`).join(', ')}`, `Tab: ${view}`].join('\n');
     $('reportBug').href = 'https://github.com/doooools/vault-print-planner/issues/new?template=bug.yml&context=' + encodeURIComponent(ctx);
     $('report').showModal();
   };
@@ -2393,11 +2442,11 @@ button.asn:hover { color: var(--ink); }
   $('report').addEventListener('click', e => { const r = $('report').getBoundingClientRect(); if (e.target === $('report') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('report').close(); });
 
   function tagsFor(l) {
-    const tags = [], fit = l.fit || fitOf(l.file.dims, printer.v, l.file.ex);
+    const tags = [], fit = l.fit || fitAny(l.file.dims, l.file.ex);
     tags.push(`<span class="tag ${FIT_CLASS[fit.s]}">${FIT_TEXT[fit.s]}${fit.tight ? ', tight' : ''}</span>`);
     if (l.supports) tags.push(`<span class="tag sup" title="${SUPPORT_SETS[l.supports] ? SUPPORT_SETS[l.supports].why : /turn on supports/i.test(l.file.path) ? 'USSA says to print this part with supports' : 'USSA names every other drawer front \u201cTurn On Supports\u201d; this one has the same overhangs'}">Supports on</span>`);
     if (l.walls) tags.push(`<span class="tag wall" title="${l.infill ? 'Carries load: extra walls and infill' : 'Takes bolts or wear: one extra wall'}">${l.walls} walls${l.infill ? ' \u00b7 ' + l.infill + '% infill' : ''}</span>`);
-    if (brimOf(l.file)) tags.push('<span class="tag wall" title="Tall and thin: a 5 mm brim keeps it from wobbling loose late in the print">Brim</span>');
+    if (brimOf(l.file, fitBed(fit))) tags.push('<span class="tag wall" title="Tall and thin: a 5 mm brim keeps it from wobbling loose late in the print">Brim</span>');
     if (l.flex) tags.push('<span class="tag wall" title="This part has to bend. More walls make it stiff and it can crack.">Keep 2 walls</span>');
     if (l.tpu) tags.push('<span class="tag sup">TPU</span>');
     if (l.aid) tags.push('<span class="tag">Print aid</span>');
@@ -2418,7 +2467,7 @@ button.asn:hover { color: var(--ink); }
             ${l.note ? `<div class="pnote">${esc(l.note)}</div>` : ''}
             ${l.inferred ? `<div class="pnote">Inferred: ${esc(l.inferred)}</div>` : ''}</div>
           <div class="right"><div class="tags">${tagsFor(l).join('')}</div><div class="dimtxt mono num">${dimStr(l.file.dims)}</div>${isExtra(l) ? '' : `<button class="linkbtn" data-addextra="${esc(l.file.path)}">Print on its own</button>`}</div>
-          <div class="bedcell">${bedSvg(l.file.dims, printer.v, l.fit.s)}</div>
+          <div class="bedcell">${bedSvg(l.file.dims, fitBed(l.fit), l.fit.s)}</div>
         </div>`).join('')}</div>`).join('');
   }
 
@@ -2686,7 +2735,7 @@ button.asn:hover { color: var(--ink); }
     ['[data-tick]', 'print/plate-tick'], ['#pSelAll', 'print/tick-all-shown'], ['#pSelDone', 'print/mark-ticked-printed'],
     ['#pToggle', el => /Undo/.test(el.textContent) ? 'print/unmark-printed' : 'print/mark-printed'],
     ['#gMake', el => /Bambu/.test(el.textContent) ? 'print/download-bambu-project' : /plate files/.test(el.textContent) ? 'print/download-plate-files' : 'print/choose-folder'],
-    ['#gFolders', 'print/download-stl-folders'], ['#gPick', 'print/choose-another-folder'], ['#gShowMissing', 'print/show-missing-parts'],
+    ['#gFolders', 'print/download-stl-folders'], ['[data-make]', 'print/download-one-printer'], ['details.info[data-k=fleet] > summary', 'print/printers-how-shared'], ['[data-fleet-edit]', el => el.dataset.fleetEdit === 'add' ? 'print/printers-add' : 'print/printers-change'], ['#gPick', 'print/choose-another-folder'], ['#gShowMissing', 'print/show-missing-parts'],
     ['[data-phave]', 'print/already-printed'], ['[data-hadd]', 'print/already-printed-add'], ['[data-hstep]', 'print/already-printed-stepper'],
     ['details.info[data-k=hours] > summary', 'print/hours-where-from'], ['[data-pbool]', useKv('print', 'data-pbool')], ['#copyAll', 'print/copy-part-list'], ['#pFilCopy', 'print/copy-filament-list'], ['#resetPrinted', 'print/reset-all-progress'],
     // Hardware
@@ -2711,7 +2760,7 @@ button.asn:hover { color: var(--ink); }
     use('tab/' + (view === 'build' ? 'design' : view));
     if (!towers.length && !extras.length) use('design/start-screen');
     if (vaultFolder) use('folder/open');
-    if (view === 'print') use('printer/' + useWord(printer.id, true));
+    if (view === 'print') { printers.forEach(p => use('printer/' + useWord(p.id, true))); if (printers.length > 1) use('printer/count=' + Math.min(printers.length, PRINTERS_MAX)); }
     if (view === 'hardware') use('store/' + useWord(shopStore, true));
     if (view === 'build') use('3d/look-in-use/' + v3look);
   }
@@ -2768,26 +2817,64 @@ button.asn:hover { color: var(--ink); }
     return `<div class="stepper"><span>${label}</span><div><button type="button" data-step="${id}" data-d="-1" aria-label="Fewer ${label}">\u2212</button><output>${val}</output><button type="button" data-step="${id}" data-d="1" aria-label="More ${label}">+</button></div></div>`;
   }
 
+  // The printers' window (header): one row per printer (model, bed size, a custom one's search and sizes, Remove held),
+  // then "Add a printer". Drawn again after each change; the field that had the focus gets it back.
+  const BEDS = () => (window.PRINTER_BEDS || []).map(([b, m, w, d, h]) => ({ label: m.toLowerCase().includes(b.toLowerCase().split(' ')[0].slice(0, 4)) ? m : b + ' ' + m, v: [w, d, h] }));
+  function printersChanged(msg) { savePrinters(); renderPrinter(); renderAll(); if (msg) toast(msg); }
+  function addPrinter() {
+    if (printers.length >= PRINTERS_MAX) return;
+    printers.push({ ...printers[printers.length - 1], v: [...printers[printers.length - 1].v] }); // most often a second of the same
+    use('printer/add');
+    printersChanged(`Printer added: ${prLabel(printers.length - 1)}. Print shares the plates out between your ${printers.length} printers.`);
+    const sel = document.querySelector(`#prRows [data-prsel="${printers.length - 1}"]`);
+    if (sel) { sel.focus(); try { sel.showPicker(); } catch (e) { /* one click away */ } }
+  }
   function renderPrinter() {
-    const sel = $('printer');
+    const box = $('prRows'), many = printers.length > 1, act = document.activeElement, focus = act && box.contains(act) ? act.dataset.f : null;
     // Grouped by brand; Bambu Lab first, as before
-    const opt = p => `<option value="${p.id}" ${p.id === printer.id ? 'selected' : ''}>${p.name}</option>`;
     const brands = [...new Set(PRINTERS.filter(p => p.brand).map(p => p.brand))];
-    sel.innerHTML = `<optgroup label="Bambu Lab">${PRINTERS.filter(p => p.bambu).map(opt).join('')}</optgroup>` +
-      brands.map(b => `<optgroup label="${b}">${PRINTERS.filter(p => p.brand === b).map(opt).join('')}</optgroup>`).join('') +
-      `<optgroup label="Other">${PRINTERS.filter(p => !p.bambu && !p.brand).map(opt).join('')}</optgroup>`;
-    $('printerVol').textContent = printer.v.join(' \u00d7 ') + ' mm';
-    $('customVol').hidden = printer.id !== 'custom';
-    $('printerVol').hidden = printer.id === 'custom';
+    const opts = id => { const opt = p => `<option value="${p.id}" ${p.id === id ? 'selected' : ''}>${p.name}</option>`;
+      return `<optgroup label="Bambu Lab">${PRINTERS.filter(p => p.bambu).map(opt).join('')}</optgroup>` +
+        brands.map(b => `<optgroup label="${b}">${PRINTERS.filter(p => p.brand === b).map(opt).join('')}</optgroup>`).join('') +
+        `<optgroup label="Other">${PRINTERS.filter(p => !p.bambu && !p.brand).map(opt).join('')}</optgroup>`; };
+    box.innerHTML = printers.map((p, i) => { const cu = p.id === 'custom', n = i + 1;
+      return `<div class="prrow" data-pr="${i}">
+        ${many ? `<span class="prnum mono" aria-hidden="true">${n}</span>` : ''}<label for="${i ? 'printer' + n : 'printer'}">${many ? 'Printer ' + n : 'Printer'}</label>
+        <select id="${i ? 'printer' + n : 'printer'}" data-prsel="${i}" data-f="s${i}">${opts(p.id)}</select>
+        ${cu ? `<span class="prcustom"><input type="search" data-pfind="${i}" data-f="f${i}" list="pfindList" placeholder="Find your printer" autocomplete="off" aria-label="Find printer ${n} to fill in its bed size" value="${esc(p.from || '')}">
+          <span class="dims">${[0, 1, 2].map(k => `<input type="number" data-pv="${i},${k}" data-f="v${i}${k}" min="100" max="1000" value="${p.v[k]}" aria-label="${['Bed X', 'Bed Y', 'Height Z'][k]} of printer ${n} (mm)">`).join(' × ')} mm</span></span>`
+          : `<span class="vol mono num">${p.v.join(' \u00d7 ')} mm</span>`}
+        ${many ? `<button type="button" class="btn prdel" data-prdel="${i}" aria-label="Remove printer ${n}, ${esc(prLabel(i))}" title="Remove this printer">Remove</button>` : ''}
+        ${cu ? `<span class="pfrom">${p.from ? `Bed size from OrcaSlicer\u2019s ${esc(p.from)} profile. Check it against your printer and change it if needed.` : 'We only need your bed size. Type your printer\u2019s name to fill it in, or enter it yourself from your slicer\u2019s printer settings (bed shape) or the spec sheet.'}</span>` : ''}</div>`; }).join('');
     // Not listed: type a printer to fill in its bed size from OrcaSlicer's profiles (src/printer-beds.tsv), or enter it by hand
-    const beds = (window.PRINTER_BEDS || []).map(([b, m, w, d, h]) => ({ label: m.toLowerCase().includes(b.toLowerCase().split(' ')[0].slice(0, 4)) ? m : b + ' ' + m, v: [w, d, h] }));
+    const beds = BEDS();
     if (!$('pfindList').children.length) $('pfindList').innerHTML = beds.map(b => `<option value="${esc(b.label)}"></option>`).join('');
-    $('pfind').value = printer.from || '';
-    $('pfind').onchange = () => { const b = beds.find(b => b.label.toLowerCase() === $('pfind').value.trim().toLowerCase()); if (!b) return; printer = { id: 'custom', v: b.v, from: b.label }; store.set('printer', printer); renderAll(); toast(`Filled in the ${b.label}\u2019s bed size`); };
-    $('pfrom').hidden = printer.id !== 'custom';
-    $('pfrom').textContent = printer.from ? `Bed size from OrcaSlicer\u2019s ${printer.from} profile. Check it against your printer and change it if needed.` : 'We only need your bed size. Type your printer\u2019s name to fill it in, or enter it yourself from your slicer\u2019s printer settings (bed shape) or the spec sheet.';
-    ['pvx', 'pvy', 'pvz'].forEach((id, i) => { $(id).value = printer.v[i]; $(id).onchange = () => { const v = [...printer.v]; v[i] = Math.max(100, +$(id).value || 256); printer = { id: 'custom', v }; store.set('printer', printer); renderAll(); }; });
-    sel.onchange = () => { const p = PRINTERS.find(p => p.id === sel.value); printer = { id: p.id, v: p.id === 'custom' ? printer.v : p.v }; store.set('printer', printer); renderAll(); };
+    box.querySelectorAll('[data-prsel]').forEach(sel => sel.onchange = () => {
+      const i = +sel.dataset.prsel, p = PRINTERS.find(p => p.id === sel.value);
+      printers[i] = { id: p.id, v: p.id === 'custom' ? [...printers[i].v] : p.v };
+      printersChanged();
+    });
+    box.querySelectorAll('[data-pfind]').forEach(inp => inp.onchange = () => {
+      const i = +inp.dataset.pfind, b = beds.find(b => b.label.toLowerCase() === inp.value.trim().toLowerCase()); if (!b) return;
+      printers[i] = { id: 'custom', v: b.v, from: b.label };
+      printersChanged(`Filled in the ${b.label}\u2019s bed size`);
+    });
+    box.querySelectorAll('[data-pv]').forEach(inp => inp.onchange = () => {
+      const [i, k] = inp.dataset.pv.split(',').map(Number), v = [...printers[i].v];
+      v[k] = Math.max(100, Math.min(2000, +inp.value || 256)); printers[i] = { id: 'custom', v };
+      printersChanged();
+    });
+    box.querySelectorAll('[data-prdel]').forEach(b => holdButton(b, () => {
+      const i = +b.dataset.prdel, was = prLabel(i);
+      printers.splice(i, 1); use('printer/remove');
+      printersChanged(printers.length > 1 ? `${was} removed. Print shares the plates out between the ${printers.length} printers left.` : `${was} removed. Everything prints on the ${shortOf(printer)}.`);
+    }, 'Hold Remove down to take this printer off the list'));
+    $('prAdd').innerHTML = `${icon('plus')} Add a printer`;
+    $('prAdd').disabled = printers.length >= PRINTERS_MAX;
+    $('prAdd').onclick = addPrinter;
+    $('prNote').textContent = many ? `Print shares the plates out between these ${printers.length} printers so they finish at about the same time. Design offers every size one of them can print.`
+      : 'More than one printer? Add the others: Print shares the plates out between them.';
+    if (focus) { const el = box.querySelector(`[data-f="${focus}"]`); if (el) el.focus(); }
   }
 
   // ---------- starting points ----------
@@ -3033,7 +3120,7 @@ button.asn:hover { color: var(--ink); }
         ${fold('paint-fil', 'Your filaments', `${inUse} in use${fTotal ? ` · ${aboutG(fTotal)}` : ''}`, false, `<div class="ptray">${fTotal ? `<p class="pnote" style="margin:0 0 4px">The whole project: ${aboutG(fTotal)}, about ${plural(fSpools, 'spool')} of 1 kg. Print gives it for the stacks you pick there.</p>` : ''}${P.map(p => `<div class="pfil"><button type="button" class="pbrush" data-brush="${esc(p.id)}" aria-pressed="${p.id === brush}" title="Paint with ${esc(p.name)}"><span class="dot2 big" style="background:${p.hex}"></span><span><b>${esc(p.name)}</b><small>${esc(usedTxt(p))}</small></span></button>${P.length > 1 ? `<button type="button" class="pdel" data-pal-del="${esc(p.id)}" aria-label="Remove ${esc(p.name)}" title="Remove this filament">${XMARK}</button>` : ''}</div>`).join('')}
             <div class="pfil fixed"><span class="dot2 big" style="background:${colorHex('tpu')}"></span><span><b>TPU</b><small>tires only, fixed${fu.has('tpu') ? ' · ' + weighs('tpu') : ''}</small></span></div>
             <button type="button" class="btn padd" data-padd>${icon('plus')} Add a filament</button></div>`)}
-        ${preset().bambu && P.some(p => palMat(p) !== 'PLA') ? `<p class="pnote" style="margin:0">${[...new Set(P.map(palMat).filter(m => m !== 'PLA'))].join(', ')} colors: the Bambu Studio project gives every color PLA settings. In Bambu Studio, set those filaments to their own profile.</p>` : ''}
+        ${printers.some(p => presetOf(p).bambu) && P.some(p => palMat(p) !== 'PLA') ? `<p class="pnote" style="margin:0">${[...new Set(P.map(palMat).filter(m => m !== 'PLA'))].join(', ')} colors: the Bambu Studio project gives every color PLA settings. In Bambu Studio, set those filaments to their own profile.</p>` : ''}
         <p class="pnote" style="margin:0">Each filament prints on its own plates. Fewer filaments, fewer plates. <button type="button" class="linkbtn" data-go="print" style="display:inline;margin:0;padding:0">See the plates</button></p>
       </div>`;
     bindFolds(box);
@@ -3549,9 +3636,10 @@ button.asn:hover { color: var(--ink); }
   ctxRule('file', '#fileBtn', () => { setTimeout(() => $('fileBtn').click()); return { none: true }; });
   ctxRule('theme', '.seg.theme', () => ({ head: 'Theme', sub: themeNow() === 'dark' ? 'Dark' : 'Light', items: [
     { label: 'Light', on: themeNow() === 'light', fn: () => setTheme('light') }, { label: 'Dark', on: themeNow() === 'dark', fn: () => setTheme('dark') }] }));
-  ctxRule('printer', '#printerBtn', () => ({ head: 'Printer', sub: printerName(), items: [
-    { icon: 'gear', label: 'Choose another printer…', fn: () => printerPop(true) },
-    { icon: 'chev', label: 'See its plates in Print', dis: $('tab-print').disabled, fn: () => { view = 'print'; renderAll(); } }] }));
+  ctxRule('printer', '#printerBtn', () => ({ head: printers.length > 1 ? 'Printers' : 'Printer', sub: printerName(), items: [
+    { icon: 'gear', label: printers.length > 1 ? 'Change your printers…' : 'Choose another printer…', fn: () => printerPop(true) },
+    { icon: 'plus', label: 'Add a printer', dis: printers.length >= PRINTERS_MAX, tip: 'Print shares the plates out between your printers', fn: () => { printerPop(true); addPrinter(); } },
+    { icon: 'chev', label: printers.length > 1 ? 'See their plates in Print' : 'See its plates in Print', dis: $('tab-print').disabled, fn: () => { view = 'print'; renderAll(); } }] }));
   ctxRule('folder', '#folderBtn', () => ({ head: 'Vault folder', sub: vaultFolder ? vaultFolder.name : rememberedFolder || 'Not chosen yet', items: [
     ...(rememberedFolder && !vaultFolder ? [{ icon: 'open', label: `Open ${rememberedFolder}`, u: 'open-remembered-folder', fn: () => openFolder(false) }] : []),
     { icon: 'open', label: vaultFolder ? 'Choose another folder…' : 'Choose your Vault folder…', fn: () => openFolder(!!vaultFolder) }] }));
@@ -3694,7 +3782,7 @@ button.asn:hover { color: var(--ink); }
   function stackAlerts(t, a) {
     const out = a.issues.map(x => ({ ...x }));
     const L = t.levels;
-    L.forEach((lv, i) => lv.forEach(u => { const nf = unitNoFit(u, i === L.length - 1); if (nf.length) out.push({ k: 'warn', l: i, m: `Level ${i + 1} (${unitCode(u)}): ${plural(nf.length, 'part')} no longer ${nf.length === 1 ? 'fits' : 'fit'} the ${printerName()} (${[...new Set(nf.map(l => l.label))].join(', ')}). Print ${nf.length === 1 ? 'it' : 'them'} on a bigger printer, or change the level.` }); }));
+    L.forEach((lv, i) => lv.forEach(u => { const nf = unitNoFit(u, i === L.length - 1); if (nf.length) out.push({ k: 'warn', l: i, m: `Level ${i + 1} (${unitCode(u)}): ${plural(nf.length, 'part')} no longer ${nf.length === 1 ? 'fits' : 'fit'} ${fitsWho()} (${[...new Set(nf.map(l => l.label))].join(', ')}). Print ${nf.length === 1 ? 'it' : 'them'} on a bigger printer, or change the level.` }); }));
     return out;
   }
   // ---------- designs saved to a file ----------
@@ -3718,7 +3806,7 @@ button.asn:hover { color: var(--ink); }
     try { return (await idb('readonly', st => st.get('folder'))) || null; } catch (e) { return null; }
   }
   const VIEWS = ['build', 'print', 'hardware', 'assemble'];
-  const projectState = () => ({ towers, extras, seq, colors: colorPrefs, printer,
+  const projectState = () => ({ towers, extras, seq, colors: colorPrefs, printer, printers,
     print: { skip: printSkip, supports: printAids, labelsApart, mixSupports, parts: partSet, printed, onHand, plates: plateState },
     labels: { relief: labelRelief, letter: labelLetter, font: labelFont },
     hardware: { bought: hwBought, skip: hwSkip }, assemble: { steps: stepsDone, built: asmBuilt, section: asmSec } });
@@ -3726,19 +3814,15 @@ button.asn:hover { color: var(--ink); }
   // What a version 4 file's project parts may hold, rebuilt like plainTowers does (a file is anyone's JSON)
   const counts = (o, max = 1e5) => { const r = {}; if (isObj(o)) for (const [k, v] of Object.entries(o)) if (k.length < 600 && !NO_KEY.has(k) && Number.isInteger(v) && v > 0 && v < max) r[k] = v; return r; };
   const ids = a => Array.isArray(a) ? [...new Set(a.filter(x => Number.isInteger(x) || x === 'loose'))] : [];
-  const plainPrinter = p => {
-    const pp = isObj(p) && PRINTERS.find(x => x.id === p.id); if (!pp) return null;
-    if (pp.id !== 'custom') return { id: pp.id, v: pp.v };
-    if (!Array.isArray(p.v) || p.v.length !== 3 || !p.v.every(n => Number.isFinite(n) && n >= 100 && n <= 2000)) return null;
-    return { id: 'custom', v: [...p.v], ...(typeof p.from === 'string' && SAFE_STR.test(p.from) ? { from: p.from } : {}) };
-  };
   const plainPlates = o => { const r = {}; if (isObj(o)) for (const [k, st] of Object.entries(o)) if (k.length < 4000 && !NO_KEY.has(k) && isObj(st))
     r[k] = { base: counts(st.base), done: Array.isArray(st.done) ? st.done.filter(d => isObj(d) && Number.isInteger(d.n) && d.n > 0 && typeof d.sig === 'string' && d.sig.length < 2e5).map(d => ({ n: d.n, sig: d.sig })) : [] };
     return r; };
   const num = (v, lo, hi, d) => Number.isFinite(v) && v >= lo && v <= hi ? v : d;
   // Puts a version 4 file's printer, Print, labels, Hardware and Assemble back, and saves them here
   function loadProject(d) {
-    const pr = plainPrinter(d.printer); if (pr) { printer = pr; store.set('printer', printer); }
+    // Every printer (since 2026-12-23), else the one printer a file from before holds
+    const prs = plainPrinters(d.printers), pr = plainPrinter(d.printer);
+    if (prs.length || pr) { printers = prs.length ? prs : [pr]; savePrinters(); renderPrinter(); }
     const P = isObj(d.print) ? d.print : {};
     printSkip = ids(P.skip); savePrintSkip();
     printAids = P.supports === true; store.set('manualSupports', printAids);
@@ -3936,8 +4020,8 @@ button.asn:hover { color: var(--ink); }
     const done = !!(vaultFolder || rememberedFolder);
     $('view-build').innerHTML = `<div class="start"><div><h1>Start your build</h1><p>Three things, once. Print, Hardware and Assemble open as soon as there is a stack. <button type="button" class="linkbtn" id="startOpen" style="display:inline;margin:0;padding:0">Open a saved design…</button></p></div>
       <section class="panel srow"><span class="snum ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
-        <div class="stext"><h2>Your printer</h2><p>Sizes and parts that don’t fit its bed are never offered.</p></div>
-        <button type="button" class="btn sbig" id="startPrinter"><b>${esc(printerName())}</b><span class="mono">${printer.v.join(' × ')} mm</span></button></section>
+        <div class="stext"><h2>${printers.length > 1 ? 'Your printers' : 'Your printer'}</h2><p>${printers.length > 1 ? 'Sizes and parts that none of their beds takes are never offered. Print shares the plates out between them.' : 'Sizes and parts that don’t fit its bed are never offered. Several printers? Add them here: Print shares the plates out between them.'}</p></div>
+        <button type="button" class="btn sbig" id="startPrinter"><b>${esc(printerName())}</b><span class="mono">${printers.length > 1 ? plural(printers.length, 'printer') : printer.v.join(' × ') + ' mm'}</span></button></section>
       ${canPickFolder ? `<section class="panel srow ${done ? '' : 'now'}"><span class="snum ${done ? 'ok' : ''}" aria-hidden="true">${done ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : '2'}</span>
         <div class="stext"><h2>Your Vault folder</h2><p>Choose the unzipped <code>${esc(SRC_DEFAULT)}</code> folder you downloaded from USSA. The configurator reads the part files in it to show your stacks in 3D, in your colors, and to make your print files. Nothing is uploaded.</p>
           ${vaultFolder ? '' : buyVault()}
@@ -4225,7 +4309,7 @@ button.asn:hover { color: var(--ink); }
         <div class="iacts"><button type="button" class="iconbtn sq" data-lgo="-1" aria-label="Level below" aria-keyshortcuts="ArrowDown" title="Level below (↓)" ${i ? '' : 'disabled'}>${icon('down')}</button><button type="button" class="iconbtn sq" data-lgo="1" aria-label="Level above" aria-keyshortcuts="ArrowUp" title="Level above (↑)" ${top ? 'disabled' : ''}>${icon('up')}</button><button type="button" class="iconbtn sq" data-lmenu aria-haspopup="menu" aria-expanded="false" aria-label="Actions for level ${i + 1}" title="Add, move or remove this level">${icon('more')}</button></div></div>
         <h2>${esc(title)}</h2><div class="mono">${Math.round(levelWidth(lv))} × ${Math.round(ext[1])} × ${Math.round(levelHeight(lv))} mm · ${plural(s.prints, 'part')} · ${aboutG(s.g)}</div>${(z => z ? `<div class="mono isheet" data-inside title="${INSIDE_TIP}">${z}</div>` : '')(insideSheet(u, lv.length > 1 ? (ui ? 'right' : 'left') : ''))}</div>
       ${lv.length > 1 ? `<div class="seg ipair" role="group" aria-label="Module to set up">${lv.map((x, j) => `<button type="button" data-umod="${j}" aria-pressed="${j === ui}">${j ? 'Right' : 'Left'}<small>${esc(unitCode(x))}</small></button>`).join('')}</div>` : ''}
-      ${nf.length ? `<div class="alert warn" role="alert"><strong>${plural(nf.length, 'part')} of this level no longer ${nf.length === 1 ? 'fits' : 'fit'} the ${esc(printerName())}</strong><span class="mono">${[...new Set(nf.map(l => esc(l.label) + ' · ' + dimStr(l.file.dims)))].join('<br>')}</span><span>${nf.length === 1 ? 'It is' : 'They are'} left out of the plates. Print ${nf.length === 1 ? 'it' : 'them'} on a bigger printer, or change this level.</span></div>` : ''}
+      ${nf.length ? `<div class="alert warn" role="alert"><strong>${plural(nf.length, 'part')} of this level no longer ${nf.length === 1 ? 'fits' : 'fit'} ${esc(fitsWho())}</strong><span class="mono">${[...new Set(nf.map(l => esc(l.label) + ' · ' + dimStr(l.file.dims)))].join('<br>')}</span><span>${nf.length === 1 ? 'It is' : 'They are'} left out of the plates. Print ${nf.length === 1 ? 'it' : 'them'} on a bigger printer, or change this level.</span></div>` : ''}
       <div class="ibody folds">
         ${fold('l-module', 'Module', [across && across.length > 1 ? (ACROSS[fw].find(x => x[0] === acrossOf(lv)) || [])[1] : '', u.type === 'drawer' ? 'Drawer' : 'Case', u.h + 'F'].filter(Boolean).join(' \u00b7 '), true,
           `${across && across.length > 1 ? `<div class="field"><div class="lbl">Across the width</div><div class="seg across" role="group" aria-label="Across the width">${across.map(([v, label, sub]) => `<button type="button" data-across="${v}" aria-pressed="${acrossOf(lv) === v}">${acrossIcon(v)}<span>${label}</span><small>${sub}</small></button>`).join('')}</div></div>` : ''}
@@ -5197,7 +5281,7 @@ button.asn:hover { color: var(--ink); }
         ${fold('s-size', 'Size and roof', `${fpCode(fp)} \u00b7 ${roof === 'none' ? 'no roof' : esc(rname.toLowerCase()) + ' roof'}${roof === 'grid' && ru.topHandle ? ' \u00b7 carry handle' : ''}`, true,
           `<div class="field"><div class="lbl">Width</div><div class="seg">${segBtns(wOpts, fp.w, 'data-fpw')}</div></div>
           <div class="field"><div class="lbl">Depth <span class="hint">grid units of 42 mm</span></div><div class="seg">${segBtns(dOpts, fp.d, 'data-fpd')}</div>
-            <p class="pnote" style="margin:0">For every level. Sizes too big for the ${esc(printerName())} aren\u2019t offered.</p></div>
+            <p class="pnote" style="margin:0">For every level. Sizes too big for ${esc(fitsWho())} aren\u2019t offered.</p></div>
           <div class="field"><div class="lbl">Roof ${topIsDrawer ? '' : '<span class="hint">the top level is a case: the roof latches onto its lid</span>'}</div><div class="seg wrap">${segBtns(roofs, roof, 'data-roof')}</div></div>
           ${gridOk ? off(['topHandle', 'Carry handle'], { label: 'None' }, { label: 'Handle', sub: '2 \u00d7 M6 \u00d7 50 mm countersunk' }, ru && ru.topHandle, roof === 'grid' ? '' : 'needs the grid roof', 'on the grid roof') : ''}`)}
         ${fold('s-under', 'Under the stack', s.base ? ['base', s.wheels ? 'wheels' : '', foot ? 'foot bar' : '', casters ? 'casters' : ''].filter(Boolean).join(' \u00b7 ') : 'no base', false,
@@ -5318,14 +5402,14 @@ button.asn:hover { color: var(--ink); }
   // Tall, thin parts (height over 4x their narrowest side, like a roof standing on its edge) get a 5 mm brim so they
   // don't wobble loose late in the print. Only when the brim still fits on the bed.
   const needsBrim = f => f.dims[2] > 60 && f.dims[2] / Math.min(f.dims[0], f.dims[1]) > 4;
-  const brimFits = f => Math.max(f.dims[0], f.dims[1]) + 2 * BRIM <= Math.max(printer.v[0], printer.v[1]) - 2 && Math.min(f.dims[0], f.dims[1]) + 2 * BRIM <= Math.min(printer.v[0], printer.v[1]) - 2;
-  const brimOf = f => needsBrim(f) && brimFits(f);
+  const brimFits = (f, V = printer.v) => Math.max(f.dims[0], f.dims[1]) + 2 * BRIM <= Math.max(V[0], V[1]) - 2 && Math.min(f.dims[0], f.dims[1]) + 2 * BRIM <= Math.min(V[0], V[1]) - 2;
+  const brimOf = (f, V) => needsBrim(f) && brimFits(f, V);
   // Room a part's support set keeps clear across its module's top and bottom walls (SUPPORT_SETS[..].room, each side),
   // as extra room on the footprint side that is the module's height (9 + 48 mm per F: 57, 105, 201), the other side
   // being its width. Less when the full room wouldn't fit the bed. [on the long side A, on the short side B]
-  function roomOf(l, A, B, pad) {
+  function roomOf(l, A, B, pad, V = printer.v) {
     const s = SUPPORT_SETS[l.supports]?.room; if (!s) return [0, 0];
-    const f = +(/Module (\d)F/i.exec(l.file.path) || [])[1] || 1, hh = 9 + 48 * f, V = printer.v;
+    const f = +(/Module (\d)F/i.exec(l.file.path) || [])[1] || 1, hh = 9 + 48 * f;
     const along = Math.abs(A - hh) < Math.abs(B - hh) ? 0 : 1;
     const fits = e => { const a = A + 2 * pad + (along ? 0 : 2 * e), b = B + 2 * pad + (along ? 2 * e : 0); return (a <= V[0] + eps && b <= V[1] + eps) || (b <= V[0] + eps && a <= V[1] + eps); };
     let e = s; while (e > 0 && !fits(e)) e = Math.max(0, e - 0.5);
@@ -5338,9 +5422,10 @@ button.asn:hover { color: var(--ink); }
     const turned = Math.abs(it.w - p.a) > eps;
     return [pad + (turned ? p.eb : p.ea), pad + (turned ? p.ea : p.eb)];
   }
-  function planPlates(lines, base) {
-    const V = printer.v, W = V[0] - 2 * MARGIN, H = V[1] - 2 * MARGIN;
-    const ex = preset().excl, KX = ex ? ex[0] + EXCL_CLEAR : 0, KY = ex ? ex[1] + EXCL_CLEAR : 0;
+  // One printer's plates (pr: one of `printers`, the first by default): its bed, its no-print corner
+  function planPlates(lines, base, pr = printer) {
+    const V = pr.v, W = V[0] - 2 * MARGIN, H = V[1] - 2 * MARGIN;
+    const ex = presetOf(pr).excl, KX = ex ? ex[0] + EXCL_CLEAR : 0, KY = ex ? ex[1] + EXCL_CLEAR : 0;
     // Where a row starting at plate height y (absolute mm) may begin, so it stays clear of the no-print corner
     const rowStart = y => (ex && y < KY ? KX : MARGIN);
     const pieces = [], skipped = [];
@@ -5350,7 +5435,7 @@ button.asn:hover { color: var(--ink); }
         // Parts that would only fit tipped onto another face are left out too: a drawer box printed on its side
         // needs heavy supports and is weak along its layers, and as exported it would hang off the plate
         if (l.fit.s === 'no' || l.fit.s === 'reorient') { skipped.push(l); continue; }
-        const [a, b] = l.file.dims, pad = brimOf(l.file) ? BRIM : 0, A = Math.max(a, b), B = Math.min(a, b), [ea, eb] = roomOf(l, A, B, pad);
+        const [a, b] = l.file.dims, pad = brimOf(l.file, V) ? BRIM : 0, A = Math.max(a, b), B = Math.min(a, b), [ea, eb] = roomOf(l, A, B, pad, V);
         pieces.push({ l, pad, ea, eb, a: A + 2 * pad + 2 * ea, b: B + 2 * pad + 2 * eb, care: l.fit.s !== 'ok',
           group: colorKey(l) + (l.supports === true && !mixSupports ? '|sup' : '') }); // a named support set (module shells) stays with the rest
       }
@@ -5486,11 +5571,84 @@ button.asn:hover { color: var(--ink); }
       pl.grams = pl.items.reduce((a, it) => a + gramsOf(it.p.l.file), 0);
       pl.secs = pl.items.reduce((a, it) => a + secsOf(it.p.l.file), 0);
       pl.tallest = Math.max(...pl.items.map(it => it.p.l.file.dims[2]));
+      pl.pr = 0; pl.prn = pr;
     });
     return { plates, skipped: [...new Set(skipped)], skippedN: skipped.length, unbraced };
   }
+  // ---------- several printers: sharing the parts out ----------
+  // How the parts are shared between the printers (Dols, 2026-12-23: "détermine une stratégie"), so that every printer
+  // finishes at about the same time with as few filament changes as can be:
+  // 1. A part only goes to the printers whose bed takes it the best way: lying flat where one of them can, else
+  //    diagonally, else at USSA's angle (a part that lies diagonally prints alone on its plate). A part that only one
+  //    printer takes that way goes there first, whatever it costs that printer.
+  // 2. The rest goes filament by filament, as the plates are grouped (colour, and supports apart when they are), the
+  //    filament with the most print hours first, its longest parts first; parts some printer can't take before those
+  //    every printer takes. A filament stays on the printer it started
+  //    on while that printer is under its share (every part's hours over the number of printers, 2 % over at most);
+  //    then the next part goes to the printer with the fewest hours so far, and the filament carries on there. So a
+  //    printer prints few filaments, and the last parts even the printers out.
+  // 3. USSA's manual supports follow the roofs they stand against: to a printer with one of those roofs left free.
+  // 4. Each printer's parts are laid out on its own bed (planPlates); plates are numbered printer after printer, so a
+  //    number names one plate across all of them. Hours are USSA's H2S figures for every printer (secsOf).
+  // The same parts on the same printers give the same plates, so marking plates printed keeps the plan. A printer added,
+  // removed or changed (or anything else) makes stablePlates lay out what is left again: what was printed stays printed.
+  const pieceSecs = f => secsOf(f) || 1800;
+  const plateGroup = l => colorKey(l) + (l.supports === true && !mixSupports ? '|sup' : '');
+  const isProp = l => /Manual Supports\//.test(l.file.path);
+  function shareOut(lines, base) {
+    const n = printers.length, load = printers.map(() => 0), got = printers.map(() => new Map()), skipped = [];
+    let skippedN = 0;
+    const give = (i, l, k = 1) => { got[i].set(l, (got[i].get(l) || 0) + k); load[i] += pieceSecs(l.file) * k; };
+    const todo = [], props = [];
+    lines.forEach(l => {
+      const left = Math.max(0, l.total - (base[pkey(l)] || 0)); if (!left) return;
+      const rank = printers.map(p => FIT_RANK[fitOf(l.file.dims, p.v, l.file.ex).s]), best = Math.min(...rank);
+      const can = canPrint(Object.keys(FIT_RANK)[best]) ? rank.map((r, i) => r === best ? i : -1).filter(i => i >= 0) : [];
+      if (!can.length) { skipped.push(l); skippedN += left; return; }
+      (isProp(l) ? props : todo).push({ l, left, can, h: pieceSecs(l.file), g: plateGroup(l) });
+    });
+    todo.filter(t => t.can.length === 1).forEach(t => give(t.can[0], t.l, t.left)); // 1
+    const rest = todo.filter(t => t.can.length > 1);
+    const share = (load.reduce((a, x) => a + x, 0) + rest.reduce((a, t) => a + t.h * t.left, 0)) / n * 1.02;
+    // Parts fewer printers take go before the parts any printer takes, so a small printer gets what only it and a few
+    // others can print while they still have room, and the parts any printer takes even them out last
+    const groups = new Map(); rest.forEach(t => { const k = (t.can.length < n ? 0 : 1) + '|' + t.g; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); });
+    const order = [...groups].map(([g, ts]) => ({ g, tier: +g[0], ts: ts.sort((a, b) => b.h - a.h), h: ts.reduce((a, t) => a + t.h * t.left, 0) }))
+      .sort((a, b) => a.tier - b.tier || b.h - a.h || (a.g < b.g ? -1 : 1));
+    const least = can => can.reduce((m, i) => load[i] < load[m] - 1e-6 ? i : m, can[0]);
+    for (const G of order) { // 2
+      let cur = -1;
+      for (const t of G.ts) for (let k = 0; k < t.left; k++) {
+        if (!t.can.includes(cur) || load[cur] + t.h > share) cur = least(t.can);
+        give(cur, t.l);
+      }
+    }
+    for (const t of props) for (let k = 0; k < t.left; k++) { // 3: roofs as planPlates pairs them (same height, thin, lying flat)
+      const z = t.l.file.dims[2];
+      const room = i => [...got[i]].reduce((a, [l, c]) => a + (!l.aid && !isProp(l) && Math.abs(l.file.dims[2] - z) < 1.5 && l.file.dims[1] <= 30 && fitOf(l.file.dims, printers[i].v, l.file.ex).s === 'ok' ? c : 0), 0)
+        - [...got[i]].reduce((a, [l, c]) => a + (isProp(l) && Math.abs(l.file.dims[2] - z) < 1.5 ? c : 0), 0);
+      const free = t.can.filter(i => room(i) > 0);
+      give(free.length ? free.reduce((m, i) => room(i) > room(m) ? i : m, free[0]) : least(t.can), t.l);
+    }
+    // Each printer's lines, in the build's order, each with that printer's fit and its own count
+    const parts = got.map((m, i) => lines.filter(l => m.has(l)).map(l => ({ ...l, fit: fitOf(l.file.dims, printers[i].v, l.file.ex), total: m.get(l) })));
+    return { parts, load, skipped, skippedN };
+  }
+  // Every printer's plates, numbered one after the other (pl.pr: the printer's place in the list, pl.prn: the printer)
+  function planFleet(lines, base) {
+    if (printers.length === 1) return planPlates(lines, base, printer); // as it always was
+    const sh = shareOut(lines, base), plates = [], unbraced = [];
+    sh.parts.forEach((ls, i) => {
+      if (!ls.length) return;
+      const r = planPlates(ls, {}, printers[i]);
+      r.plates.forEach(pl => { pl.pr = i; pl.prn = printers[i]; plates.push(pl); });
+      unbraced.push(...r.unbraced);
+    });
+    plates.forEach((pl, k) => { pl.n = k + 1; });
+    return { plates, skipped: sh.skipped, skippedN: sh.skippedN, unbraced };
+  }
   function plateSvg(pl, mini) {
-    const V = printer.v;
+    const V = (pl.prn || printer).v;
     const items = pl.items.map((it, k) => {
       const f = colorHex(pl.color);
       const label = pl.lines.findIndex(x => x.l === it.p.l) + 1;
@@ -5512,7 +5670,7 @@ button.asn:hover { color: var(--ink); }
         (Math.min(rw, rh) > 12 ? `<text x="${rx + rw / 2}" y="${ry + rh / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${LIGHT_FILL(pl.color) ? '#222' : '#fff'}">${label}</text>` : '');
     }).join('');
     // Drawn as in Bambu Studio's top view: back of the plate at the top, front (door side) at the bottom
-    const ex = preset().excl, pid = 'nop' + pl.n + (mini ? 'm' : '');
+    const ex = presetOf(pl.prn || printer).excl, pid = 'nop' + pl.n + (mini ? 'm' : '');
     const noPrint = ex ? `<defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="var(--bad)" fill-opacity=".35"/></pattern></defs>
       <rect x="0" y="${V[1] - ex[1]}" width="${ex[0]}" height="${ex[1]}" fill="url(#${pid})" stroke="var(--bad)" stroke-opacity=".5" stroke-width="1"><title>No-print zone</title></rect>` : '';
     // The sheet's thumbnail: the bed, the no-print corner, the parts and the front edge, without numbers or words
@@ -5531,7 +5689,7 @@ button.asn:hover { color: var(--ink); }
     const sig = pl => pl.lines.map(x => pkey(x.l) + '*' + x.count).sort().join('|');
     const keys = lines.map(pkey);
     const tryPlan = st => {
-      const r = planPlates(lines, st.base);
+      const r = planFleet(lines, st.base);
       const pool = st.done.slice(), want = {};
       keys.forEach(k => { want[k] = st.base[k] || 0; });
       r.plates.forEach(pl => {
@@ -5626,6 +5784,21 @@ button.asn:hover { color: var(--ink); }
   const PS_NAMES = { walls: 'Walls', infill: 'Infill', pattern: 'Infill pattern', shells: 'Top and bottom layers', supports: 'Supports' };
   const psWord = (k, v) => k === 'walls' ? v + ' walls' : k === 'infill' ? v + '%' : k === 'shells' ? v + ' layers' : k === 'supports' ? 'supports ' + v : PS_OPTS.pattern.find(o => o.v === v).label.toLowerCase();
   const psSum = s => PS_KEYS.filter(k => s[k]).map(k => psWord(k, s[k])).join(' \u00b7 ');
+  // Print's "Printers" panel (several printers, Dols 2026-12-23): when they are all done, what each one has left (its
+  // plates, its hours as a bar against the longest, its filaments) and how the parts were shared (shareOut)
+  function fleetPanel(allPlates) {
+    const rows = printers.map((p, i) => { const ps = allPlates.filter(pl => pl.pr === i), left = ps.filter(pl => !pl.done);
+      return { i, p, ps, left, s: left.reduce((a, pl) => a + pl.secs, 0), cols: [...new Set(left.map(pl => pl.color))].sort((x, y) => colorOrder(x) - colorOrder(y)) }; });
+    const end = Math.max(0, ...rows.map(r => r.s)), all = rows.reduce((a, r) => a + r.s, 0);
+    return `<section class="panel pfleet" id="pFleet" aria-label="Printers">
+      <div class="ihead"><span class="v3-sec">Printers</span><h2>${end ? `All done in ${aboutH(end)}` : 'All printed'}</h2><div class="mono">${plural(printers.length, 'printer')} side by side${end ? ` \u00b7 ${aboutH(all)} of printing in all` : ''}</div></div>
+      <div class="ibody"><ul class="fleet">${rows.map(r => `<li><span class="prnum" aria-hidden="true">${r.i + 1}</span><span class="fn"><b>${esc(prLabel(r.i))}</b>
+          <small>${r.left.length ? `${plural(r.left.length, 'plate')} left \u00b7 ${aboutH(r.s)}` : r.ps.length ? 'All its plates printed' : 'No plates: the others take what is left'}</small>
+          <span class="bar2" role="img" aria-label="${r.left.length ? hoursStr(r.s) + ' of printing left' : 'nothing left'}"><i style="width:${end ? Math.max(2, Math.round(r.s / end * 100)) : 0}%"></i></span></span>
+          <span class="fcols">${r.cols.map(k => `<span class="dot2" style="background:${colorHex(k)}" title="${esc(colorName(k))}"></span>`).join('')}</span></li>`).join('')}</ul>
+        <details class="info" data-k="fleet" ${openInfo.has('fleet') ? 'open' : ''}><summary>How the parts are shared</summary><p>So that your printers finish together with few filament changes. A part only goes to the printers whose bed takes it the best way (flat rather than diagonally, which prints it alone on its plate): the parts only the bigger one takes go there first. The rest goes filament by filament, the one with the most hours first: a filament stays on one printer until that printer has its share of the hours, then carries on on the printer with the fewest. Plates are numbered printer after printer. Add, remove or change a printer and what is left is shared out again; what you printed stays printed. The hours are USSA’s for an H2S: a slower printer finishes later.</p></details>
+        <div class="actions"><button type="button" class="btn" data-fleet-edit>Change printers\u2026</button>${printers.length < PRINTERS_MAX ? '<button type="button" class="btn" data-fleet-edit="add">Add a printer</button>' : ''}</div></div></section>`;
+  }
   // Print's "Filament" panel: each colour on these plates, its weight and its 1 kg spools, and what is left of it once
   // some is printed (filamentUse). An estimate: supports, brims and purge are not counted.
   function filamentPanel(fu) {
@@ -5682,7 +5855,9 @@ button.asn:hover { color: var(--ink); }
     const missing = vaultFolder ? neededPaths(target).filter(p => !findFile(vaultFolder.files, p)) : [];
     if (plateFilter === 'missing' && !missing.length) plateFilter = 'all';
     const colors = [...new Set(allPlates.map(pl => pl.color))].sort((x, y) => colorOrder(x) - colorOrder(y));
-    if (!['all', 'printed', 'missing'].includes(plateFilter) && !colors.includes(plateFilter)) plateFilter = 'all';
+    const many = printers.length > 1, prIn = many ? printers.map((p, i) => i).filter(i => allPlates.some(pl => pl.pr === i)) : [];
+    const prOf = k => /^pr:\d+$/.test(k) ? +k.slice(3) : null; // a printer's pill: 'pr:<its place in the list>'
+    if (!['all', 'printed', 'missing'].includes(plateFilter) && !colors.includes(plateFilter) && !prIn.includes(prOf(plateFilter))) plateFilter = 'all';
     const sel = allPlates.find(pl => pl.n === selPlate) || next || allPlates[0];
     selPlate = sel ? sel.n : null;
     const gramsOfPlates = ps => ps.reduce((a, pl) => a + pl.grams, 0), secsOfPlates = ps => ps.reduce((a, pl) => a + pl.secs, 0);
@@ -5692,50 +5867,62 @@ button.asn:hover { color: var(--ink); }
     const hoursLine = !sTotal ? '' : `<div class="phours"><span class="mono">${!sLeft ? `All printed · ${aboutH(sTotal)} of printing in all` : sDone ? `${aboutH(sLeft)} of printing left · ${aboutH(sTotal)} in all` : `${aboutH(sTotal)} of printing`}</span>
       <details class="info" data-k="hours" ${openInfo.has('hours') ? 'open' : ''}><summary>Where the hours come from</summary><p>${ussaPct}% of these hours are <a href="${USSA_TIMES}" target="_blank" rel="noopener">USSA’s own print times</a>, sliced on a Bambu Lab H2S with its basic settings: module shells, boxes, fronts, lids, runners, keys and springs. The rest (roofs, bases, handles, wheels, dividers, hinges, locks…) is estimated from each part’s size, about a fifth off either way. Plate changes, other printers and other settings change them: take them as a guide.</p></details></div>`;
     // Export: what the button makes on this printer, and what stops it
-    const bambu = !!preset().bambu, hasFolder = !!(vaultFolder || rememberedFolder);
+    const bambu = !!presetOf((sel && sel.prn) || printer).bambu, hasFolder = !!(vaultFolder || rememberedFolder);
     const which = picked.length ? plural(picked.length, 'selected plate') : plates.length === allPlates.length ? plural(plates.length, 'plate') : plural(plates.length, 'plate') + ' left';
     const exportSub = bambu ? `One .3mf · ${which} as tabs · set up for the ${esc(printerShort())}` : `A zip · ${which}, one .3mf each, parts already placed`;
+    // Several printers: one button per printer with plates in the download, each its own file for that printer
+    const prT = [...new Set(target.map(pl => pl.pr))].sort((a, b) => a - b);
+    const makeBtn = i => { const ps = target.filter(pl => pl.pr === i), bb = !!presetOf(printers[i]).bambu, w = plural(ps.length, picked.length ? 'selected plate' : 'plate');
+      return `<button type="button" class="xbtn" data-make="${i}"${missing.length ? ' disabled' : ''}><b>${bb ? 'Bambu Studio project' : 'Plate files'} for the ${esc(prLabel(i))}</b><span class="mono">${bb ? `One .3mf · ${w} as tabs` : `A zip · ${w}, one .3mf each`}</span></button>`; };
     const exportBtn = !canMake ? '<p class="pnote" style="margin:0">Open this page on a computer with your Vault download to make the print files.</p>'
       : !target.length ? ''
-      : `<button type="button" class="xbtn" id="gMake"${missing.length ? ' disabled' : ''}>${hasFolder ? `<b>${bambu ? 'Download the Bambu Studio project' : 'Download the plate files'}</b><span class="mono">${exportSub}</span>` : `<b>Choose your Vault folder to make the files</b><span class="mono">Then: ${bambu ? `one .3mf · ${which} as tabs` : `a zip, ${which}, one .3mf each`}</span>`}</button>`;
+      : many && hasFolder ? prT.map(makeBtn).join('')
+      : `<button type="button" class="xbtn" id="gMake"${missing.length ? ' disabled' : ''}>${hasFolder ? `<b>${bambu ? 'Download the Bambu Studio project' : 'Download the plate files'}</b><span class="mono">${exportSub}</span>` : `<b>Choose your Vault folder to make the files</b><span class="mono">Then: ${many ? `${which}, one file for each printer` : bambu ? `one .3mf · ${which} as tabs` : `a zip, ${which}, one .3mf each`}</span>`}</button>`;
     const missingPlates = missing.length ? target.filter(pl => pl.items.some(it => missing.includes(it.p.l.file.path))) : [];
     const alerts = [
       b.towerIssues.length ? `<div class="alert bad"><strong>Some stacks won’t fit together as designed.</strong><span>${b.towerIssues.map(esc).join(' ')} Fix them in Design before printing.</span></div>` : '',
       missing.length ? `<div class="alert bad" role="alert"><strong>${plural(missing.length, 'part')} not found in “${esc(vaultFolder.name)}”</strong><span class="mono">${missing.slice(0, 8).map(p => esc(fileName(p))).join(' · ')}${missing.length > 8 ? ` and ${missing.length - 8} more` : ''}</span>
         <span>${missing.length * 2 < neededPaths(target).length ? `If that is the Vault download, your copy may name these differently from the one this configurator knows (${esc(SRC_DEFAULT)}).` : 'Pick the Vault download folder itself, not one of its subfolders.'}</span>
         <div class="actions"><button type="button" class="btn primary" id="gPick">Choose another folder…</button><button type="button" class="btn" id="gShowMissing">Show the plates they are on</button></div></div>` : '',
-      skipped.length ? `<div class="alert warn" role="alert"><strong>${plural(skippedN, 'part')} no longer ${skippedN === 1 ? 'fits' : 'fit'} the ${esc(printerName())} and ${skippedN === 1 ? 'is' : 'are'} left out of the plates</strong><span class="mono">${skipped.map(l => { const n = Math.max(0, l.total - (pst.base[pkey(l)] || 0)); return (n > 1 ? n + '× ' : '') + esc(l.label) + ' · ' + dimStr(l.file.dims) + (l.fit.s === 'reorient' ? ', only tipped on its side' : ''); }).join('<br>')}</span><span>Print ${skippedN === 1 ? 'it' : 'them'} on a bigger printer, or change that level in Design.</span>
+      skipped.length ? `<div class="alert warn" role="alert"><strong>${plural(skippedN, 'part')} no longer ${skippedN === 1 ? 'fits' : 'fit'} ${esc(fitsWho())} and ${skippedN === 1 ? 'is' : 'are'} left out of the plates</strong><span class="mono">${skipped.map(l => { const n = Math.max(0, l.total - (pst.base[pkey(l)] || 0)); return (n > 1 ? n + '× ' : '') + esc(l.label) + ' · ' + dimStr(l.file.dims) + (l.fit.s === 'reorient' ? ', only tipped on its side' : ''); }).join('<br>')}</span><span>Print ${skippedN === 1 ? 'it' : 'them'} on a bigger printer, or change that level in Design.</span>
         <div class="actions"><button type="button" class="btn" data-go="build">Show it in Design</button></div></div>` : '',
       unbraced.length ? `<div class="alert warn"><strong>${plural(unbraced.length, 'manual support')} left out.</strong><span>A manual support only helps standing against the end of a roof of the same depth while both print, and this build has no roof free for ${unbraced.length === 1 ? 'it' : 'these'}: ${Object.entries(unbraced.reduce((m, l) => { const k = fileName(l.file.path).replace(/\.stl$/i, ''); m[k] = (m[k] || 0) + 1; return m; }, {})).map(([k, n]) => n + '× ' + k).join(', ')}.</span></div>` : '',
     ].join('');
     // The sheet
-    const card = pl => {
+    const card = (pl, withPr) => {
       const isNext = next && pl.n === next.n, note = plateNote(pl, isNext), on = sel && pl.n === sel.n, tick = plateSel.ns.has(pl.n);
       return `<div class="pcard${pl.done ? ' done' : ''}${on ? ' on' : ''}${tick ? ' picked' : ''}" data-pn="${pl.n}">
         <button type="button" data-pick="${pl.n}" aria-pressed="${on}" title="Show this plate" aria-label="Plate ${pl.n}, show its layout"><span class="pn">Plate ${two(pl.n)}</span>
-          ${plateSvg(pl, true)}<span class="mono pm">${plural(pl.items.length, 'part')} · ${aboutG(pl.grams)}</span><span class="mono pm">${aboutH(pl.secs)} to print</span><span class="pflag ${pl.done ? 'ok' : isNext ? 'next' : 'flag'}">${esc(note)}</span></button>
+          ${plateSvg(pl, true)}${many && withPr ? `<span class="mono pm prtag">${esc(prLabel(pl.pr))}</span>` : ''}<span class="mono pm">${plural(pl.items.length, 'part')} · ${aboutG(pl.grams)}</span><span class="mono pm">${aboutH(pl.secs)} to print</span><span class="pflag ${pl.done ? 'ok' : isNext ? 'next' : 'flag'}">${esc(note)}</span></button>
         <label class="ptick" title="Tick it for the download"><input type="checkbox" data-tick="${pl.n}" ${tick ? 'checked' : ''} aria-label="Tick plate ${pl.n} for the download"></label></div>`;
     };
     const head = (name, hex, meta, key) => `<div class="pgroup" data-pgk="${esc(key)}"><h2><span class="dot2" style="background:${hex}"></span>${esc(name)}</h2><span class="mono">${meta}</span></div>`;
     let sheet = '';
-    if (plateFilter === 'missing') sheet = head('Plates with parts not found', 'var(--bad)', plural(missingPlates.length, 'plate'), 'missing') + missingPlates.map(card).join('');
+    if (plateFilter === 'missing') sheet = head('Plates with parts not found', 'var(--bad)', plural(missingPlates.length, 'plate'), 'missing') + missingPlates.map(pl => card(pl, true)).join('');
     else {
-      colors.forEach(k => {
-        if (plateFilter !== 'all' && plateFilter !== k) return;
-        const ps = allPlates.filter(pl => pl.color === k), todo = ps.filter(pl => !pl.done);
-        sheet += head(colorName(k), colorHex(k), `${plMeta(ps)} · ${todo.length ? todo.length + ' left' : 'all printed'}`, k) + todo.map(card).join('');
+      // Several printers: each printer's plates under its name, by filament as with one
+      (many ? prIn : [null]).forEach(i => {
+        const fp = prOf(plateFilter); if (fp != null && fp !== i) return;
+        const mine = i == null ? allPlates : allPlates.filter(pl => pl.pr === i), left = mine.filter(pl => !pl.done);
+        if (i != null) sheet += `<div class="pgroup prgroup" data-pgk="pr:${i}"><h2><span class="prnum" aria-hidden="true">${i + 1}</span>${esc(prLabel(i))}</h2><span class="mono">${left.length ? `${plural(left.length, 'plate')} left · ${aboutH(left.reduce((a, pl) => a + pl.secs, 0))}` : 'all printed'} · ${printers[i].v[0]} × ${printers[i].v[1]} mm bed</span></div>`;
+        colors.forEach(k => {
+          if (plateFilter !== 'all' && fp == null && plateFilter !== k) return;
+          const ps = mine.filter(pl => pl.color === k), todo = ps.filter(pl => !pl.done);
+          if (!ps.length) return;
+          sheet += head(colorName(k), colorHex(k), `${plMeta(ps)} · ${todo.length ? todo.length + ' left' : 'all printed'}`, k) + todo.map(pl => card(pl)).join('');
+        });
       });
       if (plateFilter === 'all' || plateFilter === 'printed')
-        sheet += head('Printed', 'var(--ok)', printedPl.length ? `${plMeta(printedPl)} · tick one to print it again` : 'Nothing printed yet', 'printed') + printedPl.map(card).join('');
+        sheet += head('Printed', 'var(--ok)', printedPl.length ? `${plMeta(printedPl)} · tick one to print it again` : 'Nothing printed yet', 'printed') + printedPl.map(pl => card(pl, true)).join('');
     }
     // One line of pills: All, one per filament, Printed, each with its plate count. The weight and "N left" are in
     // each group's header below (UX audit D2).
     // A pill names the colour without its line ("Cobalt Blue", not "Cobalt Blue · PLA Basic") unless two share a name
     const short = k => colorName(k).split(' · ')[0], shortOk = k => colors.filter(c => short(c) === short(k)).length < 2;
     const chip = (key, label, hex, n, full = label) => `<button type="button" class="fchip" data-filter="${esc(key)}" aria-pressed="${plateFilter === key}" title="${esc(full)}: ${plural(n, 'plate')}">${hex ? `<span class="dot2" style="background:${hex}"></span>` : ''}<b>${esc(label)}</b><span class="mono">${n}</span></button>`;
-    const chips = chip('all', 'All', '', allPlates.length, 'All plates') + colors.map(k => chip(k, shortOk(k) ? short(k) : colorName(k), colorHex(k), allPlates.filter(pl => pl.color === k).length, colorName(k))).join('') + chip('printed', 'Printed', 'var(--ok)', printedPl.length, 'Printed');
+    const chips = chip('all', 'All', '', allPlates.length, 'All plates') + prIn.map(i => chip('pr:' + i, prLabel(i), '', allPlates.filter(pl => pl.pr === i).length, prLabel(i) + ', its plates')).join('') + colors.map(k => chip(k, shortOk(k) ? short(k) : colorName(k), colorHex(k), allPlates.filter(pl => pl.color === k).length, colorName(k))).join('') + chip('printed', 'Printed', 'var(--ok)', printedPl.length, 'Printed');
     // The ticked plates: what the downloads hold, and one button to mark them all printed
-    const shown = plateFilter === 'missing' ? missingPlates : plateFilter === 'printed' ? printedPl : allPlates.filter(pl => !pl.done && (plateFilter === 'all' || pl.color === plateFilter));
+    const shown = plateFilter === 'missing' ? missingPlates : plateFilter === 'printed' ? printedPl : allPlates.filter(pl => !pl.done && (plateFilter === 'all' || pl.color === plateFilter || pl.pr === prOf(plateFilter)));
     const pickedTodo = picked.filter(pl => !pl.done), pickedDone = picked.filter(pl => pl.done);
     // The bar shows only while a plate is ticked; the card's tick says what it does in its title (UX audit D3, D4)
     const selBar = !picked.length ? ''
@@ -5751,7 +5938,7 @@ button.asn:hover { color: var(--ink); }
       <div class="psel-head"><div><span class="v3-sec">Selected plate</span><h2>Plate ${two(sel.n)}</h2><span class="mono">${plural(sel.items.length, 'part')} · ${aboutG(sel.grams)} · ${aboutH(sel.secs)} · ${Math.round(sel.tallest)} mm tall</span></div>
         <div class="pnav"><button type="button" class="iconbtn sq" data-step="-1" aria-label="Previous plate" ${idx > 0 ? '' : 'disabled'}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="iconbtn sq" data-step="1" aria-label="Next plate" ${idx < allPlates.length - 1 ? '' : 'disabled'}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
       <button type="button" class="btn ${sel.done ? '' : 'primary'} big" id="pToggle">${sel.done ? 'Printed. Undo' : 'Mark as printed'}</button>
-      <div class="ptags"><span class="ftag"><span class="dot2" style="background:${colorHex(sel.color)}"></span>${esc(colorName(sel.color))}</span>${selFlag && selFlag !== 'Printed' ? `<span class="ftag flag">${esc(selFlag)}</span>` : ''}<button type="button" class="iconbtn sq pmore" data-pmenu="${sel.n}" aria-haspopup="menu" aria-expanded="false" aria-label="Plate ${sel.n}: more" title="More for this plate (or right-click a plate)">${icon('more')}</button></div>
+      <div class="ptags">${many ? `<span class="ftag prtag"><span class="prnum" aria-hidden="true">${sel.pr + 1}</span>${esc(prLabel(sel.pr))}</span>` : ''}<span class="ftag"><span class="dot2" style="background:${colorHex(sel.color)}"></span>${esc(colorName(sel.color))}</span>${selFlag && selFlag !== 'Printed' ? `<span class="ftag flag">${esc(selFlag)}</span>` : ''}<button type="button" class="iconbtn sq pmore" data-pmenu="${sel.n}" aria-haspopup="menu" aria-expanded="false" aria-label="Plate ${sel.n}: more" title="More for this plate (or right-click a plate)">${icon('more')}</button></div>
       ${plateSvg(sel)}
       ${sel.care ? `<div class="alert ${sel.items[0].diag || sel.items[0].asis ? 'ok' : 'warn'}" style="font-size:13px">${sel.items[0].asis ? 'Kept at the angle USSA exported it, where it just fits this bed. Check it in the slicer before printing.' : sel.items[0].diag ? 'Too long to lie straight, so it’s placed diagonally, the way USSA exported it.' : 'Lay this part on a different face than exported to fit; check supports.'}</div>` : ''}
       <div class="plist">${sel.lines.map((x, i) => `<div class="prow"><span class="pk" style="background:${colorHex(sel.color)};color:${LIGHT_FILL(sel.color) ? '#222' : '#fff'}">${i + 1}</span><span class="q num">${x.count}×</span><span class="lbl"><b>${esc(x.l.label)}</b><small class="mono">${esc(fileName(x.l.file.path))}</small></span>${x.l.walls ? `<span class="tag wall">${x.l.walls} walls${x.l.infill ? ' · ' + x.l.infill + '%' : ''}</span>` : ''}${x.l.supports ? '<span class="tag sup">supports</span>' : ''}</div>`).join('')}</div></aside>`;
@@ -5763,12 +5950,13 @@ button.asn:hover { color: var(--ink); }
     // Pieces of these plates taken off by the "Already printed" list
     const nHave = haveLines(b.lines).reduce((a, l) => a + Math.min(onHand[pkey(l)] || 0, l.total), 0);
     const opts = `<section class="panel popts" aria-label="Plate options">
-      <div class="ihead"><span class="v3-sec">Plate options</span><h2>${plural(allPlates.length, 'plate')}</h2><div class="mono">${esc(printerShort())} · ${printer.v[0]} × ${printer.v[1]} mm bed</div></div>
+      <div class="ihead"><span class="v3-sec">Plate options</span><h2>${plural(allPlates.length, 'plate')}</h2><div class="mono">${many ? printers.map((p, i) => `${esc(prLabel(i))} ${p.v[0]} × ${p.v[1]}`).join(' · ') + ' mm' : `${esc(printerShort())} · ${printer.v[0]} × ${printer.v[1]} mm bed`}</div></div>
       <div class="ibody">
         ${popt('mixSupports', 'Parts with supports', mixSupports ? 'fewer plates' : 'plates of their own', '', pbool('mixSupports', { label: 'Plates of their own' }, { label: 'Fewer plates', sub: 'shared, supports on just for them' }, mixSupports))}
         ${popt('printAids', 'Manual supports', printAids ? 'one per roof' : 'none', 'USSA’s prop for each drawer roof', pbool('printAids', { label: 'None' }, { label: 'One per roof', sub: 'standing against it' }, printAids))}
         ${hasLabels ? popt('labelsApart', 'Labels', labelsApart ? 'own plate' : 'with the rest', `On a plate of their own, they print in one go with their text${labelRelief ? '' : ' (none: Raised text is None)'}. Their text, its font, size and relief: a level\u2019s Label section in Design.`, pbool('labelsApart', { label: 'With the rest' }, { label: 'Own plate' }, labelsApart)) : ''}
-        <div class="pfoot"><details class="info" data-k="plates" ${openInfo.has('plates') ? 'open' : ''}><summary>How plates are laid out</summary><p>Plates follow the colors chosen in Design. Plate numbers stay the same when you mark plates printed, so they keep matching your slicer project. Each plate stays under one 1 kg spool, on a ${printer.v[0]} × ${printer.v[1]} mm bed with 5 mm edges. ${mixSupports ? 'TPU parts get their own plates. Parts that need supports share plates with the rest: the Bambu Studio project turns supports on for just those parts. If you drag STLs in by hand, turn supports on for those parts yourself.' : 'Parts that need supports or TPU get their own plates, so you never change slicer settings in the middle of a plate.'} Module shells stay with the rest: their supports are light (tree, from the build plate only, critical regions only, 80° threshold) and the Bambu Studio project turns them on for the shells alone. Each shell keeps 15 mm clear beyond its top and bottom walls for them (dashed). Parts with supports keep as much room from their neighbours as Bambu’s supports for them spread. Tall parts printed on an edge get straight supports instead of tree supports. Plates are drawn like the slicer’s top view: front at the bottom, the printer’s no-print corner hatched in red.</p></details>
+        <div class="pfoot"><details class="info" data-k="plates" ${openInfo.has('plates') ? 'open' : ''}><summary>How plates are laid out</summary><p>Plates follow the colors chosen in Design. Plate numbers stay the same when you mark plates printed, so they keep matching your slicer project. Each plate stays under one 1 kg spool, on ${many ? 'its printer’s own bed' : `a ${printer.v[0]} × ${printer.v[1]} mm bed`} with 5 mm edges. ${mixSupports ? 'TPU parts get their own plates. Parts that need supports share plates with the rest: the Bambu Studio project turns supports on for just those parts. If you drag STLs in by hand, turn supports on for those parts yourself.' : 'Parts that need supports or TPU get their own plates, so you never change slicer settings in the middle of a plate.'} Module shells stay with the rest: their supports are light (tree, from the build plate only, critical regions only, 80° threshold) and the Bambu Studio project turns them on for the shells alone. Each shell keeps 15 mm clear beyond its top and bottom walls for them (dashed). Parts with supports keep as much room from their neighbours as Bambu’s supports for them spread. Tall parts printed on an edge get straight supports instead of tree supports. Plates are drawn like the slicer’s top view: front at the bottom, the printer’s no-print corner hatched in red.</p></details>
+        ${many ? '' : `<p class="pnote" style="margin:0">Several printers? <button type="button" class="linkbtn" data-fleet-edit style="display:inline;margin:0;padding:0">Add a printer</button> and the plates are shared out between them.</p>`}
         ${done ? '<button type="button" class="btn" id="resetPrinted">Reset all progress</button>' : ''}</div>
       </div></section>`;
     $('view-print').innerHTML = `<div class="prt">
@@ -5794,7 +5982,7 @@ button.asn:hover { color: var(--ink); }
         <div class="actions" style="padding:0 18px 16px"><button class="btn" id="copyAll">Copy part list</button></div></details>`}
       `}
       </div>
-      <div class="pside">${detail}${none ? '' : filamentPanel(fUse)}${opts}${none ? '' : partsPanel(b.lines)}</div></div>`;
+      <div class="pside">${detail}${none || !many ? '' : fleetPanel(allPlates)}${none ? '' : filamentPanel(fUse)}${opts}${none ? '' : partsPanel(b.lines)}</div></div>`;
     const V = $('view-print');
     const markPlate = (pl, on, quiet) => {
       if (on) { pl.lines.forEach(x => { printed[pkey(x.l)] = (printed[pkey(x.l)] || 0) + x.count; }); pst.done.push({ n: pl.n, sig: pl.sig }); }
@@ -5843,11 +6031,11 @@ button.asn:hover { color: var(--ink); }
     // A plate's menu (issue #93): a right-click on its card, or the selected plate's "⋯". What a plate's own buttons do,
     // and what needed the ticks before: download it alone, tick it or every plate of its filament, its parts' settings.
     const plateMenu = pl => {
-      const tick = plateSel.ns.has(pl.n), miss = missing.length && pl.items.some(it => missing.includes(it.p.l.file.path));
+      const tick = plateSel.ns.has(pl.n), miss = missing.length && pl.items.some(it => missing.includes(it.p.l.file.path)), bambu = !!presetOf(pl.prn || printer).bambu;
       const roles = [...new Set(pl.lines.map(x => x.l.role))], same = allPlates.filter(p => p.color === pl.color && !p.done);
       const dlWhy = !canMake ? 'Open this page on a computer with your Vault download to make the print files' : miss ? 'Some of its parts aren\u2019t in your Vault folder' : '';
       const to = el => { if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-      return { head: `Plate ${two(pl.n)}${pl.done ? ' \u00b7 printed' : ''}`, sub: `${colorName(pl.color).split(' \u00b7 ')[0]} \u00b7 ${plural(pl.items.length, 'part')} \u00b7 ${aboutG(pl.grams)} \u00b7 ${aboutH(pl.secs)}`, items: [
+      return { head: `Plate ${two(pl.n)}${pl.done ? ' \u00b7 printed' : ''}`, sub: `${many ? prLabel(pl.pr) + ' \u00b7 ' : ''}${colorName(pl.color).split(' \u00b7 ')[0]} \u00b7 ${plural(pl.items.length, 'part')} \u00b7 ${aboutG(pl.grams)} \u00b7 ${aboutH(pl.secs)}`, items: [
         { icon: 'chev', label: 'Show this plate', dis: selPlate === pl.n, fn: () => { selPlate = pl.n; renderPrint(); } },
         { icon: 'check', label: tick ? 'Untick it' : 'Tick it for the download', fn: () => { tick ? plateSel.ns.delete(pl.n) : plateSel.ns.add(pl.n); renderPrint(); } },
         { icon: 'check', label: `Tick the ${same.length} ${colorName(pl.color).split(' \u00b7 ')[0]} plates left`, dis: same.length < 2 || same.every(p => plateSel.ns.has(p.n)), fn: () => { same.forEach(p => plateSel.ns.add(p.n)); renderPrint(); } },
@@ -5874,9 +6062,9 @@ button.asn:hover { color: var(--ink); }
     // Right-click menus of the rest of Print (section "right-click menus, everywhere"): the selected plate's buttons, a
     // filament's pill or heading (tick its plates, show only them), a stack in the rail, the downloads, the selection bar
     const ticked = pl => plateSel.ns.has(pl.n);
-    const platesOf = k => k === 'printed' ? printedPl : k === 'missing' ? missingPlates : k === 'all' ? plates : allPlates.filter(pl => pl.color === k && !pl.done);
+    const platesOf = k => k === 'printed' ? printedPl : k === 'missing' ? missingPlates : k === 'all' ? plates : prOf(k) != null ? plates.filter(pl => pl.pr === prOf(k)) : allPlates.filter(pl => pl.color === k && !pl.done);
     const groupMenu = k => {
-      const ps = platesOf(k), name = k === 'all' ? 'All plates' : k === 'printed' ? 'Printed' : k === 'missing' ? 'Parts not found' : colorName(k).split(' \u00b7 ')[0];
+      const ps = platesOf(k), name = k === 'all' ? 'All plates' : k === 'printed' ? 'Printed' : k === 'missing' ? 'Parts not found' : prOf(k) != null ? prLabel(prOf(k)) : colorName(k).split(' \u00b7 ')[0];
       return { head: 'Plates', sub: name, items: [
         { icon: 'chev', label: k === 'all' ? 'Show every plate' : `Show only these plates`, dis: plateFilter === k, fn: () => { plateFilter = k; renderPrint(); } },
         ...(k !== 'all' ? [{ icon: 'chev', label: 'Show every plate', dis: plateFilter === 'all', fn: () => { plateFilter = 'all'; renderPrint(); } }] : []),
@@ -5899,7 +6087,10 @@ button.asn:hover { color: var(--ink); }
       }],
       ['print/already-printed', '[data-phave]', () => ({ head: 'Already printed', sub: 'Parts printed before', items: [{ icon: 'chev', label: printHave ? 'Back to the plates' : 'Show the list', fn: () => { printHave = !printHave; renderPrint(); } }] })],
       ['print/part-row', '#view-print .xitem', r => { const bs = ctxMirror(r.querySelectorAll('button')); return bs.length ? { head: 'Part', sub: ((r.querySelector('.lbl b') || {}).textContent || 'Part'), items: bs } : null; }],
-      ['print/downloads', '.ptop', () => ({ head: 'Downloads', sub: picked.length ? plural(picked.length, 'plate') + ' ticked' : plural(plates.length, 'plate') + ' left', items: ctxJoin(ctxMirror([$('gMake'), $('gFolders')], () => 'save'), tickItems()) })],
+      ['print/downloads', '.ptop', () => ({ head: 'Downloads', sub: picked.length ? plural(picked.length, 'plate') + ' ticked' : plural(plates.length, 'plate') + ' left', items: ctxJoin(ctxMirror([$('gMake'), ...V.querySelectorAll('[data-make]'), $('gFolders')], () => 'save'), tickItems()) })],
+      ['print/printers', '#pFleet', (box, e) => ({ head: 'Printers', sub: plural(printers.length, 'printer'), items: ctxJoin(
+        prIn.map(i => ({ icon: 'chev', label: `Show only the ${prLabel(i)}\u2019s plates`, dis: plateFilter === 'pr:' + i, fn: () => { plateFilter = 'pr:' + i; renderPrint(); } })),
+        [{ icon: 'gear', label: 'Change printers\u2026', fn: () => printerPop(true) }, { icon: 'plus', label: 'Add a printer', dis: printers.length >= PRINTERS_MAX, fn: () => { printerPop(true); addPrinter(); } }], ctxFolds(e.target)) })],
       ['print/selection', '.pselbar', bar => ({ head: 'Ticked plates', sub: plural(picked.length, 'plate'), items: ctxMirror(bar.querySelectorAll('button'), () => 'check') })],
       ['print/part-settings', '#pParts', (box, e) => ({ head: 'Print settings by part', sub: 'Walls, infill, supports', items: ctxJoin(ctxMirror((e.target.closest('details') || box).querySelectorAll('[data-psreset]')), ctxFolds(e.target)) })],
       ['print/filament-use', '#pFil', () => ({ head: 'Filament', sub: plural(fUse.length, 'color'), items: ctxMirror([$('pFilCopy')], () => 'dup') })],
@@ -5908,7 +6099,7 @@ button.asn:hover { color: var(--ink); }
     const tickItems = () => [
       { icon: 'check', label: 'Tick every plate shown', dis: !shown.length || shown.every(ticked), fn: () => { shown.forEach(pl => plateSel.ns.add(pl.n)); renderPrint(); } },
       { icon: 'check', label: 'Untick all', dis: !picked.length, fn: () => { plateSel.ns.clear(); renderPrint(); } }];
-    CTXP.print = () => none ? [] : ctxJoin(ctxMirror([$('gMake'), $('gFolders')], () => 'save'), printHave ? [] : tickItems(),
+    CTXP.print = () => none ? [] : ctxJoin(ctxMirror([$('gMake'), ...V.querySelectorAll('[data-make]'), $('gFolders')], () => 'save'), printHave ? [] : tickItems(),
       [{ icon: 'chev', label: printHave ? 'Back to the plates' : 'Already printed…', fn: () => { printHave = !printHave; renderPrint(); } }], ctxMirror([$('resetPrinted')], () => 'del'));
     // Print settings by part: a button sets one setting of one kind of part ('' = its default), "Back to the defaults" all
     V.querySelectorAll('[data-psv]').forEach(btn => btn.onclick = () => {
@@ -5948,6 +6139,8 @@ button.asn:hover { color: var(--ink); }
     if ($('copyAll')) $('copyAll').onclick = () => copy(listText(b.lines, 'Vault build'), 'Part list copied');
     if ($('pFilCopy')) $('pFilCopy').onclick = () => copy(filamentText(fUse, b.whole ? 'the whole build' : b.list.map(t => t.name).concat(b.extras ? ['loose parts'] : []).join(', ')), 'Filament list copied');
     if ($('gMake')) $('gMake').onclick = () => hasFolder ? makeDownload(target, false, 'project') : openFolder(false);
+    V.querySelectorAll('[data-make]').forEach(b => b.onclick = () => makeDownload(target.filter(pl => pl.pr === +b.dataset.make), false, 'project'));
+    V.querySelectorAll('[data-fleet-edit]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.fleetEdit === 'add' || !many) { printerPop(true); addPrinter(); } else printerPop(true); });
     if ($('gFolders')) $('gFolders').onclick = () => makeDownload(target, false, 'folders');
     if ($('gPick')) $('gPick').onclick = () => openFolder(true);
     if ($('gShowMissing')) $('gShowMissing').onclick = () => { plateFilter = 'missing'; if (missingPlates[0]) selPlate = missingPlates[0].n; renderPrint(); };
@@ -5957,7 +6150,7 @@ button.asn:hover { color: var(--ink); }
   }
 
   // ---------- gather script: one folder per plate, optional .3mf per plate ----------
-  function plateFolder(pl) { return `Plate ${String(pl.n).padStart(2, '0')} - ${colorName(pl.color).replace(/[\\/:*?"<>|]/g, '-')}${pl.supports ? ' - supports' : ''}`; }
+  function plateFolder(pl) { return `Plate ${String(pl.n).padStart(2, '0')}${printers.length > 1 && pl.prn ? ' - ' + prLabel(pl.pr).replace(/[\\/:*?"<>|]/g, '-') : ''} - ${colorName(pl.color).replace(/[\\/:*?"<>|]/g, '-')}${pl.supports ? ' - supports' : ''}`; }
   // The plate plan the project builder reads: each part's file, position on its plate, and per-part print settings
   // ---------- label text ----------
   // Each drawer and case front named in Design (cfg.labels) gets its text raised on its Label part in Print's exports:
@@ -6055,8 +6248,10 @@ button.asn:hover { color: var(--ink); }
     for (let i = 0; i < s.pts.length; i += 3) { s.pts[i] += cx; s.pts[i + 1] += cy; s.pts[i + 2] += zt; }
     return s;
   }
+  // For one printer's plates (several printers: makeDownload makes one file per printer)
   function planFor(plates) {
-    return { bed: [printer.v[0], printer.v[1]], ...(preset().plate ? { plate: preset().plate } : {}), bambu: preset().bambu || null, label: { relief: labelRelief, letter: labelLetter, font: labelFont }, plates: plates.map(pl => ({ name: plateFolder(pl), color: pl.color, hex: colorHex(pl.color),
+    const pr = (plates[0] && plates[0].prn) || printer, ps = presetOf(pr);
+    return { bed: [pr.v[0], pr.v[1]], ...(ps.plate ? { plate: ps.plate } : {}), bambu: ps.bambu || null, label: { relief: labelRelief, letter: labelLetter, font: labelFont }, plates: plates.map(pl => ({ name: plateFolder(pl), color: pl.color, hex: colorHex(pl.color),
       pieces: pl.items.map(it => ({ path: it.p.l.file.path, name: it.p.l.label, ...(labelRelief && labelTexts.get(it) ? { text: labelTexts.get(it) } : {}), spin: it.asis ? 0 : +(it.p.l.file.angle || 0).toFixed(2), x: +(it.x + insetOf(it)[0]).toFixed(2), y: +(it.y + insetOf(it)[1]).toFixed(2), w: +(it.w - 2 * insetOf(it)[0]).toFixed(2), h: +(it.h - 2 * insetOf(it)[1]).toFixed(2), ...(it.p.pad ? { brim: it.p.pad } : {}), ...(it.diag ? { diag: it.diag === 45 ? true : it.diag } : {}), ...(it.corner ? { corner: it.corner } : {}), ...(it.p.l.tpu || it.p.l.color === 'tpu' ? { tpu: true } : {}), ...(it.p.l.supports ? { supports: it.p.l.supports, ...(it.p.l.supports === true && needsBrim(it.p.l.file) ? { standing: true } : {}) } : {}), ...(it.p.l.walls ? { walls: it.p.l.walls } : {}), ...(it.p.l.infill ? { infill: it.p.l.infill } : {}), ...(it.p.l.pattern ? { pattern: it.p.l.pattern } : {}), ...(it.p.l.noSupports ? { nosup: true } : {}), ...(it.p.l.shells ? { shells: it.p.l.shells } : {}) })) })) };
   }
   // ---------- Bambu Studio project, built right here in the browser ----------
@@ -9493,30 +9688,39 @@ button.asn:hover { color: var(--ink); }
       : kinds.length === 1 ? (codes.length > 1 ? codes.length + 'x ' : '') + kinds[0]
       : plural(units.length, 'unit') + (towers.length > 1 ? ` in ${towers.length} stacks` : '');
     if (units.length && b.extras) what += ' + extras';
-    const pr = printer.id === 'custom' ? (printer.from || `${printer.v[0]}x${printer.v[1]} bed`) : preset().name.replace(/^Bambu Lab /, '').replace(/ \(single nozzle\)$/, '').split(' / ')[0];
+    const prs = [...new Set(plates.map(p => p.pr || 0))], p0 = (plates[0] && plates[0].prn) || printer;
+    const pr = prs.length > 1 ? plural(prs.length, 'printer') : p0.id === 'custom' && !p0.from ? `${p0.v[0]}x${p0.v[1]} bed` : printers.length > 1 ? prLabel(prs[0]) : shortOf(p0);
     const ns = plates.map(p => p.n).sort((a, b) => a - b), runs = [];
     ns.forEach(n => { const r = runs[runs.length - 1]; if (r && n === r[1] + 1) r[1] = n; else runs.push([n, n]); });
     const which = ns.length >= plateTotal ? '' : runs.length > 3 ? ` - ${plural(ns.length, 'plate')} left` : ` - ${ns.length === 1 ? 'plate' : 'plates'} ${runs.map(([a, z]) => a === z ? a : a + '-' + z).join(', ')}`;
     return `Vault - ${what} - ${pr}${which}${ext}`.replace(/[\\/:*?"<>|]/g, '-');
   }
+  // Several printers: a project (or plate files) per printer, one download after the other; the STL folders in one zip
   async function makeDownload(plates, fresh, mode = 'project') {
-    const box = $('gProg'), btns = document.querySelectorAll('#gMake, #gPick, #gFolders');
+    if (mode !== 'folders') {
+      const prs = [...new Set(plates.map(p => p.pr || 0))];
+      if (prs.length > 1) { for (const i of prs) { if (await makeDownload(plates.filter(p => (p.pr || 0) === i), fresh, mode) === false) return false; fresh = false; } return true; }
+    }
+    const box = $('gProg'), btns = document.querySelectorAll('#gMake, #gPick, #gFolders, [data-make]');
+    const pr = (plates[0] && plates[0].prn) || printer;
     const progress = (f, msg) => { box.hidden = false; box.querySelector('i').style.width = Math.round(f * 100) + '%'; box.querySelector('span').textContent = msg; };
     btns.forEach(b => { b.disabled = true; });
     try {
       if (fresh || !vaultFolder) { progress(0, 'Opening your Vault folder\u2026'); vaultFolder = await pickVaultFolder(fresh); rememberedFolder = ''; }
-      const folders = mode === 'folders', plateFiles = !folders && !preset().bambu; // other printers: one 3MF per plate
+      const folders = mode === 'folders', plateFiles = !folders && !presetOf(pr).bambu; // other printers: one 3MF per plate
       const blob = folders ? await buildFolders(plates, vaultFolder, progress)
         : plateFiles ? await buildPlateFiles(planFor(plates), vaultFolder, progress)
-        : await buildProject({ ...planFor(plates), printer: printer.id }, vaultFolder, progress);
+        : await buildProject({ ...planFor(plates), printer: pr.id }, vaultFolder, progress);
       const name = exportName(plates, folders || plateFiles ? '.zip' : '.3mf');
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      progress(1, folders || plateFiles ? `Saved ${name} (${(blob.size / 1e6).toFixed(0)} MB) to your downloads.${plateFiles ? ' Unzip it and open each plate in your slicer.' : ''}` : `Saved ${name} (${(blob.size / 1e6).toFixed(0)} MB) to your downloads. Open it in Bambu Studio.`);
+      progress(1, folders || plateFiles ? `Saved ${name} (${(blob.size / 1e6).toFixed(0)} MB) to your downloads.${plateFiles ? ' Unzip it and open each plate in your slicer.' : ''}` : `Saved ${name} (${(blob.size / 1e6).toFixed(0)} MB) to your downloads. Open it in Bambu Studio${printers.length > 1 && !folders ? ` and print it on the ${prLabel(plates[0].pr || 0)}` : ''}.`);
+      return true;
     } catch (e) {
-      if (e.name === 'AbortError') { if (e.hint) progress(0, e.hint); else box.hidden = true; return; }
+      if (e.name === 'AbortError') { if (e.hint) progress(0, e.hint); else box.hidden = true; return false; }
       vaultFolder = null; rememberedFolder = '';
       progress(0, e.message || String(e));
+      return false;
     } finally { btns.forEach(b => { b.disabled = false; }); }
   }
   const canMake = canPickFolder && matchMedia('(pointer: fine)').matches; // folder picking needs a computer
@@ -10415,10 +10619,12 @@ button.asn:hover { color: var(--ink); }
     useState();
   }
   // Header: the printer (opens the picker under it) and the Vault folder (file count once it is open)
-  const printerShort = () => printer.id === 'custom' ? (printer.from || 'Custom printer') : preset().name.replace(/^Bambu Lab /, '').replace(/ \(single nozzle\)$/, '').split(' / ')[0];
+  // Several printers: "P1S + H2S", "P1S + 2 more", and how many in place of the bed size
+  const printerShort = () => printers.length === 1 ? shortOf(printer) : printers.length === 2 ? `${prLabel(0)} + ${prLabel(1)}` : `${prLabel(0)} + ${printers.length - 1} more`;
   function renderHeader() {
     $('printerName').textContent = printerShort();
-    $('printerBed').textContent = printer.v.join(' × ');
+    $('printerBed').textContent = printers.length === 1 ? printer.v.join(' × ') : plural(printers.length, 'printer');
+    $('printerBtn').title = printers.length === 1 ? 'Your printer: its bed decides what Design offers and how Print lays out plates' : 'Your printers: ' + printers.map((p, i) => `${prLabel(i)} (${p.v.join(' × ')} mm)`).join(', ');
     const fb = $('folderBtn');
     fb.hidden = !canPickFolder;
     fb.classList.toggle('on', !!vaultFolder);
@@ -10429,10 +10635,10 @@ button.asn:hover { color: var(--ink); }
   // Opening it drops the printer list down at once (showPicker, where the browser has it), so one click picks a printer
   const printerPop = open => {
     $('printerBox').hidden = !open; $('printerBtn').setAttribute('aria-expanded', String(open));
-    if (open) { const sel = $('printer'); sel.focus(); try { sel.getBoundingClientRect(); sel.showPicker(); } catch (e) { /* the list stays one click away */ } }
+    if (open) { const sel = $('printer'); sel.focus(); if (printers.length === 1) try { sel.getBoundingClientRect(); sel.showPicker(); } catch (e) { /* the list stays one click away */ } }
   };
   $('printerBtn').onclick = e => { e.stopPropagation(); printerPop($('printerBox').hidden); };
-  document.addEventListener('click', e => { if (!$('printerBox').hidden && !e.target.closest('#printerBox, #printerBtn')) printerPop(false); });
+  document.addEventListener('click', e => { if (!$('printerBox').hidden && e.target.isConnected && !e.target.closest('#printerBox, #printerBtn, .vmenu')) printerPop(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('printerBox').hidden) { printerPop(false); $('printerBtn').focus(); } });
   // Esc drops a grid divider's start (the plan's first click)
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && gpend) { gpend = null; renderInspector(); } });
