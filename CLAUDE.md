@@ -296,7 +296,11 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   (`data-v3fin="black"` / `"zinc"`, `aria-pressed` on the one in use; UX audit session 3) set the build's bolt finish, raw steel (black) or zinc-plated / stainless (grey), saved in `colorPrefs.hardware`
   (`hwFinish`/`setHwFinish`; Hardware's "Bolt finish" and the "Selected" card set the same one). It also names the
   bolts and rods in Hardware's copy and CSV (`hwItem`; the list says it once, above the lines) and goes into the store searches (`shopQuery`); Amazon.com product pages stay
-  as they are. Not a filament role: plates and the tray ignore it. The grid roof's top handle now stands
+  as they are. Not a filament role: plates and the tray ignore it.
+  The bought casters (stack option Casters) are drawn by `v.caster` (Dols, 2026-12-23: "plus fidèles à de vraies
+  roulettes sans faire de la 3D haute définition"): lathed swivel races (`hwRevolve(prof, n)` + `creased`), extruded
+  fork plate and legs, a hex axle bolt and nut, all in the bolt finish; the wheel's tread and hub in their own roles
+  `caster` / `casterHub` (`CASTER_HEX`, `bought(role)`), about 3k triangles each, shapes made once per model (`casterGeom`). The grid roof's top handle now stands
   (it was flat). Counts that differ from the planner: `tools/placements/COVERAGE.md`, "Hardware".
 - Backbone column and handles in 3D: `tools/placements/measure_column.py` (numpy, on the files) writes `column|<w>`
   (S, M, L, XL; `column|U` the universal backbones): backbones, pull-out handle lock + knobs, stationary and pull-out

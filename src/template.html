@@ -6682,6 +6682,9 @@ button.asn:hover { color: var(--ink); }
   // and it is what lines the real parts up, so the boxes use it too. Cases stack by PLACE.stack.case (body + 15.6, measured), else R.exterior.
   // A bought caster as drawn: a 50 mm wheel, 70 mm from the plate's top to the floor
   const CASTER_H = 70;
+  // Its wheel, not a filament: a rubber tread on a grey hub (the 3D view's materials, the GLB export's names)
+  const CASTER_HEX = { caster: '#2a2c2e', casterHub: '#8e9297' }, CASTER_NAME = { caster: 'Caster treads (rubber)', casterHub: 'Caster hubs (grey plastic)' };
+  const bought = role => role === 'hardware' || role in CASTER_HEX;
   function stackLayout(t) {
     const L = t.levels, s = t.stack || STACK_DEFAULT, P = PLACE.stack, units = [], extra = [];
     const rise = u => u.type === 'drawer' ? P.first + P.per_level * (u.h - 1) : (P.case && P.case[u.h]) || unitExt(u)[2];
@@ -7416,9 +7419,10 @@ button.asn:hover { color: var(--ink); }
     if (s.kind === 'rod') return [[0, -L], [rs, -L], [rs, 0], [0, 0]];
     return null;
   }
-  // A surface of revolution about +Y from its rings, 24 segments a turn (so a hexagon's corners are ring vertices)
-  function hwRevolve(prof) {
-    const n = 24, pos = new Float32Array(prof.length * n * 3), idx = [];
+  // A surface of revolution about +Y from its rings, 24 segments a turn (so a hexagon's corners are ring vertices; a
+  // caster's wheel takes 40)
+  function hwRevolve(prof, n = 24) {
+    const pos = new Float32Array(prof.length * n * 3), idx = [];
     prof.forEach(([r, y, hex], k) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, rr = hex ? r / Math.cos((a + Math.PI / 6) % (Math.PI / 3) - Math.PI / 6) : r;
@@ -8145,7 +8149,7 @@ button.asn:hover { color: var(--ink); }
     // st: the stack of a part drawn with another stack than the one shown (stacks side by side), whose colours it takes
     const mats = new Map(), mat = (role, cfg, hi, st) => {
       // an object for scale ('scale'): its own colours at its corners, white here
-      const hw = role === 'hardware', sc = role === 'scale', hex = hw ? hwColor() : role === 'caster' ? '#2a2c2e' : sc ? '#ffffff' : colorHex(colorFor(role, cfg, st || undefined)), k = (hw ? 'hw' : sc ? 'sc' : '') + hex + (hi ? '*' : '');
+      const hw = role === 'hardware', sc = role === 'scale', hex = hw ? hwColor() : CASTER_HEX[role] ? CASTER_HEX[role] : sc ? '#ffffff' : colorHex(colorFor(role, cfg, st || undefined)), k = (hw ? 'hw' : sc ? 'sc' : '') + hex + (hi ? '*' : '');
       // Highlighted (what a click would paint): tinted halfway to the selection's yellow (lit from within a little in Plain)
       if (!mats.has(k)) {
         const c = hi ? new T.Color(hex).lerp(hiCol, 0.5) : hex, m = v3look === 'plain' ? plain(c, hw) : v3look === 'halftone' ? halftone(c) : toon(c);
@@ -8172,18 +8176,44 @@ button.asn:hover { color: var(--ink); }
       }
       return v.hwGeo.get(spec);
     };
-    // A stem caster: its M8 threaded stem screwed up the base's hole from `at` (the hole's mouth, shown with the bolts),
-    // the swivel's top race against the underside, a fork trailing 15 mm and a 50 mm wheel, CASTER_H tall.
-    // Bought, so it takes the bolts' finish and a rubber wheel, never a filament.
+    // A stem caster as sold for 50 mm wheels (Modifications, "Casters Mode"): its M8 threaded stem screwed up the base's
+    // hole from `at` (the hole's mouth, shown with the bolts), the swivel's two races and the ball gap between them
+    // against the underside, a pressed-steel fork whose legs taper down round the axle 15 mm behind the stem, an axle bolt
+    // and its nut outside the legs, and the wheel: a rubber tread with a rounded crown on a grey hub, its sides dished
+    // round a boss. CASTER_H tall. Lathed and extruded shapes, a few hundred triangles each: no more detail than the
+    // bolts. Bought, so the metal takes the bolts' finish and the wheel its own colours (CASTER_HEX), never a filament.
+    const lathe = (prof, n) => { const { pos, idx } = hwRevolve(prof, n), { P, N } = creased(pos, idx), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); return g; };
+    let casterGeo = null;
+    const casterGeom = () => casterGeo || (casterGeo = (() => {
+      const wy = -CASTER_H + 25, wz = -15, side = 11.5, t = 2.5; // the wheel's axle; the legs' inside, their thickness
+      // the swivel: lower race (on the fork), the ball gap, the upper race domed up to the base
+      const swivel = lathe([[0, -9], [16.5, -9], [17, -8.5], [17, -6.4], [16.4, -5.8], [14.6, -5.5], [14.6, -4.7], [16, -4.3], [16.6, -3.4], [16.2, -1.6], [15.2, -0.6], [12.5, 0], [0, 0]], 32);
+      // the fork's top: a plate the width of the legs, rounded at its ends, under the swivel and back over the axle
+      const top = new T.Shape(), hw = side + t, z0 = -13, z1 = 23, rr = 6; // shape y = -z
+      top.moveTo(-hw + rr, z0); top.lineTo(hw - rr, z0); top.quadraticCurveTo(hw, z0, hw, z0 + rr); top.lineTo(hw, z1 - rr); top.quadraticCurveTo(hw, z1, hw - rr, z1);
+      top.lineTo(-hw + rr, z1); top.quadraticCurveTo(-hw, z1, -hw, z1 - rr); top.lineTo(-hw, z0 + rr); top.quadraticCurveTo(-hw, z0, -hw + rr, z0);
+      const plate = new T.ExtrudeGeometry(top, { depth: t, bevelEnabled: false, curveSegments: 4 }).rotateX(-Math.PI / 2).translate(0, -9 - t, 0);
+      // a leg seen from the side (shape x = z, y = y): wide under the plate, narrowing to a round end about the axle
+      const leg = new T.Shape(), ra = 7.5;
+      leg.moveTo(13, -10); leg.lineTo(-23, -10); leg.quadraticCurveTo(-23.5, wy + 14, wz - ra, wy);
+      leg.absarc(wz, wy, ra, Math.PI, 2 * Math.PI, false); leg.quadraticCurveTo(wz + ra + 2, -26, 13, -10); // its top inside the plate
+      const legs = [-1, 1].map(sx => new T.ExtrudeGeometry(leg, { depth: t, bevelEnabled: false, curveSegments: 10 }).rotateY(-Math.PI / 2).translate(sx > 0 ? hw : -side, 0, 0));
+      // the axle: a hex-head bolt through the legs and the hub, its nut on the other side (about x)
+      const axle = lathe([[0, -hw - 5], [6.5, -hw - 5, true], [6.5, -hw, true], [4, -hw], [4, hw], [6.5, hw, true], [6.5, hw + 5.5, true], [4.5, hw + 6.2], [0, hw + 6.2]], 24).rotateZ(-Math.PI / 2).translate(0, wy, wz);
+      // the wheel (about x): the tread, a rounded ring, sitting over the hub's rim
+      const tread = lathe([[17.5, -9.5], [21.5, -9.5], [23.3, -8.8], [24.5, -6.8], [25, -3.8], [25, 3.8], [24.5, 6.8], [23.3, 8.8], [21.5, 9.5], [17.5, 9.5]], 40).rotateZ(-Math.PI / 2).translate(0, wy, wz);
+      const hub = lathe([[4, -10.5], [7.5, -10.5], [8.6, -9.6], [9.2, -6.5], [14.8, -6.5], [16.2, -8.6], [17.8, -9.6], [17.8, 9.6], [16.2, 8.6], [14.8, 6.5], [9.2, 6.5], [8.6, 9.6], [7.5, 10.5], [4, 10.5]], 40).rotateZ(-Math.PI / 2).translate(0, wy, wz);
+      return { metal: [swivel, plate, ...legs], axle, tread, hub };
+    })());
     v.caster = hole => {
       const c = new T.Group(); c.position.set(...hole.at);
       if (hole.axis) c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...hole.axis).normalize());
-      const add = (geo, role, x, y, z, name) => { const m = painted(geo, role, null); m.position.set(x, y, z); m.userData.name = name; c.add(m); return m; };
-      add(new T.CylinderGeometry(18, 18, 3, 32), 'hardware', 0, -1.5, 0, 'Caster (bought)');
-      add(new T.CylinderGeometry(20, 20, 6, 32), 'hardware', 0, -6, 0, 'Caster (bought)');
-      add(new T.BoxGeometry(28, 3, 34), 'hardware', 0, -10.5, -6, 'Caster (bought)');
-      for (const sx of [-1, 1]) add(new T.BoxGeometry(2.5, 38, 22), 'hardware', sx * 12.25, -29, -12, 'Caster (bought)');
-      add(new T.CylinderGeometry(25, 25, 20, 40).rotateZ(Math.PI / 2), 'caster', 0, -CASTER_H + 25, -15, 'Caster wheel (bought)');
+      const add = (geo, role, name) => { const m = painted(geo, role, null); m.userData.name = name; c.add(m); return m; };
+      const k = casterGeom();
+      k.metal.forEach(g => add(g, 'hardware', 'Caster (bought)'));
+      add(k.axle, 'hardware', 'Caster axle (bought)');
+      add(k.tread, 'caster', 'Caster wheel (bought)');
+      add(k.hub, 'casterHub', 'Caster wheel (bought)');
       c.children.forEach(m => { m.userData.item = 'Caster with M8 bolt'; }); // Assemble's step names it so
       const bg = v.hwGeom('M8x25 rod');
       if (bg) { const b = painted(bg, 'hardware', null); b.rotation.x = Math.PI; Object.assign(b.userData, { name: 'Caster stem, M8 × 25 mm', hw: true, item: 'Caster with M8 bolt' }); c.add(b); }
@@ -8850,7 +8880,7 @@ button.asn:hover { color: var(--ink); }
   function v3paint(v, mesh) {
     use('paint/click-in-3d');
     const { role, cfg } = mesh.userData;
-    if (!ROLE_BY_ID.has(role)) { toast(role === 'hardware' || role === 'caster' ? 'Bolts and casters are bought, not printed. Click one with Select to change their finish.' : 'Tires print in TPU.'); return; }
+    if (!ROLE_BY_ID.has(role)) { toast(bought(role) ? 'Bolts and casters are bought, not printed. Click one with Select to change their finish.' : 'Tires print in TPU.'); return; }
     const id = v.brush, what = `${ROLE_BY_ID.get(role).label} painted ${colorName(id)}`;
     if (v.pscope === 'unit' && cfg) {
       const o = v3owner(v, cfg);
@@ -8929,7 +8959,7 @@ button.asn:hover { color: var(--ink); }
     const v = v3, box = $('v3dSel'); if (!v) return;
     const s = v.sel;
     if (!s) { box.innerHTML = `<div class="v3-card"><div class="v3-sec">Selected</div><p class="pnote">${v.tool === 'paint' ? 'Pick a brush, then click a part: every part the click would paint lights up first.' : 'Click a part to see its color here.'}</p></div>`; return; }
-    if (s.role === 'hardware' || s.role === 'caster') { v3selHw(v, box, s); return; }
+    if (bought(s.role)) { v3selHw(v, box, s); return; }
     const r = ROLE_BY_ID.get(s.role), name = s.u ? s.u.name : s.name || 'Stack';
     if (!r) { box.innerHTML = `<div class="v3-card"><div class="v3-sec">Selected</div><div class="v3-selrow">${swatch('tpu')}<div><b>Tires</b><small>TPU, slot 2</small></div></div></div>`; return; }
     const cur = colorFor(s.role, s.cfg), own = s.cfg && s.cfg.colors && paletteOf(s.cfg.colors[s.role]);
@@ -8950,10 +8980,10 @@ button.asn:hover { color: var(--ink); }
   }
   // A bolt: what it is, and the build's bolt finish (the same setting as the toolbar's button and Hardware's)
   function v3selHw(v, box, s) {
-    const fin = hwFin();
+    const fin = hwFin(), wheel = CASTER_HEX[s.role]; // a caster's wheel keeps its own colours: the finish is its fork's
     box.innerHTML = `<div class="v3-card"><div class="v3-sec">Selected</div>
-      <div class="v3-selrow"><span class="v3-selsw" style="background:${fin[1]}"></span><div><b>${esc(s.name || 'Bolt')}${s.u ? ` \u00b7 ${esc(s.u.name)}` : ''}</b>
-        <small>Bought, not printed. Every bolt and rod of the build: ${esc(fin[3])}, also in the Hardware list.</small></div></div>
+      <div class="v3-selrow"><span class="v3-selsw" style="background:${wheel || fin[1]}"></span><div><b>${esc(s.name || 'Bolt')}${s.u ? ` \u00b7 ${esc(s.u.name)}` : ''}</b>
+        <small>${wheel ? `Bought, not printed: a rubber tread on a grey hub. Its fork, like every bolt and rod of the build: ${esc(fin[3])}.` : `Bought, not printed. Every bolt and rod of the build: ${esc(fin[3])}, also in the Hardware list.`}</small></div></div>
       <div class="v3-selact">${HW_FINISHES.map(([id, , n]) => `<button type="button" class="btn" data-v3hwc="${id}" aria-pressed="${fin[0] === id}">${n}</button>`).join('')}</div></div>`;
     box.querySelectorAll('[data-v3hwc]').forEach(b => b.onclick = () => { setHwFinish(b.dataset.v3hwc); v.recolor(); v3tools(); v3selHw(v, box, s); });
   }
@@ -9272,7 +9302,7 @@ button.asn:hover { color: var(--ink); }
       }
       const m = v.mat(role, cfg, false), k = m.uuid;
       if (!matIx.has(k)) {
-        const c = m.color, name = hw ? `Bolts, ${fin[hwFinish()]}` : role === 'caster' ? 'Caster wheels (rubber)' : `${colorName(colorFor(role, cfg))} ${colorHex(colorFor(role, cfg))}`;
+        const c = m.color, name = hw ? `Bolts, ${fin[hwFinish()]}` : CASTER_NAME[role] ? CASTER_NAME[role] : `${colorName(colorFor(role, cfg))} ${colorHex(colorFor(role, cfg))}`;
         mats.push({ name, pbrMetallicRoughness: { baseColorFactor: [c.r, c.g, c.b, 1], metallicFactor: hw ? 0.5 : 0, roughnessFactor: hw ? 0.4 : 0.72 } });
         matIx.set(k, mats.length - 1);
       }
