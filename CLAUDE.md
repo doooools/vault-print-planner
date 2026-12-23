@@ -447,13 +447,16 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
 
 - Several printers (Dols, 2026-12-23, "gérer plusieurs imprimantes… la distribution doit être dynamique"): section
   "printers" (after `plainExtras`) and "several printers: sharing the parts out" (after `planPlates`) in
-  `src/template.html`. `printers` = one entry per machine (`plainPrinter`, `plainPrinters`, `PRINTERS_MAX` 8),
+  `src/template.html`. `printers` = one entry per machine (`plainPrinter`, `plainPrinters`, `PRINTERS_MAX` 99: no limit
+  wanted, only a guard on files; twins kept side by side),
   localStorage `printers` plus the first in `printer` (old key, the test battery's `printerTo`); `printer` = `printers[0]`
   (`savePrinters`); `presetOf(p)`, `nameOf`, `shortOf`, `prLabel(i)` ("P1S #2" for twins), `printerName`, `fitsWho`
   ("the Bambu Lab P1S" / "any of your 3 printers"). Fit: `fitAny` (best fit over the printers, `pr` = which) for every
   line (`finish`, `extraLine`), so Design offers what one printer takes; `fitBed` draws a part on its printer's bed.
-  Header window: `renderPrinter` draws one row per printer (`data-prsel`, `data-pfind`, `data-pv`, `data-prdel` held;
-  the first select keeps `id="printer"`), `addPrinter`, `printersChanged`. Print: `stablePlates` → `planFleet` (one
+  Header window: `renderPrinter` draws one row per model (`prGroups`, `prKey`: a custom one with its bed; `prTidy`),
+  with how many (`data-prn` − / +, `data-prc` typed, `setPrCount`), `data-prsel`, `data-pfind`, `data-pv` (a change goes
+  to the row's every printer), `data-prdel` held (the whole row); the first select keeps `id="printer"`; `addPrinter`
+  adds another model, `printersChanged`, `prSay` ("3 × H2C") for the header and `printerName`. Print: `stablePlates` → `planFleet` (one
   printer: `planPlates` exactly as before) → `shareOut` (strategy in its comment and in `docs/ux-redesign.md` "Several
   printers") → `planPlates(lines, {}, printers[i])` per printer; plates carry `pr` / `prn` and are numbered printer after
   printer. `plateSvg`, `planFor`, `exportName`, `plateFolder` read the plate's printer; `makeDownload` makes one file per
