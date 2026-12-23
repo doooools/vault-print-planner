@@ -15,6 +15,7 @@ Bambu Lab	PLA	PLA Basic	10501	Bambu Green	#00AE42
 Bambu Lab	PLA	PLA Basic	10502	Mistletoe Green	#3F8E43
 Bambu Lab	PLA	PLA Basic	10203	Pink	#F55A74
 Bambu Lab	PLA	PLA Basic	10204	Hot Pink	#F5547C
+Bambu Lab	PLA	PLA Basic	10202	Magenta	#EC008C
 Bambu Lab	PLA	PLA Basic	10200	Red	#C12E1F
 Bambu Lab	PLA	PLA Basic	10205	Maroon Red	#9D2235
 Bambu Lab	PLA	PLA Basic	10700	Purple	#5E43B7
@@ -31,7 +32,6 @@ Bambu Lab	PLA	PLA Basic	10102	Silver	#A6A9AA
 Bambu Lab	PLA	PLA Basic	10602	Blue Grey	#5B6579
 Bambu Lab	PLA	PLA Basic	10105	Dark Gray	#545454
 Bambu Lab	PLA	PLA Basic	10101	Black	#000000
-Bambu Lab	PLA	PLA Basic	10202	Magenta	#EC008C
 Bambu Lab	PLA	PLA Basic Gradient	10903	Pink Citrus	#F78F77,#E4505A
 Bambu Lab	PLA	PLA Basic Gradient	10906	Dusk Glare	#CE4406,#ED9558
 Bambu Lab	PLA	PLA Basic Gradient	10900	Arctic Whisper	#9CDBD9,#FFFFFF
@@ -75,9 +75,9 @@ Bambu Lab	PLA	PLA Silk+	13507	Mint	#96DCB9
 Bambu Lab	PLA	PLA Silk+	13604	Blue	#008BDA
 Bambu Lab	PLA	PLA Silk+	13603	Baby Blue	#A8C6EE
 Bambu Lab	PLA	PLA Silk+	13702	Purple	#8671CB
+Bambu Lab	PLA	PLA Silk+	13206	Rose Gold	#BA9594
 Bambu Lab	PLA	PLA Silk+	13207	Pink	#F7ADA6
 Bambu Lab	PLA	PLA Silk+	13404	Champagne	#F3CFB2
-Bambu Lab	PLA	PLA Silk+	13206	Rose Gold	#BA9594
 Bambu Lab	PLA	PLA Silk Multi-Color	13912	Dawn Radiance	#EC984C,#6CD4BC,#A66EB9,#D87694
 Bambu Lab	PLA	PLA Silk Multi-Color	13909	Aurora Purple	#7F3696,#006EC9
 Bambu Lab	PLA	PLA Silk Multi-Color	13906	South Beach	#F772A4,#00918B
@@ -94,10 +94,10 @@ Bambu Lab	PLA	PLA Translucent	13301	Orange	#F74E02
 Bambu Lab	PLA	PLA Translucent	13710	Purple	#8344B0
 Bambu Lab	PLA	PLA Translucent	13210	Red	#B50011
 Bambu Lab	PLA	PLA Translucent	13510	Light Jade	#96D8AF
-Bambu Lab	PLA	PLA Translucent	13410	Mellow Yellow	#F5DBAB
 Bambu Lab	PLA	PLA Translucent	13211	Cherry Pink	#F5B6CD
 Bambu Lab	PLA	PLA Translucent	13610	Ice Blue	#B8CDE9
 Bambu Lab	PLA	PLA Translucent	13711	Lavender	#B8ACD6
+Bambu Lab	PLA	PLA Translucent	13410	Mellow Yellow	#F5DBAB
 Bambu Lab	PLA	PLA Tough+	12104	Black	#000000
 Bambu Lab	PLA	PLA Tough+	12107	White	#FFFFFF
 Bambu Lab	PLA	PLA Tough+	12401	Yellow	#F4D53F
@@ -140,9 +140,9 @@ Bambu Lab	PLA	PLA Pure	17100	Pure White	#FFFFFF
 Bambu Lab	PLA	PLA Pure	17101	Absolute Black	#000000
 Bambu Lab	PLA	PLA Palette	18600	Cyan	#0090DA
 Bambu Lab	PLA	PLA Palette	18200	Magenta	#E24585
+Bambu Lab	PLA	PLA Palette	18400	Yellow	#FCE300
 Bambu Lab	PLA	PLA Palette	18101	Key	#000000
 Bambu Lab	PLA	PLA Palette	18100	White	#FFFFFF
-Bambu Lab	PLA	PLA Palette	18400	Yellow	#FCE300
 Bambu Lab	PLA	PLA Aero	14102	White	#FFFFFF
 Bambu Lab	PLA	PLA Aero	14104	Gray	#CDCECA
 Bambu Lab	PETG	PETG Basic	30301	Orange	#FF671F
@@ -163,29 +163,14 @@ Bambu Lab	PETG	PETG Basic	30107	Gray	#7F7E83
 Bambu Lab	PETG	PETG Basic	30108	Misty Blue	#688197
 Bambu Lab	PETG	PETG Basic	30503	Pine Green	#034638
 Bambu Lab	PETG	PETG Matte	35101	Black	#000000
+Bambu Lab	PETG	PETG Matte	35100	White	#FFFFFF
 Bambu Lab	PETG	PETG Matte	35102	Gray	#7F7E83
 Bambu Lab	PETG	PETG Matte	35700	Pink	#FABBCB
 Bambu Lab	PETG	PETG Matte	35702	Violet	#A7A4E0
 Bambu Lab	PETG	PETG Matte	35600	Baby Blue	#B9D9EB
 Bambu Lab	PETG	PETG Matte	35501	Avocado Green	#BCE194
 Bambu Lab	PETG	PETG Matte	35500	Lime	#C0DF16
-Bambu Lab	PETG	PETG Matte	35100	White	#FFFFFF
-Bambu Lab	PETG	PETG HF	33100	White	#FFFFFF
-Bambu Lab	PETG	PETG HF	33200	Red	#BC0900
-Bambu Lab	PETG	PETG HF	33101	Gray	#ADB1B2
-Bambu Lab	PETG	PETG HF	33103	Dark Gray	#515151
-Bambu Lab	PETG	PETG HF	33401	Cream	#F9DFB9
-Bambu Lab	PETG	PETG HF	33400	Yellow	#FFD00B
-Bambu Lab	PETG	PETG HF	33300	Orange	#F75403
-Bambu Lab	PETG	PETG HF	33801	Peanut Brown	#875718
-Bambu Lab	PETG	PETG HF	33501	Lime Green	#6EE53C
-Bambu Lab	PETG	PETG HF	33500	Green	#00AE42
-Bambu Lab	PETG	PETG HF	33502	Forest Green	#39541A
-Bambu Lab	PETG	PETG HF	33601	Lake Blue	#1F79E5
-Bambu Lab	PETG	PETG HF	33600	Blue	#002E96
-Bambu Lab	PETG	PETG HF	33102	Black	#000000
 Bambu Lab	PETG	PETG Translucent	32501	Teal	#77EDD7
-Bambu Lab	PETG	PETG Translucent	32600	Light Blue	#61B0FF
 Bambu Lab	PETG	PETG Translucent	32101	Clear	#000000
 Bambu Lab	PETG	PETG Translucent	32100	Gray	#8E8E8E
 Bambu Lab	PETG	PETG Translucent	32500	Olive	#748C45
@@ -193,6 +178,7 @@ Bambu Lab	PETG	PETG Translucent	32800	Brown	#C9A381
 Bambu Lab	PETG	PETG Translucent	32300	Orange	#FF911A
 Bambu Lab	PETG	PETG Translucent	32200	Pink	#F9C1BD
 Bambu Lab	PETG	PETG Translucent	32700	Purple	#D6ABFF
+Bambu Lab	PETG	PETG Translucent	32600	Light Blue	#61B0FF
 Bambu Lab	ABS	ABS	40102	Silver	#87909A
 Bambu Lab	ABS	ABS	40101	Black	#000000
 Bambu Lab	ABS	ABS	40100	White	#FFFFFF
@@ -390,6 +376,14 @@ Elegoo	PLA	PLA Matte		Slate Grey	#969799
 Elegoo	PLA	PLA Matte		Sunshine Yellow	#F7D863
 Elegoo	PLA	PLA Matte		Teal Green	#74CDC7
 Elegoo	PLA	PLA Matte		White	#F6F6F6
+Elegoo	PLA	PLA Translucent		Light Grey	#898D8D
+Elegoo	PLA	PLA Translucent		Red	#C5003E
+Elegoo	PLA	PLA Translucent		Yellow	#FFD100
+Elegoo	PLA	PLA Translucent		Light Blue	#5BC2E7
+Elegoo	PLA	PLA Translucent		Green	#008755
+Elegoo	PLA	PLA Translucent		Pink	#F67599
+Elegoo	PLA	PLA Translucent		Light Purple	#8B84D7
+Elegoo	PLA	PLA Translucent		Rose Red	#DA1984
 Elegoo	PLA	PLA+		Black	#000000
 Elegoo	PLA	PLA+		White	#FFFFFF
 Elegoo	PLA	PLA+		Grey	#B5B7B8
@@ -885,6 +879,15 @@ Polymaker	PLA	PLA Panchroma Dual		Flamingo (Pink-Red)	#EAADBD,#ED2F2E
 Polymaker	PLA	PLA Panchroma Dual		Sunrise (Red-Yellow)	#ED2F2E,#F3C432
 Polymaker	PLA	PLA Panchroma Dual		Camouflage (Dark Green-Brown)	#5F6244,#795A4D
 Polymaker	PLA	PLA Panchroma Dual		Mixed Berries (Red-Dark Blue)	#BF312E,#2E4462
+Polymaker	PLA	PLA Panchroma Dual Silk		Aubergine (Lime-Magenta)	#C4CF4C,#AA538E
+Polymaker	PLA	PLA Panchroma Dual Silk		Beluga (Silver-Blue)	#BCC2C8,#4999C9
+Polymaker	PLA	PLA Panchroma Dual Silk		Chameleon (Yellow-Blue)	#EEC810,#4999C9
+Polymaker	PLA	PLA Panchroma Dual Silk		Caribbean Sea (Blue-Green)	#4999C9,#55B687
+Polymaker	PLA	PLA Panchroma Dual Silk		Crown (Gold-Silver)	#C49449,#BCC2C8
+Polymaker	PLA	PLA Panchroma Dual Silk		Sovereign (Gold-Purple)	#C49449,#786BB0
+Polymaker	PLA	PLA Panchroma Dual Silk		Banquet (Gold-Magenta)	#C49449,#AA538E
+Polymaker	PLA	PLA Panchroma Dual Silk		Jadeite (Green-Chrome)	#55B687,#85898B
+Polymaker	PLA	PLA Panchroma Dual Silk		Sunset (Gold-Red)	#C49449,#CF6076
 Polymaker	PLA	PLA PolyLite Pro		Black	#0C0E0C
 Polymaker	PLA	PLA PolyLite Pro		White	#E6E1DE
 Polymaker	PLA	PLA PolyLite Pro		Cold White	#EAECF5
@@ -1070,6 +1073,20 @@ Polymaker	PLA	PLA Panchroma Silk		Peridot Green	#7F865B
 Polymaker	PLA	PLA Panchroma Silk		Periwinkle	#768EC7
 Polymaker	PLA	PLA Panchroma Silk		Dark Blue	#23599A
 Polymaker	PLA	PLA Panchroma Silk		Gunmetal Grey	#676B6A
+Polymaker	PLA	PLA Panchroma Semi-Translucent		Cyan	#08ABFB
+Polymaker	PLA	PLA Panchroma Semi-Translucent		Magenta	#D93B90
+Polymaker	PLA	PLA Panchroma Semi-Translucent		Yellow	#F9ED3D
+Polymaker	PLA	PLA Panchroma Semi-Translucent		Grey	#9199A4
+Polymaker	PLA	PLA Panchroma Semi-Translucent		Natural	#F7F3E2
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Natural	#E1E7E5
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Red	#990002
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Green	#008729
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Light Green	#7FEBE2
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Light Blue	#46BAE0
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Light Purple	#A7A8D9
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Light Pink	#EEBCC8
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Brown	#C08559
+Polymaker	PLA	PLA Panchroma Extra-Translucent		Jade	#AAF2D6
 Prusament	PETG	PETG		Matte Black	#303635
 Prusament	PETG	PETG		Anthracite Grey	#3F4646
 Prusament	PETG	PETG		Prusa Galaxy Black	#494546
@@ -1434,12 +1451,34 @@ Snapmaker	PETG	PETG HF		Silver Gray	#7C818E
 Snapmaker	PETG	PETG HF		Violet	#493AB2
 Snapmaker	PETG	PETG HF		Deep Purple	#473378
 Snapmaker	PETG	PETG HF		Cocoa Brown	#6B504C
+Snapmaker	PETG	PETG HF		Yellow	#FBE95C
+Snapmaker	PETG	PETG HF		Green	#38B837
+Snapmaker	PETG	PETG HF		Dark Green	#223622
+Snapmaker	PETG	PETG HF		Light Pink	#F5BEE9
+Snapmaker	PETG	PETG HF		Maroon	#7E2D40
+Snapmaker	PETG	PETG HF		Saga Green	#A3B2A4
+Snapmaker	PETG	PETG HF		Ice Blue	#B1E4E3
+Snapmaker	PETG	PETG HF		Ocean Blue	#4EC3E0
+Snapmaker	PETG	PETG HF		Iris Purple	#685BC7
+Snapmaker	PETG	PETG HF		Apple Green	#9DF48F
+Snapmaker	PETG	PETG HF		Avocado Green	#436E42
+Snapmaker	PETG	PETG HF		Aquamarine	#53EECA
+Snapmaker	PETG	PETG HF		Cornflower Blue	#4895F9
+Snapmaker	PETG	PETG HF		Ink Blue	#1A4E8A
+Snapmaker	PLA	PLA Silk		Pearl White	#DFE4E4
 Snapmaker	PLA	PLA Silk		Gold	#F6CE1B
 Snapmaker	PLA	PLA Silk		Silver	#BCC2C8
 Snapmaker	PLA	PLA Silk		Copper	#AF6B4C
 Snapmaker	PLA	PLA Silk		Garnet Red	#C1443F
 Snapmaker	PLA	PLA Silk		Pearl Pink	#EFC2CA
 Snapmaker	PLA	PLA Silk		Sapphire Blue	#768EC7
+Snapmaker	PLA	PLA Silk		Neon Green	#A8FF54
+Snapmaker	PLA	PLA Silk		Aqua Blue	#4CC1CB
+Snapmaker	PLA	PLA Silk		Emerald Green	#55B687
+Snapmaker	PLA	PLA Silk		Ink Black	#363538
+Snapmaker	PLA	PLA Silk		Bright Orange	#EB6232
+Snapmaker	PLA	PLA Silk		Olive Green	#7F865B
+Snapmaker	PLA	PLA Silk		Champagne	#F3CFB2
 Snapmaker	PLA	PLA SnapSpeed		Pink	#FFC0CB
 Snapmaker	PLA	PLA SnapSpeed		Cream	#FFF5E0
 Snapmaker	PLA	PLA SnapSpeed		Cool White	#D9DFE5
@@ -1460,6 +1499,16 @@ Snapmaker	PLA	PLA SnapSpeed		Brown	#6F4C2F
 Snapmaker	PLA	PLA SnapSpeed		Black	#080A0D
 Snapmaker	PLA	PLA SnapSpeed		Sky Blue	#5EBDDB
 Snapmaker	PLA	PLA SnapSpeed		Red	#E72F1D
+Snapmaker	PLA	PLA SnapSpeed		Turquoise Blue	#53D6D0
+Snapmaker	PLA	PLA SnapSpeed		Azure Blue	#0066D9
+Snapmaker	PLA	PLA SnapSpeed		Charcoal Gray	#485259
+Snapmaker	PLA	PLA SnapSpeed		Burgundy Red	#911821
+Snapmaker	PLA	PLA SnapSpeed		Peach Beige	#EEDDD2
+Snapmaker	PLA	PLA SnapSpeed		Caramel Brown	#CB8748
+Snapmaker	PLA	PLA SnapSpeed		Army Green	#31532E
+Snapmaker	PLA	PLA SnapSpeed		Mint Green	#AFD6C1
+Snapmaker	PLA	PLA SnapSpeed		Light Purple	#D3D0EB
+Snapmaker	PLA	PLA SnapSpeed		Plum Purple	#660066
 Snapmaker	PLA	PLA Matte		Butter Cream	#FEE5A5
 Snapmaker	PLA	PLA Matte		Latte Brown	#D3B7A7
 Snapmaker	PLA	PLA Matte		Lavender Purple	#AE96D4
@@ -1497,7 +1546,11 @@ Snapmaker	ABS	ABS		Purple	#6E3FA3
 Snapmaker	ABS	ABS		Light Blue	#5BC2E7
 Snapmaker	ABS	ABS		Navy Blue	#002677
 Snapmaker	ABS	ABS		Dark Gray	#54585A
-Snapmaker	PLA	PLA Glow-in-the-dark		Green	#3CB371
+Snapmaker	PLA	PLA Glow-in-the-dark		Green	#A1FFAC
+Snapmaker	PLA	PLA Glow-in-the-dark		Blue	#7AC0E9
+Snapmaker	PLA	PLA Glow-in-the-dark		Yellow	#F8FF80
+Snapmaker	PLA	PLA Glow-in-the-dark		Orange	#FF9D5B
+Snapmaker	PLA	PLA Glow-in-the-dark		Pink	#F17B8F
 Snapmaker	PLA	PLA Wood		Oak	#C0A086
 Snapmaker	PLA	PLA Wood		Maple	#F2C6A2
 Snapmaker	PLA	PLA Wood		Walnut	#775C50
@@ -1510,11 +1563,30 @@ Snapmaker	PETG	PETG Translucent		Translucent Brown	#92713F
 Snapmaker	PETG	PETG Translucent		Translucent Orange	#FB8D02
 Snapmaker	PETG	PETG Translucent		Translucent Pink	#E68FBD
 Snapmaker	PETG	PETG Translucent		Translucent Purple	#D480EF
+Snapmaker	PETG	PETG Translucent		Translucent White	#EBEBEB
 Snapmaker	ASA	ASA		Yellow	#FFE800
 Snapmaker	ASA	ASA		Red	#AF231C
 Snapmaker	ASA	ASA		Dark Gray	#53565A
-Snapmaker	ASA	ASA		Black	#161618
 Snapmaker	ASA	ASA		White	#FFFFFF
+Snapmaker	PLA	PLA Translucent		Translucent Amber	#C08559
+Snapmaker	PLA	PLA Translucent		Translucent Yellow	#FFF200
+Snapmaker	PLA	PLA Translucent		Translucent Green	#008729
+Snapmaker	PLA	PLA Translucent		Translucent Cyan	#7FEBE2
+Snapmaker	PLA	PLA Translucent		Translucent Light Gray	#B1ACA6
+Snapmaker	PLA	PLA Translucent		Translucent Light Purple	#A7A8D9
+Snapmaker	PLA	PLA Translucent		Translucent Blue	#46BAE0
+Snapmaker	PLA	PLA Translucent		Translucent Pink	#EEBCC8
+Snapmaker	PLA	PLA Translucent		Translucent Magenta	#DC0080
+Snapmaker	PLA	PLA Translucent		Translucent Dark Red	#990002
+Snapmaker	PLA	PLA Rainbow		Pastel	#71D9F2,#77CEF0,#9AC5FB,#B5ACFF,#E29CE6,#FF9ED1,#FFC89B,#FBF4A3,#C6F5B5,#A1E7E3
+Snapmaker	PLA	PLA Full Spectrum (Gray Edition) Translucent		Semi-Translucent Cyan	#08ABFB
+Snapmaker	PLA	PLA Full Spectrum (Gray Edition) Translucent		Semi-Translucent Magenta	#D93B90
+Snapmaker	PLA	PLA Full Spectrum (Gray Edition) Translucent		Semi-Translucent Yellow	#F9ED3D
+Snapmaker	PLA	PLA Full Spectrum (Gray Edition) Translucent		Semi-Translucent Gray	#9199A4
+Snapmaker	PLA	PLA Full Spectrum (White Edition) Translucent		Semi-Translucent Cyan	#00C3FF
+Snapmaker	PLA	PLA Full Spectrum (White Edition) Translucent		Semi-Translucent Magenta	#F54399
+Snapmaker	PLA	PLA Full Spectrum (White Edition) Translucent		Semi-Translucent Yellow	#FAE727
+Snapmaker	PLA	PLA Full Spectrum (White Edition) Translucent		Semi-Translucent White	#F5F4F2
 SUNLU	PLA	PLA+		Transparent Green	#16BA36
 SUNLU	PLA	PLA+		Black	#000000
 SUNLU	PLA	PLA+		White	#FFFFFF
@@ -1673,7 +1745,7 @@ SUNLU	PETG	PETG		Blue (Klein Blue)	#1729AB
 SUNLU	PETG	PETG		Orange	#F25602
 SUNLU	PETG	PETG		Green	#1DAA27
 SUNLU	PETG	PETG		Yellow	#FFF13F
-SUNLU	PETG	PETG		Purple	#685BC7
+SUNLU	PETG	PETG		Purple (Lavender Purple)	#685BC7
 SUNLU	PETG	PETG		Grey	#75787B
 SUNLU	PETG	PETG		Transparent	#C4C2C8
 SUNLU	PETG	PETG		Transparent Yellow	#E2CC5B
@@ -1684,6 +1756,16 @@ SUNLU	PETG	PETG		Transparent Green	#44F867
 SUNLU	PETG	PETG		Transparent Blue	#3A87FE
 SUNLU	PETG	PETG		Chocolate	#793D00
 SUNLU	PETG	PETG		Roasted Chestnut	#3C3027
+SUNLU	PETG	PETG		Ceramic White	#F4F9FF
+SUNLU	PETG	PETG		Bone White	#EEE7D4
+SUNLU	PETG	PETG		Beige	#F0E0D6
+SUNLU	PETG	PETG		Magenta	#C52E79
+SUNLU	PETG	PETG		Cyan	#00A3E0
+SUNLU	PETG	PETG		Vivid Yellow	#EAC642
+SUNLU	PETG	PETG		Orange (Sunny Orange)	#ED7334
+SUNLU	PETG	PETG		Olive Green	#5A6D3D
+SUNLU	PETG	PETG		Oak (Wood)	#C2B29A
+SUNLU	PETG	PETG		Coffee Brown	#362111
 SUNLU	PETG	PETG High Speed Matte		Yellow	#FBFB49
 SUNLU	PETG	PETG High Speed Matte		Pink	#FCA2D3
 SUNLU	PETG	PETG High Speed Matte		Sky Blue	#5DC0F0

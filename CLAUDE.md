@@ -213,6 +213,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   'catalogue-color' (event `fp-line` on `.fp`). Counted `paint/picker-brand=…`, `paint/picker-color=<brand>`,
   `paint/picker-material=…`. The Bambu project still gives every filament PLA settings: Paint's note names the
   other materials in the tray.
+- Filament by colour (Dols, 2026-12-01, idea 2 of the rival configurators' audit): `filamentUse(lines)` sums
+  `gramsOf` per filament (`l.tpu ? 'tpu' : l.color`, parts that don't fit left out, printed from `have`), `spoolsOf`
+  counts 1 kg spools per colour (a spool started is one). Print's "Filament" panel (`filamentPanel`, `#pFil`, under
+  the selected plate; "Copy the filament list" `#pFilCopy`, `filamentText`, right-click rule `print/filament-use`) for
+  the stacks in the plates; Paint's "Your filaments" (each card, the fold's summary, a line above) for the whole project
+  (`computeBuild(false)`).
 - Choosing colours: one filament picker everywhere (`filamentPicker`, step 1 of `docs/colors-3d-redesign.md`): header
   (role, where it was opened), "Whole stack" (or "Whole project" with no stack) / "Only this <unit>" when a unit is
   known (writes the stack's `roles`, `colorPrefs.roles` or the unit's `cfg.colors`), your tray, the filament catalogue (brand, search, material, line
@@ -233,7 +239,7 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   2 to 4 are disabled while there is nothing to make; counters: none on Design, Print and Assemble in %, Hardware
   "N to buy"). The header's "File" menu (`fileBtn`, `menuOpen` with a `note`) saves and opens design files on every
   step (`saveDesign`, `openDesign`); `designMark` (localStorage `vpp.designMark`: name, hash of `undoSnap()`, changes
-  since, counted in `undoCommit` / `undoBack` / `undoForth`) says how the file stands. The file (version 4, Dols 2026-11-15) is the whole project: `projectState()` (design + printer, `print`, `labels`, `hardware`, `assemble`) plus `view` and `sel`; `loadProject` rebuilds each part (`counts`, `ids`, `plainPrinter`, `plainPlates`) and saves it here; a file under version 4 restores the design only. A new setting kept in localStorage that belongs to the project goes in both. `designHash` hashes `projectState()`. Save as… (`saveDesign(true)`): the save window (`showSaveFilePicker`, started in the Vault folder, asked again without it if refused); any other failure than a cancel downloads with the reason in a long toast (`toast(m, { long: true })`), never silently; with no save window, `prompt()` for the name, then the download. "What's new" (`newsBtn`) and
+  since, counted in `undoCommit` / `undoBack` / `undoForth`) says how the file stands. The file (version 4, Dols 2026-11-15) is the whole project: `projectState()` (design + printer and `printers`, `print`, `labels`, `hardware`, `assemble`) plus `view` and `sel`; `loadProject` rebuilds each part (`counts`, `ids`, `plainPrinter`, `plainPlates`) and saves it here; a file under version 4 restores the design only. A new setting kept in localStorage that belongs to the project goes in both. `designHash` hashes `projectState()`. Save as… (`saveDesign(true)`): the save window (`showSaveFilePicker`, started in the Vault folder, asked again without it if refused); any other failure than a cancel downloads with the reason in a long toast (`toast(m, { long: true })`), never silently; with no save window, `prompt()` for the name, then the download. "What's new" (`newsBtn`) and
   "Report a bug or an idea" (`reportBtn`) are small links under the page's name (`.logo .hlinks`, Dols 2026-11-14); the
   fork's credit to Romy is What's new's first section, "About this fork", written in `CHANGELOG.md` (`build.py`
   `changelog_html`: `## ` a section, `- ` a list line, other lines paragraphs; a section named "About…" is framed).
@@ -265,8 +271,9 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   Measuring it moved every drawer part but the module and latches 1.2 mm up (`MODULE_UNDER_BOX` 9.8) and turned the
   case latch's link end for end.
   Drawers run on telescopic runners (Dols, 2026-11-14, `tools/placements/measure_runners.py`, README "Runners"): the box
-  goes out `motion.runners.slide + .guide` (about the module's depth + 5 mm), its slides alone in the guides first,
-  then the guides with it to the stoppers; closing, the slides go home first. Guides carry `{"guide": level, side?}`
+  goes out `motion.runners.slide + .guide` (about the module's depth + 7 mm), its slides alone in the guides first,
+  then the guides with it to the stoppers; closing, the slides go home first. The stoppers stand through the module's side holes
+  (head in the countersink, prongs in the guide's slot; laid flat until 2026-12-01, `fix_stoppers.py`). Guides carry `{"guide": level, side?}`
   and ride in their drawer's `rail` group (`railOf`); `v3pose` keeps `u.slid` (the guides only move when a slide
   drags them). Rerun `measure_runners.py … all --write` after every export.
   A case with a unit on it (not a roof) opens by `motion.release` instead (`measure_rods.py`): latches as usual, then
@@ -289,7 +296,11 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   (`data-v3fin="black"` / `"zinc"`, `aria-pressed` on the one in use; UX audit session 3) set the build's bolt finish, raw steel (black) or zinc-plated / stainless (grey), saved in `colorPrefs.hardware`
   (`hwFinish`/`setHwFinish`; Hardware's "Bolt finish" and the "Selected" card set the same one). It also names the
   bolts and rods in Hardware's copy and CSV (`hwItem`; the list says it once, above the lines) and goes into the store searches (`shopQuery`); Amazon.com product pages stay
-  as they are. Not a filament role: plates and the tray ignore it. The grid roof's top handle now stands
+  as they are. Not a filament role: plates and the tray ignore it.
+  The bought casters (stack option Casters) are drawn by `v.caster` (Dols, 2026-12-23: "plus fidèles à de vraies
+  roulettes sans faire de la 3D haute définition"): lathed swivel races (`hwRevolve(prof, n)` + `creased`), extruded
+  fork plate and legs, a hex axle bolt and nut, all in the bolt finish; the wheel's tread and hub in their own roles
+  `caster` / `casterHub` (`CASTER_HEX`, `bought(role)`), about 3k triangles each, shapes made once per model (`casterGeom`). The grid roof's top handle now stands
   (it was flat). Counts that differ from the planner: `tools/placements/COVERAGE.md`, "Hardware".
 - Backbone column and handles in 3D: `tools/placements/measure_column.py` (numpy, on the files) writes `column|<w>`
   (S, M, L, XL; `column|U` the universal backbones): backbones, pull-out handle lock + knobs, stationary and pull-out
@@ -307,12 +318,12 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   `measure_lock_pins.py` (the case latches' 4 pins, one `piece` each, on pins A and B). The baseplates and pins must be
   rerun after a Blender export. Inferred, not measured: which backbone section a pegboard takes, the wall plate's height,
   the pins' places along their bores (README "Pegboards, wall mounts, baseplates and lock pins"). Still not placed:
-  the key lock's springs, the L² accessories, the "Connector for Modules" (never listed by the planner).
+  the L² accessories, the "Connector for Modules" (never listed by the planner).
 - Manual supports are a Print option now (Print's right column, Plate options → "Manual supports", `printAids`, saved as
   `manualSupports`; on at first load if any unit had the old unit option): one `x<d>` prop per drawer roof (`roof()` in
   rules.js, `aids` argument), packed against its roof by `planPlates`. A roof printed diagonally (`care`) can't take one:
   the step says the prop was left out. L² and XL² take one set of accessories (1st + 2nd) per F (the user's rule,
-  2026-11-12). The springs are left out of the 3D on purpose for now.
+  2026-11-12). The lock springs are in the 3D since 2026-12-01 (`measure_springs.py`, README "Lock springs").
 - Case dividers (branch `claude/project-thread-jbhoyd`): a divider only goes in a slot moulded in the body's walls.
   `tools/placements/measure_dividers.py` measures every case body's slots (`dividers` in each `case|*`: S/M "plain" side
   slots; L/XL "dividers" side slots + 2 back slots, an egg crate; L/XL "sealed" cells with their own side slots; flat:
@@ -377,6 +388,28 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   Dols 2026-11-15). Colour role
   `labelText` ("Label text", default charcoal) in `R.ROLES`, painted like any other, no part of its own; the 3D view's
   canvas text takes it and the letter height. Not in the STL folders.
+  Two lines and an icon (Dols, 2026-12-01, idea 3 of the rival configurators' audit, VAULTaway's labels):
+  `cfg.labels[id]` holds "line 1\nline 2" (`LABEL_MAX` 24 per line, `labelLines`, `labelTidy` on load, `labelTrim`
+  on leaving a field), `cfg.labelIcons[id]` an icon id (`plainUnit` keeps only ids of `LABEL_ICONS`; both left out
+  of the view's key). `labelSpec(u, id)` → `{lines, icon}` or null, `labelSay` the one-line text (tips, tabs,
+  summaries), `labelFronts`. Icons: Lucide's (ISC; `src/label-icons-LICENSE.txt`, About's "Fonts and icons"), made by
+  `tools/label_icons.py` (shapely + svgelements: strokes thickened to 2.4 units, merged, filled) into
+  `src/label-icons.json`, embedded by `build.py` as `window.LABEL_ICONS` ([id, name, "M x yL…Z" on a 24 grid,
+  `ICON_BOX`]); ids are kept in design files, never rename one. `labelLayout(sp, len, wid, letter, width)` places
+  icon and lines on the face (`LABEL_FACE`, the measured faces) for the canvas (`labelText`) and the solid
+  (`textSolid`, glyphs and icon rings in one ShapePath, closed meshes checked) alike; `labelWarn` the "Too long"
+  line (`.lwarn`, counted `label/too-long`). The editor: `labelEditor` / `bindLabelEditors` (icon button
+  `data-licon`, grid `iconGrid` `data-lpick`, `iconOpen`); several levels: `data-mlabel="0|1"`, `data-micon`,
+  `data-mpick`. Number / Paste a list: `labelTools` / `bindLabelTools` (`frontsOf`: reading order, top first;
+  `labelNum`; `pasteRows`: `|` or tab = second line), in Stack settings' "Labels" fold (`s-labels`), a level with
+  several drawers and `multiInspector` (folded `l-ltools` / `m-ltools`). Right-click rules 'label', 'label-tools'.
+  `labelAssign` carries `{s, icon}`; the Bambu part is named "Label text: a / b" or "<Icon> icon".
+  Your own icons (Dols, 2026-12-01): "Upload SVG…" (`data-lup`, last of `iconGrid`) → `iconUpload(pick)` → `svgOutline`
+  (the SVG as an `<img>` from a blob, no script runs; ink = opacity, or the shade's distance from the background's;
+  marching squares at 240 px, Douglas-Peucker, fitted in `ICON_BOX`, the same "M x yL…Z" rings) → `colorPrefs.icons`
+  `[id 'my<hash>', name, path]` (`plainIcons`: `ICON_PATH`, 30 at most), mirrored in `ICONS_MINE` by `myIconsSync`
+  (after every assignment of `colorPrefs`). `ICON_BY` looks in `ICONS_BUILT` then `ICONS_MINE`; `plainUnit` keeps a
+  `my…` id even before the colours are read. `iconRemove` (right-click rule 'my-icon') takes it off every label.
 
 - Stack size (branch `claude/project-thread-mam5az`, Dols 2026-11-13): the stack header and the template cards give
   the outside size as it stands, drawers closed (`stackSize`): units' `bbox` placed by `stackLayout`, base, wheels,
@@ -416,6 +449,23 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   the filter is one line of pills with plate counts; the selection bar shows only while a plate is ticked; the two
   exports sit side by side; Print's and Hardware's rails say "In the plates" / "In the list" / "Left out" (`railState`).
 
+- Several printers (Dols, 2026-12-23, "gérer plusieurs imprimantes… la distribution doit être dynamique"): section
+  "printers" (after `plainExtras`) and "several printers: sharing the parts out" (after `planPlates`) in
+  `src/template.html`. `printers` = one entry per machine (`plainPrinter`, `plainPrinters`, `PRINTERS_MAX` 99: no limit
+  wanted, only a guard on files; twins kept side by side),
+  localStorage `printers` plus the first in `printer` (old key, the test battery's `printerTo`); `printer` = `printers[0]`
+  (`savePrinters`); `presetOf(p)`, `nameOf`, `shortOf`, `prLabel(i)` ("P1S #2" for twins), `printerName`, `fitsWho`
+  ("the Bambu Lab P1S" / "any of your 3 printers"). Fit: `fitAny` (best fit over the printers, `pr` = which) for every
+  line (`finish`, `extraLine`), so Design offers what one printer takes; `fitBed` draws a part on its printer's bed.
+  Header window: `renderPrinter` draws one row per model (`prGroups`, `prKey`: a custom one with its bed; `prTidy`),
+  with how many (`data-prn` − / +, `data-prc` typed, `setPrCount`), `data-prsel`, `data-pfind`, `data-pv` (a change goes
+  to the row's every printer), `data-prdel` held (the whole row); the first select keeps `id="printer"`; `addPrinter`
+  adds another model, `printersChanged`, `prSay` ("3 × H2C") for the header and `printerName`. Print: `stablePlates` → `planFleet` (one
+  printer: `planPlates` exactly as before) → `shareOut` (strategy in its comment and in `docs/ux-redesign.md` "Several
+  printers") → `planPlates(lines, {}, printers[i])` per printer; plates carry `pr` / `prn` and are numbered printer after
+  printer. `plateSvg`, `planFor`, `exportName`, `plateFolder` read the plate's printer; `makeDownload` makes one file per
+  printer (`[data-make]` buttons). `fleetPanel` (`#pFleet`), pills `pr:<i>`, `.prgroup` headings. Design files hold
+  `printers` (and `printer`); share codes hold neither. Tested in Chromium with templates, no Vault files.
 - Print: Already printed (Dols, 2026-11-14, branch `claude/project-thread-e6g0mi`). The rail's "Already printed" button
   (`printHave`) shows `havePanel` in place of the sheet: the parts on these plates (`haveLines`: the picked stacks'
   lines that fit), "Add" / "All N", and the list with steppers capped by `haveRoom`. Counts in localStorage `vpp.onHand`
@@ -543,11 +593,118 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   the STL folders download keeps USSA's bytes. A file of another size is read as it is, so both downloads work.
   New parts of that delivery ("Box … Upd", handles in parts…) aren't offered yet. README "Later deliveries".
 
+- Print hours (Dols, 2026-12-01, the rival configurators audit's idea 3): `src/print-times.tsv` (path, seconds, grams,
+  `u` USSA / `e` estimated) made by `tools/print_times.py` from USSA's own print data (`VAULT_PRINT_DATA` on
+  https://www.ussadesign.com/pages/vault, its estimator: Bambu Lab H2S, basic settings, 211 entries) matched to the
+  files (245; L/XL case bodies take their size's one figure for each floor; XL6/XL7 box parts share theirs by volume),
+  the rest (roofs, bases, handles, wheels, dividers, hinges, locks…) fitted on USSA's figures from the page's own gram
+  estimate and the volume (median 17 % off on USSA's files). `build.py` appends `[secs, ussa]` to each `VAULT_FILES`
+  row (`f.secs`, `f.ussa`); `secsOf`, `hoursStr` / `aboutH`, `pl.secs` (`planPlates`), `printProgress` (`s`, `sDone`,
+  `sUssa`). Shown in Print: under the progress bar (`.phours`, left / in all, "Where the hours come from" with USSA's
+  share, counted `print/hours-where-from`), each plate card, group header, the ticked plates' bar, the selected plate
+  and its menu. Grams are unchanged (still `gramsOf`). Rerun the tool if USSA's data changes.
+- Inside a module (Dols, 2026-12-01, idea 1 of the rival configurators' audit): `insideSpaces(u)` (section "inside a
+  module" before `insideLine` in `src/template.html`) gives each drawer box (`R.drawerIds`) or case (each cell of a
+  sealed body) as `{w, d, h, gf, l}`: walls and floor from `PLACE.grid` / the case's `dividers`, heights from `BOX_RIM`
+  (47.3 + 48 per F) and `CASE_LID`, Gridfinity cells from `GF_COLS` (the baseplates' cells), litres. Shown sober and in
+  muted mono: the level panel's second line under its size (`insideSheet`, `.isheet`: "Inside 130 × 132 × 35 mm ·
+  Gridfinity 3 × 3 · 0.6 L", or "Inside: 3 drawers · 13 L in all", "Inside the left module…" in a pair), the drawer
+  frame's first line ("This drawer: …", `.dfin`), "· N L inside" on the stack header, the stack's settings and the
+  template cards (`stackInside`, `stackLitres`). Counted `design/inside-read` when the pointer goes over one
+  (`[data-inside]`). Measurements: tools/placements/README.md "Inside a module".
+
+- Assemble in 3D (Dols, 2026-12-01, idea 2 of the rival configurators' audit, branch `claude/project-thread-ciybdy`):
+  section "Assemble in 3D" after `renderAssemble` in `src/template.html`. Assemble is laid out like Design (Dols,
+  2026-12-01, "le plus proche de l'onglet design possible"): `.design.asm` with Design's rail (`.asec` sections, then
+  "Stack in 3D" `.dstack[data-asmt]` cards when several stacks), centre card (`.dcenter`: `.dhead` with the section's
+  title and the counter `.asm-rep` in `.dacts`, then the `.v3-slot`) and inspector (`#asmInsp.dinsp`: `.ihead` "Step N
+  of M" `#asmStepH`, folds `a-steps` and `a-need`, `bindFolds`); the 1200 px full-window rules take `#view-assemble`
+  too. `renderAssemble` sets `asmCtx` (`all`: every step of the whole guide in its
+  order, `k` the step shown, `asmAt[group]` in localStorage, not in the design file). `GUIDE` steps carry `go`
+  (described above `GUIDE`): `from` (unit-frame offset, 'side', 'front', 'rails', 'none', or a function of the
+  label), `bench` / `turn` / `join` (sub-assemblies off their place: the drawer front face down, `ASM_FACE_DOWN`; the
+  case lid beside the case; the stationary handle behind), `move` ('drawer', 'open', 'levels'), `lv`, `pick`
+  ('lowest' / 'top' backbones), `order`, `together`. One module at a time (Dols's feedback on PR #134, the order and
+  method of the Claude Doc https://claude.ai/artifact/QPW5S2jnDmPrdZonZxSbP9 approved): `asmJobs` (drawers bottom up,
+  left first, each mover; cases), the one built = `asmBuilt` less the stacks before (`asmShowStack` moves Design's
+  stack to it); a part's job `asmJobOf`; steps of the drawer / case sections only name parts of that kind of unit
+  (`asmKindOk`). `asmFirst(o, d, kind)` gives each mesh the first step it matches (`asmHits`: `p` on
+  `userData.label`, or `hw` on a bolt's `item` (`hwItemOf`) with its `holder`); `asmApply` poses everything (rest in
+  `userData.asmRest`, `asmPut`: spin, spring scale, pre-offset, bench matrix `asmBenchM`), hides later parts
+  (`userData.asmHid`) and units waiting to be stacked (`v.asmUnitHide`, read by `placeUnit`), lights the step's
+  (`v.asmHot`) and runs `asmRun`: open, parts one at a time (`ASM_GAP`, `ASM_ALL` s at most), bolts turning, springs
+  pressed (`userData.spring` = [axis, notch, fitted scale]: free 1/fit, pressed 0.72/fit, then fitted), slide in,
+  close, units dropped one by one; reduced motion: none. The drawer being built has its lock open (key turned, racks
+  in: `asmUnlocked`, Dols 2026-12-01) until the step that slides it in, which turns the key back after the slide. Drawers and lids are shut on entering and put back by
+  `asmClear` (`v.asmWas`) when the view leaves Assemble (`asmSync`). `asmTools` replaces the toolbar and brush bar
+  (`.v3-asmbar`, `data-asm`); clicks, right-click (`asmMenu`), ← → (`keyAssemble`). Not drawn: what the 3D lacks
+  (the wheel axle, bearings, collars, the backbone and handle bolts).
+- Stacks side by side in the 3D view (Dols, 2026-12-01, "avoir côte à côte dans le viewport plusieurs stacks, avec un
+  mode déplacement de stack"; section "several stacks in the view" after `v3ui` in `src/template.html`): Ctrl/Cmd + click
+  or Shift + click on stacks in Design's rail (Dols, 2026-12-01: "je veux juste faire un MAJ click ou ctrl click…": the
+  toolbar's "All stacks" toggle, key S, the pills and `t.apart` went) shows them beside the one picked:
+  `showWith(s, 'toggle' | 'range' | 'addRange')` writes `dsel.w` (their ids, kept by the load's sanitizer and
+  `loadProject`), `shownWith(t)` reads it, `.dstack.with` marks them (dashed blue); a plain click drops it;
+  `v3pickStack` keeps it. Design only. Places: `t.at = {x, z, r}` (the
+  footprint's middle in mm, view axes; r quarter turns counterclockwise from above), kept by `plainTowers`, so in the
+  design file and undo; none yet: a row to the right (`floorPlan`, `V3_ROW_GAP`); `floorMatrix` = the stack frame on
+  the floor; dupStack / paste drop `at`. `v3sync` adds the others to `mode.key` / `mode.cfgs` (`mode.together`),
+  places left out (`v.place` on the repaint path). `open3d`: the stack picked in `stage` at its place (see below); `build` / `extrasOf` / `ground` (refactored from the unit loop) make each other stack in `v.others[]` (`root`
+  with `userData.other`, matrix = its floor matrix, `placeStill`, `sh` its hard shadow turned to the view's light); their
+  units and meshes carry `st` (their stack: `mat` / `colorFor(role, cfg, st)`, `paintsWith` skips them); `loadParts`
+  fills them too; `exportItems` leaves them out; `v.stackMark` frames the picked stack's footprint in `--stack`.
+  `hitAt` returns `other`: hover `hoverStack`, click `v3pickStack`, right-click `floorMenu`. The camera keeps its place
+  over the floor (see below). Move tool (`v.tool` 'move', key M): a capture-phase pointerdown on the canvas box (OrbitControls never sees
+  it), `floorAt` (floor plane, to world), `floorSnap` (sides, fronts, middles within `V3_SNAP` 40 mm, Shift free, then
+  pushed out), `floorFreeze` (every stack shown gets its place at the first move), saved on release. `floorTurn`,
+  `floorLineUp` (undoAs), `floorItems` (in `stackMenu`), `v.aimAll` (Shift + F). Rules: `docs/ux-redesign.md`
+  "Stacks side by side". Tested in Chromium with boxes only (no Vault files in the cloud).
+  Second pass (Dols, 2026-12-01: "choisir lesquels on affiche ou non… les disposer… à l'aide d'un guizmo"): the stack
+  picked lives in `stage` (a group, `v.stage`), whose matrix is `v.wm` (its floor matrix with stacks side by side, identity
+  without): then the scene is the floor's, so `v.place` never moves the camera; `v.home` (its floor matrix
+  either way) and `v3ui.keep.w` / `.floor` convert the kept camera between the two frames; `v.aim` turns its target
+  and direction with `v.wm`, `exportItems` takes `stage` off, `v3unitBox`'s fallback is placed with `v.wm`. Gizmo
+  (always there with stacks side by side, but while painting; a press on it is never a click, `down.gz`):
+  `loadThree` also loads TransformControls; two of them (`v.gizmo`: arrows + square, `gzT`; ring snapped to quarter
+  turns, `gzR`) on `pivot`, `v.gzSync` (from `v3tools`), `v.gzPlace`, `v.gzOn` (a press without a drag on a stack with
+  Move; with Select it is on the stack picked), `v.gzAt` (the body drag leaves the gizmo's presses alone), `gzMove` (floorFreeze, floorSnap, Shift free),
+  `v3ui.gz` the stack it is on; `close3d` disposes them (they listen on the shared canvas).
+  Height (Dols, 2026-12-01: "le guizmo doit marcher en Z aussi", Blender's Z = the view's y): `t.at.y` (mm, left out on
+  the floor, `floorRound`), `floorItem`'s `y` / `h` (`stackSize`), `floorMatrix` lifts, the gizmo's green arrow
+  (`floorSnap(…, vert)`: tops, bottoms, floor within `V3_SNAP`, out of a stack up or down, never below 0; the sideways
+  push only meets stacks at the same height), shadows kept on the floor (`v.place`), `floorDown` ("Set it down on the
+  floor", in `floorItems`).
+- Objects for scale (Dols, 2026-12-01: "des assets for scale… une chaise, une table, un établi, un mur, un bureau, un meuble
+  TV… il faudra évidemment une banane aussi"; "ne génère pas les modèles mais télécharge-les"): section "objects for scale"
+  after `floorMenu` in `src/template.html`; rules in `docs/ux-redesign.md` "Objects for scale". Free models from open banks
+  (Poly Haven CC0 at real size; Kenney Furniture Kit CC0 wall; no chair nor workbench for now: Dols, 2026-12-02,
+  "supprime la chaise et l'établi pour le moment", after a monobloc, a dining chair and two workbenches; a CGTrader
+  model was refused: its Royalty Free licence forbids end users reaching the model), made by `tools/scale_objects.mjs` (its header says how to download them again: the downloads
+  are not committed, `tools/check.py` refuses mesh files) into `src/scale-objects.json` (quantized, delta coded,
+  deflate-raw, base64; vertex colours sampled from each model's textures), embedded by `build.py` as
+  `window.SCALE_OBJECTS` (`SCALE_BY_ID`), decoded by `scaleGeometry` (DecompressionStream) the first time one is shown.
+  Credits in About (`#aboutScale`). Kept per stack: `t.props = [{k, x, z, y?, r}]` in the stack's own frame (mm, the
+  middle of its footprint; `scalePlace`), kept by `plainTowers`, dropped by `dupStack` and `pasteClip`; not in the
+  view's key, so `v3sync`'s repaint path calls `v.syncProps()` (Design only). `scaleAdd` (beside, wall behind, banana
+  on top), `scaleRemove` / `scaleClear` (undoAs, held in menus), `scaleTurn`, `scaleDown`, `scaleMenu` (from `stackMenu`,
+  at `menuOpen.at`), `scaleItemMenu`. In `open3d`: `propRoots` (a group in `stage` and in each other's root), meshes
+  with `userData.scale` (no `role`: never painted nor exported; `mat('scale')` = white with `vertexColors`, `inked`
+  outlines them), `hitAt`'s `prop`, `hoverProp`, `v.propSel` (kept over a rebuild in `v3ui.prop`) puts the gizmo on
+  it (`gzProp` in `v.gzPlace` / `gzSync` / the gizmo's handlers), `v.propMove` (`floorSnap` with its new `solid` list:
+  snapped to the stack, the stacks beside it and the other objects, kept out of stacks only), `propKeep` (rounded,
+  saved, counted), the Move tool's drag. `v.aim` frames the objects too. Tested in Chromium with boxes only.
+- New since your last visit (Dols, 2026-12-23): `build.py` gives every line of CHANGELOG.md's dated sections an id
+  (`data-n`, sha1 of its bold lead, the date first when two share one). `newsMaybe` (after the first render and
+  `shareFromAddress`) shows `#fresh` with the lines not in localStorage `newsSeen`, folded to their lead (`NEWS_MAX` 20),
+  waiting for any open dialog; shown = seen (`newsSeen()`, also on What's new). A first visit (`newsBack`: no `towers` /
+  `build` stored) marks all seen silently; a returning browser with no `newsSeen` gets the two newest dates. A change's
+  bold lead is its id: rewording a lead shows that change again. Counted `news/…`.
 - Search engines and link previews (Dols, 2026-11-24, "référencement"): `docs/seo.md`. In `<head>`: a longer
   `<title>` (the preprod's prefix still goes first), the description, `canonical` = the live address (preprod too),
   Open Graph / Twitter card with `docs/images/social.png` read from `main` on raw.githubusercontent (the published site
   holds only the page and `previews/`), JSON-LD `WebApplication`; a `<noscript>` text. No robots.txt (a project site's
-  is ignored) nor sitemap. The card is made by `node tools/social-card/make.js`: a drawing, no render of the parts.
+  is ignored); `sitemap.xml` is written by `pages.yml` at the live site's root only (dated by `main`'s last commit,
+  not committed), submitted in Search Console and Bing. The card is made by `node tools/social-card/make.js`: a drawing, no render of the parts.
   Repo About, social preview and Search Console are Dols's (docs/seo.md "What only Dols can do"); the Search Console
   tag (`google-site-verification`, Dols's property) is in `<head>`: keep it.
 
@@ -570,7 +727,7 @@ Boxes from `R.exterior` before the folder is picked, then the real parts: read w
 browser** (a whole tower can top 20M triangles), cached in IndexedDB and placed with the matrices. Some source files
 are nasty (S1F facade: ~170k zero-area triangles that wreck naive decimators): weld and drop degenerate faces first.
 Placements are matched to the unit's lines by file path; parts with no placement are listed, never guessed. Every
-part the planner lists is placed now but a few (springs, L² accessories…): `tools/placements/COVERAGE.md`.
+part the planner lists is placed now but a few (L² accessories…): `tools/placements/COVERAGE.md`.
 
 ## Gotchas met in the page
 - Stacks, colours, loose parts and the selection are rebuilt on every load and on opening a design file

@@ -10,7 +10,20 @@ This page, 3D Vault Configurator, is a fork of [Romy's Vault Print Planner](http
 - **A new layout** in four steps, Design, Print, Hardware and Assemble, with Undo, design files, a dark theme and store links for where you live.
 Every difference is listed on [GitHub](https://github.com/doooools/vault-print-planner/blob/main/docs/differences-from-upstream.md). Amazon.com links in Hardware are still Romy's affiliate links, so US purchases keep supporting the original project. Romy's own changes are the ones marked "Romy's planner", from 2026-11-10 back.
 
+## 2026-12-23
+- **Casters that look like casters:** in 3D, the bought casters under a base now have a swivel with its two races, a pressed-steel fork, an axle bolt and its nut, and a rubber tread on a grey hub, instead of a few blocks.
+- **Several printers:** add all your printers, and Print shares the plates out between them so they finish at about the same time, with a Bambu Studio project for each.
+- **What's new, once:** a window like this one lists what changed since your last visit, once per browser.
+
 ## 2026-12-01
+- **Assemble in 3D (experimental):** each Assemble step is shown in your stack's 3D view, one drawer or case at a time, its parts coming in in the manual's order. It is experimental: some steps have known problems, and it will be updated. USSA's manual stays the reference.
+- **Your stacks side by side in 3D:** Ctrl+click (⌘+click) or Shift+click stacks in Design's list to show them beside yours. A gizmo slides, lifts and turns them, and snaps them against each other.
+- **Objects for scale:** right-click the 3D view's background to put a table, a wall, a desk, a TV stand, shelves or a banana beside your stack, at their real size.
+- **Richer labels:** two lines of text and an icon on each label (33 icons, or your own SVG), in 3D and raised in Print's exports. Stack settings can number every front at once or paste a list.
+- **Spools for each colour:** Print adds up the filament by colour and the 1 kg spools it takes; Paint does it for the whole project.
+- **Print hours:** Print says how long your build takes, in all, left and per plate, from USSA's own times where it gives them.
+- **What a module holds:** the level panel gives the inside size, the Gridfinity cells and the litres of each drawer or case.
+- **Runner stoppers stand the right way:** in 3D they now go through the module's side, as on a real drawer.
 - **Filaments from twelve brands:** "Add a filament" now offers every PLA, PETG, ABS and ASA colour Bambu Lab sells (23 lines, ABS and ASA among them), and those of Anycubic, Creality, Elegoo, eSUN, Overture, Polymaker, Prusament, QIDI, Siddament, Snapmaker and SUNLU: about 1,750 colours. Pick a brand, then a material and a line, or search them all. The list is refreshed every week from the brands' stores, so it follows what is on sale. In Bambu Studio, give ABS, ASA and PETG filaments their own profile: the project still starts every filament on PLA settings. Thanks to the visitor who asked for ABS.
 - **Choosing the Vault folder says what went wrong:** Chrome and Edge refuse to open some folders, such as Downloads, Documents or the Desktop, saying they contain system files, and the configurator then stayed silent, as if nothing had been clicked. It now says no folder was opened and to go into that folder and choose the Vault folder itself. A folder with no part files in it (a .zip not yet extracted, for one) is no longer taken as your Vault folder: the configurator says so instead. Thanks to the visitor who reported it.
 

@@ -84,6 +84,7 @@ Other visible changes:
 - **Start screen** "Start your build": printer, Vault folder, templates. Tabs 2 to 4 stay greyed out while there is nothing to make.
 - **Lost folder, said plainly:** when the page can no longer read the folder (a reload, a moved folder, Firefox or Safari not keeping it), a popup offers to reconnect it. Chrome and Edge reconnect on their own when "Allow on every visit" was chosen. "Later" or "Not now" keeps it away for the rest of the visit.
 - **Save and open a design:** "Save" writes the file into your Vault folder (Chrome, Edge), "Save as…" and "Open…" work everywhere; other browsers download the file. The file holds the whole project: stacks, colors, printer, Print's options and progress, hardware bought, assembly steps.
+- **Several printers** (Dols, 2026-12-23): the printer's window holds a list, one line per model with how many of it ("3 × H2C"), and "Add another model"; no limit. Design offers what one of them prints; Print shares the parts out between them (same hours for each, few filaments each, each part on the printers that print it flat) and lays each printer's plates on its own bed, with one Bambu Studio project per printer. The original has one printer.
 - **Small comforts:** the inspector keeps its scroll position and open sections when an option changes; a tip shows how to open a drawer until the first try; a stack is deleted by holding its cross.
 - **Linux, macOS, Windows:** file names are compared without regard to case or folder separators, and the files macOS adds (`__MACOSX`, `._name`) are ignored.
 
@@ -98,6 +99,7 @@ Other visible changes:
 | L² / XL² accessories | One set per L² module, none for XL² | One set (1st + 2nd) per F, for L² and XL² |
 | Universal handle lock | Not offered | An option for M, L and XL stacks with the pull-out handle: two small locks, one per rod, instead of the one-piece lock (up to 419 mm) |
 | Module connectors | Not offered | A "Module connectors" option: a small bar at each joint between drawer modules, at the back corners; a 2F one spans a 1F module. Skipped where a backbone, lock or wall plate covers the holes |
+| Labels | The Label part listed, "add your own text with the slicer's text tool" | Each front's text, on two lines, with one of 33 icons or one made from your own SVG file, drawn on the label in 3D and raised on it in the Bambu project and the plate files; the fronts numbered or filled from a pasted list; a warning when a text gets smaller letters |
 | Backbones | Ticked per unit | A column on the back of the stack, from the base to the module under the top one, in 2F pieces (1F for the remainder, XL in 1F); a pegboard extends it |
 
 The universal case fronts are not offered: the maintainer decided against them.
@@ -128,6 +130,7 @@ The fork counts exactly what the build needs, where the original added 10% and s
 
 - Plates grouped by chosen colour, one filament per colour in the project (see Colours).
 - A plate of labels weighs "< 5 g" instead of "≈ 0 g".
+- Print hours, in all, left, per plate and per filament: USSA's own times (Bambu Lab H2S, basic settings, from its Vault page) where USSA gives one, else estimated from the part's size (`src/print-times.tsv`, [`tools/print_times.py`](../tools/print_times.py)).
 - Fixed: the heavyweight roof's handle no longer drops out of the list when the roof is swapped for a grid roof (too wide for the printer, on an H2S for example).
 
 ## Site, bug reports and what stayed the same

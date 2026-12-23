@@ -14,7 +14,8 @@ Rules (measured on S3 and L7, then checked per family, see README):
     others; relative to their box the parts are the same.
   - Module: turned as orient.py says, x centred, front at yf + 0.06, bottom at zb - 9.8 (MODULE_UNDER_BOX).
   - Levels: k = 0..h-1 at z = zb + 18.5 + 48 k (runners, stoppers); key, rails and label on level 0.
-  - Stopper: centre 0.29 mm behind the module's side hole, 0.16 mm proud of the wall.
+  - Stopper: through the module's side hole from outside (its axis across the wall, head in the hole's countersink,
+    0.16 mm inside the wall's face), centred on the hole; prongs in the runner guide's slot.
   - Latches: in the latch frames under the module (53.5 mm long, back edge 12 mm from the module's
     back), the latch's front edge 1.94 mm behind the frame's.
   - Facade caps: in every counterbore but the one under the label; label at the facade's left end.
@@ -333,9 +334,10 @@ def insert_sml(r, w, d, h, box, cx, yf, zb, mod_rot, mod_file, tag="", box_rel=N
             continue
         r.part(f"Guide_L{k+1}{t}", runner + "Guide.stl", "body", "module", [0, 90, 0], {"x": ["min", mxmin + 3.58], "y": ["max", yf], "z": ["center", z]})
         r.part(f"Guide_R{k+1}{t}", runner + "Guide.stl", "body", "module", [0, -90, 0], {"x": ["max", mxmax - 3.58], "y": ["max", yf], "z": ["center", z]})
-        ys = yf + 0.06 + hole_w - 0.29
-        r.part(f"Stopper_R{k+1}{t}", U + "Runners/Runner Stopper.stl", "accent", "module", None, {"x": ["max", mxmax - 0.16], "y": ["center", ys], "z": ["center", z]})
-        r.part(f"Stopper_L{k+1}{t}", U + "Runners/Runner Stopper.stl", "accent", "module", [0, 0, 180], {"x": ["min", mxmin + 0.16], "y": ["center", ys], "z": ["center", z]})
+        # the stopper file stands on its head (axis z): a quarter turn about y lays the axis across the wall, head out
+        ys = yf + 0.06 + hole_w
+        r.part(f"Stopper_R{k+1}{t}", U + "Runners/Runner Stopper.stl", "accent", "module", [0, -90, 0], {"x": ["max", mxmax - 0.16], "y": ["center", ys], "z": ["center", z]})
+        r.part(f"Stopper_L{k+1}{t}", U + "Runners/Runner Stopper.stl", "accent", "module", [0, 90, 0], {"x": ["min", mxmin + 0.16], "y": ["center", ys], "z": ["center", z]})
     # label at the facade's left end (seen from the front), over the left bolt
     lx = mxmax - LABEL_IN[w]
     r.part(f"Label{t}", U + "Label.stl", "insert", "drawer", [-90, 0, 0], {"x": ["min", lx], "y": ["min", yf + 7.91], "z": ["center", z0]})
@@ -750,9 +752,9 @@ def drawer_xl(d):
     r.part("Slide_R", rn + "Slide XL.stl", "mech", "drawer", [0, -90, 0], {"x": ["max", cx + BW / 2 - 2.2 + tf], "y": ["max", yf], "z": ["center", z0]})
     r.part("Guide_L", rn + "Guide XL.stl", "body", "module", [0, 90, 0], {"x": ["min", mxmin + 3.58], "y": ["max", yf], "z": ["center", z0]})
     r.part("Guide_R", rn + "Guide XL.stl", "body", "module", [0, -90, 0], {"x": ["max", mxmax - 3.58], "y": ["max", yf], "z": ["center", z0]})
-    ys = yf + 0.06 + hole_w - 0.29
-    r.part("Stopper_R", U + "Runners/Runner Stopper.stl", "accent", "module", None, {"x": ["max", mxmax - 0.16], "y": ["center", ys], "z": ["center", z0]})
-    r.part("Stopper_L", U + "Runners/Runner Stopper.stl", "accent", "module", [0, 0, 180], {"x": ["min", mxmin + 0.16], "y": ["center", ys], "z": ["center", z0]})
+    ys = yf + 0.06 + hole_w
+    r.part("Stopper_R", U + "Runners/Runner Stopper.stl", "accent", "module", [0, -90, 0], {"x": ["max", mxmax - 0.16], "y": ["center", ys], "z": ["center", z0]})
+    r.part("Stopper_L", U + "Runners/Runner Stopper.stl", "accent", "module", [0, 90, 0], {"x": ["min", mxmin + 0.16], "y": ["center", ys], "z": ["center", z0]})
     r.part("Label", U + "Label.stl", "insert", "drawer", [-90, 0, 0], {"x": ["min", mxmax - 49.7], "y": ["min", yf + 7.91], "z": ["center", z0]})
     ff = feat("facade", fac, [-90, 0, 0])
     caps = ff["counterbores"]

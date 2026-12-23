@@ -43,6 +43,16 @@ if rf.exists():
         if len(c) > 2 and c[2] and not line.startswith("#"):
             reach[c[0]] = round(float(c[2]), 1)
 
+# Print time per file (src/print-times.tsv, from tools/print_times.py): seconds, and 1 when it is USSA's own figure
+# (Bambu Lab H2S, basic settings), 0 when estimated from the file's volume. Print's hours.
+secs = {}
+tf = here / "print-times.tsv"
+if tf.exists():
+    for line in tf.read_text(encoding="utf-8").splitlines():
+        c = line.split("\t")
+        if len(c) > 3 and not line.startswith("#"):
+            secs[c[0]] = [int(c[1]), 1 if c[3] == "u" else 0]
+
 rows = []
 for line in pathlib.Path(foot).read_text(encoding="utf-8").strip().split("\n"):
     p, bx, by, bz, vol, fa, fb, ang = line.split("\t")
@@ -50,7 +60,7 @@ for line in pathlib.Path(foot).read_text(encoding="utf-8").strip().split("\n"):
     # Round parts (keys, knobs, disks): turning them doesn't shrink their footprint, so keep them as exported
     if float(bx) * float(by) <= float(fa) * float(fb) * 1.03:
         a, b, ang = *sorted((float(bx), float(by)), reverse=True), "0"
-    rows.append([p, a, b, float(bz), int(float(vol)), float(ang)] + thumbs.get(p, [0, 0]) + [1 if p in needs else 0, reach.get(p, -1), float(bx), float(by)])
+    rows.append([p, a, b, float(bz), int(float(vol)), float(ang)] + thumbs.get(p, [0, 0]) + [1 if p in needs else 0, reach.get(p, -1), float(bx), float(by)] + secs.get(p, [0, 0]))
 
 catalog = "window.VAULT_FILES=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";"
 # Bambu Studio's own project settings per printer (src/bambu-settings/<printer id>.json, each saved by Bambu Studio itself).
@@ -129,6 +139,15 @@ if ft.exists():
         if k not in lines: lines[k] = len(lines)
         cols.append([lines[k], c[3], c[4], c[5]])
     catalog += "window.FILAMENTS=" + json.dumps({"brands": brands, "lines": [list(k) for k in lines], "colors": cols}, ensure_ascii=False, separators=(",", ":")) + ";"
+# The labels' icons (src/label-icons.json, from tools/label_icons.py): Lucide's, thickened and filled, [id, name, path]
+li = here / "label-icons.json"
+if li.exists():
+    catalog += "window.LABEL_ICONS=" + json.dumps(json.loads(li.read_text(encoding="utf-8"))["icons"], ensure_ascii=False, separators=(",", ":")) + ";"
+# The objects for scale of the 3D view (src/scale-objects.json, from tools/scale_objects.mjs): free models, packed; the
+# page decodes one only when it is first put in the view
+so = here / "scale-objects.json"
+if so.exists():
+    catalog += "window.SCALE_OBJECTS=" + json.dumps(json.loads(so.read_text(encoding="utf-8"))["objects"], ensure_ascii=False, separators=(",", ":")) + ";"
 html = (here / "template.html").read_text(encoding="utf-8")
 if public:
     catalog += "window.VAULT_PUBLIC=true;"
@@ -140,8 +159,8 @@ if public:
 # "## " starts a section, "- " is a line of its list, any other line a paragraph (a section's or, before the first
 # section, the introduction). The section "About this fork" is the fork's credit to Romy's planner: it gets a frame.
 def changelog_html():
-    import html as h
-    intro, days, cur = [], [], None
+    import html as h, hashlib
+    intro, days, cur, seen = [], [], None, set()
     # the public repo keeps the changelog at its root, the author's tree in src/public/
     log = here / "public" / "CHANGELOG.md"
     log = log if log.exists() else here.parent / "CHANGELOG.md"
@@ -157,7 +176,16 @@ def changelog_html():
         elif line.startswith("- "):
             if cur is None: continue
             if not cur[1] or not cur[1][-1].startswith("<ul>"): cur[1].append("<ul></ul>")
-            cur[1][-1] = cur[1][-1][:-5] + f"<li>{inline(line[2:])}</li></ul>"
+            # a dated section's line gets an id, from its bold lead (else its text) and, when two share it, its date:
+            # the page's "New since your last visit" window shows the lines this browser hasn't seen (newsIds)
+            n = ""
+            if re.match(r"\d{4}-\d{2}-\d{2}", cur[0]):
+                m = re.match(r"\*\*(.+?)\*\*", line[2:])
+                lead = (m.group(1) if m else line[2:]).strip().rstrip(":").strip()
+                key = lead if lead not in seen else cur[0][:10] + " " + lead
+                seen.add(lead)
+                n = f' data-n="{hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]}"'
+            cur[1][-1] = cur[1][-1][:-5] + f"<li{n}>{inline(line[2:])}</li></ul>"
         else:
             (cur[1] if cur else intro).append(f"<p>{inline(line)}</p>")
     def day(d):
