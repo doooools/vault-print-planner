@@ -11,6 +11,7 @@ This page, 3D Vault Configurator, is a fork of [Romy's Vault Print Planner](http
 Every difference is listed on [GitHub](https://github.com/doooools/vault-print-planner/blob/main/docs/differences-from-upstream.md). Amazon.com links in Hardware are still Romy's affiliate links, so US purchases keep supporting the original project. Romy's own changes are the ones marked "Romy's planner", from 2026-11-10 back.
 
 ## 2026-12-23
+- **Casters that look like casters:** in 3D, the bought casters under a base now have a swivel with its two races, a pressed-steel fork, an axle bolt and its nut, and a rubber tread on a grey hub, instead of a few blocks.
 - **Several printers:** add all your printers, and Print shares the plates out between them so they finish at about the same time, with a Bambu Studio project for each.
 - **What's new, once:** a window like this one lists what changed since your last visit, once per browser.
 
