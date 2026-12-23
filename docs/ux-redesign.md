@@ -237,7 +237,10 @@ Today's "Extra parts" (`extrasPanel`), as an entry of the rail: search among the
   parts one printer alone takes go to it first; the others filament by filament (the plates' groups), the one with the
   most hours first, parts fewer printers take before those any takes, longest parts first: a filament stays on its
   printer while that printer is under its share of the hours (all hours ÷ printers, +2 %), then goes on on the printer
-  with the fewest hours; USSA's manual supports follow the roofs they stand against. Each printer's plates are laid
+  with the fewest hours; USSA's manual supports follow the roofs they stand against. Then the evening out (Dols, the same day:
+  "l'imprimante rajoutée ne récupère pas assez de travail"): while the printer finishing last is ahead of another by 3 %
+  and half an hour, it hands over a part that one can print at all (diagonally too), the emptier printer first; a
+  printer left well under the others because its bed takes none of their parts says so in the panel. Each printer's plates are laid
   out on its bed (`planPlates(lines, base, printer)`) and numbered printer after printer, so a number names one plate.
   The sheet groups plates under each printer (a numbered heading with plates left, hours, bed) then by filament; the
   pills add one per printer before the filaments; a card says its printer only in Printed and Parts not found; the

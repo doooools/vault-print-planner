@@ -5720,6 +5720,33 @@ button.asn:hover { color: var(--ink); }
       const free = t.can.filter(i => room(i) > 0);
       give(free.length ? free.reduce((m, i) => room(i) > room(m) ? i : m, free[0]) : least(t.can), t.l);
     }
+    // 4. Evening out (Dols, 2026-12-23: "l'imprimante rajoutée ne récupère pas assez de travail"): the best way alone can
+    // leave a printer with far fewer hours, e.g. a small one next to a big one that holds every part lying flat. While
+    // the printer that finishes last is well ahead of another one (3 % and half an hour at least) and holds a part
+    // that one can print at all (even diagonally, alone on its plate) without then finishing last, it goes over: the
+    // part that evens them out best, rather one the other prints flat and in a filament it already has. Never USSA's
+    // manual supports nor the roofs they stand against.
+    const take = (i, l) => { const c = got[i].get(l) - 1; c ? got[i].set(l, c) : got[i].delete(l); load[i] -= pieceSecs(l.file); };
+    const braced = (l, i) => isProp(l) || [...got[i].keys()].some(x => isProp(x) && Math.abs(x.file.dims[2] - l.file.dims[2]) < 1.5 && l.file.dims[1] <= 30);
+    const fitOn = printers.map(p => new Map());
+    const fitAt = (l, i) => { if (!fitOn[i].has(l)) fitOn[i].set(l, fitOf(l.file.dims, printers[i].v, l.file.ex).s); return fitOn[i].get(l); };
+    for (let guard = 0; guard < 5000 && n > 1; guard++) {
+      const hi = load.indexOf(Math.max(...load)), need = Math.max(load[hi] * 0.03, 1800);
+      let best = null;
+      for (const [l] of got[hi]) {
+        if (l.aid || braced(l, hi)) continue;
+        const h = pieceSecs(l.file);
+        for (let lo = 0; lo < n; lo++) {
+          if (lo === hi || load[hi] - load[lo] < need || load[lo] + h > load[hi] - 60) continue;
+          const s = fitAt(l, lo); if (!canPrint(s)) continue;
+          const after = Math.max(load[hi] - h, load[lo] + h), same = [...got[lo].keys()].some(x => plateGroup(x) === plateGroup(l));
+          const score = after + (load[lo] + h) / 2 + (s === 'ok' ? 0 : 1800) + (same ? 0 : 600); // the emptier one first
+          if (!best || score < best.score) best = { l, lo, score };
+        }
+      }
+      if (!best) break;
+      take(hi, best.l); give(best.lo, best.l);
+    }
     // Each printer's lines, in the build's order, each with that printer's fit and its own count
     const parts = got.map((m, i) => lines.filter(l => m.has(l)).map(l => ({ ...l, fit: fitOf(l.file.dims, printers[i].v, l.file.ex), total: m.get(l) })));
     return { parts, load, skipped, skippedN };
@@ -5879,14 +5906,16 @@ button.asn:hover { color: var(--ink); }
   function fleetPanel(allPlates) {
     const rows = printers.map((p, i) => { const ps = allPlates.filter(pl => pl.pr === i), left = ps.filter(pl => !pl.done);
       return { i, p, ps, left, s: left.reduce((a, pl) => a + pl.secs, 0), cols: [...new Set(left.map(pl => pl.color))].sort((x, y) => colorOrder(x) - colorOrder(y)) }; });
-    const end = Math.max(0, ...rows.map(r => r.s)), all = rows.reduce((a, r) => a + r.s, 0);
+    const end = Math.max(0, ...rows.map(r => r.s)), all = rows.reduce((a, r) => a + r.s, 0), last = rows.find(r => r.s === end);
+    // A printer well under the others because it can't print what they hold: say so, or it looks like a bad share
+    rows.forEach(r => { r.small = end - r.s > Math.max(end * 0.15, 3600) && !last.left.some(pl => pl.items.some(it => canPrint(fitOf(it.p.l.file.dims, r.p.v, it.p.l.file.ex).s))); });
     return `<section class="panel pfleet" id="pFleet" aria-label="Printers">
       <div class="ihead"><span class="v3-sec">Printers</span><h2>${end ? `All done in ${aboutH(end)}` : 'All printed'}</h2><div class="mono">${plural(printers.length, 'printer')} side by side${end ? ` \u00b7 ${aboutH(all)} of printing in all` : ''}</div></div>
       <div class="ibody"><ul class="fleet">${rows.map(r => `<li><span class="prnum" aria-hidden="true">${r.i + 1}</span><span class="fn"><b>${esc(prLabel(r.i))}</b>
-          <small>${r.left.length ? `${plural(r.left.length, 'plate')} left \u00b7 ${aboutH(r.s)}` : r.ps.length ? 'All its plates printed' : 'No plates: the others take what is left'}</small>
+          <small>${r.left.length ? `${plural(r.left.length, 'plate')} left \u00b7 ${aboutH(r.s)}` : r.ps.length ? 'All its plates printed' : 'No plates: the others take what is left'}${r.small ? ' \u00b7 the parts left on the others are too big for its bed' : ''}</small>
           <span class="bar2" role="img" aria-label="${r.left.length ? hoursStr(r.s) + ' of printing left' : 'nothing left'}"><i style="width:${end ? Math.max(2, Math.round(r.s / end * 100)) : 0}%"></i></span></span>
           <span class="fcols">${r.cols.map(k => `<span class="dot2" style="background:${colorHex(k)}" title="${esc(colorName(k))}"></span>`).join('')}</span></li>`).join('')}</ul>
-        <details class="info" data-k="fleet" ${openInfo.has('fleet') ? 'open' : ''}><summary>How the parts are shared</summary><p>So that your printers finish together with few filament changes. A part only goes to the printers whose bed takes it the best way (flat rather than diagonally, which prints it alone on its plate): the parts only the bigger one takes go there first. The rest goes filament by filament, the one with the most hours first: a filament stays on one printer until that printer has its share of the hours, then carries on on the printer with the fewest. Plates are numbered printer after printer. Add, remove or change a printer and what is left is shared out again; what you printed stays printed. The hours are USSA’s for an H2S: a slower printer finishes later.</p></details>
+        <details class="info" data-k="fleet" ${openInfo.has('fleet') ? 'open' : ''}><summary>How the parts are shared</summary><p>So that your printers finish together with few filament changes. A part only goes to the printers whose bed takes it the best way (flat rather than diagonally, which prints it alone on its plate): the parts only the bigger one takes go there first. The rest goes filament by filament, the one with the most hours first: a filament stays on one printer until that printer has its share of the hours, then carries on on the printer with the fewest. If a printer would still finish well before the others, it takes over parts it can print too, even diagonally. Plates are numbered printer after printer. Add, remove or change a printer and what is left is shared out again; what you printed stays printed. The hours are USSA’s for an H2S: a slower printer finishes later.</p></details>
         <div class="actions"><button type="button" class="btn" data-fleet-edit>Change printers\u2026</button>${printers.length < PRINTERS_MAX ? '<button type="button" class="btn" data-fleet-edit="add">Add another model</button>' : ''}</div></div></section>`;
   }
   // Print's "Filament" panel: each colour on these plates, its weight and its 1 kg spools, and what is left of it once
