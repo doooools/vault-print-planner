@@ -213,12 +213,12 @@ header.appbar .tabs { flex: 1 1 auto; }
 .vmenu .mnote.ok { color: var(--ok); }
 .newsbtn { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .newsbtn:hover { color: var(--ink); }
-dialog#news, dialog#fresh, dialog#about, dialog#relink, dialog#report, dialog#keys { border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); padding: 20px 22px; width: min(620px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow-y: auto; overscroll-behavior: contain; position: fixed; }
-dialog#news::backdrop, dialog#fresh::backdrop, dialog#about::backdrop, dialog#relink::backdrop, dialog#report::backdrop, dialog#keys::backdrop { background: rgba(10, 12, 12, .45); }
+dialog#news, dialog#fresh, dialog#about, dialog#relink, dialog#report, dialog#keys, dialog#saveDlg { border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); padding: 20px 22px; width: min(620px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow-y: auto; overscroll-behavior: contain; position: fixed; }
+dialog#news::backdrop, dialog#fresh::backdrop, dialog#about::backdrop, dialog#relink::backdrop, dialog#report::backdrop, dialog#keys::backdrop, dialog#saveDlg::backdrop { background: rgba(10, 12, 12, .45); }
 dialog#relink { width: min(480px, calc(100vw - 32px)); }
 #relink p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 #relink .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
-dialog#news h2, dialog#fresh h2, dialog#about h2, dialog#relink h2, dialog#report h2, dialog#keys h2 { margin: 0 32px 4px 0; font-family: var(--f-display); font-stretch: 112%; font-size: 20px; }
+dialog#news h2, dialog#fresh h2, dialog#about h2, dialog#relink h2, dialog#report h2, dialog#keys h2, dialog#saveDlg h2 { margin: 0 32px 4px 0; font-family: var(--f-display); font-stretch: 112%; font-size: 20px; }
 /* Keyboard shortcuts ("?", the header's Shortcuts link): groups of keys and what they do */
 dialog#keys { width: min(540px, calc(100vw - 32px)); }
 #keys .keyslist h3 { margin: 16px 0 4px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
@@ -228,6 +228,15 @@ dialog#keys { width: min(540px, calc(100vw - 32px)); }
 #keys .kc { white-space: nowrap; }
 #keys dd { margin: 0; font-size: 14px; line-height: 1.45; }
 #keys kbd { display: inline-block; padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; font: 600 11.5px var(--f-mono); color: var(--ink); background: var(--sheet); }
+/* Save as… (Dols, 2026-12-24): which stacks go in the file, and the whole project or the design only */
+dialog#saveDlg { width: min(560px, calc(100vw - 32px)); }
+#saveDlg h3 { margin: 16px 0 6px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#saveDlg h3 .linkbtn { text-transform: none; letter-spacing: 0; font-size: 12px; }
+#saveDlg .seg.wrap { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+#saveDlg .seg.two { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+#saveDlg .seg button { text-align: left; padding: 8px 10px; }
+#saveDlg p.pnote { margin: 8px 0 0; }
+#saveDlg .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
 #report p { margin: 8px 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 #report .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
 #report .acts a { text-decoration: none; }
@@ -1334,6 +1343,7 @@ button.asn:hover { color: var(--ink); }
   <p>The labels' icons are <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>'s (ISC licence, © Lucide Icons and Contributors; a few drawn first for Feather, MIT licence, © Cole Bemis), their strokes thickened so they print. Their <a href="https://github.com/doooools/vault-print-planner/blob/main/src/label-icons-LICENSE.txt" target="_blank" rel="noopener">licence</a>.</p>
 </div></dialog>
 <dialog id="keys" aria-labelledby="keysTitle"><button type="button" class="vclose" id="keysClose" aria-label="Close">&times;</button><h2 id="keysTitle">Keyboard shortcuts</h2><p class="pnote">Not while you type in a field. Press <kbd>?</kbd> to open or close this list.</p><div class="keyslist" id="keysList"></div></dialog>
+<dialog id="saveDlg" aria-labelledby="saveDlgTitle"><button type="button" class="vclose" id="saveDlgClose" aria-label="Close">&times;</button><h2 id="saveDlgTitle">Save as</h2><div id="saveDlgBody"></div></dialog>
 <dialog id="report" aria-labelledby="reportTitle"><button type="button" class="vclose" id="reportClose" aria-label="Close">&times;</button><h2 id="reportTitle">Report a bug or an idea</h2>
   <p>Something wrong, broken or confusing, or something you'd like the configurator to do? Tell us on GitHub: the form opens in a new tab and asks a few short questions.</p>
   <div class="acts"><a class="btn primary" id="reportBug" target="_blank" rel="noopener" href="https://github.com/doooools/vault-print-planner/issues/new?template=bug.yml">Report a bug</a><a class="btn" id="reportIdea" target="_blank" rel="noopener" href="https://github.com/doooools/vault-print-planner/issues/new?template=idea.yml">Suggest an improvement</a></div>
@@ -3900,7 +3910,32 @@ button.asn:hover { color: var(--ink); }
     print: { skip: printSkip, supports: printAids, labelsApart, mixSupports, parts: partSet, printed, onHand, plates: plateState },
     labels: { relief: labelRelief, letter: labelLetter, font: labelFont },
     hardware: { bought: hwBought, skip: hwSkip }, assemble: { steps: stepsDone, built: asmBuilt, section: asmSec } });
-  const designText = () => JSON.stringify({ app: 'vault-print-planner', kind: 'design', version: 4, saved: new Date().toISOString(), ...projectState(), view, sel: dsel }, null, 1);
+  // What Save as… puts in the file (Dols, 2026-12-24: "choisir si on exporte seulement une pile ou toutes ou plusieurs,
+  // si on exporte seulement le design, ou tout le projet"): o = { ids: Set of stack ids and 'loose', what: 'project' |
+  // 'design' }, none = everything. Some stacks with the whole project: the parts printed (plates marked printed and
+  // the "Already printed" list) are kept up to what those stacks print (a part is counted per file, shared by the
+  // stacks using it), the plates are laid out again where the file is opened (no plate state: its plans were for the
+  // stacks here), Hardware's ticks and Assemble's steps go as they are. The design only (`only: 'design'`): what a
+  // share link holds (stacks, loose parts, colors, print settings, the label look), no printer, nothing printed,
+  // bought or assembled; opening it keeps that browser's printers.
+  const exportAll = o => !o || (towers.every(t => o.ids.has(t.id)) && (!extras.length || o.ids.has('loose')));
+  function fileContent(o) {
+    if (exportAll(o) && (!o || o.what !== 'design')) return { ...projectState(), view, sel: dsel };
+    const keep = id => !o || o.ids.has(id), out = towers.filter(t => !keep(t.id)).map(t => t.id);
+    const ts = towers.filter(t => keep(t.id)), xs = keep('loose') ? extras : [];
+    const d = { towers: ts, extras: xs, seq, colors: colorPrefs,
+      print: { skip: printSkip.filter(keep), supports: printAids, labelsApart, mixSupports, parts: partSet },
+      labels: { relief: labelRelief, letter: labelLetter, font: labelFont } };
+    const sel = dsel && keep(dsel.t) ? { ...dsel, ...(dsel.w ? { w: dsel.w.filter(keep) } : {}) } : null;
+    if (o.what === 'design') return { ...d, only: 'design', ...(sel ? { sel } : {}) };
+    const tot = {};
+    computeBuild(false, [...out, ...(keep('loose') ? [] : ['loose'])]).lines.forEach(l => { tot[pkey(l)] = (tot[pkey(l)] || 0) + l.total; });
+    const cap = c => Object.fromEntries(Object.entries(c).filter(([k, n]) => tot[k] && n > 0).map(([k, n]) => [k, Math.min(n, tot[k])]));
+    return { ...d, printer, printers, print: { ...d.print, printed: cap(printed), onHand: cap(onHand), plates: {} },
+      hardware: { bought: hwBought, skip: hwSkip.filter(keep) }, assemble: { steps: stepsDone, built: asmBuilt, section: asmSec },
+      view, ...(sel ? { sel } : {}) };
+  }
+  const designText = o => JSON.stringify({ app: 'vault-print-planner', kind: 'design', version: 4, saved: new Date().toISOString(), ...fileContent(o) }, null, 1);
   // What a version 4 file's project parts may hold, rebuilt like plainTowers does (a file is anyone's JSON)
   const counts = (o, max = 1e5) => { const r = {}; if (isObj(o)) for (const [k, v] of Object.entries(o)) if (k.length < 600 && !NO_KEY.has(k) && Number.isInteger(v) && v > 0 && v < max) r[k] = v; return r; };
   const ids = a => Array.isArray(a) ? [...new Set(a.filter(x => Number.isInteger(x) || x === 'loose'))] : [];
@@ -3935,13 +3970,18 @@ button.asn:hover { color: var(--ink); }
     asmBuilt = counts(A.built); store.set('asmBuilt', asmBuilt);
     asmSec = typeof A.section === 'string' && SAFE_KEY.test(A.section) ? A.section : null; store.set('asmSec', asmSec);
   }
-  const designFileName = () => (towers.length === 1 ? towers[0].name : 'Vault design').replace(/[\\/:*?"<>|]+/g, '-').trim() + '.vault.json';
+  const designFileName = o => { const ts = o ? towers.filter(t => o.ids.has(t.id)) : towers;
+    return ((ts.length === 1 ? ts[0].name : 'Vault design') + (o && o.what === 'design' ? ' (design)' : '')).replace(/[\\/:*?"<>|]+/g, '-').trim() + '.vault.json'; };
   const fileIn = async (dir, name) => { try { await dir.getFileHandle(name); return true; } catch (e) { return false; } };
   // Whether a file the user picked sits right in the Vault folder (then it is the design open there)
   const inVault = async (dir, h) => { try { const at = dir && await dir.resolve(h); return !!at && at.length === 1; } catch (e) { return false; } };
-  async function saveDesign(as) {
+  // o: Save as…'s choices (saveAsOpen). A file holding less than the whole project is a copy: it never becomes the
+  // design open here (no designName, no designMark), so Save keeps writing the whole project where it did.
+  async function saveDesign(as, o) {
     use(as ? 'file/save-as' : 'file/save');
-    const text = designText(), dir = await vaultDir();
+    const part = !!o && (o.what === 'design' || !exportAll(o));
+    if (o) use('file/save-as=' + (o.what === 'design' ? 'design-only' : 'whole-project') + (exportAll(o) ? '' : ',some-stacks'));
+    const text = designText(o), dir = await vaultDir(), named = n => { if (!part) markFile(n); };
     if (!as && dir) {
       try {
         if ((await dir.queryPermission({ mode: 'readwrite' })) !== 'granted' && (await dir.requestPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('refused');
@@ -3957,7 +3997,7 @@ button.asn:hover { color: var(--ink); }
     // that follows says why. Asked once more without the start folder before giving up.
     let why = '';
     if (window.showSaveFilePicker) {
-      const ask = startIn => window.showSaveFilePicker({ id: 'vault-design', startIn, suggestedName: designName || designFileName(), types: DESIGN_TYPES });
+      const ask = startIn => window.showSaveFilePicker({ id: 'vault-design', startIn, suggestedName: part ? designFileName(o) : designName || designFileName(), types: DESIGN_TYPES });
       let h = null;
       try { h = await ask(dir || 'downloads'); } catch (e) {
         if (e.name === 'AbortError') return;
@@ -3968,22 +4008,52 @@ button.asn:hover { color: var(--ink); }
       if (h) {
         try {
           const w = await h.createWritable(); await w.write(text); await w.close();
-          setDesignName(await inVault(dir, h) ? h.name : null); markFile(h.name); toast(`Saved ${h.name}`); return;
+          if (!part) setDesignName(await inVault(dir, h) ? h.name : null); named(h.name); toast(`Saved ${h.name}`); return;
         } catch (e) { console.warn('Save as: writing the file failed', e); why = `${h.name} couldn’t be written (${e.message || e.name})`; }
       }
     }
     // No save window in this browser (Firefox, Safari, Brave…): Save as… at least asks the name
-    let name = designFileName();
+    let name = designFileName(o);
     if (as && !window.showSaveFilePicker) {
-      const n = prompt('Save the design as (it goes to your downloads: this browser can’t ask where):', designName || name);
+      const n = prompt('Save the design as (it goes to your downloads: this browser can’t ask where):', part ? name : designName || name);
       if (n === null) return;
       const clean = n.replace(/[\\/:*?"<>|]+/g, '-').trim().replace(/(\.vault)?\.json$/i, '');
       if (clean) name = clean + '.vault.json';
     }
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    markFile(name); toast(why ? `Saved ${name} to your downloads: ${why}` : `Saved ${name} to your downloads`, why ? { long: true } : undefined);
+    named(name); toast(why ? `Saved ${name} to your downloads: ${why}` : `Saved ${name} to your downloads`, why ? { long: true } : undefined);
   }
+  // Save as…'s window: the stacks that go in (all at first, each time it opens; loose parts as one more) and what goes
+  // in, the whole project or the design only (kept for the page's life). Toggle buttons, dark = in the file, as in
+  // Print's rail; at least one picked.
+  const saveAs = { ids: new Set(), what: 'project' };
+  function saveAsDraw() {
+    const ids = [...towers.map(t => t.id), ...(extras.length ? ['loose'] : [])], n = ids.filter(id => saveAs.ids.has(id)).length;
+    const it = (id, name, sub) => `<button type="button" data-sa="${id}" aria-pressed="${saveAs.ids.has(id)}">${esc(name)}<small>${sub}</small></button>`;
+    const whole = saveAs.what === 'project', all = n === ids.length;
+    $('saveDlgBody').innerHTML = `<p class="pnote">Choose what goes in the file. File › Save always writes the whole project.</p>
+      ${ids.length > 1 ? `<h3><span>Stacks · ${n} of ${ids.length}</span><button type="button" class="linkbtn" data-saall>${all ? 'Only the one shown' : 'All'}</button></h3>
+      <div class="seg wrap" role="group" aria-label="Stacks in the file">${towers.map(t => it(t.id, t.name, plural(t.levels.length, 'level'))).join('')}${extras.length ? it('loose', 'Loose parts', plural(extras.reduce((a, e) => a + e.qty, 0), 'part')) : ''}</div>` : ''}
+      <h3><span>What goes in</span></h3>
+      <div class="seg two" role="group" aria-label="What goes in the file">
+        <button type="button" data-sawhat="project" aria-pressed="${whole}">Whole project<small>The design, your printers, the parts printed, the hardware bought and the assembly steps done</small></button>
+        <button type="button" data-sawhat="design" aria-pressed="${!whole}">Design only<small>Stacks, colors and print settings. Whoever opens it keeps their printers and starts with nothing printed</small></button></div>
+      ${whole && !all ? '<p class="pnote">The parts printed go in as far as these stacks use them. Their plates are laid out again when the file is opened.</p>' : ''}
+      <div class="acts"><button type="button" class="btn primary" id="saveAsGo" ${n ? '' : 'disabled'}>${window.showSaveFilePicker ? 'Save…' : 'Save to downloads'}</button><button type="button" class="btn" id="saveAsNo">Cancel</button>${n ? '' : '<span class="pnote">Pick at least one stack.</span>'}</div>`;
+    const B = $('saveDlgBody');
+    B.querySelectorAll('[data-sa]').forEach(b => b.onclick = () => { const id = b.dataset.sa === 'loose' ? 'loose' : +b.dataset.sa; saveAs.ids.has(id) ? saveAs.ids.delete(id) : saveAs.ids.add(id); saveAsDraw(); });
+    const allB = B.querySelector('[data-saall]');
+    if (allB) allB.onclick = () => { const t = curTower(); saveAs.ids = new Set(all && t ? [t.id] : all ? [ids[0]] : ids); saveAsDraw(); };
+    B.querySelectorAll('[data-sawhat]').forEach(b => b.onclick = () => { saveAs.what = b.dataset.sawhat; saveAsDraw(); });
+    $('saveAsNo').onclick = () => $('saveDlg').close();
+    $('saveAsGo').onclick = () => { $('saveDlg').close(); saveDesign(true, { ids: new Set(saveAs.ids), what: saveAs.what }); };
+  }
+  function saveAsOpen() {
+    saveAs.ids = new Set([...towers.map(t => t.id), ...(extras.length ? ['loose'] : [])]);
+    saveAsDraw(); $('saveDlg').showModal();
+  }
+  $('saveDlgClose').onclick = () => $('saveDlg').close();
   async function openDesign() {
     use('file/open');
     if (window.showOpenFilePicker) {
@@ -4023,7 +4093,8 @@ button.asn:hover { color: var(--ink); }
       if (t) dsel = { t: t.id, l: Number.isInteger(ds.l) && ds.l >= 0 && ds.l < t.levels.length ? ds.l : null, u: Number.isInteger(ds.u) && ds.u >= 0 ? ds.u : 0, ...(typeof ds.d === 'string' && SAFE_ID.test(ds.d) ? { d: ds.d } : {}), ...(Array.isArray(ds.w) && ds.w.some(Number.isInteger) ? { w: ds.w.filter(Number.isInteger) } : {}) }; }
     saveSel(); save(); saveExtras(); view = whole && VIEWS.includes(d.view) ? d.view : 'build'; renderAll(); undoReset();
     if (share) { designMark = null; store.set('designMark', null); setDesignName(null); use('file/opened-share'); toast('Opened the shared design'); return true; }
-    markFile(name); use(whole ? 'file/opened' : 'file/opened-old-version'); toast(`Opened ${name}`);
+    const only = whole && d.only === 'design'; // a design-only file: this browser's printers stayed
+    markFile(name); use(only ? 'file/opened-design-only' : whole ? 'file/opened' : 'file/opened-old-version'); toast(only ? `Opened ${name}: the design only, on your printers` : `Opened ${name}`);
     return true;
   }
   // ---------- the File menu ----------
@@ -4047,7 +4118,7 @@ button.asn:hover { color: var(--ink); }
     const f = fileState(), empty = !towers.length && !extras.length, where = saveWhere();
     menuOpen({ head: 'Design file', sub: f.name, note: f.note, noteOk: f.ok, opener: b, keys: e.detail === 0, left: true, items: [
       { label: where ? `Save ${where}` : 'Save', icon: 'save', key: MOD + '+S', dis: empty, tip: empty ? 'Nothing to save yet' : where === 'in the Vault folder' ? 'Save these stacks, loose parts and colors into the Vault folder, next to the part files' : 'Save these stacks, loose parts and colors to a file', fn: () => saveDesign(false) },
-      { label: 'Save as…', icon: 'file', dis: empty, tip: empty ? 'Nothing to save yet' : window.showSaveFilePicker ? 'Save a copy somewhere else, or under another name' : 'Save a copy under another name, to your downloads: this browser can’t ask where', fn: () => saveDesign(true) },
+      { label: 'Save as…', icon: 'file', dis: empty, tip: empty ? 'Nothing to save yet' : 'Save a copy: pick the stacks, and the whole project or the design only' + (window.showSaveFilePicker ? '' : '. It goes to your downloads: this browser can’t ask where'), fn: saveAsOpen },
       { label: 'Open…', icon: 'open', key: MOD + '+O', tip: 'Open a design file saved before: it replaces this project, with what was printed, bought and assembled when it was saved', fn: openDesign },
       { sep: true, label: 'Copy a share link', icon: 'link', dis: empty, tip: empty ? 'Nothing to share yet' : 'A link that opens these stacks, loose parts, colors and print settings in anyone\u2019s configurator, on their own printer. What you printed, bought and assembled stays here.', fn: () => copyShare(true) },
       { label: 'Copy the share code', icon: 'dup', dis: empty, tip: empty ? 'Nothing to share yet' : 'The same as a code to paste, without the address', fn: () => copyShare(false) },
@@ -5826,6 +5897,20 @@ button.asn:hover { color: var(--ink); }
       r = tryPlan(st);
     }
     plateState[scope] = st; store.set('plateState', plateState);
+    // Parts marked printed that no plate of this plan shows: plates marked printed before the plates were laid out
+    // again (the build or the printers changed, or a design file opened elsewhere or saved by another version). They
+    // were in the base, out of sight: "Nothing printed yet" with a percentage printed (Dols, 2026-12-24). Laid out on
+    // plates of their own, marked printed and `early`, numbered after the plan's, so the Printed group shows them and
+    // "Put it back on the list" works on them like on any printed plate. Parts declared in "Already printed" stay there.
+    const onPlates = {};
+    r.plates.forEach(pl => { if (pl.done) pl.lines.forEach(x => { const k = pkey(x.l); onPlates[k] = (onPlates[k] || 0) + x.count; }); });
+    const gone = lines.map(l => { const k = pkey(l), n = Math.min(l.total, printed[k] || 0) - (onPlates[k] || 0); return n > 0 ? { ...l, total: n } : null; }).filter(Boolean);
+    if (gone.length) {
+      const e = planFleet(gone, {});
+      let n = Math.max(0, ...r.plates.map(pl => pl.n));
+      e.plates.forEach(pl => { pl.n = ++n; pl.sig = sig(pl); pl.done = pl.early = true; });
+      return { ...r, plates: [...r.plates, ...e.plates], state: st };
+    }
     return { ...r, state: st };
   }
 
@@ -5851,7 +5936,7 @@ button.asn:hover { color: var(--ink); }
   const popt = (k, label, value, hint, seg) => `<details class="popt" data-k="opt-${k}" ${openInfo.has('opt-' + k) ? 'open' : ''}><summary><span>${label}</span><span class="pval">${value}</span></summary>${hint ? `<p class="pnote">${hint}</p>` : ''}<div class="seg">${seg}</div></details>`;
   // Print's and Hardware's rails write each stack's state in words, not only by its fill (UX audit D6)
   const railState = (on, inWord) => `<small class="pstate">${on ? inWord : 'Left out'}</small>`;
-  const plateNote = (pl, next) => pl.done ? 'Printed' : next ? 'Up next' : pl.color === 'tpu' ? 'TPU settings' : pl.supports ? 'Supports on' : pl.someSup ? 'Supports on ' + (pl.someSup === pl.items.length ? 'all' : pl.someSup) : '';
+  const plateNote = (pl, next) => pl.early ? 'Printed earlier' : pl.done ? 'Printed' : next ? 'Up next' : pl.color === 'tpu' ? 'TPU settings' : pl.supports ? 'Supports on' : pl.someSup ? 'Supports on ' + (pl.someSup === pl.items.length ? 'all' : pl.someSup) : '';
   // ---------- Already printed: parts printed before, declared by hand (onHand) ----------
   // Shown in place of the plate sheet while the rail's "Already printed" button is on (printHave, for the page's life).
   // It offers only the parts on these plates: the lines of the stacks picked in the rail that fit the printer.
