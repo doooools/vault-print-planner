@@ -5964,16 +5964,19 @@ button.asn:hover { color: var(--ink); }
   }
   function havePanel(lines) {
     const byKey = new Map(haveLines(lines).map(l => [pkey(l), l]));
-    const rows = Object.keys(onHand).map(k => ({ k, l: byKey.get(k), n: onHand[k] })).sort((a, b) => !a.l - !b.l);
+    // Every part counted as printed (Dols, 2026-12-24: "Already printed · none yet" beside "5% printed"): the ones added
+    // here (onHand) and the ones on plates marked printed (printed), one row each, the stepper over both
+    const keys = [...new Set([...Object.keys(onHand), ...[...byKey.keys()].filter(k => printed[k] > 0)])];
+    const rows = keys.map(k => { const l = byKey.get(k); return { k, l, n: (onHand[k] || 0) + (l ? Math.min(l.total, printed[k] || 0) : 0) }; }).sort((a, b) => !a.l - !b.l);
     const stepper = (k, n, name, more) => `<span class="stepper" style="padding:4px 4px 4px 10px">\u00d7<div><button type="button" data-hstep="${esc(k)}" data-d="-1" aria-label="Fewer ${esc(name)}">\u2212</button><output>${n}</output><button type="button" data-hstep="${esc(k)}" data-d="1" aria-label="More ${esc(name)}" ${more ? '' : 'disabled'}>+</button></div></span>`;
     const row = ({ k, l, n }) => {
       if (!l) return `<div class="pitem xitem hitem off"><span class="thumb sm none"></span><span class="lbl"><b>${esc(haveName(k))}</b><small class="mono">Not on these plates: its stack is left out, or no longer uses it</small></span>${stepper(k, n, haveName(k), false)}</div>`;
-      const p = Math.min(l.total, printed[k] || 0), over = n + p - l.total;
+      const p = Math.min(l.total, printed[k] || 0), over = n - l.total;
       return `<div class="pitem xitem hitem">${thumb(l, 'sm')}<span class="lbl"><b>${esc(l.label)}</b>${haveTag(l)}<small class="mono">${esc(fileName(l.file.path))} \u00b7 ${l.total} in these plates${p ? ` \u00b7 ${p} on plates marked printed` : ''}${over > 0 ? ` \u00b7 <span class="hwarn">${over} more than these plates need</span>` : ''}</small></span>${stepper(k, n, l.label, haveRoom(l) > 0)}</div>`;
     };
     return `<section class="panel phave" aria-label="Already printed">
       <div class="xtitle"><h1>Already printed</h1></div>
-      <p class="pp">Parts you printed before, or have from another build. They count as printed and come off the plates. The plates left are laid out again without them, so their numbers can change: download the project again after. Only the parts on these plates are offered.</p>
+      <p class="pp">Parts you printed before, or have from another build, and the parts on plates marked printed. They count as printed and come off the plates. The plates left are laid out again without them, so their numbers can change: download the project again after. Only the parts on these plates are offered.</p>
       <div class="xsearch"><input id="hq" type="search" placeholder="Search the parts on these plates\u2026" value="${esc(hq)}" autocomplete="off" aria-label="Search the parts on these plates"></div>
       <div class="xresults" id="hresults" tabindex="-1">${haveResults(lines)}</div>
       ${rows.length ? `<div class="xlist"><div class="xhead">Your parts already printed</div>${rows.map(row).join('')}
@@ -6152,7 +6155,7 @@ button.asn:hover { color: var(--ink); }
     const none = !b.list.length && !b.extras;
     if (none) printHave = false;
     // Pieces of these plates taken off by the "Already printed" list
-    const nHave = haveLines(b.lines).reduce((a, l) => a + Math.min(onHand[pkey(l)] || 0, l.total), 0);
+    const nHave = haveLines(b.lines).reduce((a, l) => a + Math.min(have(pkey(l)), l.total), 0); // plates marked printed too
     const opts = `<section class="panel popts" aria-label="Plate options">
       <div class="ihead"><span class="v3-sec">Plate options</span><h2>${plural(allPlates.length, 'plate')}</h2><div class="mono">${many ? prGroups().map(gs => { const p = printers[gs[0]]; return `${gs.length > 1 ? gs.length + ' × ' : ''}${esc(shortOf(p))} ${p.v[0]} × ${p.v[1]}`; }).join(' · ') + ' mm' : `${esc(printerShort())} · ${printer.v[0]} × ${printer.v[1]} mm bed`}</div></div>
       <div class="ibody">
@@ -6321,6 +6324,9 @@ button.asn:hover { color: var(--ink); }
     V.querySelectorAll('[data-hstep]').forEach(btn => btn.onclick = () => {
       const k = btn.dataset.hstep, l = hLine(k), d = +btn.dataset.d;
       if (d > 0 && (!l || !haveRoom(l))) return;
+      if (d < 0 && !onHand[k] && printed[k] > 0) { // one fewer on a plate marked printed: back on the plates to print
+        printed[k] = Math.min(printed[k], l ? l.total : printed[k]) - 1; if (!printed[k]) delete printed[k];
+        store.set('printed', printed); renderPrint(); renderTabs(); return; }
       haveSet(k, (onHand[k] || 0) + d);
     });
     const hres = $('hresults');
@@ -6338,7 +6344,8 @@ button.asn:hover { color: var(--ink); }
         toast(`${l.label}: ${onHand[k]} already printed`);
       };
     }
-    holdButton($('hClear'), () => { undoAs('Already printed list cleared', true); onHand = {}; saveHave(); renderPrint(); renderTabs(); }, 'Hold the button down to clear the list');
+    holdButton($('hClear'), () => { undoAs('Already printed list cleared', true); onHand = {};
+      haveLines(b.lines).forEach(l => { delete printed[pkey(l)]; }); store.set('printed', printed); saveHave(); renderPrint(); renderTabs(); }, 'Hold the button down to clear the list: every part in it goes back on the plates');
     holdButton($('resetPrinted'), () => { undoAs('Progress reset', true); printed = {}; store.set('printed', printed); onHand = {}; saveHave(); renderPrint(); renderTabs(); }, 'Hold the button down to reset all progress');
     if ($('copyAll')) $('copyAll').onclick = () => copy(listText(b.lines, 'Vault build'), 'Part list copied');
     if ($('pFilCopy')) $('pFilCopy').onclick = () => copy(filamentText(fUse, b.whole ? 'the whole build' : b.list.map(t => t.name).concat(b.extras ? ['loose parts'] : []).join(', ')), 'Filament list copied');

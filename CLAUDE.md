@@ -482,7 +482,7 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   browser or version), the plates marked printed folded into `base` and vanished while still counted. Now the parts of
   `printed` that no plate marked printed shows are laid out by `planFleet` on plates of their own (`pl.early`, done,
   numbered after the plan's, "Printed earlier"); "Put it back on the list" lowers `printed` as on any plate. `onHand`
-  stays in "Already printed". Save as… opens `#saveDlg` (`saveAsOpen` / `saveAsDraw`, `saveAs` = {ids, what}):
+  stays in "Already printed", which since lists every part counted as printed: `havePanel` rows = `onHand` keys plus lines with `printed`, shown as their sum, the rail counts `have`; "−" lowers `onHand` first, then `printed`; Clear empties both for these plates' lines. Save as… opens `#saveDlg` (`saveAsOpen` / `saveAsDraw`, `saveAs` = {ids, what}):
   stacks (`data-sa`, all at first) and `data-sawhat` 'project' / 'design'; `fileContent(o)` writes it: everything =
   `projectState()` as before; some stacks = progress capped by what they print (`computeBuild(false, leaveOut)`), no
   `plates`; design only = `only: 'design'`, no printers nor progress (`loadDesign` keeps this browser's printers and
