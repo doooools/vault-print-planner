@@ -477,6 +477,16 @@ https://doooools.github.io/vault-print-planner/preprod/ (from `preprod`, see "Pr
   counts; keys no line has (stack left out) stay, shown "Not on these plates". "Reset all progress" and the list's
   "Clear" empty it (undoable: `progSnap` holds it).
 
+- Printed earlier, Save as… choices (Dols, 2026-12-24, "j'ai importé un projet… 5% déjà imprimé… no part printed"):
+  when `stablePlates` lays the plates out again (its saved plan no longer matches: build, printers, a file from another
+  browser or version), the plates marked printed folded into `base` and vanished while still counted. Now the parts of
+  `printed` that no plate marked printed shows are laid out by `planFleet` on plates of their own (`pl.early`, done,
+  numbered after the plan's, "Printed earlier"); "Put it back on the list" lowers `printed` as on any plate. `onHand`
+  stays in "Already printed". Save as… opens `#saveDlg` (`saveAsOpen` / `saveAsDraw`, `saveAs` = {ids, what}):
+  stacks (`data-sa`, all at first) and `data-sawhat` 'project' / 'design'; `fileContent(o)` writes it: everything =
+  `projectState()` as before; some stacks = progress capped by what they print (`computeBuild(false, leaveOut)`), no
+  `plates`; design only = `only: 'design'`, no printers nor progress (`loadDesign` keeps this browser's printers and
+  says so). A partial file is a copy: no `designName`, no `markFile`. Save (Ctrl/Cmd + S) still writes everything.
 - Share links and codes (Dols, 2026-11-23, issue #84): section "share links and codes" before `renderStart`.
   `shareState` (the design file's JSON, `kind: 'share'`, no printer, no progress) → `shareCode` ("V1" + base64url of
   deflate-raw, "V0" plain without CompressionStream) → `#d=<code>`; `shareFrom` finds a code in a pasted link or code;
