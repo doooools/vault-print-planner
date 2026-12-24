@@ -11,7 +11,7 @@ This page, 3D Vault Configurator, is a fork of [Romy's Vault Print Planner](http
 Every difference is listed on [GitHub](https://github.com/doooools/vault-print-planner/blob/main/docs/differences-from-upstream.md). Amazon.com links in Hardware are still Romy's affiliate links, so US purchases keep supporting the original project. Romy's own changes are the ones marked "Romy's planner", from 2026-11-10 back.
 
 ## 2026-12-24
-- **Parts printed stay in sight:** when the plates are laid out again (a stack changed, another printer, a design file opened elsewhere), the plates you had marked printed no longer vanished while still counting in the percentage: their parts now show under Printed, on plates of their own, "Printed earlier".
+- **Parts printed stay in sight:** when the plates are laid out again (a stack changed, another printer, a design file opened elsewhere), the plates you had marked printed no longer vanished while still counting in the percentage: their parts now show under Printed, on plates of their own, "Printed earlier", and in the "Already printed" list, which now holds every part counted as printed.
 - **Save as… asks what goes in:** pick one stack, several or all, and save the whole project (printers, parts printed, hardware bought, assembly) or the design only.
 
 ## 2026-12-23
