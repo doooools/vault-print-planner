@@ -171,6 +171,7 @@ Bambu Lab	PETG	PETG Matte	35600	Baby Blue	#B9D9EB
 Bambu Lab	PETG	PETG Matte	35501	Avocado Green	#BCE194
 Bambu Lab	PETG	PETG Matte	35500	Lime	#C0DF16
 Bambu Lab	PETG	PETG Translucent	32501	Teal	#77EDD7
+Bambu Lab	PETG	PETG Translucent	32600	Light Blue	#61B0FF
 Bambu Lab	PETG	PETG Translucent	32101	Clear	#000000
 Bambu Lab	PETG	PETG Translucent	32100	Gray	#8E8E8E
 Bambu Lab	PETG	PETG Translucent	32500	Olive	#748C45
@@ -178,7 +179,6 @@ Bambu Lab	PETG	PETG Translucent	32800	Brown	#C9A381
 Bambu Lab	PETG	PETG Translucent	32300	Orange	#FF911A
 Bambu Lab	PETG	PETG Translucent	32200	Pink	#F9C1BD
 Bambu Lab	PETG	PETG Translucent	32700	Purple	#D6ABFF
-Bambu Lab	PETG	PETG Translucent	32600	Light Blue	#61B0FF
 Bambu Lab	ABS	ABS	40102	Silver	#87909A
 Bambu Lab	ABS	ABS	40101	Black	#000000
 Bambu Lab	ABS	ABS	40100	White	#FFFFFF
@@ -483,6 +483,7 @@ eSUN	PLA	PLA+		MINT GREEN	#69C296
 eSUN	PLA	PLA+		PEACH PINK	#DAB4B1
 eSUN	PLA	PLA+		RGB BLUE	#303ED2
 eSUN	PLA	PLA+		RGB GREEN	#0CB234
+eSUN	PLA	PLA Chameleon		Polaris	#026423
 eSUN	PLA	PLA		Wood	#EBCFA7
 eSUN	PLA	PLA ePLA+HS		Beige	#E8B99F
 eSUN	PLA	PLA ePLA+HS		Black	#000000
